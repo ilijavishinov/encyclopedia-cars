@@ -17,6 +17,20 @@ window.SITE = /*SITE*/{
 // Areas in learning order: written by tools/import_curriculum.py from research/curriculum.md (JSON between the CATS markers).
 //   key: { name, short (timeline lanes and buttons), dir (folder under topics/), color (theme series slot "s1".."s8") }
 window.CATS = /*CATS*/{
+  "phys": {"name": "Physics a driver needs", "short": "Physics", "dir": "01-physics-for-drivers", "color": "s1"},
+  "engine": {"name": "How an engine makes power", "short": "Engine basics", "dir": "02-engine-basics", "color": "s2"},
+  "airfuel": {"name": "Air, fuel, spark & exhaust", "short": "Air, fuel & spark", "dir": "03-air-fuel-spark-exhaust", "color": "s3"},
+  "ems": {"name": "Oil, cooling & engine management", "short": "Oil, cooling & ECU", "dir": "04-oil-cooling-engine-management", "color": "s4"},
+  "drive": {"name": "Drivetrain: clutches, gearboxes & differentials", "short": "Drivetrain", "dir": "05-drivetrain", "color": "s5"},
+  "tyre": {"name": "Wheels & tyres", "short": "Wheels & tyres", "dir": "06-wheels-tyres", "color": "s6"},
+  "chassis": {"name": "Suspension & steering", "short": "Chassis", "dir": "07-suspension-steering", "color": "s7"},
+  "brake": {"name": "Brakes", "short": "Brakes", "dir": "08-brakes", "color": "s8"},
+  "elec": {"name": "Electrical systems", "short": "Electrical", "dir": "09-electrical-systems", "color": "s1"},
+  "safety": {"name": "Safety systems", "short": "Safety", "dir": "10-safety-systems", "color": "s2"},
+  "adas": {"name": "Driver assistance", "short": "Driver assistance", "dir": "11-driver-assistance", "color": "s3"},
+  "ev": {"name": "Hybrid & electric vehicles", "short": "Hybrid & electric", "dir": "12-hybrid-electric", "color": "s4"},
+  "aero": {"name": "Aerodynamics & fuel economy", "short": "Aero & economy", "dir": "13-aero-fuel-economy", "color": "s5"},
+  "diag": {"name": "Maintenance & diagnostics", "short": "Diagnostics", "dir": "14-maintenance-diagnostics", "color": "s6"}
 }/*CATS*/;
 
 // Registry of every topic page, appended by tools/newpage.py. Array order = the learning path (prev/next links).

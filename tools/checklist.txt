@@ -1,2 +1,171 @@
 # Topic wishlist: "## Area" headings, then "Name | description | slug" lines (slug = the page, once built).
 # Written by tools/import_curriculum.py from research/curriculum.md; tools/newpage.py fills in the slugs.
+
+## Physics a driver needs
+Force, mass & acceleration | Newton's laws: a net force changes speed (a = F/m), so the same push accelerates a heavier car less
+Friction & grip | friction can hold up to μ times the load pressing two surfaces together, and static grip is higher than sliding friction, which is why a rolling tyre stops shorter than a locked one
+Torque & levers | torque is force times lever arm, and at the wheel the axle torque divided by the tyre radius is the push on the road
+Gears, pulleys & mechanical advantage | meshing gears trade speed for torque by their tooth ratio while the power stays the same apart from friction
+Work, energy & power | kinetic energy grows with speed squared, and power (force × speed, or torque × rotational speed) is how fast energy is delivered; 1 hp is about 0.746 kW
+Stopping distance | stopping distance is reaction distance (speed × reaction time) plus braking distance (speed squared over twice the deceleration), so doubling the speed doubles the first part and quadruples the second
+Cornering & circular motion | turning needs a sideways force m·v²/r that only the tyres can supply, so the top speed for a bend is about √(μ·g·r)
+Centre of gravity & weight transfer | braking, accelerating and cornering move load between the wheels by mass × acceleration × CG height ÷ wheelbase (or track), changing how much grip each tyre has
+Pressure & hydraulics | pressure in a trapped liquid acts equally everywhere, so a small piston can push a big one with multiplied force but proportionally less travel (Pascal's law)
+Heat, gas laws & heat engines | squeezing a gas heats it and heating it raises its pressure (pV = nRT); a heat engine turns part of the heat into work and must throw the rest away, which caps its efficiency
+Voltage, current & resistance | Ohm's law (V = I·R) and electrical power (P = V·I) explain thick starter cables, voltage lost at bad connections and why fuses blow
+Magnetism & induction | a current makes a magnetic field and a changing field induces a voltage, the idea behind motors, alternators, ignition coils, solenoids and wheel-speed sensors
+
+## How an engine makes power
+The four-stroke cycle | intake, compression, power and exhaust take two crankshaft turns, and only one stroke in four pushes on the crank
+Pistons, connecting rods & crankshaft | the crank-slider turns the piston's back-and-forth motion into rotation; the piston moves fastest near mid-stroke and gas force becomes torque through the crank's changing lever arm
+Bore, stroke, displacement & compression ratio | displacement is the volume all pistons sweep, and the compression ratio, (swept + clearance volume) ÷ clearance volume, is how hard the mixture is squeezed
+The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at constant volume, and its efficiency 1 − 1/r^(γ−1) rises with compression ratio r until knock sets the limit
+Diesel engines & the Diesel cycle | a diesel squeezes air alone until it is hot enough to ignite injected fuel, runs without a throttle and uses a high compression ratio, which makes it more efficient
+Atkinson & Miller cycles | closing the intake valve late (or early, with boost) makes expansion longer than compression, gaining efficiency at the cost of power per litre; most hybrids use this
+Combustion, knock & octane | the flame needs time to cross the chamber so the spark fires early, and if the unburnt end gas self-ignites first it knocks; higher-octane fuel resists that
+Camshafts & the valvetrain | cam lobes push the valves open at the right crank angles; lift, duration and overlap shape how the engine breathes, and the cam turns at half crank speed
+Timing belts, chains & valve timing | the belt or chain keeps the camshafts in step with the crankshaft; if it slips or snaps on an interference engine, valves hit pistons
+Variable valve timing & lift | cam phasers shift valve timing and switchable lobes change lift with rpm and load, widening the torque curve and cutting fuel use and emissions
+Torque & power curves | an engine's torque varies with rpm and power is torque × rpm (kW = N·m × rpm ÷ 9549), so peak power arrives above peak torque
+Engine layouts, firing order & balance | inline, V and flat engines differ in smoothness because their pistons' shaking forces cancel differently; firing order and balance shafts deal with the rest
+
+## Air, fuel, spark & exhaust
+Air intake, filter & throttle | a petrol engine controls its power by throttling the air, and a nearly closed throttle leaves the manifold under vacuum and costs pumping work
+Air–fuel ratio & lambda | petrol burns completely at about 14.7 kg of air per kg of fuel (lambda 1); slightly rich gives most power, lean saves fuel until it misfires, and each side makes different pollutants
+Fuel tank, pump & rail pressure | an electric pump in the tank pushes fuel to the rail and a regulator holds the pressure steady, so each injector opening delivers a known amount
+Fuel injection: port & direct | the ECU meters fuel by how long each injector stays open; port injectors spray into the intake port, direct injectors spray into the cylinder at up to a few hundred bar
+Diesel common-rail injection | a high-pressure pump keeps a shared rail at up to about 2,000 bar so the ECU can fire several precise injections per stroke, making diesels quieter and cleaner
+Ignition: coil, spark plug & timing | the coil builds a magnetic field and collapses it to make 20–40 kV, enough to jump the plug gap, and the ECU fires the spark earlier as rpm rises
+Turbochargers | exhaust gas spins a turbine that drives a compressor, pushing denser air into the engine; it needs exhaust flow to spool up (lag), and a wastegate caps the boost
+Superchargers | a belt-driven compressor gives instant boost but costs crank power; Roots and screw types move a fixed volume per turn, centrifugal types build boost with rpm
+Intercoolers & charge-air temperature | compressing air heats it, which cuts its density and invites knock; an intercooler cools the charge back down before it enters the engine
+Exhaust manifold, silencer & backpressure | the exhaust carries away pulses of hot gas; tuned pipes help pull gas out of the cylinder, and the silencer (muffler) cancels and absorbs sound at the cost of some backpressure
+Catalytic converter | a three-way catalyst turns CO, HC and NOx into CO₂, water and nitrogen, but only once it is hot and only in a narrow window around lambda 1
+EGR, particulate filters & SCR | recirculated exhaust lowers flame temperature and NOx, a particulate filter traps soot and burns it off, and SCR uses urea (AdBlue) to turn NOx into nitrogen
+
+## Oil, cooling & engine management
+Lubrication & engine oil | in plain bearings the shaft floats on a wedge of oil pumped in under pressure; viscosity, speed and load decide whether the film holds or metal touches metal
+Oil grades & viscosity (5W-30) | in a grade like 5W-30 the first number rates cold flow and the second hot viscosity: thin enough to reach the bearings at a cold start, thick enough to hold the film when hot
+Cooling system & thermostat | coolant carries heat from the engine to the radiator, the thermostat keeps the engine at working temperature and the fan helps when the car is slow
+Coolant, pressure cap & boiling point | the antifreeze mix and the pressure cap raise the boiling point and lower the freezing point, so a weak cap or the wrong mix boils over or freezes
+Heating & air conditioning | the heater borrows engine heat from the coolant, while air conditioning pumps heat out of the cabin with a compressor, condenser, expansion valve and evaporator
+Engine sensors | the ECU senses the engine through temperature, pressure, airflow, position and knock sensors that each turn a physical quantity into a voltage or a pulse train
+The ECU & engine maps | the engine computer reads its sensors, looks up fuel and spark in maps by rpm and load, adds corrections and fires the injectors and coils every cycle
+Oxygen sensors & fuel trims | the oxygen sensor tells the ECU rich or lean, and short- and long-term fuel trims correct the fuelling, so a vacuum leak shows up as a large positive trim
+Electronic throttle & idle control | in drive-by-wire cars the pedal is a sensor and the ECU moves the throttle, and a feedback loop holds idle speed when loads like the A/C switch on
+
+## Drivetrain: clutches, gearboxes & differentials
+Gearing a car: ratios & road speed | each gear times the final drive sets how engine rpm becomes road speed and how engine torque becomes push at the wheels
+Flywheels & dual-mass flywheels | a heavy spinning disc stores energy to smooth the engine's power pulses, and a dual-mass flywheel adds springs so fewer pulses reach the gearbox
+The clutch | a spring-loaded friction plate locks engine to gearbox, and slipping it lets the car start from rest; its torque capacity is friction × clamp force × mean radius × number of faces
+Manual gearbox & synchromesh | the gears are always in mesh; a sliding collar locks the chosen one to its shaft after a synchro cone has matched their speeds, so shifts don't crunch
+Planetary gearsets | a sun, planets and a ring give different ratios depending on which part is held, driven or used as the output; automatics and hybrids are built from them
+Torque converter | a fluid coupling with a stator lets the engine idle in gear and multiplies torque as the car pulls away, and a lock-up clutch removes the slip at cruise
+Automatic transmission & shift logic | clutches and brakes lock parts of planetary sets to make each gear, and the controller picks gears from speed and throttle with gaps that stop it hunting
+CVT: belt & pulleys | two variable-width pulleys change the belt's working diameters smoothly, so the engine can stay at its most efficient or most powerful rpm
+Dual-clutch transmission | two clutches feed the odd and even gears on separate shafts; the next gear is preselected, so a shift is just a swap from one clutch to the other
+Driveshafts, U-joints & CV joints | a single universal joint at an angle speeds the output up and slows it down twice per turn; phased pairs or constant-velocity joints cancel that, which front-wheel drive needs
+The differential | an open differential lets the outer wheel turn faster in a bend while splitting torque equally, so if one wheel is on ice the other gets almost nothing
+Limited-slip & locking differentials | clutch, gear (Torsen) and viscous differentials send more torque to the wheel with grip, up to a bias ratio, while a locker makes both wheels turn together
+Front-, rear- & all-wheel drive | where the driven wheels are decides how much traction you get, because accelerating moves weight off the front axle and onto the rear
+4WD, AWD & transfer cases | a centre differential or clutch shares torque between the axles; part-time 4WD locks them, which winds up the driveline in grippy turns, and low range multiplies torque
+
+## Wheels & tyres
+Tyre construction, sizes & markings | a radial tyre is plies, steel belts and rubber, and a sidewall code such as 205/55 R16 91V gives width, profile, rim size, load index and speed rating
+The contact patch & rubber grip | all the grip comes from a patch about the size of a hand where rubber keys into and sticks to the road, and doubling the load gives less than double the grip
+Slip ratio & the slip curve | a braking or driving tyre turns slightly slower or faster than the road passes; grip peaks at around 10–15 % slip and falls when the wheel locks or spins
+Slip angle & cornering force | a cornering tyre points slightly away from where it travels, and that slip angle twists the contact patch to make the sideways force until it saturates
+The friction circle | a tyre has one budget of grip for braking, accelerating and turning together, so braking hard in a bend leaves less for steering
+Tyre pressure, load & rolling resistance | an under-inflated tyre flexes more, runs hotter, wears its shoulders and costs fuel; TPMS warns when the pressure drops
+Aquaplaning & tread depth | at speed a wedge of water can lift the tyre off the road; tread grooves pump the water away, so worn tyres aquaplane (hydroplane) at lower speeds
+Wheels, balancing & unsprung mass | a few grams of imbalance on a wheel makes a force that grows with speed squared and shakes the steering, worst near the wheel-hop resonance
+Summer, winter & all-season tyres | compound and tread pattern are tuned for temperature: summer rubber hardens in the cold, while winter tyres use soft compounds and sipes that bite into snow
+
+## Suspension & steering
+Springs & dampers: the quarter-car | springs carry the body and soak up bumps while dampers stop the bouncing; the body bounces about once a second and the wheel about 12 times
+Springs: coil, leaf, torsion bar & air | every spring stores energy as it deflects; coil stiffness depends on wire and coil size, and an air spring stiffens as it compresses and can level the car
+Shock absorbers (dampers) | a damper forces oil through valves to turn motion into heat; its force grows with speed, and a worn one lets the body float and the wheel hop
+Suspension types | solid axles, MacPherson struts, double wishbones, multi-links and twist beams trade cost, space and how well they keep the tyre upright as the wheel moves
+Rack-and-pinion steering | the steering wheel turns a pinion that slides a toothed rack and tie rods to swing the wheels, and the steering ratio sets the turns from lock to lock
+Power steering: hydraulic & electric | a torsion bar senses how hard you twist and a hydraulic valve or electric motor adds assist, more when parking and less at speed
+Ackermann steering geometry | in a turn the inside wheel must steer more than the outside one so both roll around the same centre, and angled steering arms do this approximately
+Camber | tilting the wheel in at the top changes how the contact patch is loaded; a little negative camber helps cornering, too much wears the inner edge
+Caster & trail | tilting the steering axis back puts the contact patch behind it, like a shopping-trolley wheel, so the wheels self-centre and the car runs straight
+Toe & thrust angle | wheels pointing slightly in or out change straight-line stability and scrub the tyres, and a misaligned rear axle makes the car crab with the steering wheel off-centre
+Understeer & oversteer | if the front tyres need more slip angle than the rears the car runs wide (understeer); if the rears need more, the tail swings out (oversteer)
+Anti-roll bars & body roll | a bar twisted between left and right wheels resists body roll, and the front-to-rear stiffness split decides which end runs out of grip first
+Adaptive & active suspension | air springs level the car, electronic dampers change stiffness in milliseconds and skyhook control damps the body against the sky instead of the road
+
+## Brakes
+Brakes turn motion into heat | braking turns the car's kinetic energy into heat in the discs, and the front brakes do most of the work because the weight shifts forward
+Brake hydraulics: pedal, booster & master cylinder | the pedal lever and booster multiply your foot force, the master cylinder turns it into fluid pressure and the caliper pistons turn that into clamping force, with two circuits as a backup
+Disc brakes & pads | a caliper squeezes pads onto a spinning disc; brake torque is friction × clamp force × effective radius × two faces, and the disc's mass soaks up the heat
+Drum brakes & the parking brake | shoes press outward inside a drum and the leading shoe wedges itself in for extra force; the parking brake works the shoes or caliper by cable or motor
+Brake fade & fluid boiling | very hot pads lose friction (fade), and old fluid that has absorbed water can boil, leaving a spongy pedal
+Brake balance & EBD | the ideal front-rear brake split changes with deceleration and load; if the rears lock first the car spins, so valves or electronic brake-force distribution limit them
+ABS: anti-lock brakes | wheel-speed sensors spot a wheel about to lock and valves pulse its pressure several times a second, keeping the tyre near peak grip and the car steerable
+Regenerative braking | an electric motor run as a generator slows the car by charging the battery, and the friction brakes blend in when regen is limited by speed, battery charge or power
+
+## Electrical systems
+Wiring, fuses, relays & grounds | every circuit is a loop that returns through the car body; fuses protect the wires, relays let a small switch control a big current and a corroded ground causes strange faults
+The 12-volt battery | lead plates in acid store charge, the resting voltage shows the state of charge (about 12.6 V when full) and cold weather cuts the power just when the starter needs most
+Starter motor & solenoid | a powerful DC motor spins the engine through a small pinion meshing with the flywheel's ring gear, and the solenoid pushes the pinion in and switches the big current
+Alternator & charging | a spinning electromagnet induces three-phase AC in the stator, diodes turn it into DC and a regulator holds about 14 V to run the car and recharge the battery
+Lighting: halogen, xenon & LED | headlights make light from a hot filament, an electric arc or LEDs, and beam shape and aim decide how far you see and whether you dazzle others
+CAN bus & vehicle networks | control units share data over two twisted wires; every node hears every message, and when two start at once the lower ID wins bit by bit without corrupting either
+Keys, immobilisers & keyless entry | a chip in the key answers the car's random challenge with a cryptographic reply, and keyless entry can be fooled by relaying the signal unless the car measures distance
+
+## Safety systems
+Crash physics: why speed matters | a crash stops you over a short distance, so the average deceleration is speed squared over twice the crush distance, and the energy to absorb grows with speed squared
+Crumple zones & the safety cell | the front and rear are designed to fold progressively and absorb energy while a stiff cage around the occupants keeps its shape
+Seat belts, pretensioners & load limiters | the belt ties you to the slowing car early; a pretensioner reels in slack within milliseconds and a load limiter lets the belt give a little to cap the force on your chest
+Airbags | crash sensors decide in roughly 15–30 ms whether to fire, a gas generator fills the bag in about 30 ms and the bag then vents to cushion you
+Traction control | the system watches wheel speeds and cuts engine torque or brakes a spinning wheel to hold slip near the tyre's peak grip
+Electronic stability control (ESC) | ESC compares the yaw the driver asks for (from steering angle and speed) with the yaw-rate sensor and brakes single wheels to stop a skid
+Rollover & vehicle stability | a vehicle tips when the cornering force times CG height beats its weight times half its track, so tall narrow vehicles have a lower threshold
+
+## Driver assistance
+Automotive radar | a radar sends a frequency-swept chirp; the frequency offset of the echo gives the distance and its Doppler shift the closing speed, even in rain or fog
+Cruise & adaptive cruise control | cruise control is a feedback loop on speed, and adaptive cruise adds radar to hold a time gap to the car ahead, braking and accelerating with it
+Automatic emergency braking | the car estimates the time to collision, warns, then brakes partly and fully; detection delay, speed and road grip decide whether it avoids the crash or only softens it
+Cameras & lane detection | a camera finds lane lines by looking for bright edges in the image and fitting lines through them; glare, rain and worn paint make that harder
+Lane keeping assist | from the camera's lateral offset and heading the system adds a gentle steering torque to keep the car in lane, and too much gain makes it ping-pong
+Ultrasonic parking sensors | parking sensors time ultrasonic echoes to measure distance and beep faster as you close in; rear and surround cameras show the rest
+Lidar | lidar fires laser pulses and times their return to build a 3-D point cloud, whose resolution drops with distance and which fog scatters
+Sensor fusion & tracking | combining radar, camera and lidar with a Kalman filter tracks each object more accurately than any single sensor can
+Levels of driving automation | SAE levels 0–5 say who drives, who watches the road and who is the fallback; up to level 2 the driver must supervise all the time
+
+## Hybrid & electric vehicles
+Lithium-ion cells | lithium ions shuttle between a graphite anode and a metal-oxide cathode; the cell's voltage falls as it empties and sags more at high current or in the cold
+Battery packs: series & parallel | cells in series add voltage and in parallel add capacity; pack energy is volts × amp-hours, and higher voltage means less current and heat for the same power
+Battery management system (BMS) | the BMS watches every cell's voltage and temperature, estimates the state of charge, balances the cells and opens the contactors if anything leaves its safe limits
+Battery temperature, ageing & health | batteries like mild conditions: cold cuts power and charging speed, heat and long spells at full charge speed up ageing, and capacity fades slowly over years
+Electric motors | stator currents make a rotating magnetic field that drags the rotor round, giving full torque from standstill until power levels off at higher speed
+Inverters: DC to three-phase AC | transistors switch the battery's DC thousands of times a second (PWM) to build three sine-wave currents whose frequency sets the motor's speed
+Charging: AC, DC & charging curves | home AC charging goes through the car's on-board charger at a few kW, DC fast chargers feed the pack directly, and the power tapers as the battery fills
+EV range & efficiency | range depends on energy per km: aero drag rises with speed squared, cabin heating can take a big share in winter, and regen wins some back
+Hybrid architectures | mild, full and plug-in hybrids, and series, parallel and power-split layouts, route power between engine, motors, battery and wheels in different ways
+Power-split hybrid (e-CVT) | one planetary gearset links engine, generator and wheels so the engine speed can be chosen freely, working like a CVT with an electrical path
+Hydrogen fuel cells | a fuel cell combines hydrogen and oxygen to make electricity directly, and its voltage drops as you draw more current, which sets its efficiency
+
+## Aerodynamics & fuel economy
+Road load: rolling, air & hill resistance | the force to keep moving is rolling resistance plus aerodynamic drag (growing with speed squared) plus the hill, and the power needed is that force times speed
+Aerodynamic drag & Cd | most drag comes from the low-pressure wake behind the car; smooth shapes and a cut-off tail shrink it, roof boxes and open windows grow it
+Lift, downforce & spoilers | air pushed upward by wings and diffusers presses the car down, adding grip without adding mass, at the price of extra drag
+Engine efficiency maps (BSFC) | an engine burns the least fuel per kWh at fairly low rpm and high load, while at light load throttling and friction waste a lot
+Where the fuel energy goes | only about 12–30 % of the fuel's energy reaches the wheels; the rest leaves as engine heat, idling, drivetrain and accessory losses, and the wheel energy goes into air, tyres and brakes
+Driving style & fuel consumption | smooth acceleration, steady speeds, a sensible high gear and fewer stops save fuel, because braking throws energy away and drag rises with speed
+Start-stop, cylinder deactivation & other fuel savers | switching the engine off at rest and running on fewer cylinders at light load cut idling and pumping losses
+Official tests: WLTP & EPA cycles | the lab figures come from fixed speed traces, and computing the energy of each shows why real-world consumption differs from the label
+
+## Maintenance & diagnostics
+Dashboard warning lights | red means stop soon and amber means check soon; the oil-pressure, temperature, charging and brake lights each point to a physical problem with its own time limit
+Fluids & service intervals | oil, coolant, brake fluid and transmission fluid wear out in different ways (oxidation, water uptake, additive loss), which sets their change intervals
+Jump-starting & battery testing | a healthy battery reads about 12.6 V at rest and stays above about 9.6 V while cranking, and a jump start borrows current through heavy cables connected in an order that keeps sparks away from the battery
+Lifting a car & changing a wheel | jacks lift at the strong points, axle stands hold the car, and wheel nuts go on in a star pattern to a set torque so the clamp force is even
+Reading tyre wear | where a tyre wears tells you why: both edges (under-inflation), the centre (over-inflation), one edge (camber or toe) or cupping (worn dampers or imbalance)
+Exhaust smoke: what the colour means | white vapour that clears as the exhaust warms is condensation, while persistent white smoke means coolant, blue means oil and black means too much fuel
+Noises & vibrations by frequency | a noise or vibration's frequency points to its source: tyres follow wheel speed, driveshafts follow shaft speed, valvetrain noise half engine speed and engine imbalance engine speed
+OBD-II & trouble codes | cars self-test their emissions systems (required in the US from 1996), and a fault sets a five-character code like P0171 with freeze-frame data readable through the 16-pin port
+Misfires & how cars detect them | a cylinder that fails to fire makes the crankshaft slow for an instant, which the ECU sees on the crank sensor; the cause is spark, fuel or compression
+Compression & leak-down tests | measuring how well each cylinder holds pressure points to worn rings, leaking valves or a blown head gasket, and where the air escapes tells you which
