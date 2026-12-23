@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The clutch</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="clutch">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>An engine cannot turn slower than about 800 rpm without stalling, but a car pulling away starts with its wheels at zero. Something must connect a spinning shaft to a still one gently, and the clutch does it with friction, like pressing your palm harder and harder against a spinning bicycle wheel until hand and wheel turn together. A strong spring squeezes a friction disc between the engine's flywheel and a pressure plate; the clutch pedal pulls the plate away. Letting the pedal up slowly lets the disc slip while it brings the car up to the engine's speed, and the slip turns some energy into heat.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Pedal up: the diaphragm spring clamps the friction disc between the flywheel and the pressure plate, and friction makes engine and gearbox turn as one.</li>
+    <li>Pedal down: the release bearing presses the spring's fingers, the pressure plate lifts off by a millimetre or two, and the disc (splined to the gearbox shaft) turns freely: the engine idles while the car stands in gear.</li>
+    <li>Letting the pedal up to the bite point, the plates touch and slip; they pass a torque of friction × clamp force × mean radius × number of faces, rising as the spring clamps harder.</li>
+    <li>The slipping clutch speeds up the gearbox and the car and holds the engine back; the speed difference times the torque becomes heat in the facings.</li>
+    <li>When the two speeds meet, the clutch locks: no more slip, no more heat, and all the engine's torque goes on to the gearbox.</li>
+    <li>Let go too fast with too little throttle, and the clutch passes more torque than the engine makes: the engine is dragged below idle and stalls.</li>
+  </ol>
+</div>
+<h2>From leather cones to the diaphragm spring</h2>
+<p>The earliest cars used cone clutches: a leather-faced cone pressed into a matching cup in the flywheel. They grabbed harshly and needed constant attention, and through the 1910s and 1920s they gave way to plate clutches, multi-plate ones running in oil and then the single dry plate that almost every manual car still uses. For decades its clamp force came from a ring of coil springs; during the 1960s carmakers started to replace them with a single dished steel diaphragm (a Belleville spring), which needs less pedal force, keeps its clamp as the facings wear and has far fewer parts. Today the pedal usually works the release bearing through a small hydraulic cylinder, many cars add a dual-mass flywheel against vibration, and automated and dual-clutch gearboxes work the same kind of clutch with actuators instead of a foot.</p>
+$$ T_c = \mu \, F_n \, n \, r_m, \qquad r_m \approx \frac{r_o + r_i}{2} $$
+<span class="fx"><b>In words:</b> the torque a clutch can pass while slipping is the friction force on each face (friction coefficient times clamp force) acting at the average radius of the facing, once for every friction face. A single-plate clutch has two faces, one against the flywheel and one against the pressure plate. Pressing the pedal reduces $F_n$, and with it the torque the clutch can pass; fully released, $F_n$ is the full spring force and the clutch must hold more than the engine's peak torque.<span class="sym">$T_c$ — torque the clutch passes while slipping (N·m); $\mu$ — friction coefficient of the facing on cast iron (about 0.3 for organic facings); $F_n$ — clamp force of the spring (N; about 4–8 kN in a car); $n$ — number of friction faces (2 for a single disc); $r_m$ — mean radius of the facing (m), about 0.095 m for a disc of 228 mm outside and 150 mm inside diameter</span></span>
+<p>With μ = 0.30, a clamp force of 5 kN, two faces and a mean radius of 94.5 mm, the clutch of the lab holds 284 N·m (209 lb·ft), comfortably more than the 199 N·m peak of the 2.0-litre engine of the <a href="../../02-engine-basics/torque-power-curves/index.html">torque and power curves</a> page, so it does not slip at full load.</p>
+$$ J_e \, \frac{d\omega_e}{dt} = T_e - T_c, \qquad P_{\text{slip}} = T_c \,(\omega_e - \omega_g) $$
+<span class="fx"><b>In words:</b> while the clutch slips, the engine speeds up if it makes more torque than the clutch takes from it, and slows down if the clutch takes more: that is why letting the pedal up too fast stalls the engine. Every second of slipping turns the clutch torque times the speed difference into heat, the energy the facings must soak up. Once the speeds are equal there is no slip and no heat, whatever the torque.<span class="sym">$J_e$ — moment of inertia of the engine and flywheel (kg·m²; 0.15 in the lab); $\omega_e$, $\omega_g$ — angular speeds of the engine and the gearbox input shaft (rad/s; rpm × 2π/60); $T_e$ — engine torque (N·m); $P_{\text{slip}}$ — heating power in the clutch (W)</span></span>
+<h2>Driving it, and the warning signs</h2>
+<p>Pulling away in first gear, the gearbox input turns 14 times faster than the wheels (see <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gearing a car</a>), so the car reflects to the clutch like a flywheel about five times heavier than the engine's own. A smooth start therefore needs some throttle and some time at the bite point: a gentle start on the flat turns of the order of ten kilojoules into heat in the facings, but a slow start with high revs can put several times that into the disc, and repeated ones make it smell hot. Resting a foot on the pedal or holding the car on a hill with the clutch instead of the brake wears it for nothing.</p>
+<div class="callout"><b>Warning signs and what to ask the mechanic</b>A worn clutch slips: in a high gear at low rpm, full throttle makes the revs rise without the car speeding up. Other signs are a bite point that has crept to the very top of the pedal travel, judder when pulling away, a burning smell, grinding when engaging gears with the pedal down (the clutch is not releasing) or a soft or sticking pedal (often the hydraulics). Replacing a clutch means taking the gearbox out: it is a workshop job. Ask whether the flywheel (especially a dual-mass one) and the release bearing need replacing too, and whether the hydraulic fluid is leaking.</div>
+<div class="callout"><b>Common misconception</b>"Slipping the clutch is always bad." Every start from standstill needs a short slip; the clutch is designed for it. What wears it is long or high-rpm slipping: the heat grows with the time, the speed difference and the clamp torque.</div>
+<p><b>About the model.</b> The engine is the 2.0-litre engine of the torque page (199 N·m peak) with an inertia of 0.15 kg·m²; at part throttle it draws a fixed air flow, so its torque falls as its speed rises: with the pedal down it would rev to about 4,700 rpm at 15 per cent throttle. Its friction is about 20 N·m at idle, and an idle controller opens the throttle a little when the speed drops below 800 rpm (as a real engine computer does); below 400 rpm it stalls. The clutch passes up to 284 N·m; the pedal drops the clamp force smoothly to zero between 35 and 65 per cent of its travel (the bite zone). The run: pedal down, car at rest in first gear (overall ratio 14.1, 1,400 kg, the brake holds it on a hill until the clutch takes over); after 0.3 s the pedal rises quickly to the top of the bite zone, then through the bite zone in the time you set, then fully up. Heating of the facings, judder and the dual-mass flywheel are left out.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶ Pull away with the defaults (1.5 s through the bite zone, 15 % throttle, flat road): with the pedal down the engine flares to 3,190 rpm, the biting clutch pulls it down to about 900 rpm, and the clutch locks at 1.46 s, about one second after it began to bite, with the car at 7.4 km/h. The slip turned 12.8 kJ into heat.</li>
+  <li>Set the bite time to 0.2 s and the throttle to 0 %: the clutch grabs before the car has moved, drags the engine under 400 rpm and it stalls at 0.62 s.</li>
+  <li>Back to the defaults, set the slope to 15 %: the car still pulls away, but the engine is dragged down to 565 rpm, close to stalling, and the heat rises to 14.9 kJ. Now let the clutch up in 0.2 s with 10 % throttle: it stalls.</li>
+  <li>On the flat, set the throttle to 30 % and the bite time to 2.0 s: the engine flares to 4,760 rpm and the start puts 32.5 kJ into the clutch, two and a half times as much: high revs and a slow release are what burn clutches.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), clutches; H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), chapter on starting elements and clutches; R. G. Budynas and J. K. Nisbett, "Shigley's Mechanical Engineering Design" (McGraw-Hill), chapter on clutches (uniform-wear and uniform-pressure torque capacity); T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 2.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="pic"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const BAR = 1e5 * 2e-3 / (4 * Math.PI);   // N·m per bar of mean effective pressure, 2.0 L four-stroke
+const twot = (n) => { const u = n / 5500 - 1; return Math.max(0, 12.5 * (1 - (u < 0 ? 0.8 : 1.6) * u * u)) * BAR; };   // full-load brake torque
+const tfric = (n) => (1.0 + 0.3 * n / 1000) * BAR;    // engine friction torque
+let KAIR = 1200000;   // indicated N·m × rpm per unit of throttle: a fixed throttle opening passes a roughly fixed air flow
+const IDLE = 800, NSTALL = 400, JE = 0.15;
+const idleAir = (n) => { const base = tfric(IDLE) * IDLE / KAIR; return L.clamp(base * (1 + 6 * (IDLE - n) / IDLE), 0, 3 * base); };
+const engineT = (n, thr, dead) => { if (dead) return n > 1 ? -tfric(n) : 0; const air = Math.max(thr, idleAir(n)); return Math.min(twot(n) + tfric(n), air * KAIR / Math.max(n, 300)) - tfric(n); };
+const MU = 0.30, FN = 5000, NF = 2, RM = 0.0945, TCAP = MU * FN * NF * RM;   // 283.5 N·m
+const clampFrac = (p) => { const u = L.clamp((0.65 - p) / 0.30, 0, 1); return u * u * (3 - 2 * u); };   // p = pedal travel 0 (up) .. 1 (floor)
+const M = 1400, G = 9.81, CR = 0.012, RHO = 1.2, CDA = 0.66, ETA = 0.92, I1 = 3.58 * 3.94, RW = 0.31, MEFF = M * 1.04;
+const JV = MEFF * RW * RW / (I1 * I1 * ETA);
+const RPM = 60 / (2 * Math.PI), T0 = 0.3, TEND = 6;
+function pedalAt(t, bite) {
+  if (t < T0) return 1; if (t < T0 + 0.2) return 1 - 0.35 * (t - T0) / 0.2;
+  if (t < T0 + 0.2 + bite) return 0.65 - 0.30 * (t - T0 - 0.2) / bite;
+  return Math.max(0, 0.35 - 0.35 * (t - T0 - 0.2 - bite) / 0.2);
+}
+function simulate(o) {   // o: { bite (s), thr (0..1), slope (%) }
+  const th = Math.atan(o.slope / 100), road = (v) => M * G * (CR * Math.cos(th) + Math.sin(th)) + 0.5 * RHO * CDA * v * v;
+  const dt = 0.0005; let we = IDLE / RPM, v = 0, locked = false, Q = 0, dead = false, tStall = null, tLock = null, minN = 1e9; const tr = [];
+  for (let k = 0; k * dt <= TEND; k++) {
+    const t = k * dt, ped = pedalAt(t, o.bite), cap = TCAP * clampFrac(ped), Te = engineT(we * RPM, o.thr, dead), wg = v * I1 / RW;
+    let Tc = 0;
+    if (locked) {
+      const Tl = (v > 0 || road(0) * RW / (I1 * ETA) < Te) ? road(v) * RW / (I1 * ETA) : Te;   // brake holds a car that would roll back
+      const a = (Te - Tl) / (JE + JV); Tc = JV * a + Tl;
+      if (Math.abs(Tc) > cap) locked = false;
+      else { we = Math.max(0, we + a * dt); v = we * RW / I1; }
+    }
+    if (!locked) {
+      const s = Math.sign(we - wg); Tc = cap * s;
+      const weN = Math.max(0, we + (Te - Tc) / JE * dt);
+      const Fd = Tc * I1 * ETA / RW; let vN = v + (Fd - road(v)) / MEFF * dt; if (v <= 0 && Fd < road(0)) vN = 0; vN = Math.max(0, vN);
+      Q += Math.abs(Tc * (we - wg)) * dt;
+      const wgN = vN * I1 / RW;
+      if (cap > 0 && s !== 0 && Math.sign(weN - wgN) !== s) { const w = (JE * weN + JV * wgN) / (JE + JV); we = w; v = w * RW / I1; locked = true; if (tLock === null && !dead) tLock = t; }
+      else { we = weN; v = vN; }
+    }
+    const n = we * RPM; if (t > T0) minN = Math.min(minN, n);
+    if (!dead && n < NSTALL) { dead = true; tStall = t; }
+    if (k % 20 === 0) tr.push({ t, ne: n, ng: v * I1 / RW * RPM, cap, ped, Q, v, locked });
+  }
+  return { tr, Q, tStall, tLock, minN, vEnd: v };
+}
+const PIC = new L.Plot("#pic", { height: 210, xlim: [0, 1], ylim: [0, 1] });
+const P = new L.Plot("#c", { height: 250, xlim: [0, TEND], ylim: [0, 3500], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  bite: { label: "time through the bite zone", min: 0.1, max: 3, step: 0.1, value: 1.5, fmt: (v) => v.toFixed(1) + " s" },
+  thr: { label: "throttle", min: 0, max: 40, step: 1, value: 15, fmt: (v) => v + " %" },
+  slope: { label: "hill slope", min: 0, max: 20, step: 1, value: 0, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Pull away", primary: true, id: "play" }] },
+}, () => { res = null; pt = null; draw(); });
+let res = null, pt = null;   // cached run; pt = playback time
+const opts = () => ({ bite: ui.v.bite, thr: ui.v.thr / 100, slope: ui.v.slope });
+const at = (t) => res.tr[Math.min(res.tr.length - 1, Math.max(0, Math.round(t / 0.01)))];
+// side section of a single-plate clutch (engine on the left, gearbox on the right) and two front views
+function drawClutch(cx, col, x0, y0, w, h, st) {
+  const yc = y0 + h / 2, gap = 9 * (1 - st.clamp), ink = col("ink"), ink2 = col("ink2"), hot = L.clamp(st.Q / 40000, 0, 1);
+  const X = (f) => x0 + f * w * 0.62, len = (f) => f * w * 0.62;
+  const line = (pts, c, lw) => { cx.beginPath(); pts.forEach(([a, b], k) => k ? cx.lineTo(a, b) : cx.moveTo(a, b)); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); };
+  const rect = (a, b, ww, hh, f, al) => { cx.save(); cx.globalAlpha = al; cx.fillStyle = f; cx.fillRect(a, b, ww, hh); cx.restore(); };
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle"; cx.textAlign = "center";
+  const fw = 7, pw = len(0.1), xd0 = X(0.22) + 2, xcov = xd0 + 2 * fw + 3 + 9 + pw + 16;   // the cover is bolted to the flywheel: fixed
+  rect(X(0.02), yc - 8, len(0.10), 16, ink2, 0.5);                       // crankshaft end
+  rect(X(0.12), yc - h * 0.44, len(0.10), h * 0.88, ink2, 0.55);          // flywheel
+  const xd = xd0 + gap * 0.3, fac = L.rgbStr(L.mix(L.hex2rgb(col("s4")), L.hex2rgb(col("s8")), hot), 1);
+  rect(xd + 4, yc - 5, X(1) - xd - 4, 10, col("s2"), 0.7);                // input shaft to the gearbox
+  [-1, 1].forEach((sg) => { const yy = sg < 0 ? yc - h * 0.36 : yc + h * 0.14; rect(xd, yy, fw, h * 0.22, fac, 0.95); rect(xd + fw + 3, yy, fw, h * 0.22, fac, 0.95); });
+  rect(xd + fw, yc - h * 0.36, 3, h * 0.72, col("s2"), 0.9);              // disc plate and hub
+  const xp = xd0 + 2 * fw + 3 + gap;                                       // pressure plate lifts by the full gap
+  rect(xp, yc - h * 0.4, pw, h * 0.24, ink2, 0.55); rect(xp, yc + h * 0.16, pw, h * 0.24, ink2, 0.55);
+  const push = 27 * (1 - st.clamp), xf = xcov + 20 - push;                 // release bearing pushes the fingers towards the engine
+  [-1, 1].forEach((sg) => {
+    line([[X(0.22), yc + sg * h * 0.44], [xcov, yc + sg * h * 0.44], [xcov, yc + sg * h * 0.31]], ink2, 2);
+    line([[xp + pw, yc + sg * h * 0.36], [xcov, yc + sg * h * 0.30], [xf, yc + sg * h * 0.07]], col("s7"), 3);
+  });
+  rect(xf, yc - h * 0.12, 12, h * 0.24, col("s7"), 0.55);
+  if (st.clamp > 0.02) [-1, 1].forEach((sg) => { const y = yc + sg * h * 0.27, x1 = xp - 1, l2 = 6 + 14 * st.clamp; line([[x1 + l2, y], [x1, y]], col("s8"), 2); line([[x1 + 5, y - 4], [x1, y], [x1 + 5, y + 4]], col("s8"), 2); });
+  cx.fillStyle = ink2;
+  cx.fillText("spring", xcov, yc - h * 0.44 - 8); cx.textAlign = "right"; cx.fillText("flywheel", X(0.22) - 2, yc + h * 0.44 + 9);
+  cx.textAlign = "left"; cx.fillText("disc", xd, yc + h * 0.36 + 9); cx.fillText("pressure plate", xp + pw + 4, yc + h * 0.40 + 1); cx.fillText("release bearing", xf + 16, yc - 16);
+  cx.fillText("engine", X(0.02), yc + 18); cx.textAlign = "right"; cx.fillText("to gearbox", X(1), yc + 16);
+  const R = Math.min(h * 0.27, w * 0.085);                                 // front views, each with a turning mark
+  [[st.angE, st.ne, "engine", ink2], [st.angG, st.ng, "disc / gearbox", col("s2")]].forEach(([a, n, lab, c], k) => {
+    const fx = x0 + w * (0.74 + 0.18 * k), fy = yc - 8;
+    cx.beginPath(); cx.arc(fx, fy, R, 0, 2 * Math.PI); cx.globalAlpha = 0.25; cx.fillStyle = c; cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = c; cx.lineWidth = 2; cx.stroke();
+    line([[fx, fy], [fx + R * Math.cos(a), fy + R * Math.sin(a)]], k ? col("s2") : ink, 3);
+    cx.textAlign = "center"; cx.fillStyle = ink; cx.fillText(lab, fx, fy + R + 12); cx.fillText(Math.round(n).toLocaleString("en-US") + " rpm", fx, fy + R + 26);
+  });
+  cx.restore();
+}
+let angE = 0, angG = 0;
+function draw() {
+  if (!res) res = simulate(opts());
+  const tNow = pt === null ? TEND : pt, s = at(tNow);
+  PIC.clear(); drawClutch(PIC.ctx, L.col, 6, 6, PIC.W - 12, PIC.H - 30, { clamp: s.cap / TCAP, Q: s.Q, ne: s.ne, ng: s.ng, angE, angG });
+  PIC.text("pedal " + Math.round(s.ped * 100) + " % down · clutch can pass " + Math.round(s.cap) + " N·m", 8, PIC.H - 10, { px: true, size: 11.5, align: "left", color: L.col("ink2") });
+  P.setLimits([0, TEND], [0, Math.max(3500, Math.ceil(Math.max(...res.tr.map((r) => r.ne)) / 500) * 500 + 500)]);
+  P.clear().axes({ xlabel: "time (s)", ylabel: "speed (rpm)", grid: true });
+  const tr = pt === null ? res.tr : res.tr.filter((r) => r.t <= pt);
+  P.hline(NSTALL, { color: L.col("s8"), dash: [3, 4], width: 1 }); P.text("stall", 5.95, NSTALL, { dy: 9, size: 10.5, align: "right", color: L.col("s8") });
+  P.line(tr.map((r) => r.t), tr.map((r) => r.cap * 10), { color: L.col("s4"), width: 1.5, dash: [5, 4] });
+  P.line(tr.map((r) => r.t), tr.map((r) => r.ne), { color: L.col("s1"), width: 2.5 });
+  P.line(tr.map((r) => r.t), tr.map((r) => r.ng), { color: L.col("s2"), width: 2.5 });
+  if (res.tLock !== null && tNow >= res.tLock) { P.vline(res.tLock, { color: L.col("s3"), dash: [3, 3] }); P.text("locked", res.tLock, P.ylim[1] * 0.95, { dx: 4, size: 11, color: L.col("s3") }); }
+  if (res.tStall !== null && tNow >= res.tStall) P.text("STALLED", res.tStall, 900, { dx: 4, size: 12, weight: 700, color: L.col("s8") });
+  const outcome = res.tStall !== null ? "engine stalled at " + res.tStall.toFixed(2) + " s" : res.tLock !== null ? "clutch locked at " + res.tLock.toFixed(2) + " s" : "still slipping";
+  L.readout("#ro", {
+    "engine speed": L.fmt(s.ne, 0) + " rpm", "gearbox input": L.fmt(s.ng, 0) + " rpm", "car speed": L.fmt(s.v * 3.6, 1) + " km/h",
+    "heat into the clutch so far": L.fmt(s.Q / 1000, 1) + " kJ", "lowest engine speed": L.fmt(res.minN, 0) + " rpm", "result": outcome,
+  });
+}
+PIC.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "engine", color: L.col("s1"), kind: "line" }, { label: "gearbox input (disc)", color: L.col("s2"), kind: "line" }, { label: "clutch capacity, N·m × 10", color: L.col("s4"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (pt === null) pt = 0; pt = Math.min(TEND, pt + dt); const s = at(pt); angE -= s.ne / 60 * 2 * Math.PI * dt / 40; angG -= s.ng / 60 * 2 * Math.PI * dt / 40; draw(); if (pt >= TEND) { pt = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Pull away", "⏸ Pause"]);
+function init() { res = null; pt = null; angE = 0; angG = 0; }
+
+// mechanism flow: one start from rest on the flat (the lab's default run)
+(() => {
+  const run = simulate({ bite: 1.5, thr: 0.15, slope: 0 }), r = (t) => run.tr[Math.min(run.tr.length - 1, Math.round(t / 0.01))];
+  const tBite = T0 + 0.2, tMid = T0 + 0.2 + 0.5, tL = run.tLock, sL = r(tL), sM = r(tMid), dip = run.tr.reduce((m, s) => (s.t > T0 && s.ne < m.ne ? s : m), { ne: 1e9 });
+  const f0 = (x) => Math.round(x).toLocaleString("en-US");
+  const stall = simulate({ bite: 0.2, thr: 0, slope: 0 });
+  const pic = (g, s, p, slow) => { const ang = (n) => -n / 60 * 2 * Math.PI * p * 3.5 / slow; drawClutch(g.ctx, (c) => g.c(c), 8, 8, g.W - 16, g.H * 0.62, { clamp: s.cap / TCAP, Q: s.Q, ne: s.ne, ng: s.ng, angE: ang(s.ne), angG: ang(s.ng) }); };
+  const bar = (g, s, extra) => { const y = g.H * 0.8; g.text(16, y, "pedal " + Math.round(s.ped * 100) + " % down", { size: 12, align: "left" }); g.text(g.W * 0.36, y, "clamp " + f0(s.cap) + " N·m", { size: 12, align: "left", color: "s4" }); g.text(g.W * 0.64, y, "heat " + (s.Q / 1000).toFixed(1) + " kJ", { size: 12, align: "left", color: "s8" }); if (extra) g.wrap(16, y + 22, extra, g.W - 32, { size: 12, color: "ink2" }); };
+  const steps = [
+    { how: 0, title: "Pedal up: clamped", dur: 3, text: "Before the start, picture the car cruising: the spring clamps the disc with 5 kN and the clutch can pass 284 N·m, more than the engine's 199 N·m peak. Engine and gearbox turn as one.",
+      draw(g, p) { const s = { cap: TCAP, Q: 0, ne: 2000, ng: 2000, ped: 0 }; pic(g, s, p, 40); bar(g, s, "Both front views turn at the same speed: no slip, no heat."); } },
+    { how: 1, title: "Pedal down: free", dur: 3.5, text: "Pedal to the floor: the release bearing pushes the spring's fingers, the pressure plate lifts off and the disc stops with the car. The engine idles at 800 rpm; first gear is engaged.",
+      draw(g, p) { const s = r(0); pic(g, s, p, 40); bar(g, s, "The gap is about a millimetre (drawn much bigger); the disc and gearbox stand still."); } },
+    { how: 2, title: "To the bite point", dur: 3.5, text: "The pedal comes up through the bite zone in 1.5 s; the spring clamps harder, and the clutch can pass more and more torque: " + f0(sM.cap) + " N·m half a second into it.",
+      draw(g, p) { const s = r(g.lerp(tBite, tMid, p)); pic(g, s, p, 40); bar(g, s, "T = μ F n r: friction 0.30 × clamp force × 2 faces × 94.5 mm."); } },
+    { how: 3, title: "Slipping: car speeds up, heat builds", dur: 4, text: "The disc speeds up the car while the engine is held back: it dips to " + f0(dip.ne) + " rpm before the 15 % throttle and the idle control pull it up again. The slip turns energy into heat.",
+      draw(g, p) { const s = r(g.lerp(tMid, tL - 0.02, p)); pic(g, s, p, 40); bar(g, s, "Slip heat = clutch torque × speed difference, added up over time."); } },
+    { how: 4, title: "Speeds meet: locked", dur: 3.5, text: "At " + tL.toFixed(2) + " s the disc catches the engine at " + f0(sL.ne) + " rpm and the clutch locks at " + (sL.v * 3.6).toFixed(1) + " km/h. From now on no slip and no more heat: " + (run.Q / 1000).toFixed(1) + " kJ in total.",
+      draw(g, p) { const s = r(g.lerp(tL, tL + 0.3, p)); pic(g, s, p, 40); bar(g, s, "Both front views turn together again."); } },
+    { how: 5, title: "Too fast: the stall", dur: 4, text: "Same start with no throttle and the pedal let up in 0.2 s: the clutch grabs before the car has moved, drags the engine below 400 rpm and it stalls after " + stall.tStall.toFixed(2) + " s.",
+      draw(g, p) { const k = Math.min(stall.tr.length - 1, Math.round(g.lerp(T0, stall.tStall + 0.3, p) / 0.01)), s = stall.tr[k]; pic(g, s, p, 40); bar(g, s, s.ne < NSTALL ? "STALLED: the engine cannot keep running below about 400 rpm." : "The engine is being dragged down…"); } },
+  ];
+  L.flow({ title: "Watch a start from rest", steps, height: (w) => Math.max(300, Math.min(380, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

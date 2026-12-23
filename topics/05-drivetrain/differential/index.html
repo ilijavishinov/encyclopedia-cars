@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The differential</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="differential">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>In a bend the outer wheel rolls along a bigger circle than the inner one, so in the same time it has to cover more road and turn faster. Bolt both wheels to one solid axle and one of them must scrub and skip, which wears tyres and fights the steering. The differential is a little gear set in the middle of the axle that lets the two wheels turn at different speeds while still driving both. The price: it always pushes both wheels equally hard, like a balance beam pulling on two ropes, so the wheel with the least grip decides how much push the car gets.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The final-drive pinion turns the ring gear, which is bolted to the differential's cage; the cage carries a cross pin with two small spider gears on it.</li>
+    <li>Going straight, the spider gears do not turn on their pin: they carry both side gears, and the wheels, round with the cage at the same speed.</li>
+    <li>In a bend the outer wheel must turn faster: the spider gears roll on their pin, so the outer side gear gains exactly as much speed as the inner one loses. The cage always turns at the average of the two.</li>
+    <li>A spider gear pushes on both side gears with the same force, like a balance beam: each wheel always gets half of the ring gear's torque, in a bend and on a straight.</li>
+    <li>If one wheel can only pass a small torque to the road (ice, mud, a lifted wheel), the other gets no more than that: the weak wheel spins and the car gets twice the weak wheel's push.</li>
+  </ol>
+</div>
+<h2>From a steam carriage to every axle</h2>
+<p>The French watchmaker and engineer Onésiphore Pecqueur invented the gear differential in 1827 for a steam-powered road vehicle: until then, carriage builders drove only one wheel of an axle or let one wheel slip on a freewheel. In the 1870s James Starley used a "balance gear" so that both wheels of his tricycles could be pedalled through bends, and the bevel-gear differential became standard in cars from the start. Today every driven axle has one, and four-wheel-drive cars have a third between the axles; many use a limited-slip design or brake a spinning wheel electronically (traction control) to get round the open differential's weakness on slippery ground.</p>
+$$ \omega_c = \frac{\omega_L + \omega_R}{2}, \qquad \frac{v_{\text{out}}}{v_{\text{in}}} = \frac{R + t/2}{R - t/2} $$
+<span class="fx"><b>In words:</b> the cage turns at the average speed of the two wheels; whatever one wheel turns faster, the other turns slower. In a bend of radius $R$ each wheel rolls on its own circle, half a track width outside or inside the middle of the axle, so their speeds are in the same proportion as those radii: in a 10 m bend with a 1.55 m track the outer wheel turns 17 per cent faster than the inner one. If one wheel stands still, the other turns twice as fast as the cage.<span class="sym">$\omega_c$ — speed of the cage and ring gear; $\omega_L$, $\omega_R$ — speeds of the left and right wheels (all in rpm or rad/s); $v_{\text{out}}$, $v_{\text{in}}$ — road speeds of the outer and inner wheel (m/s); $R$ — turn radius measured to the middle of the driven axle (m); $t$ — track width, the distance between the two wheels (m; about 1.5 m)</span></span>
+$$ \omega_s = \frac{\omega_R - \omega_L}{2} \cdot \frac{z_{\text{side}}}{z_{\text{spider}}} $$
+<span class="fx"><b>In words:</b> the spider gears spin on their pin only when the wheels turn at different speeds, and the faster the more different they are. Going straight they stand still on their pin; in the 10 m bend at 30 km/h they spin at about 32 rpm.<span class="sym">$\omega_s$ — spin of a spider gear on its pin, relative to the cage; $z_{\text{side}}$, $z_{\text{spider}}$ — numbers of teeth of a side gear (16 in the lab) and of a spider gear (10)</span></span>
+$$ T_L = T_R = \frac{T_c}{2}, \qquad F_{\max} = 2\,\mu_{\min}\, N $$
+<span class="fx"><b>In words:</b> an open differential splits the ring gear's torque equally between the wheels (apart from a little internal friction). Each tyre can push the road only up to its grip, friction coefficient times the load on it; when the weaker one reaches its limit, the torque on both stops growing and the extra just spins the weak wheel faster. So the total push is at most twice what the weaker wheel can pass.<span class="sym">$T_L$, $T_R$ — torque on each half shaft (N·m); $T_c$ — torque on the ring gear (N·m); $F_{\max}$ — largest total push of the axle (N); $\mu_{\min}$ — friction coefficient under the wheel with less grip; $N$ — load on each driven wheel (N; about 3,100 N in the lab)</span></span>
+<h2>Living with an open differential</h2>
+<p>The equal split is exactly what you want on a dry road: no wheel fights the other, the car turns freely, and both tyres share the work. It becomes a problem only when the grip under the two wheels is very different. With one wheel on ice (μ = 0.1) and 1,500 N·m on the ring gear, the ice wheel can hold back only 96 N·m before it spins, so the wheel on dry asphalt also gets only 96 N·m: the car is pushed with 620 N instead of 4,840 N, and on a slope it cannot move. Pressing harder only spins the ice wheel faster. This is why traction control brakes a spinning wheel (the brake gives that wheel something to push against, so the differential sends the same torque to the other), and why off-road vehicles have locking differentials. Spinning one wheel very fast for a long time, for example with a car stuck in snow, overheats the spider gears: ease off instead.</p>
+<p>The speeds come from the same <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gearing</a> chain: the ring gear is the large wheel of the final drive, and the cage speed times the tyre's rolling circumference is the car's speed. How much push a wheel can pass is the tyre's grip (see <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a>).</p>
+<div class="callout"><b>Common misconception</b>"The differential sends the power to the wheel that spins." It sends equal torque to both; the spinning wheel gets most of the power only because power is torque times speed and it is the one turning fast. The wheel on dry ground does get torque, just no more than the slippery one can resist.</div>
+<p><b>About the model.</b> The car is rear-wheel drive, 1,400 kg, with 45 per cent of its weight on the rear axle (3,090 N on each rear wheel) and a rolling radius of 0.31 m; its rear axle circles the turn centre, so the rear wheels roll on circles of radius $R \pm t/2$. The differential is ideal: equal torque to both sides, no internal friction (a real open differential's friction lets the gripping wheel have a few per cent more). Grip is a simple friction limit per wheel, $\mu N r$; weight transfer in the bend and under acceleration is left out. The gears are drawn as a section seen from above; the dials show the real speeds slowed down 50 times.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (10 m turn, 1.55 m track, 30 km/h): the inner wheel turns at 237 rpm, the outer at 277 rpm, 17 per cent faster, and the spider gears spin at 32 rpm on their pin. Press ▶ Drive and watch the cage dial stay exactly halfway.</li>
+  <li>Make the turn tighter, 5 m: the outer wheel now turns 37 per cent faster than the inner, and the spiders spin at 64 rpm. At 100 m they almost stop: 3 rpm.</li>
+  <li>Set the left grip to 0.10 (ice): the left wheel spins, both wheels get only 96 N·m and the total push falls from 4,840 N to 620 N. Raising the drive torque does not help at all.</li>
+  <li>Set both grips to 0.30 (snow): each wheel can hold 287 N·m, so both reach their limit and spin together, and the push is 1,850 N. That is all the snow allows any axle: when the grip is equal, the open differential loses nothing.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), final drives and differentials; H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), chapter on differentials; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapters on acceleration performance and steady-state cornering; Chevrolet Motor Division, "Around the Corner: How Differential Steering Works" (instructional film, Jam Handy Organization, 1937).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="car"></canvas></div>
+  <div class="viz"><canvas id="dif"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const M = 1400, G = 9.81, REAR = 0.45, RW = 0.31, NW = M * G * REAR / 2, ZS = 16, ZP = 10, WB = 2.65, SLOW = 50;
+const RPM = (v) => v / (2 * Math.PI * RW) * 60;   // m/s -> wheel rpm
+function state(o) {   // o: R (m), t (m), V (km/h), muL, muR, T (N·m on the ring gear); turning left: the left wheel is the inner one
+  const V = o.V / 3.6, vL = V * (o.R - o.t / 2) / o.R, vR = V * (o.R + o.t / 2) / o.R;
+  const nL = RPM(vL), nR = RPM(vR), nC = (nL + nR) / 2, nS = (nR - nL) / 2 * ZS / ZP;
+  const capL = o.muL * NW * RW, capR = o.muR * NW * RW, half = o.T / 2, Tw = Math.min(half, capL, capR);
+  const spinL = half > capL && capL <= capR, spinR = half > capR && capR <= capL;
+  return { vL, vR, nL, nR, nC, nS, capL, capR, Tw, push: 2 * Tw / RW, pushAll: o.T / RW, spinL, spinR, ratio: vR / vL };
+}
+// top-view section of a bevel-gear differential (left part of the box) and four dials (right part)
+function drawDiff(cx, col, x0, y0, w, h, st) {
+  const ink = col("ink"), ink2 = col("ink2"), hl = st.hl || {};
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([a, b], k) => k ? cx.lineTo(a, b) : cx.moveTo(a, b)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const poly = (pts, tone, on) => { cx.beginPath(); pts.forEach(([a, b], k) => k ? cx.lineTo(a, b) : cx.moveTo(a, b)); cx.closePath(); cx.globalAlpha = on ? 0.75 : 0.3; cx.fillStyle = col(tone); cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = on ? col(tone) : ink2; cx.lineWidth = on ? 2 : 1; cx.stroke(); };
+  cx.save(); cx.font = "11px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle";
+  const ox = x0 + w * 0.25, oy = y0 + h * 0.47, S = Math.min(w * 0.13, h * 0.3), th = Math.atan(ZS / ZP), s1 = 0.35 * S, s2 = 0.85 * S, bk = 0.18 * S;
+  const P = (ang, s) => [ox + s * Math.cos(ang), oy - s * Math.sin(ang)];
+  // half shafts
+  line([[x0 + 4, oy], [ox - s2 * Math.cos(th) - bk, oy]], col("s1"), 6); line([[ox + s2 * Math.cos(th) + bk, oy], [x0 + w * 0.52, oy]], col("s2"), 6);
+  // cage and ring gear (bolted to the cage), pinion from the gearbox
+  const cg = 1.12 * S; cx.strokeStyle = hl.cage ? col("s3") : ink2; cx.lineWidth = hl.cage ? 2.5 : 1.5; cx.strokeRect(ox - cg, oy - cg, 2 * cg, 2 * cg);
+  poly([[ox + cg, oy - 1.45 * S], [ox + cg + 0.3 * S, oy - 1.2 * S], [ox + cg + 0.3 * S, oy + 1.2 * S], [ox + cg, oy + 1.45 * S]], "s3", hl.cage);
+  poly([[ox + cg + 0.3 * S, oy + 0.95 * S], [ox + cg + 0.75 * S, oy + 1.15 * S], [ox + cg + 0.75 * S, oy + 1.45 * S], [ox + cg + 0.3 * S, oy + 1.35 * S]], "s4", hl.cage);
+  line([[ox + cg + 0.75 * S, oy + 1.3 * S], [ox + cg + 0.75 * S + 10, oy + 1.3 * S], [ox + cg + 0.75 * S + 10, y0 + h - 2]], col("s4"), 4);
+  // side gears (left = s1, right = s2) and spider gears (top and bottom) on the cross pin
+  const side = (sg) => { const a1 = sg < 0 ? Math.PI - th : th, a2 = sg < 0 ? Math.PI + th : -th, xb = ox + sg * (s2 * Math.cos(th) + bk);
+    return [P(a1, s1), P(a1, s2), [xb, P(a1, s2)[1]], [xb, P(a2, s2)[1]], P(a2, s2), P(a2, s1)]; };
+  const spider = (sg) => { const a1 = sg > 0 ? th : -th, a2 = sg > 0 ? Math.PI - th : Math.PI + th, yb = oy - sg * (s2 * Math.sin(th) + bk);
+    return [P(a1, s1), P(a1, s2), [P(a1, s2)[0], yb], [P(a2, s2)[0], yb], P(a2, s2), P(a2, s1)]; };
+  line([[ox, oy - cg], [ox, oy + cg]], ink2, 4);   // cross pin
+  poly(side(-1), "s1", hl.left); poly(side(1), "s2", hl.right); poly(spider(1), "s7", hl.spider); poly(spider(-1), "s7", hl.spider);
+  // spin arrows on the spiders when they turn on the pin
+  if (Math.abs(st.nS) > 0.5) [1, -1].forEach((sg) => { const y = oy - sg * (s2 * Math.sin(th) + bk + 9), d = Math.sign(st.nS) * sg * 14; line([[ox - d, y], [ox + d, y]], col("s7"), 2); line([[ox + d - Math.sign(d) * 5, y - 4], [ox + d, y], [ox + d - Math.sign(d) * 5, y + 4]], col("s7"), 2); });
+  cx.fillStyle = ink2; cx.fillText("left wheel", x0 + 30, oy - 12); cx.textAlign = "right"; cx.fillText("right wheel", x0 + w * 0.52, oy - 12); cx.textAlign = "center";
+  cx.fillText("spider gears", ox, oy - cg - 10); cx.fillText("ring gear", ox + cg + 0.15 * S, oy - 1.45 * S - 9); cx.textAlign = "left"; cx.fillText("pinion", ox + cg + 0.75 * S + 14, y0 + h - 12);
+  // torque arrows on the half shafts
+  if (st.TL !== undefined) { cx.textAlign = "center"; cx.fillStyle = col(st.spinL ? "s8" : "s1"); cx.fillText(Math.round(st.TL) + " N·m", x0 + 34, oy + 14); cx.fillStyle = col(st.spinR ? "s8" : "s2"); cx.textAlign = "right"; cx.fillText(Math.round(st.TR) + " N·m", x0 + w * 0.52, oy + 14); }
+  // dials: left wheel, right wheel, cage, spider (relative to the cage)
+  const R = Math.min(h * 0.17, w * 0.07);
+  [["left wheel", st.nL, st.aL, "s1", st.spinL], ["right wheel", st.nR, st.aR, "s2", st.spinR], ["cage + ring gear", st.nC, st.aC, "s3", false], ["spider on its pin", st.nS, st.aS, "s7", false]].forEach(([lab, n, a, tone, spin], k) => {
+    const fx = x0 + w * (0.64 + 0.24 * (k % 2)), fy = y0 + h * (k < 2 ? 0.2 : 0.66);
+    cx.beginPath(); cx.arc(fx, fy, R, 0, 2 * Math.PI); cx.globalAlpha = 0.22; cx.fillStyle = col(tone); cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = col(spin ? "s8" : tone); cx.lineWidth = spin ? 3 : 2; cx.stroke();
+    for (let j = 0; j < 3; j++) { const b = a + j * 2 * Math.PI / 3; line([[fx, fy], [fx + R * 0.9 * Math.cos(b), fy + R * 0.9 * Math.sin(b)]], j ? col(tone) : ink, j ? 1.5 : 3); }
+    cx.textAlign = "center"; cx.fillStyle = ink; cx.fillText(lab, fx, fy + R + 11); cx.fillStyle = spin ? col("s8") : ink2; cx.fillText((Math.abs(n) < 0.5 ? "0" : Math.abs(n).toFixed(0)) + " rpm" + (spin ? ", SPINS" : ""), fx, fy + R + 24);
+  });
+  cx.restore();
+}
+const CAR = new L.Plot("#car", { height: 230, xlim: [0, 1], ylim: [0, 1] });
+const DIF = new L.Plot("#dif", { height: 230, xlim: [0, 1], ylim: [0, 1] });
+const ui = L.controls("#ctl", {
+  R: { label: "turn radius (to the middle of the axle)", min: 5, max: 100, step: 1, value: 10, fmt: (v) => v + " m" },
+  t: { label: "track width", min: 1.4, max: 1.7, step: 0.01, value: 1.55, fmt: (v) => v.toFixed(2) + " m" },
+  V: { label: "speed", min: 5, max: 60, step: 1, value: 30, fmt: (v) => v + " km/h" },
+  muL: { label: "grip under the left wheel μ", min: 0.05, max: 1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  muR: { label: "grip under the right wheel μ", min: 0.05, max: 1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  T: { label: "drive torque on the ring gear", min: 0, max: 3000, step: 50, value: 1500, fmt: (v) => v + " N·m" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive", primary: true, id: "play" }] },
+}, () => draw());
+let tt = 0;   // animation time (s)
+const surf = (mu) => mu < 0.2 ? "ice" : mu < 0.45 ? "snow" : mu < 0.75 ? "wet" : "dry";
+function drawCar(s) {
+  const c = CAR.ctx, W = CAR.W, H = CAR.H, k = H * 0.42 / 4.3, o = ui.v, xc = W * 0.62, yb = H - 34, tr = o.t * k, Cx = xc - o.R * k;
+  const line = (pts, col, lw, dash) => { c.beginPath(); pts.forEach(([a, b], j) => j ? c.lineTo(a, b) : c.moveTo(a, b)); c.setLineDash(dash || []); c.strokeStyle = col; c.lineWidth = lw; c.stroke(); c.setLineDash([]); };
+  // paths of the rear wheels, ahead of the car, around the turn centre on the extension of the rear axle
+  [[o.R - o.t / 2, "s1"], [o.R + o.t / 2, "s2"]].forEach(([rho, tone]) => { const pts = []; const fmax = Math.min(Math.PI / 2, 260 / (rho * k)); for (let j = 0; j <= 60; j++) { const f = fmax * j / 60; pts.push([Cx + rho * k * Math.cos(f), yb - rho * k * Math.sin(f)]); } line(pts, L.col(tone), 2, [6, 4]); });
+  if (Cx > 8) { c.beginPath(); c.arc(Cx, yb, 4, 0, 2 * Math.PI); c.fillStyle = L.col("ink"); c.fill(); line([[Cx, yb], [xc - tr / 2, yb]], L.col("ink2"), 1, [2, 3]); CAR.text("turn centre", Cx, yb + 14, { px: true, size: 11, align: "center", color: L.col("ink2") }); }
+  else CAR.text("turn centre " + o.R + " m to the left ←", 8, yb + 14, { px: true, size: 11, align: "left", color: L.col("ink2") });
+  // body, rear wheels on their surfaces, steered front wheels (Ackermann angles)
+  c.save(); c.globalAlpha = 0.18; c.fillStyle = L.col("ink"); c.fillRect(xc - tr / 2 - 0.15 * k, yb - (WB + 0.9) * k, tr + 0.3 * k, 4.3 * k); c.restore();
+  c.strokeStyle = L.col("ink2"); c.lineWidth = 1.5; c.strokeRect(xc - tr / 2 - 0.15 * k, yb - (WB + 0.9) * k, tr + 0.3 * k, 4.3 * k);
+  [[-1, o.muL, s.spinL, "s1"], [1, o.muR, s.spinR, "s2"]].forEach(([sg, mu, spin, tone]) => {
+    const x = xc + sg * tr / 2; c.save(); c.globalAlpha = 0.18 + 0.5 * (1 - mu); c.fillStyle = L.col("s1"); c.fillRect(x - 0.5 * k, yb - 1.0 * k, 1.0 * k, 2.0 * k); c.restore();
+    c.fillStyle = L.col(spin ? "s8" : tone); c.fillRect(x - 0.11 * k, yb - 0.33 * k, 0.22 * k, 0.66 * k);
+    CAR.text(surf(mu) + " μ " + mu.toFixed(2), x + sg * (0.6 * k), yb + 0.9 * k, { px: true, size: 10.5, align: sg < 0 ? "right" : "left", color: L.col("ink2") });
+  });
+  [[-1, Math.atan(WB / (o.R - o.t / 2))], [1, Math.atan(WB / (o.R + o.t / 2))]].forEach(([sg, d]) => { const x = xc + sg * tr / 2, y = yb - WB * k; c.save(); c.translate(x, y); c.rotate(-d); c.fillStyle = L.col("ink2"); c.fillRect(-0.11 * k, -0.33 * k, 0.22 * k, 0.66 * k); c.restore(); });
+  CAR.text("inner " + (s.vL * 3.6).toFixed(1) + " km/h", xc - tr / 2 - 0.6 * k, yb - 0.25 * k, { px: true, size: 11.5, align: "right", color: L.col("s1"), weight: 600 });
+  CAR.text("outer " + (s.vR * 3.6).toFixed(1) + " km/h", xc + tr / 2 + 0.6 * k, yb - 0.25 * k, { px: true, size: 11.5, align: "left", color: L.col("s2"), weight: 600 });
+  CAR.text("top view, rear-wheel drive, turning left", 8, 12, { px: true, size: 11, align: "left", color: L.col("ink2") });
+}
+const ang = (n) => -n / 60 * 2 * Math.PI * tt / SLOW;
+function draw() {
+  const o = ui.v, s = state(o);
+  CAR.clear(); drawCar(s);
+  DIF.clear(); drawDiff(DIF.ctx, L.col, 4, 4, DIF.W - 8, DIF.H - 8, { nL: s.nL, nR: s.nR, nC: s.nC, nS: s.nS, aL: ang(s.nL), aR: ang(s.nR), aC: ang(s.nC), aS: ang(s.nS), TL: s.Tw, TR: s.Tw, spinL: s.spinL, spinR: s.spinR, hl: { spider: Math.abs(s.nS) > 0.5, left: s.spinL, right: s.spinR } });
+  L.readout("#ro", {
+    "inner (left) wheel": L.fmt(s.nL, 0) + " rpm", "outer (right) wheel": L.fmt(s.nR, 0) + " rpm · " + L.fmt((s.ratio - 1) * 100, 0) + " % faster",
+    "cage (average)": L.fmt(s.nC, 0) + " rpm", "spider gears on their pin": L.fmt(s.nS, 0) + " rpm",
+    "torque on each wheel": L.fmt(s.Tw, 0) + " N·m" + (s.spinL && s.spinR ? " (both wheels spin)" : s.spinL ? " (left wheel spins)" : s.spinR ? " (right wheel spins)" : ""),
+    "total push": L.fmt(s.push, 0) + " N of " + L.fmt(s.pushAll, 0) + " N",
+  });
+}
+CAR.ondraw = draw; DIF.ondraw = draw;
+L.legend("#leg", [{ label: "left (inner) wheel", color: L.col("s1"), kind: "line" }, { label: "right (outer) wheel", color: L.col("s2"), kind: "line" }, { label: "cage and ring gear", color: L.col("s3"), kind: "box" }, { label: "spider gears", color: L.col("s7"), kind: "box" }, { label: "less grip (shaded)", color: L.col("s1"), kind: "box" }]);
+const loop = L.loop((dt) => { tt += dt; draw(); if (tt > 600) tt = 0; });
+L.playButton(ui.els.play, loop, ["▶ Drive", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// mechanism flow: straight, a 10 m bend at 30 km/h, then one wheel on ice
+(() => {
+  const base = { R: 1e6, t: 1.55, V: 30, muL: 0.9, muR: 0.9, T: 1500 }, st = state(base), bend = state(Object.assign({}, base, { R: 10 })), ice = state(Object.assign({}, base, { muL: 0.1 }));
+  const nC0 = st.nC, iceSpin = { nL: 2 * nC0, nR: 0, nC: nC0, nS: (0 - 2 * nC0) / 2 * ZS / ZP };
+  const f0 = (x) => Math.round(x).toLocaleString("en-US");
+  const pic = (g, s, p, hl, extra) => { const t = p * 4; const a = (n) => -n / 60 * 2 * Math.PI * t / SLOW;
+    drawDiff(g.ctx, (c) => g.c(c), 6, 8, g.W - 12, g.H * 0.74, Object.assign({ aL: a(s.nL), aR: a(s.nR), aC: a(s.nC), aS: a(s.nS), hl }, s, extra || {})); };
+  const steps = [
+    { how: 0, title: "The pinion turns the cage", dur: 3.5, text: "The final-drive pinion turns the ring gear, bolted to the cage. At 30 km/h on 0.31 m tyres the cage turns at " + f0(nC0) + " rpm (shown 50 times slower), carrying the cross pin and the two spider gears round with it.",
+      draw(g, p) { pic(g, { nL: nC0, nR: nC0, nC: nC0, nS: 0 }, p, { cage: true }); } },
+    { how: 1, title: "Straight: everything turns as one", dur: 3.5, text: "Going straight, the spiders do not turn on their pin: they hold both side gears like a key. Left wheel, right wheel and cage all turn at " + f0(nC0) + " rpm.",
+      draw(g, p) { pic(g, { nL: nC0, nR: nC0, nC: nC0, nS: 0, TL: 750, TR: 750 }, p, { left: true, right: true }); } },
+    { how: 2, title: "A 10 m bend: the spiders roll", dur: 4.5, text: "In a 10 m left-hand bend the outer wheel covers 17 per cent more road: " + f0(bend.nR) + " rpm against " + f0(bend.nL) + " rpm. The spiders spin at " + f0(bend.nS) + " rpm on their pin; the cage still turns at the average, " + f0(bend.nC) + " rpm.",
+      draw(g, p) { pic(g, bend, p, { spider: true }); } },
+    { how: 3, title: "Equal torque, like a balance beam", dur: 3.5, text: "The spider gear pushes on both side gears with the same force, so each half shaft gets half of the ring gear's 1,500 N·m: 750 N·m, in the bend just as on the straight.",
+      draw(g, p) { pic(g, Object.assign({}, bend, { TL: 750, TR: 750 }), p, { left: true, right: true, spider: true }); } },
+    { how: 4, title: "One wheel on ice", dur: 4.5, text: "Pulling away with the left wheel on ice (μ = 0.1), it can hold only " + f0(ice.capL) + " N·m before it spins, so the right wheel gets only " + f0(ice.Tw) + " N·m too. The car stands, the right wheel stays still and the ice wheel spins at twice the cage speed. Total push: " + f0(ice.push) + " N instead of " + f0(ice.pushAll) + " N.",
+      draw(g, p) { pic(g, Object.assign({}, iceSpin, { TL: ice.Tw, TR: ice.Tw, spinL: true }), p, { left: true, spider: true }); } },
+  ];
+  L.flow({ title: "Watch the differential split speed and torque", steps, height: (w) => Math.max(280, Math.min(360, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

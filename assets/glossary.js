@@ -12,13 +12,13 @@
   G("static friction|static grip", "Friction between surfaces that are not sliding over each other: it matches the applied force exactly, up to a limit of the static coefficient times the normal force.", "friction-grip");
   G("kinetic friction|sliding friction", "Friction between surfaces that are sliding over each other: a roughly constant force, smaller than the static limit.", "friction-grip");
   G("normal force", "The force pressing two surfaces together at right angles to the contact; for a block or car on level ground it equals the weight, m g.", "friction-grip");
-  G("contact patch", "The palm-sized area of a tyre that touches the road at any moment; every force between car and road passes through the four contact patches.", "friction-grip");
+  G("contact patch", "The palm-sized area of a tyre that touches the road at any moment; every force between car and road passes through the four contact patches.", "tyre-slip-curve");
   G("torque|moment of force", "The turning effect of a force: the force times its lever arm, measured in newton metres (N·m; 1 N·m = 0.738 lb·ft).", "torque-levers");
   G("lever arm|moment arm", "The perpendicular distance from the pivot to the line along which a force acts; torque is force times lever arm.", "torque-levers");
   G("wheel brace|lug wrench", "The L- or cross-shaped spanner supplied with a car for loosening and tightening its wheel nuts.", "torque-levers");
   G("torque wrench", "A wrench that shows or limits the torque applied, used to tighten wheel nuts and engine bolts to the value in the manual.", "torque-levers");
-  G("final drive|final drive ratio", "The last fixed gear reduction in a car's drivetrain, usually inside the differential, multiplying torque (and dividing speed) by about 3 to 4.5 on the way to the wheels.", "torque-levers");
-  G("gear ratio", "How many turns the input of a gear pair makes for one turn of its output; torque is multiplied by the same factor (minus small losses).", "torque-levers");
+  G("final drive|final drive ratio", "The last fixed gear reduction in a car's drivetrain, usually inside the differential, multiplying torque (and dividing speed) by about 3 to 4.5 on the way to the wheels.", "gear-ratios-road-speed");
+  G("gear ratio", "How many turns the input of a gear pair makes for one turn of its output; torque is multiplied by the same factor (minus small losses).", "gear-ratios-road-speed");
   G("reaction time|brake reaction time", "The time between a hazard appearing and the driver's foot starting to brake: about 0.7 s when expected, 1.25–1.5 s when it is a surprise.", "stopping-distance");
   G("thinking distance|reaction distance", "The distance a car covers at full speed during the driver's reaction time: speed times reaction time.", "stopping-distance");
   G("braking distance", "The distance a car covers from the moment the brakes act until it stops: speed squared divided by twice the deceleration.", "stopping-distance");
@@ -109,6 +109,42 @@
   G("cooling fan|radiator fan", "The (usually electric) fan that pulls air through the radiator when the car is slow or stopped, switched by the coolant temperature.", "cooling-system");
   G("thermosiphon", "Circulation without a pump: hot water rises and cool water sinks; used by early cars' cooling systems.", "cooling-system");
   G("overheating", "Coolant temperature rising past the normal range because more heat comes in than the radiator can remove; stop and switch off before the engine is damaged.", "cooling-system");
+
+  G("road load|driving resistance", "Everything that holds a moving car back: the tyres' rolling resistance, the slope of the road and air drag, which grows with the square of the speed.", "gear-ratios-road-speed");
+  G("rolling resistance", "The force a rolling tyre needs to keep rolling, mostly lost to the rubber flexing as it passes through the contact patch: about 1 per cent of the car's weight.", "gear-ratios-road-speed");
+  G("drag coefficient", "A number (no unit) for how slippery a body's shape is in the air: about 0.25–0.35 for modern cars. Air drag is half the air density times the drag coefficient, the frontal area and the speed squared.", "gear-ratios-road-speed");
+  G("overdrive", "A top gear so tall that the engine turns slower than the gearbox output (ratio below 1) and often cannot reach its power peak; it saves fuel when cruising.", "gear-ratios-road-speed");
+  G("synchromesh|synchro ring", "Small cone clutches in a manual gearbox that match the speeds of a gear and its shaft before the teeth engage, so gears change without grating.", "gear-ratios-road-speed");
+  G("mass factor|rotating-mass factor", "How much heavier a car seems when accelerating because its engine, gears and wheels must be spun up too: about 1.05 in top gear and up to 1.5 in first.", "gear-ratios-road-speed");
+
+  G("bite point|biting point", "The pedal position at which a clutch starts to pass torque: the plates touch and begin to drive the car while still slipping.", "clutch");
+  G("diaphragm spring|Belleville spring", "A dished steel disc with radial fingers that clamps a car clutch; pressing the fingers in the middle lifts its outer rim and releases the clamp.", "clutch");
+  G("pressure plate", "The heavy ring in a clutch that the spring pushes against the friction disc, clamping it to the flywheel.", "clutch");
+  G("release bearing|throw-out bearing", "The bearing that the clutch pedal pushes against the turning fingers of the diaphragm spring to release the clutch.", "clutch");
+  G("friction disc|clutch disc|clutch plate", "The disc with friction facings on both sides, splined to the gearbox shaft, that the clutch clamps between flywheel and pressure plate.", "clutch");
+  G("flywheel", "A heavy disc on the end of the crankshaft that smooths the engine's pulses and carries the friction face of the clutch.", "clutch");
+  G("dual-mass flywheel", "A flywheel split into two masses joined by springs, which filter the engine's torque pulses before they reach the gearbox.", "clutch");
+  G("moment of inertia", "How hard it is to change something's turning speed: the rotating counterpart of mass, in kg·m².", "clutch");
+
+  G("differential|open differential", "The gear set in the middle of a driven axle that lets the two wheels turn at different speeds in a bend while giving each the same torque.", "differential");
+  G("spider gear|differential pinion", "One of the small bevel gears on the cross pin inside a differential; it spins on its pin only when the two wheels turn at different speeds.", "differential");
+  G("side gear", "The bevel gear in a differential that drives one half shaft and its wheel; the spider gears mesh with both side gears.", "differential");
+  G("ring gear|crown wheel", "The large gear of the final drive, bolted to the differential's cage and driven by the pinion from the gearbox.", "differential");
+  G("track width", "The distance between the centres of the left and right wheels of one axle: about 1.5 m on a car.", "differential");
+  G("limited-slip differential|LSD", "A differential that sends more torque to the wheel with more grip, using clutches, special gears or a viscous coupling, up to a set bias ratio.", "differential");
+  G("traction control", "An electronic system that stops a driven wheel from spinning by braking it and reducing engine torque.", "differential");
+
+  G("slip ratio|wheel slip|brake slip", "How much slower (braking) or faster (driving) a tyre's tread moves than the road beneath it, as a share of the road speed: 0 for free rolling, 100 per cent for a locked wheel.", "tyre-slip-curve");
+  G("Magic Formula|Pacejka formula", "The standard empirical tyre model (Bakker, Nyborg and Pacejka, 1987): a sine of an arctangent with four fitted coefficients that reproduces measured tyre force curves.", "tyre-slip-curve");
+  G("slip stiffness", "How quickly a tyre's braking or driving force rises with slip at small slip: the slope at the start of the slip curve, in newtons per unit of slip.", "tyre-slip-curve");
+  G("brush model", "A simple tyre model in which the tread is a row of elastic bristles that stick to the road at the front of the contact patch and slide towards the rear.", "tyre-slip-curve");
+  G("ABS|anti-lock braking system|anti-lock brakes", "Anti-lock brakes: wheel-speed sensors spot a wheel about to lock and valves pulse its brake pressure, keeping the tyre near its peak grip and the car steerable.", "tyre-slip-curve");
+
+  G("slip angle", "The angle between the direction a wheel points and the direction it actually travels; a cornering tyre needs a few degrees of it to push sideways.", "slip-angle");
+  G("cornering stiffness", "How much side force a tyre builds per degree (or radian) of slip angle at small angles: about 900 N per degree for a car tyre carrying 4 kN.", "slip-angle");
+  G("pneumatic trail", "How far behind the centre of the contact patch a tyre's side force acts; it shrinks as the patch starts to slide.", "slip-angle");
+  G("self-aligning torque|aligning torque", "The torque from a cornering tyre's side force acting behind the patch centre; it turns the wheel back towards straight ahead and gives the steering its feel.", "slip-angle");
+  G("lateral force|cornering force|side force", "The sideways force between a tyre and the road that makes a car follow a bend.", "slip-angle");
 
   window.GLOSSARY = out;
 })();

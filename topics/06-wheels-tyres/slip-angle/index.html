@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slip angle &amp; cornering force</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="slip-angle">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Turn the steering wheel and the front tyres do not simply roll along the new direction: they point a few degrees further into the bend than the way they are actually going. That small difference, the slip angle, is what makes a tyre push sideways. The rubber in the contact patch sticks to the road where it lands, while the wheel keeps carrying the tread's base along its own, slightly different direction, so the tread is pulled sideways more and more as it moves back through the patch. The sum of those sideways bends is the cornering force; when the angle grows too big, the patch slides and the force stops growing.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Steering turns the wheel a few degrees away from the direction the car is actually moving: the slip angle $\alpha$.</li>
+    <li>A tread element touches the road at the front of the contact patch and sticks where it landed.</li>
+    <li>The wheel carries the element's base along the wheel's own direction, but its tip stays on the line of travel, so the sideways bend grows towards the rear of the patch: $\tan\alpha$ times the distance travelled.</li>
+    <li>Near the rear the pressure falls and the elements slide back. All the bends together are the cornering force; because the biggest bends are behind the patch centre, the force acts behind it (the pneumatic trail) and twists the wheel back straight: the self-aligning torque.</li>
+    <li>At larger angles the sliding zone spreads forwards, the force levels off at friction times load, and the trail shrinks, so the steering goes light just before the tyre reaches its limit.</li>
+  </ol>
+</div>
+<h2>Why a car can turn at all</h2>
+<p>Early motorists noticed that pneumatic tyres "creep" sideways in a bend instead of rolling exactly where they point. In the 1930s Maurice Olley at Cadillac (General Motors) measured tyres on a rig and showed that the sideways force grows in proportion to this creep angle at small angles, and that the balance between the slip angles of the front and rear tyres decides how a car responds to the steering: whether it understeers or oversteers. Every vehicle-dynamics model since has started from the tyre's force against slip angle, measured on drum or flat-belt machines, and today the same curve, fitted with the Magic Formula (see <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">slip ratio and the slip curve</a>), sits inside every stability-control unit and driving simulator.</p>
+$$ F_y \approx C_\alpha\, \alpha \qquad (\text{small angles}) $$
+<span class="fx"><b>In words:</b> at small slip angles the sideways force simply grows in proportion to the angle. The factor, the cornering stiffness, says how many newtons of side force each radian (or degree) of slip angle buys: about 900 N per degree for a typical passenger-car tyre carrying 4 kN, so a few degrees already give a strong sideways push. In normal driving the tyres work at 1 to 3 degrees.<span class="sym">$F_y$ — lateral (cornering) force on the tyre (N); $C_\alpha$ — cornering stiffness (N/rad; ÷ 57.3 for N per degree); $\alpha$ — slip angle (rad), the angle between where the wheel points and where it travels</span></span>
+$$ F_y = \mu F_z \,\bigl(3x - 3x^2 + x^3\bigr), \qquad x = \frac{C_\alpha \tan\alpha}{3 \mu F_z} \le 1 $$
+<span class="fx"><b>In words:</b> the brush model adds up the sideways bends of all tread elements. At small $x$ only the $3x$ term matters (the straight line above); as the angle grows, the sliding zone at the rear takes over more of the patch and the curve bends over, until at $x = 1$ the whole patch slides and the force is the friction limit, friction coefficient times load. Lower grip means a smaller limit and an earlier saturation, but the same initial slope.<span class="sym">$\mu$ — friction coefficient between rubber and road; $F_z$ — load on the tyre (N); $x$ — how far the tyre is towards full sliding (0 = none, 1 = the whole patch slides)</span></span>
+$$ M_z = F_y\, t, \qquad t \approx \frac{a}{3}\ \text{at small angles} $$
+<span class="fx"><b>In words:</b> because the elements at the rear of the patch are bent the most, the side force does not act at the patch centre but a "pneumatic trail" behind it. The force times that lever arm is a torque that turns the wheel back towards straight ahead: you feel it as the steering's self-centring weight. As the rear of the patch begins to slide, the force's centre moves forward, the trail shrinks and the torque falls, even while the side force still grows.<span class="sym">$M_z$ — self-aligning torque (N·m); $t$ — pneumatic trail (m); $a$ — half the contact-patch length (m; the patch is about 10–15 cm long)</span></span>
+<h2>Load, pressure and the limit</h2>
+<p>A heavier load gives more side force, but less than in proportion: both the cornering stiffness and the friction coefficient grow more slowly than the load. That is why the weight transfer to the outer tyres in a bend costs grip overall, and why the axle with more weight transfer reaches its limit first, the root of understeer and oversteer. Tyre pressure changes the contact patch: a soft tyre has a longer patch and a more flexible sidewall, so it builds its side force more lazily (smaller cornering stiffness) but has a longer pneumatic trail and heavier steering; an over-inflated tyre responds quickly but with a short patch. The sudden lightness of the steering as the trail collapses is the tyre telling an alert driver that the front is close to sliding. As with braking, the grip comes from the same <a href="../../01-physics-for-drivers/friction-grip/index.html">friction</a>, shared between braking and cornering: a tyre at its braking peak has little side force left, which is why anti-lock brakes keep the wheels turning.</p>
+<div class="callout"><b>Common misconception</b>"A tyre that slips sideways is skidding." A slip angle of a few degrees is the normal working state of every cornering tyre: most of its contact patch still sticks to the road. Skidding starts only when the whole patch slides.</div>
+<p><b>About the model.</b> The force and torque come from the brush model with a parabolic pressure distribution along the patch and a rigid carcass (Pacejka, "Tire and Vehicle Dynamics", chapter 3). The cornering stiffness is 50 kN/rad (873 N per degree) at 4 kN and 2.3 bar and grows as load$^{0.7}$ and pressure$^{0.3}$; the patch length is 11 cm at 4 kN and 2.3 bar and grows as load$^{0.6}$ and $(1/\text{pressure})^{0.6}$; the friction coefficient falls by 10 per cent from 4 to 8 kN. These are smooth fits to typical passenger-car behaviour, not one measured tyre. The brush model levels off at its limit; real tyres peak at about 5 to 10 degrees and then lose a little force, and because their carcass bends too, their pneumatic trail and aligning torque are two to three times larger than this rigid-carcass model gives. In the top view the lengths along the wheel are to scale, but the slip angle and the sideways bends are drawn larger (four times up to about 6°, less at bigger angles so the picture stays on screen).</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (4° slip angle, 4 kN, 2.3 bar, dry): the tyre pushes sideways with 2.58 kN, and only the rear 29 per cent of the patch slides. At 1° the force is 0.81 kN, close to the cornering stiffness of 873 N per degree.</li>
+  <li>Press ▶ Steer in and watch the aligning torque: it peaks at about 3.4° (23 N·m) and then falls, while the side force keeps rising towards 4 kN; from 13.5° the whole patch slides, the trail is gone and the torque is zero.</li>
+  <li>Back at 4°, switch to wet: 2.31 kN. On snow the force is stuck at the friction limit, 1.20 kN, because the whole patch already slides from 4.1°.</li>
+  <li>On dry at 4°, drop the pressure to 1.6 bar: the patch grows from 11.0 to 13.7 cm, the cornering stiffness falls to 783 N per degree and the side force to 2.39 kN, but the trail grows from 0.9 to 1.2 cm and the aligning torque from 22.8 to 28.8 N·m: heavier, lazier steering. At 2.3 bar and 8 kN the force at 4° is 4.32 kN, not twice 2.58 kN.</li>
+</ul></div>
+<div class="refs">References: H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), chapters 1 and 3 (brush model, cornering stiffness, pneumatic trail); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE, 1995), chapter 2 on tires; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 10 on tires (cornering properties, effect of load and inflation pressure); M. Olley, "Road manners of the modern car", Proceedings of the Institution of Automobile Engineers (1946–47).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="top"></canvas></div>
+  <div class="viz"><canvas id="fy"></canvas></div>
+  <div class="viz"><canvas id="mz"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const MU0 = { dry: 1.0, wet: 0.75, snow: 0.30, ice: 0.10 }, FZ0 = 4000, P0 = 2.3, CA0 = 50000, LEN0 = 0.11, DEG = Math.PI / 180;
+function tyre(o) {   // o: { a (deg), Fz (N), p (bar), s (surface) } -> brush-model force, torque and patch state
+  const mu = MU0[o.s] * (1 - 0.1 * (o.Fz - FZ0) / FZ0), Ca = CA0 * (o.Fz / FZ0) ** 0.7 * (o.p / P0) ** 0.3, len = LEN0 * (o.Fz / FZ0) ** 0.6 * (P0 / o.p) ** 0.6, a = len / 2;
+  const th = Ca / (3 * mu * o.Fz), x = Math.min(1, th * Math.tan(Math.abs(o.a) * DEG));
+  const Fy = mu * o.Fz * (3 * x - 3 * x * x + x * x * x), Mz = x < 1 ? mu * o.Fz * a * x * (1 - 3 * x + 3 * x * x - x * x * x) : 0;
+  return { mu, Ca, len, a, th, x, Fy, Mz, t: Fy > 1e-9 ? Mz / Fy : a / 3, slide: x, aFull: Math.atan(1 / th) / DEG };
+}
+// top view of the contact patch: travel to the right, wheel turned by the slip angle (to the left = up).
+// Lengths along the wheel are to scale; the angle and the sideways bends are drawn mg (up to MAG) times larger, so stuck tips still lie on the line of travel.
+const MAG = 4;
+function drawTop(cx, col, x0, y0, w, h, o, hl) {
+  const T = tyre(o), k = 0.62 * w / 0.21, a = T.a * k, cxp = x0 + w * 0.5, cyp = y0 + h * 0.5, ta = Math.tan(o.a * DEG), mg = ta > 0 ? Math.min(MAG, 0.45 / ta) : MAG, al = Math.atan(mg * ta);
+  const hx = Math.cos(al), hy = -Math.sin(al), nx = Math.sin(al), ny = Math.cos(al);   // drawn wheel heading and its normal (screen coordinates)
+  const P = (u, v) => [cxp + u * hx + v * nx, cyp + u * hy + v * ny];                   // u along the wheel (px, + = front), v across (px)
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const quad = (pts, fill, al2, stroke) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.closePath(); cx.globalAlpha = al2; cx.fillStyle = fill; cx.fill(); cx.globalAlpha = 1; if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = 1; cx.stroke(); } };
+  const arrow = (xa, ya, xb, yb, c, lw) => { line([[xa, ya], [xb, yb]], c, lw); const an = Math.atan2(yb - ya, xb - xa); line([[xb - 9 * Math.cos(an - 0.4), yb - 9 * Math.sin(an - 0.4)], [xb, yb], [xb - 9 * Math.cos(an + 0.4), yb - 9 * Math.sin(an + 0.4)]], c, lw); };
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle";
+  const tl = Math.min(w * 0.45, a * 1.7), hw = Math.min(40, h * 0.17);
+  quad([P(tl, hw), P(-tl, hw), P(-tl, -hw), P(tl, -hw)], col("ink"), 0.1, col("ink2"));      // tread band of the tyre
+  quad([P(a, hw), P(-a, hw), P(-a, -hw), P(a, -hw)], col("s4"), 0.16, col("s4"));            // contact patch
+  line([P(-tl * 1.05, 0), P(tl * 1.05, 0)], col("ink2"), 1, [5, 4]);
+  const [Bx0, By0] = P(a, 0);
+  [-hw * 0.6, 0, hw * 0.6].forEach((v0) => line([[Bx0 - 2 * a * Math.cos(al) - 24, By0 + v0 / Math.cos(al)], [Bx0 + 26, By0 + v0 / Math.cos(al)]], col("s1"), 1, [3, 3]));   // lines of travel
+  const n = 22;
+  for (let j = 0; j <= n; j++) { const u = (j + 0.5) / (n + 1), dAd = 2 * a * u * Math.tan(al), dLim = mg * 2 * a / T.th * u * (1 - u), d = Math.min(dAd, dLim), stick = dAd <= dLim + 1e-9;
+    const on = hl !== null && hl !== undefined && Math.abs(u - hl) < 0.5 / (n + 1);
+    [-hw * 0.6, 0, hw * 0.6].forEach((v0) => { const [bx, by] = P(a - 2 * a * u, v0); line([[bx, by], [bx - d * nx, by - d * ny]], col(stick ? "s3" : "s8"), on ? 4 : 1.8);
+      if (on) { cx.beginPath(); cx.arc(bx - d * nx, by - d * ny, 4, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.fill(); } }); }
+  const [pcx, pcy] = P(0, 0); line([[pcx - 5, pcy], [pcx + 5, pcy]], col("ink"), 2); line([[pcx, pcy - 5], [pcx, pcy + 5]], col("ink"), 2);
+  if (T.Fy > 1) { const L1 = 14 + 50 * T.Fy / 8000, [fx, fy] = P(-T.t * k, -hw - 4); arrow(fx, fy, fx - L1 * nx, fy - L1 * ny, col("s2"), 3);
+    cx.fillStyle = col("s2"); cx.textAlign = "left"; cx.fillText("side force " + (T.Fy / 1000).toFixed(2) + " kN, " + (T.t * 100).toFixed(1) + " cm behind the patch centre (+)", x0 + 6, y0 + 28); }
+  arrow(x0 + 14, y0 + h - 14, x0 + 74, y0 + h - 14, col("s1"), 2); cx.fillStyle = col("s1"); cx.textAlign = "left"; cx.fillText("travel", x0 + 80, y0 + h - 14);
+  arrow(x0 + 14, y0 + h - 34, x0 + 14 + 60 * hx, y0 + h - 34 + 60 * hy, col("ink2"), 2); cx.fillStyle = col("ink2"); cx.fillText("wheel points " + o.a.toFixed(1) + "° left", x0 + 80, y0 + h - 38);
+  const [fpx, fpy] = P(a, hw), [rpx, rpy] = P(-a, hw); cx.fillStyle = col("ink"); cx.textAlign = "center"; cx.fillText("front", fpx, fpy + 12); cx.fillText("rear", rpx, rpy + 12);
+  cx.fillStyle = col("ink2"); cx.textAlign = "right"; cx.fillText("top view · patch " + (T.len * 100).toFixed(1) + " cm long · angle and bends drawn " + mg.toFixed(1) + "× larger", x0 + w - 6, y0 + 10);
+  cx.restore();
+  return T;
+}
+const TOP = new L.Plot("#top", { height: 210, xlim: [0, 1], ylim: [0, 1] });
+const PF = new L.Plot("#fy", { height: 210, xlim: [0, 20], ylim: [0, 5], pad: { l: 52, b: 34 } });
+const PM = new L.Plot("#mz", { height: 160, xlim: [0, 20], ylim: [0, 30], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  a: { label: "slip angle α", min: 0, max: 20, step: 0.5, value: 4, fmt: (v) => v + "°" },
+  Fz: { label: "load on the tyre", min: 2000, max: 8000, step: 100, value: 4000, fmt: (v) => (v / 1000).toFixed(1) + " kN" },
+  p: { label: "tyre pressure", min: 1.6, max: 3.0, step: 0.1, value: 2.3, fmt: (v) => v.toFixed(1) + " bar (" + Math.round(v * 14.5) + " psi)" },
+  s: { type: "select", label: "road surface", options: { dry: "dry asphalt", wet: "wet asphalt", snow: "packed snow", ice: "ice" }, value: "dry" },
+  btns: { type: "buttons", items: [{ label: "▶ Steer in", primary: true, id: "play" }] },
+}, () => draw());
+function draw() {
+  const o = ui.v;
+  TOP.clear(); const T = drawTop(TOP.ctx, L.col, 0, 0, TOP.W, TOP.H, o, null);
+  const xs = L.linspace(0, 20, 161), cur = xs.map((d) => tyre(Object.assign({}, o, { a: d })));
+  const fmax = Math.max(1, Math.ceil(MU0.dry * o.Fz * 1.05 / 1000)), mmax = Math.max(5, Math.ceil(Math.max(...cur.map((c) => c.Mz)) * 1.25 / 5) * 5);
+  PF.setLimits([0, 20], [0, fmax]); PF.clear().axes({ xlabel: "slip angle (degrees)", ylabel: "side force (kN)", grid: true });
+  PF.hline(T.mu * o.Fz / 1000, { color: L.col("ink2"), dash: [5, 4], width: 1 }); PF.text("friction limit μ Fz", 19.8, T.mu * o.Fz / 1000, { dy: -9, size: 11, align: "right", color: L.col("ink2") });
+  PF.line([0, Math.min(20, T.mu * o.Fz / T.Ca / DEG * 1.2)], [0, Math.min(20, T.mu * o.Fz / T.Ca / DEG * 1.2) * T.Ca * DEG / 1000], { color: L.col("s1"), dash: [4, 4], width: 1.2 });
+  PF.line(xs, cur.map((c) => c.Fy / 1000), { color: L.col("s2"), width: 3 });
+  if (T.aFull < 20) { PF.vline(T.aFull, { color: L.col("s8"), dash: [3, 4], width: 1 }); PF.text("whole patch slides", T.aFull, fmax * 0.25, { dx: 4, size: 11, color: L.col("s8") }); }
+  PF.dot(o.a, T.Fy / 1000, { r: 7, color: L.col("s8") });
+  PM.setLimits([0, 20], [0, mmax]); PM.clear().axes({ xlabel: "slip angle (degrees)", ylabel: "aligning torque (N·m)", grid: true });
+  PM.line(xs, cur.map((c) => c.Mz), { color: L.col("s7"), width: 3 }); PM.dot(o.a, T.Mz, { r: 6, color: L.col("s8") });
+  L.readout("#ro", {
+    "side force": (T.Fy / 1000).toFixed(2) + " kN", "friction used F / Fz": T.Fy / o.Fz > 0 ? (T.Fy / o.Fz).toFixed(2) : "0",
+    "cornering stiffness": Math.round(T.Ca * DEG) + " N per degree", "patch sliding": Math.round(T.slide * 100) + " % (all from " + T.aFull.toFixed(1) + "°)",
+    "patch length": (T.len * 100).toFixed(1) + " cm", "pneumatic trail": (T.t * 100).toFixed(2) + " cm", "aligning torque": T.Mz.toFixed(1) + " N·m",
+  });
+}
+TOP.ondraw = draw; PF.ondraw = draw; PM.ondraw = draw;
+L.legend("#leg", [{ label: "side force", color: L.col("s2"), kind: "line" }, { label: "C_α · α (straight line)", color: L.col("s1"), kind: "dash" }, { label: "aligning torque", color: L.col("s7"), kind: "line" }, { label: "rubber sticks", color: L.col("s3"), kind: "line" }, { label: "rubber slides", color: L.col("s8"), kind: "line" }, { label: "operating point", color: L.col("s8"), kind: "dot" }]);
+let sweep = null;
+const loop = L.loop((dt) => { if (sweep === null) sweep = 0; sweep = Math.min(15, sweep + 3 * dt); ui.set("a", Math.round(sweep * 2) / 2, false); draw(); if (sweep >= 15) { sweep = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Steer in", "⏸ Pause"]);
+function init() { sweep = null; }
+
+// mechanism flow: one tread element through the patch at 3 degrees, then the patch at the limit
+(() => {
+  const base = { a: 3, Fz: 4000, p: 2.3, s: "dry" }, T3 = tyre(base), T8 = tyre(Object.assign({}, base, { a: 8 })), T14 = tyre(Object.assign({}, base, { a: 14 }));
+  const pic = (g, o, hl) => drawTop(g.ctx, (c) => g.c(c), 6, 6, g.W - 12, g.H - 12, o, hl);
+  const steps = [
+    { how: 0, title: "The wheel points 3° into the bend", dur: 3.5, text: "Turning left, the front tyre points 3° further left than the direction the car is actually moving (blue). That angle is the slip angle.",
+      draw(g, p) { pic(g, Object.assign({}, base, { a: 3 * g.seg(p, 0, 0.7) }), null); } },
+    { how: 1, title: "An element lands and sticks", dur: 3, text: "A tread element touches the road at the front of the patch and sticks to the road where it landed, on the line of travel.",
+      draw(g, p) { pic(g, base, 0.02 + 0.06 * p); } },
+    { how: 2, title: "Its bend grows towards the rear", dur: 4, text: "The wheel carries the element's base along the wheel's own direction while its tip stays on the line of travel: after 5 cm it is bent sideways by 5 cm × tan 3° = 2.6 mm (drawn four times larger).",
+      draw(g, p) { pic(g, base, 0.08 + 0.6 * p); } },
+    { how: 3, title: "It slides near the rear; the force acts behind the centre", dur: 4.5, text: "Near the rear the pressure falls and the element slides back (red). All the bends together push the tyre sideways with " + (T3.Fy / 1000).toFixed(2) + " kN, acting " + (T3.t * 100).toFixed(1) + " cm behind the patch centre: an aligning torque of " + T3.Mz.toFixed(1) + " N·m that pulls the wheel straight.",
+      draw(g, p) { pic(g, base, 0.68 + 0.3 * p); } },
+    { how: 4, title: "Steer more: sliding spreads, steering goes light", dur: 5, text: "At 8° most of the patch slides: the force has grown only to " + (T8.Fy / 1000).toFixed(2) + " kN while the trail has shrunk to " + (T8.t * 100).toFixed(1) + " cm and the torque to " + T8.Mz.toFixed(1) + " N·m. From " + T3.aFull.toFixed(1) + "° the whole patch slides: " + (T14.Fy / 1000).toFixed(2) + " kN, no torque at all.",
+      draw(g, p) { const a = g.lerp(3, 14, g.seg(p, 0, 0.85)); pic(g, Object.assign({}, base, { a }), null); } },
+  ];
+  L.flow({ title: "Watch the contact patch twist in a bend", steps, height: (w) => Math.max(260, Math.min(320, w * 0.46)) });
+})();
+init(); draw();
+</script>
+</body></html>

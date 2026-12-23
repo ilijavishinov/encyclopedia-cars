@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearing a car: ratios &amp; road speed</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="gear-ratios-road-speed">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A bicycle shows the whole idea. In a low gear your legs spin fast, the bike goes slowly and climbing is easy; in a high gear each turn of the pedals takes you much farther, but every push is harder. A car engine has the same problem, only worse: it makes useful torque only between about 1,000 and 7,000 rpm, while the wheels must turn anywhere from a crawl to more than 1,500 rpm on the motorway. The gearbox and the final drive bridge that gap: whatever factor they slow the wheels down by, they multiply the engine's twist by the same factor.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The engine turns the gearbox's input shaft at engine speed (say 3,000 rpm) with its torque at that speed.</li>
+    <li>The chosen gear pair turns the output shaft slower by the gear ratio $i_g$ and multiplies the torque by the same ratio.</li>
+    <li>The final drive in the differential slows it down again, by the final drive ratio $i_f$ (about 3 to 4.5), and multiplies the torque again.</li>
+    <li>The wheel turns its rotation into road speed ($v = \omega r$) and its torque into a push on the road ($F = T/r$).</li>
+    <li>Shifting up lowers the overall ratio: at the same road speed the engine turns slower and the push at the wheels is smaller.</li>
+    <li>The car speeds up as long as the push is larger than the road load (rolling resistance, air drag, hills); top speed is where they meet.</li>
+  </ol>
+</div>
+<h2>From "brutal but it works" to ten-speed automatics</h2>
+<p>The first petrol cars of the 1880s had belts and chains. In 1891 Émile Levassor of Panhard et Levassor put the engine at the front and drove the rear wheels through a clutch and a sliding-gear gearbox: pairs of spur gears that were slid into mesh with a lever. The arrangement, called the "Système Panhard", became the pattern for cars for decades; the remark that it was "brutal, but it works" is usually attributed to one of its makers. Gears that had to be meshed while turning at different speeds grated ("crash" or "clash" boxes) until Earl Thompson's synchromesh, which matches the speeds before the teeth engage, appeared on the 1929 Cadillac. Today a manual car has five or six forward gears, automatics have up to ten, a CVT varies its ratio continuously, and most battery-electric cars manage with a single reduction of about 8 to 10 because an electric motor gives full torque from standstill and turns up to 15,000 rpm or more.</p>
+<p>Every gear pair works like a pair of levers (see <a href="../../01-physics-for-drivers/torque-levers/index.html">torque and levers</a>): a small gear driving a large one with $z_1$ and $z_2$ teeth turns it $z_2 / z_1$ times slower, and because the teeth push on each other with the same force but at different radii, the larger gear receives $z_2 / z_1$ times the torque. A car's gearing has two such stages in series, the gearbox and the final drive, so their ratios multiply.</p>
+$$ v = \frac{2\pi\, n\, r}{60\; i_g\, i_f} \qquad \bigl(v_{\text{km/h}} = 0.377\, \frac{n_{\text{rpm}}\; r_{\text{m}}}{i_g\, i_f}\bigr) $$
+<span class="fx"><b>In words:</b> divide the engine speed by the gear ratio and the final drive ratio to get the wheel's speed in rpm; one wheel turn moves the car one rolling circumference ($2\pi r$) along the road. A larger overall ratio means fewer metres per engine revolution: that is a "lower" gear. Bigger tyres act like a slightly taller gear.<span class="sym">$v$ — road speed (m/s; ×3.6 for km/h); $n$ — engine speed (rpm); $r$ — rolling radius of the driven tyre (m), about 2 per cent less than its unloaded radius; $i_g$ — ratio of the engaged gear (about 3.5 in first, 0.7 in sixth); $i_f$ — final drive ratio (about 3 to 4.5)</span></span>
+$$ F_{\text{drive}} = \frac{T(n)\; i_g\, i_f\, \eta}{r} $$
+<span class="fx"><b>In words:</b> the engine's torque at its present speed is multiplied by both ratios, loses a few per cent to friction on the way, and becomes a push on the road at the tyre radius. The same ratio that cuts the road speed per rpm multiplies the push: first gear gives five times the push of sixth at the same engine speed, at a fifth of the road speed. Power is conserved apart from the losses: push times speed equals engine power times $\eta$, whichever gear you choose.<span class="sym">$F_{\text{drive}}$ — push of the driven wheels on the road (N); $T(n)$ — engine torque at engine speed $n$ (N·m), read from the engine's <a href="../../02-engine-basics/torque-power-curves/index.html">torque curve</a>; $\eta$ — drivetrain efficiency (about 0.9 for a manual gearbox)</span></span>
+$$ F_{\text{road}} = m g \,(C_r \cos\theta + \sin\theta) + \tfrac12 \rho\, C_d A\, v^2 $$
+<span class="fx"><b>In words:</b> the road pushes back with three things: the tyres' rolling resistance (about 1 per cent of the weight), the slope (a 10 per cent hill pulls back with about 10 per cent of the weight) and air drag, which grows with the square of the speed and dominates above about 80 km/h. Whatever the push at the wheels exceeds this by accelerates the car; where the two curves cross in the highest usable gear is the top speed.<span class="sym">$m$ — car mass (kg); $g$ — 9.81 m/s²; $C_r$ — rolling-resistance coefficient (about 0.01–0.015); $\theta$ — slope angle (a gradient of $p$ per cent has $\tan\theta = p/100$); $\rho$ — air density, about 1.2 kg/m³; $C_d A$ — drag coefficient times frontal area (about 0.6–0.7 m² for a compact car); $v$ — speed (m/s)</span></span>
+<h2>Choosing the ratios</h2>
+<p>First gear is chosen so the car can pull away on a steep hill with a trailer; the top gear so the engine turns slowly and quietly on the motorway, often at 2,500 to 3,000 rpm at 120 km/h (75 mph). In between, the ratios close up towards the top (each step a smaller factor than the one before), so the engine lands in its strong band after every upshift where speeds are high and air drag eats most of the push. Many cars have an "overdrive" top gear: so tall that the engine cannot reach its power peak in it, and top speed is actually reached in the gear below. That saves fuel at cruising speeds, because an engine burns less fuel per kilowatt at low rpm and high load.</p>
+<p>The push curves explain a familiar experience. In first gear, a 130 kW car can push harder than its front tyres can grip on a dry road (about 0.9 times the weight on the driven axle; see <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a>), so the wheels spin or the traction control steps in. At 60 km/h in sixth the same engine gives barely an eighth of the push it gives in first at that speed (0.9 kN against 7.0 kN), which is why you shift down to overtake. And every upshift drops the engine speed by the ratio of the two gears: from 7,500 rpm in second gear (2.02) to third (1.35), the engine falls to about 5,000 rpm.</p>
+<div class="callout"><b>Common misconception</b>"A lower gear gives more power." It gives more push at the wheels and less speed, but the power, push times speed, is the engine's power at that rpm in every gear. A downshift helps because it moves the engine to an rpm where it makes more power, not because the gears add any.</div>
+<p><b>About the model.</b> The engine is the 2.0-litre naturally aspirated engine of the <a href="../../02-engine-basics/torque-power-curves/index.html">torque and power curves</a> page (high-rpm cams: 199 N·m at 5,500 rpm, 129 kW at about 6,780 rpm, redline 7,500 rpm) at full throttle. The car weighs 1,400 kg with its driver; rolling resistance 0.012, $C_d A$ = 0.66 m², drivetrain efficiency 0.92, rolling radius 98 per cent of the unloaded tyre radius. The gear sets are typical of their kind, not those of one particular car. The 0–100 km/h run starts with the engine held at 3,000 rpm while the clutch slips, shifts at the redline with 0.3 s without push for each shift, limits the push to what the front tyres can pass on dry asphalt (μ = 0.9 on 60 per cent of the weight; weight transfer under acceleration is ignored) and adds the inertia of the spinning engine, gears and wheels with the textbook mass factor $1.04 + 0.0025\,(i_g i_f)^2$.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (6-speed, final drive 3.94, 205/55 R16) first gear runs out at 62 km/h at the redline, and the engine turns 2,795 rpm at 120 km/h in sixth. Press ▶ Accelerate: 0–100 km/h takes 9.8 s with a single upshift, because second gear reaches 110 km/h.</li>
+  <li>Look at the push curves: first gear (up to 8.3 kN) pokes above the dashed grip line at 7.4 kN, so the start is grip-limited. Top speed is 233 km/h, reached in fifth; sixth crosses the road load lower, at 217 km/h: an overdrive.</li>
+  <li>Raise the final drive to 4.50: every gear gets shorter, first runs out at 54 km/h, the motorway rpm in sixth rises to 3,190 and sixth now reaches the top speed, 231 km/h. Yet 0–100 km/h gets slower, 10.4 s: second gear now runs out at 96 km/h and the run needs a second upshift.</li>
+  <li>Set the final drive back to 3.94 and the slope to 15 %: the road-load line jumps up by 2.0 kN, fourth, fifth and sixth can no longer hold their speed anywhere, and the top speed falls to 149 km/h in third gear.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 2, acceleration performance (tractive force, mass factor, road load); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), driving resistances and drivetrain; H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), gear ratio design and history of the gearbox; J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="rpm"></canvas></div>
+  <div class="viz"><canvas id="frc"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const SETS = {
+  six: { name: "6-speed (typical compact car)", r: [3.58, 2.02, 1.35, 1.03, 0.84, 0.69] },
+  five: { name: "5-speed (older car)", r: [3.45, 1.94, 1.29, 0.97, 0.80] },
+  close: { name: "close-ratio 6-speed (sporty)", r: [3.36, 2.18, 1.65, 1.32, 1.10, 0.94] },
+};
+const TYRES = { "185/60 R14": [185, 60, 14], "195/65 R15": [195, 65, 15], "205/55 R16": [205, 55, 16], "225/45 R17": [225, 45, 17], "225/40 R18": [225, 40, 18], "235/60 R18 (SUV)": [235, 60, 18] };
+const rollR = (k) => { const [w, a, d] = TYRES[k]; return 0.98 * (d * 25.4 / 2 + w * a / 100) / 1000; };
+const RED = 7500, NMIN = 1000, LAUNCH = 3000, ETA = 0.92, M = 1400, G = 9.81, CR = 0.012, RHO = 1.2, CDA = 0.66, MU = 0.9, FRONT = 0.6, TSHIFT = 0.3;
+const torque = (n) => { const u = n / 5500 - 1; return 12.5 * (1 - (u < 0 ? 0.8 : 1.6) * u * u) * 1e5 * 2e-3 / (4 * Math.PI); };   // same engine as torque-power-curves
+const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
+const cfg = (v) => ({ g: SETS[v.set].r, f: v.fd, r: rollR(v.tyre), grade: v.grade });
+const rpmAt = (c, k, v) => v * c.g[k] * c.f / c.r * 60 / (2 * Math.PI);          // engine rpm in gear k at v (m/s)
+const vAt = (c, k, n) => 2 * Math.PI * n * c.r / (60 * c.g[k] * c.f);             // road speed (m/s) at rpm n in gear k
+const push = (c, k, n) => torque(n) * c.g[k] * c.f * ETA / c.r;                   // N
+const roadLoad = (c, v) => { const th = Math.atan(c.grade / 100); return M * G * (CR * Math.cos(th) + Math.sin(th)) + 0.5 * RHO * CDA * v * v; };
+const GRIP = MU * FRONT * M * G;
+function topSpeed(c) {   // highest speed at which some gear still pushes at least the road load
+  let best = 0, gear = -1;
+  c.g.forEach((_, k) => { for (let v = vAt(c, k, RED); v >= vAt(c, k, NMIN); v -= 0.02) { if (push(c, k, rpmAt(c, k, v)) >= roadLoad(c, v)) { if (v > best) { best = v; gear = k; } break; } } });
+  return { v: best, gear };
+}
+function run(c) {   // full-throttle 0-100 km/h, shifting at the redline
+  let t = 0, v = 0, k = 0, shift = 0; const tr = [{ t, v, k, n: LAUNCH }]; let t100 = null, shifts = 0;
+  for (let it = 0; it < 6000 && v < 120 / 3.6; it++) {
+    const dt = 0.005; let F = 0, n = Math.max(LAUNCH, rpmAt(c, k, v));
+    if (shift > 0) { shift -= dt; n = rpmAt(c, k, v); }
+    else { if (rpmAt(c, k, v) >= RED && k < c.g.length - 1) { k++; shifts += v < 100 / 3.6 ? 1 : 0; shift = TSHIFT; n = rpmAt(c, k, v); } else F = Math.min(GRIP, push(c, k, n)); }
+    const mf = 1.04 + 0.0025 * (c.g[k] * c.f) ** 2;
+    v = Math.max(0, v + (F - roadLoad(c, v)) / (M * mf) * dt); t += dt;
+    if (t100 === null && v >= 100 / 3.6) t100 = t;
+    if (it % 4 === 0) tr.push({ t, v, k, n: shift > 0 ? rpmAt(c, k, v) : Math.max(LAUNCH, rpmAt(c, k, v)) });
+    if (F === 0 && shift <= 0 && v === 0) break;
+  }
+  return { t100, tr, shifts };
+}
+const PR = new L.Plot("#rpm", { height: 230, xlim: [0, 260], ylim: [0, 8000], pad: { l: 52, b: 34 } });
+const PF = new L.Plot("#frc", { height: 250, xlim: [0, 260], ylim: [0, 10], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  set: { type: "select", label: "gearbox", options: { six: SETS.six.name, five: SETS.five.name, close: SETS.close.name }, value: "six" },
+  fd: { label: "final drive ratio", min: 2.5, max: 5.0, step: 0.02, value: 3.94, fmt: (v) => v.toFixed(2) },
+  tyre: { type: "select", label: "tyre size", options: Object.fromEntries(Object.keys(TYRES).map((k) => [k, k])), value: "205/55 R16" },
+  grade: { label: "slope (per cent)", min: 0, max: 20, step: 1, value: 0, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Accelerate 0–100 km/h", primary: true, id: "play" }] },
+}, () => { res = null; play = null; draw(); });
+let res = null, play = null;   // cached run; play = time into a running animation
+function draw() {
+  const c = cfg(ui.v), top = topSpeed(c);
+  if (!res) res = run(c);
+  PR.clear().axes({ xlabel: "road speed (km/h)", ylabel: "engine speed (rpm)", grid: true });
+  PR.rect(0, RED, 260, 8000, { color: L.col("s8"), alpha: 0.1 });
+  PR.text("redline", 4, 7750, { size: 11, color: L.col("s8") });
+  c.g.forEach((_, k) => { const vr = vAt(c, k, RED) * 3.6; PR.line([0, vr], [0, RED], { color: L.series(k), width: 1.5, alpha: 0.55 }); const lx = Math.min(250, vr), ly = Math.min(RED, rpmAt(c, k, lx / 3.6)); PR.text(ORD[k], lx, ly, { dy: -9, dx: vr > 250 ? -4 : 0, size: 11, align: vr > 250 ? "right" : "center", color: L.series(k) }); });
+  const saw = [[0, LAUNCH], [vAt(c, 0, LAUNCH) * 3.6, LAUNCH]]; c.g.forEach((_, k) => { const v0 = k ? vAt(c, k - 1, RED) * 3.6 : 0, v1 = vAt(c, k, RED) * 3.6; if (k) saw.push([v0, rpmAt(c, k, v0 / 3.6)]); saw.push([v1, RED]); });
+  PR.clip(true); PR.polyline(saw, { color: L.col("ink"), width: 2 }); PR.clip(false);
+  PR.text("clutch slips", vAt(c, 0, LAUNCH) * 1.8, LAUNCH, { dy: 11, size: 10.5, align: "center", color: L.col("ink2") });
+  PF.setLimits([0, 260], [0, Math.max(10, Math.ceil(push(c, 0, 5500) / 1000 + 0.5))]);
+  PF.clear().axes({ xlabel: "road speed (km/h)", ylabel: "push at the wheels (kN)", grid: true });
+  PF.hline(GRIP / 1000, { color: L.col("ink2"), dash: [6, 4], width: 1.5 });
+  PF.text("grip limit, dry (front-wheel drive)", 255, GRIP / 1000, { dy: -9, size: 11, align: "right", color: L.col("ink2") });
+  c.g.forEach((_, k) => { const xs = [], ys = []; for (let n = NMIN; n <= RED; n += 100) { xs.push(vAt(c, k, n) * 3.6); ys.push(push(c, k, n) / 1000); } PF.line(xs, ys, { color: L.series(k), width: 2.2 }); });
+  const rx = [], ry = []; for (let v = 0; v <= 260; v += 4) { rx.push(v); ry.push(roadLoad(c, v / 3.6) / 1000); } PF.line(rx, ry, { color: L.col("ink"), width: 2.5 });
+  PF.dot(top.v * 3.6, roadLoad(c, top.v) / 1000, { r: 6, color: L.col("ink") });
+  PF.text("top speed", top.v * 3.6, roadLoad(c, top.v) / 1000, { dy: -14, size: 11, align: "center" });
+  if (play !== null) {
+    const tr = res.tr; let j = tr.findIndex((s) => s.t >= play); if (j < 0) j = tr.length - 1; const s = tr[j];
+    PR.dot(s.v * 3.6, s.n, { r: 6, color: L.col("s8") });
+    PF.vline(s.v * 3.6, { color: L.col("s8"), dash: [3, 3] });
+    PR.text(s.t.toFixed(1) + " s · " + ORD[s.k] + " gear", 255, 600, { size: 12, align: "right", weight: 600 });
+  }
+  const top6 = c.g.length - 1;
+  L.readout("#ro", {
+    "overall ratio, 1st / top gear": (c.g[0] * c.f).toFixed(2) + " / " + (c.g[top6] * c.f).toFixed(2),
+    "speed at the redline in 1st": L.fmt(vAt(c, 0, RED) * 3.6, 0) + " km/h (" + L.fmt(vAt(c, 0, RED) * 2.23694, 0) + " mph)",
+    ["rpm at 120 km/h in " + ORD[top6]]: L.fmt(rpmAt(c, top6, 120 / 3.6), 0) + " rpm",
+    "largest push (1st gear)": L.fmt(push(c, 0, 5500) / 1000, 2) + " kN",
+    "top speed": L.fmt(top.v * 3.6, 0) + " km/h in " + ORD[top.gear],
+    "0–100 km/h": res.t100 ? res.t100.toFixed(1) + " s" : "not reached",
+  });
+}
+PR.ondraw = draw; PF.ondraw = draw;
+L.legend("#leg", SETS.six.r.map((_, k) => ({ label: ORD[k] + " gear", color: L.series(k), kind: "line" })).concat([
+  { label: "road load", color: L.col("ink"), kind: "line" }, { label: "grip limit", color: L.col("ink2"), kind: "dash" }, { label: "car in the run", color: L.col("s8"), kind: "dot" }]));
+const loop = L.loop((dt) => { if (play === null) play = 0; play += dt; draw(); const end = res.tr[res.tr.length - 1].t; if (play >= end) { play = end; draw(); play = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Accelerate 0–100 km/h", "⏸ Pause"]);
+function init() { res = null; play = null; }
+
+// mechanism flow: engine torque through third gear and the final drive to the road
+(() => {
+  const c = cfg({ set: "six", fd: 3.94, tyre: "205/55 R16", grade: 0 });
+  const n0 = 3000, T0 = torque(n0), ig = 1.35, zA = 20, zB = 27, zP = 17, zC = 67;   // 27/20 = 1.35, 67/17 = 3.94
+  const nOut = n0 / ig, nW = nOut / c.f, v = nW * 2 * Math.PI / 60 * c.r, F3 = push(c, 2, n0), n4 = rpmAt(c, 3, v), F4 = push(c, 3, n4), RL = roadLoad(c, v);
+  const f0 = (x, d) => Math.round(x).toLocaleString("en-US");
+  const gear = (g, x, y, z, m, ang, tone, hl) => {   // spur gear with z teeth, module m px, at angle ang
+    const ctx = g.ctx, R = m * z / 2, ra = R + m * 0.9, rf = R - m * 1.1; ctx.save(); ctx.beginPath();
+    for (let k = 0; k < z; k++) { const a = ang + k * 2 * Math.PI / z, w = Math.PI / z;
+      [[rf, a - w * 0.55], [ra, a - w * 0.3], [ra, a + w * 0.3], [rf, a + w * 0.55]].forEach(([r, b], j) => (k || j) ? ctx.lineTo(x + r * Math.cos(b), y + r * Math.sin(b)) : ctx.moveTo(x + r * Math.cos(b), y + r * Math.sin(b))); }
+    ctx.closePath(); ctx.fillStyle = g.a(tone, hl ? 0.55 : 0.18); ctx.strokeStyle = g.c(hl ? tone : "ink2"); ctx.lineWidth = hl ? 1.6 : 1; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + rf * 0.8 * Math.cos(ang), y + rf * 0.8 * Math.sin(ang)); ctx.strokeStyle = g.c("ink"); ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, Math.max(3, m * 1.2), 0, 2 * Math.PI); ctx.fillStyle = g.c("ink"); ctx.fill(); ctx.restore();
+  };
+  // slow motion: 1/120 of real speed, the same for every part, so the speed ratios on screen are the real ones
+  const SLOW = 1 / 120, rev = (rpm, t) => rpm / 60 * SLOW * 2 * Math.PI * t;
+  const scene = (g, p, hl, t, gearIn) => {
+    const m = Math.max(2.6, Math.min(3.4, g.W / 230)), H = g.H, D = m * (zA + zB) / 2;   // every gear pair of the box shares one centre distance D
+    const xA = g.W * 0.12, yA = H * 0.34, RA = m * zA / 2, xB = xA + D, yB = yA, RB = m * zB / 2, RP = m * zP / 2, RC = m * zC / 2;
+    const xP = xB + RB + RP + 16, dPC = RP + RC, ang = 0.62, xC = xP + dPC * Math.cos(ang), yC = yB + dPC * Math.sin(ang), rW = Math.min(H * 0.2, 70), xW = g.W * 0.84, yW = H * 0.74 - rW;
+    const four = gearIn === 4, zIn = four ? 33 : zA, zOut = four ? 34 : zB, mg = 2 * D / (zIn + zOut);   // 4th: 34/33 = 1.03
+    const nI = four ? n4 : n0, nO = nI * zIn / zOut, nWh = nO / c.f;
+    g.box(xA - RA - 10, yA - RA - 62, 2 * RA + 20, 34, { tone: hl === 0 ? "s1" : null, text: "engine", sub: f0(nI) + " rpm", glow: hl === 0 ? 1 : 0, size: 11.5 });
+    g.line([[xB, yB], [xP, yB]], { color: "ink2", lw: 5 });   // output shaft (drawn sideways: the pinion sits behind the gear on the same shaft)
+    gear(g, xA, yA, zIn, mg, -rev(nI, t), "s1", hl === 0 || hl === 4);
+    gear(g, xB, yB, zOut, mg, rev(nO, t) + Math.PI + Math.PI / zOut, "s2", hl === 1 || hl === 4);
+    gear(g, xP, yB, zP, m, rev(nO, t) + ang, "s3", hl === 2);   // final-drive pinion on the output shaft
+    gear(g, xC, yC, zC, m, -rev(nO, t) * zP / zC + ang + Math.PI + Math.PI / zC, "s3", hl === 2);
+    g.text(xB, yB - mg * zOut / 2 - 12, (four ? "4th gear 34 : 33 = 1.03" : "3rd gear 27 : 20 = 1.35"), { size: 11.5, color: hl === 1 || hl === 4 ? "s2" : "ink2", bold: hl === 1 || hl === 4, align: "left" });
+    g.text(xC, yC + RC + 14, "final drive 67 : 17 = 3.94", { size: 11.5, color: hl === 2 ? "s3" : "ink2", bold: hl === 2 });
+    // drive shaft to the wheel
+    g.line([[xC, yC], [xW, yW]], { color: "ink2", lw: 3, dash: [6, 4] });
+    const road = H * 0.74; g.line([[g.W * 0.62, road], [g.W - 6, road]], { color: "ink", lw: 2 });
+    const ctx = g.ctx, aW = rev(nWh, t); ctx.save(); ctx.beginPath(); ctx.arc(xW, yW, rW, 0, 2 * Math.PI); ctx.fillStyle = g.a("ink", 0.75); ctx.fill();
+    ctx.beginPath(); ctx.arc(xW, yW, rW * 0.62, 0, 2 * Math.PI); ctx.fillStyle = g.c("surface"); ctx.fill();
+    for (let k = 0; k < 5; k++) { const a = -aW + k * 2 * Math.PI / 5; ctx.beginPath(); ctx.moveTo(xW, yW); ctx.lineTo(xW + rW * 0.6 * Math.cos(a), yW + rW * 0.6 * Math.sin(a)); ctx.strokeStyle = g.c(hl === 3 ? "s4" : "ink2"); ctx.lineWidth = 3; ctx.stroke(); }
+    ctx.restore();
+    g.text(xW, yW - rW - 12, "wheel " + f0(nWh) + " rpm", { size: 11.5, color: hl === 3 ? "s4" : "ink2", bold: hl === 3 });
+    return { xW, yW, rW, road, xC, yC };
+  };
+  const t0 = 1.5;   // seconds of slow motion already run when a step opens
+  const steps = [
+    { how: 0, title: "The engine turns the input shaft", dur: 3.5,
+      text: "At 3,000 rpm and full throttle the engine twists the gearbox's input shaft with " + f0(T0) + " N·m. (The gears turn here at 1/120 of their real speed, all slowed alike.)",
+      draw(g, p) { const s = scene(g, p, 0, t0 + p * 3.5, 3); g.chip(g.W * 0.12, g.H * 0.3 + 60, f0(T0) + " N·m in", { tone: "s1", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 1, title: "Third gear: 27 teeth driven by 20", dur: 4,
+      text: "The 20-tooth gear drives a 27-tooth gear: the output shaft turns 1.35 times slower, " + f0(nOut) + " rpm, with 1.35 times the torque, " + f0(T0 * ig) + " N·m.",
+      draw(g, p) { scene(g, p, 1, t0 + 3.5 + p * 4, 3); g.chip(g.W * 0.36, g.H * 0.06, f0(nOut) + " rpm · " + f0(T0 * ig) + " N·m", { tone: "s2", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 2, title: "Final drive: ×3.94 again", dur: 4,
+      text: "A 17-tooth pinion on the output shaft drives the 67-tooth crown wheel of the differential. The wheels turn at " + f0(nW) + " rpm and get " + f0(T0 * ig * c.f * ETA) + " N·m after the 8 per cent friction losses.",
+      draw(g, p) { scene(g, p, 2, t0 + 7.5 + p * 4, 3); g.chip(g.W * 0.36, g.H * 0.06, "×3.94 → " + f0(T0 * ig * c.f * ETA) + " N·m at the wheels", { tone: "s3", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 3, title: "The tyre turns it into speed and push", dur: 4,
+      text: "One turn of the 0.31 m tyre rolls 1.94 m of road: " + f0(nW) + " rpm is " + (v * 3.6).toFixed(0) + " km/h. The " + f0(T0 * ig * c.f * ETA) + " N·m at radius 0.31 m push the road with " + f0(F3) + " N.",
+      draw(g, p) { const s = scene(g, p, 3, t0 + 11.5 + p * 4, 3); g.arrow(s.xW + 10, s.road + 14, s.xW - 70 * g.seg(p, 0.2, 0.7) - 10, s.road + 14, { color: "s4", lw: 3 }); g.text(s.xW - 40, s.road + 32, "tyre pushes road " + f0(F3) + " N", { size: 11.5, color: "s4" });
+        g.chip(g.W * 0.36, g.H * 0.06, (v * 3.6).toFixed(0) + " km/h at 3,000 rpm", { tone: "s4", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 4, title: "Shift up to fourth", dur: 4,
+      text: "At the same " + (v * 3.6).toFixed(0) + " km/h, fourth (1.03) turns the engine at only " + f0(n4) + " rpm. Its torque there is " + f0(torque(n4)) + " N·m, and the push falls to " + f0(F4) + " N.",
+      draw(g, p) { scene(g, p, 4, t0 + p * 4, 4); g.chip(g.W * 0.36, g.H * 0.06, "3rd " + f0(F3) + " N  →  4th " + f0(F4) + " N", { tone: "s2", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 5, title: "Push against the road load", dur: 4,
+      text: "At " + (v * 3.6).toFixed(0) + " km/h the road holds the car back with only " + f0(RL) + " N (tyres " + f0(M * G * CR) + " N, air " + f0(RL - M * G * CR) + " N). The rest of third gear's " + f0(F3) + " N accelerates the car.",
+      draw(g, p) { const s = scene(g, p, -1, t0 + 15.5 + p * 4, 3); const x0 = g.W * 0.62, y = g.H * 0.88, k = (g.W * 0.3) / F3;
+        g.line([[x0, y], [x0 + F3 * k * g.seg(p, 0, 0.5), y]], { color: "s4", lw: 8 }); g.line([[x0, y + 12], [x0 + RL * k * g.seg(p, 0.3, 0.7), y + 12]], { color: "ink", lw: 8 });
+        g.text(x0 - 6, y, "push", { size: 11, align: "right", color: "s4" }); g.text(x0 - 6, y + 12, "road load", { size: 11, align: "right" });
+        g.text(x0 + F3 * k, y - 14, "surplus " + f0(F3 - RL) + " N", { size: 11.5, align: "right", alpha: g.seg(p, 0.6, 1), bold: true }); } },
+  ];
+  L.flow({ title: "Watch torque go through the gears", steps, height: (w) => Math.max(330, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -47,12 +47,10 @@ $$ \text{Hersey number} = \frac{\mu N}{P}, \qquad P = \frac{W}{L D} $$
 <div class="refs">References: O. Reynolds, "On the theory of lubrication and its application to Mr. Beauchamp Tower's experiments", Philosophical Transactions of the Royal Society 177 (1886) 157–234; B. Tower, "First report on friction experiments", Proceedings of the Institution of Mechanical Engineers (1883); R. Stribeck, "Die wesentlichen Eigenschaften der Gleit- und Rollenlager", Zeitschrift des VDI 46 (1902); B. J. Hamrock, S. R. Schmid and B. O. Jacobson, "Fundamentals of Fluid Film Lubrication" (2nd ed., Marcel Dekker, 2004), short-bearing theory; SAE J300, "Engine Oil Viscosity Classification"; ASTM D341, viscosity–temperature equations for liquid petroleum products; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), engine lubrication.</div>
 </article>
 <aside class="lab">
-<aside class="lab">
   <div class="row2"><div class="viz"><canvas id="brg"></canvas></div><div class="viz"><canvas id="str"></canvas></div></div>
   <div id="leg"></div>
   <div class="controls" id="ctl"></div>
   <div id="ro"></div>
-</aside>
 </aside>
 </div>
 <script>
@@ -183,7 +181,7 @@ function init() { rot = 0; curve = null; }
   const steps = [
     { how: 0, title: "The pump feeds the bearings", dur: 3.5,
       text: "The pump turns with the engine and pushes oil from the sump to every bearing. Hot oil at idle reaches about " + s800.p.toFixed(1) + " bar in the gallery.",
-      draw(g, p) { pic(g, s800, 0, 8); const R = Math.min(g.W * 0.62, g.H) * 0.34, cx = g.W * 0.31, cy = g.H * 0.47; const yA = Math.max(6, cy - R - 44), yB = cy - R - 14; g.line([[cx, yA], [cx, yB]], { color: "s4", lw: 2, dash: [3, 3] }); for (let k = 0; k < 4; k++) { const u = (k / 4 + p) % 1; g.dot(cx, yA + u * (yB - yA), 4, { tone: "s4" }); } info(g, ["oil supply", "1.5 bar at idle"]); } },
+      draw(g, p) { pic(g, s800, 0, 8); const R = Math.min(g.W * 0.62, g.H - 8) * 0.34, cx = g.W * 0.31, cy = 4 + (g.H - 8) * 0.47; const yA = 12, yB = cy - R + 3, gx = g.W * 0.8, gy = g.H * 0.3 - Math.min(34, g.W * 0.07) - 16; const pipe = [[gx, yA], [cx, yA], [cx, yB]]; g.line([[gx, yA], [gx, gy]], { color: "s4", lw: 2, alpha: 0.6 }); g.line(pipe, { color: "s4", lw: 6, alpha: 0.45 }); g.line(pipe, { color: "s4", lw: 2, dash: [3, 3] }); for (let k = 0; k < 12; k++) { const [x, y] = g.along(pipe, (k / 12 + p / 3) % 1); g.dot(x, y, 4, { tone: "s4" }); } g.text(cx + 10, yA + 0.55 * (yB - yA), "oil hole", { size: 11, color: "ink2", align: "left" }); g.text(gx - 8, yA + 14, "from the main oil gallery", { size: 11, color: "ink2", align: "right" }); info(g, ["oil supply", "1.5 bar at idle"]); } },
     { how: 1, title: "At rest: metal on metal", dur: 3.5,
       text: "Standing still, the shaft rests on the bottom of the shell: the film is almost gone and only the additive layer separates the metals. Every start begins with a moment of boundary friction.",
       draw(g, p) { pic(g, s0, 0, 8); info(g, ["at rest", "film " + (s0.h * 1e6).toFixed(2) + " µm"]); } },

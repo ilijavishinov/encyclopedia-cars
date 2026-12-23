@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slip ratio &amp; the slip curve</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="tyre-slip-curve">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A tyre cannot push on the road without slipping a little. Brake, and the wheel turns a few per cent slower than the road passes beneath it; accelerate, and it turns a few per cent faster. That small mismatch is not skidding: the rubber in the contact patch grips the road and bends, like the bristles of a brush dragged over a table, and the bending is the force. More slip bends the rubber more and gives more force, until the rear of the patch and then the whole patch starts to slide. Past that peak, more slip only gives less grip, and a locked wheel slides with even less.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Braking slows the wheel: its tread moves backwards slower than the road passes. The slip ratio is that difference as a share of the road speed: 19.4 m/s against 20 m/s is 3 per cent.</li>
+    <li>A tread element touches the road at the front of the contact patch and sticks to it.</li>
+    <li>As it travels back through the patch, the road carries its tip backwards faster than the wheel carries its base, so it bends more and more; each element's bend is its share of the braking force.</li>
+    <li>Towards the rear of the patch the pressure falls; where the bend asks for more than friction times pressure, the element slides. All the bends together are the braking force.</li>
+    <li>More slip makes the sliding zone creep forwards; at about 10–15 per cent slip on a dry road the whole patch slides: that is the peak of the curve.</li>
+    <li>Beyond the peak the force falls; a locked wheel (100 per cent slip) gives about 80 per cent of the peak on dry asphalt, less in the wet, and can no longer steer.</li>
+  </ol>
+</div>
+<h2>From the brush to the "Magic Formula"</h2>
+<p>That a tyre needs slip to transmit force was known to the first tyre engineers, and the simple "brush model" (a row of elastic bristles that stick and then slide) explains why. But vehicle designers needed a formula that fits measured tyres closely and is quick to compute. In 1987 Egbert Bakker and Lars Nyborg of Volvo and Hans Pacejka of Delft University of Technology published one: a sine of an arctangent with four coefficients that matches measured braking-force, side-force and aligning-torque curves remarkably well. Its users nicknamed it the "Magic Formula", and in extended forms it is still the standard tyre model in vehicle-dynamics software. The same curve is why anti-lock brakes exist: Bosch's ABS, in series production since 1978, keeps each wheel near the peak instead of letting it lock.</p>
+$$ \kappa = \frac{v - \omega r}{v} $$
+<span class="fx"><b>In words:</b> the braking slip is how much slower the tyre's tread moves than the road, as a fraction of the road speed. A freely rolling wheel has (almost) zero slip, a locked wheel has 100 per cent. For driving the sign turns round: the tread moves faster than the road.<span class="sym">$\kappa$ — slip ratio (no unit; often in per cent); $v$ — speed of the wheel centre over the road (m/s); $\omega$ — wheel's angular speed (rad/s); $r$ — rolling radius (m)</span></span>
+$$ F_x = D \sin\!\Bigl(C \arctan\bigl(B\kappa - E\,(B\kappa - \arctan B\kappa)\bigr)\Bigr), \qquad D = \mu_{\text{peak}} F_z $$
+<span class="fx"><b>In words:</b> the force rises steeply from zero slip, bends over to a peak of height $D$ and sags to a lower value as the wheel locks. $D$ is the peak grip, the friction coefficient times the load; $B$ sets how fast the force rises, $C$ the shape (how much it falls after the peak) and $E$ the curvature near the peak. The coefficients have no deep physical meaning: they are fitted to measurements of each tyre on each surface.<span class="sym">$F_x$ — braking (or driving) force between tyre and road (N); $F_z$ — load on the tyre (N); $\mu_{\text{peak}}$ — peak friction coefficient; $B$ — stiffness factor; $C$ — shape factor; $E$ — curvature factor (no units; in the lab for dry asphalt $B$ = 16.7, $C$ = 1.5, $E$ = 0.3)</span></span>
+$$ F_x \approx C_\kappa\, \kappa \quad (\text{small slip}), \qquad C_\kappa = B\,C\,D $$
+<span class="fx"><b>In words:</b> at small slip, while most of the patch still sticks, the force simply grows in proportion to the slip; the factor is the tyre's longitudinal slip stiffness. For the lab's dry tyre it is 25 times the load per unit of slip: with 4 kN on the tyre, each per cent of slip gives about 1 kN of force, until sliding sets in.<span class="sym">$C_\kappa$ — longitudinal slip stiffness (N per unit of slip)</span></span>
+<h2>What the curve means for a driver</h2>
+<p>The shape is the reason a locked wheel stops a car later than a rolling one (see <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a> and <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a>): at the peak the tyre uses its best grip, while a locked tyre slides on the lower tail of the curve, heats its rubber and, worst of all, has no grip left for steering. The peak moves with the surface: on wet asphalt it is lower and comes at a slightly smaller slip; on snow it is low and flat, and a locked tyre bulldozes a wedge of snow that helps it, which is why the locked value there is close to the peak. On ice everything is small. Heavier loads raise the force, but not quite in proportion: the friction coefficient falls slightly as the load grows. The same story holds for a driving wheel: wheelspin beyond the peak gives less push, which is what traction control prevents. Cornering works in the same way, with a <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a> instead of a slip ratio.</p>
+<div class="callout"><b>Common misconception</b>"A tyre grips best when it does not slip at all." A tyre that does not slip passes no force. Every braking or driving force needs some slip: a few per cent in normal driving, about 10–15 per cent at the limit on a dry road.</div>
+<p><b>About the model.</b> The force curve is the Magic Formula with coefficients chosen to match typical published curves for a passenger-car tyre, not one measured tyre: peak friction 1.0 (dry), 0.75 (wet), 0.30 (packed snow) and 0.10 (ice) at 4 kN, at 12, 10, 18 and 8 per cent slip. The friction coefficient falls by 10 per cent from 4 kN to 8 kN of load. The contact-patch picture is the simpler brush model (parabolic pressure, a 12 cm long patch) with the same initial slope and peak friction: it shows where the rubber sticks and where it slides. The brush model predicts the whole patch sliding at 12 per cent slip on dry asphalt, just where the fitted curve peaks; it cannot by itself explain the drop after the peak, which comes from sliding rubber gripping less than sticking rubber. Bristle deflections are drawn hugely magnified.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (dry, 4 kN, 5 per cent braking slip): the tyre brakes with 3.38 kN, μ = 0.84, and 42 per cent of the patch already slides at its rear. Set 1 per cent: about 1 kN, the slip stiffness at work.</li>
+  <li>Move the slip to 12 per cent: the force peaks at 4.00 kN (μ = 1.00) and the whole patch slides. Press ▶ Brake harder and watch the point climb to the peak and slide down the tail to 3.15 kN when the wheel locks at 100 per cent.</li>
+  <li>Switch to wet: the peak drops to 3.00 kN at 10 per cent slip, and the locked wheel gives only 1.92 kN, 64 per cent of the peak. On snow the locked wheel keeps 84 per cent.</li>
+  <li>On dry asphalt, double the load to 8 kN: the peak force rises to 7.2 kN, not 8 kN, because the friction coefficient falls to 0.90.</li>
+</ul></div>
+<div class="refs">References: E. Bakker, L. Nyborg and H. B. Pacejka, "Tyre modelling for use in vehicle dynamics studies", SAE technical paper 870421 (1987); H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), chapters 1 (brush model) and 4 (Magic Formula); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), tyre–road friction and brake slip; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 10 on tires.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="patch"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const SURF = {   // Magic Formula coefficients: peak at 12, 10, 18 and 8 per cent slip
+  dry: { name: "dry asphalt", mu: 1.0, B: 16.7, C: 1.5, E: 0.3, tone: "s1" },
+  wet: { name: "wet asphalt", mu: 0.75, B: 15.7, C: 1.65, E: 0.3, tone: "s2" },
+  snow: { name: "packed snow", mu: 0.30, B: 12.8, C: 1.5, E: 0.5, tone: "s7" },
+  ice: { name: "ice", mu: 0.10, B: 20.7, C: 1.65, E: 0.4, tone: "s5" },
+};
+const FZ0 = 4000, PATCH = 0.12;
+const muOf = (s, Fz) => SURF[s].mu * (1 - 0.1 * (Fz - FZ0) / FZ0);
+function force(s, k, Fz) { const c = SURF[s], x = c.B * k; return muOf(s, Fz) * Fz * Math.sin(c.C * Math.atan(x - c.E * (x - Math.atan(x)))); }
+const theta = (s) => SURF[s].B * SURF[s].C / 3;   // brush model with the same initial slope: full sliding at slip 1/theta
+const slideShare = (s, k) => Math.min(1, theta(s) * k);
+function peakOf(s, Fz) { let best = 0, kb = 0; for (let k = 0.001; k <= 1; k += 0.001) { const f = force(s, k, Fz); if (f > best) { best = f; kb = k; } } return { k: kb, F: best }; }
+// the contact patch, side view, magnified: leading edge on the right (the car moves right)
+function drawPatch(cx, col, x0, y0, w, h, st) {   // st: { th, k, sign (+1 braking, -1 driving), hl (0..1 position of a highlighted element or null) }
+  const ink2 = col("ink2"), nB = 24, xL = x0 + w * 0.08, xR = x0 + w * 0.92, yBase = y0 + h * 0.3, yRoad = y0 + h * 0.72, span = xR - xL, mag = span * 1.8;
+  const defl = (u) => mag * Math.min(st.k * u, u * (1 - u) / st.th);   // u: 0 at the leading edge, 1 at the trailing edge
+  const sticks = (u) => u <= 1 - st.th * st.k;
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([a, b], j) => j ? cx.lineTo(a, b) : cx.moveTo(a, b)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle";
+  // tread base (carcass) and road
+  cx.globalAlpha = 0.35; cx.fillStyle = ink2; cx.fillRect(xL - 18, yBase - 16, span + 36, 16); cx.globalAlpha = 1;
+  line([[x0 + 4, yRoad], [x0 + w - 4, yRoad]], col("ink"), 2);
+  // pressure under the patch (parabola) and the friction limit it sets
+  const pp = []; for (let j = 0; j <= 40; j++) { const u = j / 40; pp.push([xR - u * span, yRoad + 4 + 34 * 4 * u * (1 - u)]); } line(pp, col("s4"), 1.5);
+  // bristles: base moves with the tread, tip stuck to the road (green) or sliding (red); braking bends them backwards (to the left)
+  for (let j = 0; j <= nB; j++) { const u = (j + 0.5) / (nB + 1), xb = xR - u * span, d = defl(u) * st.sign, on = st.hl !== null && Math.abs(u - st.hl) < 0.5 / (nB + 1);
+    line([[xb, yBase], [xb - d, yRoad - 1]], col(sticks(u) ? "s3" : "s8"), on ? 4.5 : 2.2); if (on) { cx.beginPath(); cx.arc(xb - d, yRoad - 2, 5, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.fill(); } }
+  // labels
+  cx.fillStyle = col("ink"); cx.textAlign = "right"; cx.fillText("leading edge", xR + 14, y0 + h * 0.12); cx.textAlign = "left"; cx.fillText("trailing edge", xL - 14, y0 + h * 0.12);
+  cx.fillStyle = ink2; cx.textAlign = "center"; cx.fillText("direction of travel →", x0 + w * 0.5, y0 + h * 0.06);
+  cx.fillStyle = col("s4"); cx.fillText("contact pressure", x0 + w * 0.5, yRoad + 50);
+  const sh = slideShare(st.s, st.k);
+  if (sh > 0.02) { cx.fillStyle = col("s8"); cx.fillText(sh >= 1 ? "whole patch slides" : "slides", xL + span * sh * 0.5, y0 + h * 0.2); }
+  if (sh < 0.98) { cx.fillStyle = col("s3"); cx.fillText("sticks", xR - span * (1 - sh) * 0.5, y0 + h * 0.2); }
+  cx.restore();
+}
+const PP = new L.Plot("#patch", { height: 190, xlim: [0, 1], ylim: [0, 1] });
+const P = new L.Plot("#c", { height: 260, xlim: [0, 100], ylim: [0, 5], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  k: { label: "slip ratio", min: 0, max: 100, step: 0.5, value: 5, fmt: (v) => v + " %" },
+  s: { type: "select", label: "road surface", options: { dry: "dry asphalt", wet: "wet asphalt", snow: "packed snow", ice: "ice" }, value: "dry" },
+  Fz: { label: "load on the tyre", min: 2000, max: 8000, step: 100, value: 4000, fmt: (v) => (v / 1000).toFixed(1) + " kN" },
+  mode: { type: "select", label: "the tyre is", options: { brake: "braking", drive: "driving" }, value: "brake" },
+  btns: { type: "buttons", items: [{ label: "▶ Brake harder", primary: true, id: "play" }] },
+}, () => draw());
+function draw() {
+  const o = ui.v, k = o.k / 100, F = force(o.s, k, o.Fz), pk = peakOf(o.s, o.Fz), sg = o.mode === "brake" ? 1 : -1;
+  PP.clear(); drawPatch(PP.ctx, L.col, 0, 0, PP.W, PP.H, { th: theta(o.s), k, sign: sg, hl: null, s: o.s });
+  const ymax = Math.max(1, Math.ceil(muOf("dry", o.Fz) * o.Fz / 1000 * 1.1));
+  P.setLimits([0, 100], [0, ymax]);
+  P.clear().axes({ xlabel: "slip ratio (%)", ylabel: (sg > 0 ? "braking" : "driving") + " force (kN)", grid: true });
+  Object.keys(SURF).forEach((s) => { const xs = L.linspace(0, 100, 201); P.line(xs, xs.map((x) => force(s, x / 100, o.Fz) / 1000), { color: L.col(SURF[s].tone), width: s === o.s ? 3 : 1.2, alpha: s === o.s ? 1 : 0.45 }); });
+  P.vline(pk.k * 100, { color: L.col("ink2"), dash: [3, 4], width: 1 }); P.text("peak", pk.k * 100, ymax * 0.95, { dx: 4, size: 11, color: L.col("ink2") });
+  P.dot(o.k, F / 1000, { r: 7, color: L.col("s8") });
+  const v = 100;   // km/h, for the wheel-speed readout
+  L.readout("#ro", {
+    "force": (F / 1000).toFixed(2) + " kN", "friction used μ = F / Fz": L.fmt(F / o.Fz, 2),
+    "patch sliding": L.fmt(slideShare(o.s, k) * 100, 0) + " %",
+    "tread speed at 100 km/h": sg > 0 ? L.fmt(v * (1 - k), 1) + " km/h" : L.fmt(v / Math.max(1e-6, 1 - Math.min(k, 0.99)), 1) + " km/h",
+    "peak on this surface": (pk.F / 1000).toFixed(2) + " kN at " + L.fmt(pk.k * 100, 0) + " %",
+    "locked / spinning (100 %)": (force(o.s, 1, o.Fz) / 1000).toFixed(2) + " kN",
+  });
+}
+PP.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", Object.keys(SURF).map((s) => ({ label: SURF[s].name, color: L.col(SURF[s].tone), kind: "line" })).concat([{ label: "operating point", color: L.col("s8"), kind: "dot" }, { label: "rubber sticks", color: L.col("s3"), kind: "line" }, { label: "rubber slides", color: L.col("s8"), kind: "line" }]));
+let sweep = null;
+const loop = L.loop((dt) => { if (sweep === null) sweep = 0; sweep = Math.min(100, sweep + (sweep < 30 ? 8 : 25) * dt); ui.set("k", Math.round(sweep * 2) / 2, false); draw(); if (sweep >= 100) { sweep = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Brake harder", "⏸ Pause"]);
+function init() { sweep = null; }
+
+// mechanism flow: one tread element through the patch at 10 % braking slip on dry asphalt, then more slip
+(() => {
+  const th = theta("dry"), Fz = FZ0, v = 20, k0 = 0.03, F10 = force("dry", k0, Fz), pk = peakOf("dry", Fz), Flock = force("dry", 1, Fz);
+  const f2 = (x) => (x / 1000).toFixed(2);
+  const patch = (g, k, hl) => drawPatch(g.ctx, (c) => g.c(c), 6, 4, g.W - 12, g.H * 0.6, { th, k, sign: 1, hl, s: "dry" });
+  const curve = (g, k, p) => {   // small slip curve under the patch
+    const x0 = g.W * 0.12, x1 = g.W * 0.88, y0 = g.H * 0.97, y1 = g.H * 0.68, X = (kk) => x0 + (x1 - x0) * kk, Y = (f) => y0 - (y0 - y1) * f / pk.F;
+    const pts = []; for (let j = 0; j <= 100; j++) pts.push([X(j / 100), Y(force("dry", j / 100, Fz))]);
+    g.line([[x0, y0], [x1, y0]], { color: "axis", lw: 1 }); g.line(pts, { color: "s1", lw: 2.5 });
+    g.dot(X(k), Y(force("dry", k, Fz)), 6, { tone: "s8" }); g.text(x1, y0 - 8, "slip →", { size: 11, align: "right", color: "ink2" });
+    g.text(X(k) + 8, Y(force("dry", k, Fz)) - 10, f2(force("dry", k, Fz)) + " kN", { size: 11.5, align: "left", bold: true });
+  };
+  const steps = [
+    { how: 0, title: "The braked wheel turns slower", dur: 3.5, text: "At 20 m/s (72 km/h) a gentle brake slows the wheel until its tread moves at 19.4 m/s: slip = (20 − 19.4) / 20 = 3 per cent. The car still rolls; nothing skids.",
+      draw(g, p) { const k = k0 * g.seg(p, 0, 0.7); patch(g, k, null); curve(g, k, p); g.chip(g.W * 0.5, g.H * 0.64, "road 20 m/s · tread 19.4 m/s · slip 3 %", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 1, title: "An element touches down and sticks", dur: 3, text: "A tread element meets the road at the leading edge (right). There it is not bent yet, and it sticks to the road.",
+      draw(g, p) { patch(g, k0, 0.02 + 0.06 * p); curve(g, k0, p); } },
+    { how: 2, title: "It bends as it travels back", dur: 4, text: "The road carries its tip back at 20 m/s, the wheel carries its base at 19.4 m/s: the bend grows steadily from front to rear (shown hugely magnified). Its bend is the force it passes.",
+      draw(g, p) { patch(g, k0, 0.08 + 0.6 * p); curve(g, k0, p); } },
+    { how: 3, title: "Near the rear it slides", dur: 4, text: "Towards the trailing edge the contact pressure (orange) falls, and with it the grip. At 3 per cent slip the rear " + Math.round(slideShare("dry", k0) * 100) + " per cent of the patch slides (red). All the bends together brake with " + f2(F10) + " kN.",
+      draw(g, p) { patch(g, k0, 0.7 + 0.27 * p); curve(g, k0, p); } },
+    { how: 4, title: "12 % slip: the peak", dur: 4, text: "With more slip the sliding zone creeps forwards. At " + Math.round(pk.k * 100) + " per cent the whole patch slides, and the force peaks at " + f2(pk.F) + " kN: μ = 1.0 on 4 kN.",
+      draw(g, p) { const k = g.lerp(k0, pk.k, g.seg(p, 0, 0.8)); patch(g, k, null); curve(g, k, p); } },
+    { how: 5, title: "Locked: less grip, no steering", dur: 4, text: "Brake harder still and the wheel locks: 100 per cent slip. The sliding rubber grips less; the force falls to " + f2(Flock) + " kN, 79 per cent of the peak, and a locked front wheel cannot steer the car.",
+      draw(g, p) { const k = g.lerp(pk.k, 1, g.seg(p, 0, 0.8)); patch(g, k, null); curve(g, k, p); } },
+  ];
+  L.flow({ title: "Watch a braking tyre grip and slide", steps, height: (w) => Math.max(330, Math.min(420, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -55,9 +55,9 @@ Oxygen sensors & fuel trims | the oxygen sensor tells the ECU rich or lean, and 
 Electronic throttle & idle control | in drive-by-wire cars the pedal is a sensor and the ECU moves the throttle, and a feedback loop holds idle speed when loads like the A/C switch on
 
 ## Drivetrain: clutches, gearboxes & differentials
-Gearing a car: ratios & road speed | each gear times the final drive sets how engine rpm becomes road speed and how engine torque becomes push at the wheels
+Gearing a car: ratios & road speed | each gear times the final drive sets how engine rpm becomes road speed and how engine torque becomes push at the wheels | gear-ratios-road-speed
 Flywheels & dual-mass flywheels | a heavy spinning disc stores energy to smooth the engine's power pulses, and a dual-mass flywheel adds springs so fewer pulses reach the gearbox
-The clutch | a spring-loaded friction plate locks engine to gearbox, and slipping it lets the car start from rest; its torque capacity is friction × clamp force × mean radius × number of faces
+The clutch | a spring-loaded friction plate locks engine to gearbox, and slipping it lets the car start from rest; its torque capacity is friction × clamp force × mean radius × number of faces | clutch
 Manual gearbox & synchromesh | the gears are always in mesh; a sliding collar locks the chosen one to its shaft after a synchro cone has matched their speeds, so shifts don't crunch
 Planetary gearsets | a sun, planets and a ring give different ratios depending on which part is held, driven or used as the output; automatics and hybrids are built from them
 Torque converter | a fluid coupling with a stator lets the engine idle in gear and multiplies torque as the car pulls away, and a lock-up clutch removes the slip at cruise
@@ -65,7 +65,7 @@ Automatic transmission & shift logic | clutches and brakes lock parts of planeta
 CVT: belt & pulleys | two variable-width pulleys change the belt's working diameters smoothly, so the engine can stay at its most efficient or most powerful rpm
 Dual-clutch transmission | two clutches feed the odd and even gears on separate shafts; the next gear is preselected, so a shift is just a swap from one clutch to the other
 Driveshafts, U-joints & CV joints | a single universal joint at an angle speeds the output up and slows it down twice per turn; phased pairs or constant-velocity joints cancel that, which front-wheel drive needs
-The differential | an open differential lets the outer wheel turn faster in a bend while splitting torque equally, so if one wheel is on ice the other gets almost nothing
+The differential | an open differential lets the outer wheel turn faster in a bend while splitting torque equally, so if one wheel is on ice the other gets almost nothing | differential
 Limited-slip & locking differentials | clutch, gear (Torsen) and viscous differentials send more torque to the wheel with grip, up to a bias ratio, while a locker makes both wheels turn together
 Front-, rear- & all-wheel drive | where the driven wheels are decides how much traction you get, because accelerating moves weight off the front axle and onto the rear
 4WD, AWD & transfer cases | a centre differential or clutch shares torque between the axles; part-time 4WD locks them, which winds up the driveline in grippy turns, and low range multiplies torque
@@ -73,8 +73,8 @@ Front-, rear- & all-wheel drive | where the driven wheels are decides how much t
 ## Wheels & tyres
 Tyre construction, sizes & markings | a radial tyre is plies, steel belts and rubber, and a sidewall code such as 205/55 R16 91V gives width, profile, rim size, load index and speed rating
 The contact patch & rubber grip | all the grip comes from a patch about the size of a hand where rubber keys into and sticks to the road, and doubling the load gives less than double the grip
-Slip ratio & the slip curve | a braking or driving tyre turns slightly slower or faster than the road passes; grip peaks at around 10–15 % slip and falls when the wheel locks or spins
-Slip angle & cornering force | a cornering tyre points slightly away from where it travels, and that slip angle twists the contact patch to make the sideways force until it saturates
+Slip ratio & the slip curve | a braking or driving tyre turns slightly slower or faster than the road passes; grip peaks at around 10–15 % slip and falls when the wheel locks or spins | tyre-slip-curve
+Slip angle & cornering force | a cornering tyre points slightly away from where it travels, and that slip angle twists the contact patch to make the sideways force until it saturates | slip-angle
 The friction circle | a tyre has one budget of grip for braking, accelerating and turning together, so braking hard in a bend leaves less for steering
 Tyre pressure, load & rolling resistance | an under-inflated tyre flexes more, runs hotter, wears its shoulders and costs fuel; TPMS warns when the pressure drops
 Aquaplaning & tread depth | at speed a wedge of water can lift the tyre off the road; tread grooves pump the water away, so worn tyres aquaplane (hydroplane) at lower speeds
