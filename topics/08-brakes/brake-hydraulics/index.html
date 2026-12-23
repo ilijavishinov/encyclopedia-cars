@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brake hydraulics: pedal, booster &amp; master cylinder</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="brake-hydraulics" data-noterms="piston">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a qualified mechanic</b>Brake pipes and hoses, calipers, the master cylinder, the booster and bleeding the system are safety-critical: a mistake can leave a car without brakes. This page explains how the system works and how to recognise trouble; it is not a guide to working on it. A soft or sinking pedal, a pedal that travels further than usual or a red brake warning light means: stop driving and have the car checked.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Stopping a 1.5-tonne car from motorway speed takes a braking force of over a tonne, yet a firm push with one foot does it. Three multipliers make that possible. The pedal is a lever. The booster adds force taken from the difference between engine vacuum and outside air. Then a liquid does the rest: brake fluid can hardly be squeezed, so pressure made by a small piston in the master cylinder arrives unchanged at the much larger pistons in the wheel brakes, which push with as many times more force as their area is larger, the same trick as a hydraulic car jack. Two separate circuits mean one leak cannot take all the brakes away.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Your foot pushes the pedal, a lever that multiplies your force about four times onto the pushrod.</li>
+    <li>The brake booster (servo) adds several times more: engine vacuum on one side of a big diaphragm, outside air let in on the other side pushes it forward.</li>
+    <li>The pushrod drives the two pistons of the tandem master cylinder, turning force into fluid pressure, $p = F/A$, the same in every pipe of a circuit.</li>
+    <li>That pressure pushes on the much larger caliper pistons, which clamp the brake pads onto the disc with many times the force.</li>
+    <li>Pad friction on the spinning disc makes a braking torque, which the tyre turns into a force on the road that slows the car.</li>
+    <li>Two separate circuits (here split diagonally) each brake two wheels: if one leaks, the other still stops the car, with half the force and a longer pedal travel.</li>
+  </ol>
+</div>
+<h2>From rods and cables to fluid</h2>
+<p>Early cars braked with rods and cables that stretched, rusted and pulled unevenly. Malcolm Loughead (later Lockheed) patented hydraulic brakes in 1917, and the Duesenberg Model A of 1921 was the first production car with hydraulic brakes on all four wheels, recognised today as an ASME engineering landmark. Fluid pressure is the same in every pipe, so the brakes on both sides pull equally without any adjustment. Vacuum servos took the effort out of braking heavy cars between the wars, and after single-circuit systems had left too many drivers without brakes after one burst hose, dual circuits became law: in the United States from 1968 (FMVSS 105), with most makers fitting them from 1967. UN Regulation 13-H, used in Europe and much of the world, asks a car to reach at least 6.43 m/s² with its service brake, and still 2.44 m/s² after a failure in the transmission, such as one leaking circuit.</p>
+$$ F_\text{out} = G\, i_p\, F_\text{pedal} $$
+<span class="fx"><b>In words:</b> the force on the master cylinder is your foot force times the pedal's lever ratio times the booster's gain. With 100 N (about the weight of 10 kg) on the pedal, a 4:1 pedal and a booster gain of 4, the master cylinder is pushed with 1,600 N. The booster's help has a limit, set by its diaphragm area times the vacuum: beyond it (its "run-out") only your foot adds more.<span class="sym">$F_\text{pedal}$ — force of your foot (N); $i_p$ — pedal ratio (about 4); $G$ — booster gain (1 with the engine off and the vacuum used up); $F_\text{out}$ — force on the master-cylinder pistons (N)</span></span>
+$$ p = \frac{F_\text{out}}{A_\text{mc}}, \qquad F_\text{clamp} = p\,A_\text{cal} $$
+<span class="fx"><b>In words:</b> the master cylinder turns force into pressure: force divided by piston area (Pascal's law). The same pressure then acts on each caliper piston and becomes force again: pressure times that piston's area. So the caliper's clamping force is the master-cylinder force multiplied by the ratio of the two areas: a 54 mm caliper piston has six times the area of a 22.2 mm master cylinder. Nothing is free: the fluid that fills the calipers has to come from the master cylinder, so the bigger that ratio, the further the pedal must travel.<span class="sym">$p$ — line pressure (Pa; 1 bar = 100,000 Pa = 14.5 psi); $A_\text{mc}$ — master-cylinder piston area (m²); $A_\text{cal}$ — caliper piston area (m²); $F_\text{clamp}$ — clamping force on the pads (N)</span></span>
+$$ F_\text{brake} = 2\,\mu_\text{pad}\, F_\text{clamp}\, \frac{r_\text{eff}}{r_\text{tyre}} $$
+<span class="fx"><b>In words:</b> the two pads (hence the 2) rub on both faces of the disc with friction coefficient $\mu_\text{pad}$, at an effective radius on the disc, making a torque; the tyre converts that torque into a force on the road by dividing by its rolling radius. The front brakes get bigger pistons and discs because braking moves weight forward, and the front tyres can then take more of the work: in this lab the front axle does 71 per cent of the braking.<span class="sym">$\mu_\text{pad}$ — friction coefficient between pad and disc (about 0.4); $r_\text{eff}$ — effective radius of the pads on the disc (m); $r_\text{tyre}$ — rolling radius of the tyre (m); $F_\text{brake}$ — braking force of one wheel on the road (N)</span></span>
+<h2>Why a pedal goes soft</h2>
+<p>The pedal feels firm because nearly everything between it and the pads is stiff: the fluid, the steel pipes, the reinforced hoses. Air is not: a bubble in the system squashes, so the pedal sinks further before pressure builds, the "spongy" pedal. Brake fluid (glycol-based DOT 3, 4 and 5.1) absorbs water from the air over the years, and water lowers its boiling point: DOT 4 must boil no lower than 230 °C when new and 155 °C when "wet" (FMVSS 116). On a long descent the calipers can get hot enough to boil wet fluid, the vapour bubbles squash like air, and the pedal can go to the floor; this is why makers specify a fluid change, typically every two years. A pedal that sinks slowly under a steady push means fluid is leaking past a seal, inside the master cylinder or out of the system. With one circuit lost, the pedal travels much further before the remaining circuit builds pressure, and the car needs much more pedal force for the same stop. How that force becomes a stop at the tyre is the subject of <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a>; how the tyre's grip limits it, of <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">the tyre slip curve</a>.</p>
+<div class="callout"><b>Common misconception</b>"Bigger master cylinder, stronger brakes." The opposite: for the same pedal force a bigger master-cylinder piston makes less pressure. It moves more fluid per millimetre, so the pedal gets shorter and harder. Stronger brakes come from bigger caliper pistons, bigger discs or a stronger booster.</div>
+<div class="callout safety"><b>Safety first</b>What an owner can safely do: look at the fluid level through the translucent reservoir under the bonnet (hood) with the car on level ground. A level near MIN usually means worn pads or a leak: have the car checked rather than just topping it up. Brake fluid damages paint and is harmful to skin and eyes. With the engine off, the booster gives only one or two assisted pushes, then the pedal becomes very heavy: remember this if a car has to be towed.</div>
+<p><b>About the model.</b> A 1,500 kg car with a 4:1 pedal, a vacuum booster whose help is limited to 3,500 N, a tandem master cylinder and a diagonal split (front left with rear right, front right with rear left). Each corner has one single-piston floating caliper: the front piston is set by the slider, the rear is 36 mm; pad friction 0.4, effective disc radii 115 mm front and 105 mm rear, tyre radius 0.31 m. The deceleration is limited at 1 g by the tyres' grip on a dry road (ABS would hold the wheels there). The pedal travel comes from a typical fluid budget, not from one car: 0.1 mm of pad clearance and 0.004 mm per bar of pad and caliper compression at each piston, 0.002 cm³ per bar for each hose, 5 mm of free play at the pedal and 1.5 mm of master-cylinder travel before the ports close; a failed circuit adds 15 mm of piston travel before the healthy circuit builds pressure. No proportioning valve or electronic brake-force distribution, and no friction or seal losses.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (100 N on the pedal, booster gain 4, 22.2 mm master cylinder, 54 mm front pistons): 41 bar (about 600 psi) in the pipes, 9.5 kN of clamp at each front caliper, 0.54 g of deceleration, 33 mm of pedal travel.</li>
+  <li>Tick "circuit 2 has failed": the same 100 N now gives only 0.27 g and the pedal travels 82 mm instead of 33 mm. Pushing harder, 200 N, gets back to 0.54 g.</li>
+  <li>With all circuits working, set the booster gain to 1 (engine off, vacuum used up): 100 N gives only 0.13 g; even 500 N, a very hard push, reaches only 0.67 g.</li>
+  <li>Back at the defaults, change the master cylinder from 22.2 to 25.4 mm: the pressure falls to 32 bar and the deceleration to 0.41 g, but the pedal travel shrinks to 25 mm. A 19 mm master cylinder gives 0.73 g with 48 mm of travel.</li>
+</ul></div>
+<div class="refs">References: ASME, "Duesenberg 4-wheel hydraulic braking system", Historic Mechanical Engineering Landmark no. 284; R. Limpert, "Brake Design and Safety" (3rd ed., SAE, 2011), chapters on hydraulic brake systems and brake fluid; K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014); UN Regulation No. 13-H, braking of passenger cars (service braking 6.43 m/s², secondary braking 2.44 m/s²); US FMVSS 105 (hydraulic brake systems, dual circuits) and FMVSS 116 (brake fluids: DOT 3, 4, 5.1 boiling points).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="sys"></canvas></div>
+  <div class="viz"><canvas id="dec"></canvas></div>
+  <div class="viz"><canvas id="trv"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const MASS = 1500, GRAV = 9.81, IP = 4, R_TYRE = 0.31, MU_PAD = 0.4, R_EFF_F = 0.115, R_EFF_R = 0.105, D_REAR = 36, BOOST_MAX = 3500;
+const CLEAR = 0.1, DEFL = 0.004, HOSE = 0.002, DEAD = 1.5, FREE = 5, FAIL_X = 15, PEDAL_MAX = 150;
+const area = (dmm) => Math.PI * (dmm / 2000) ** 2;   // piston diameter (mm) -> area (m^2)
+function brake(o) {   // o: { F (N), gain, dmc (mm), dfc (mm), fail (bool) }
+  const rod = IP * o.F, out = rod + Math.min((o.gain - 1) * rod, BOOST_MAX), Amc = area(o.dmc), p = out / Amc, bar = p / 1e5;
+  const Af = area(o.dfc), Ar = area(D_REAR), cf = p * Af, cr = p * Ar;
+  const bf = 2 * MU_PAD * cf * R_EFF_F / R_TYRE, br = 2 * MU_PAD * cr * R_EFF_R / R_TYRE, n = o.fail ? 1 : 2, Ftot = n * (bf + br);
+  const demand = Ftot / MASS, a = Math.min(demand, GRAV);
+  const vol = (A) => A * 1e4 * (CLEAR + DEFL * bar) / 10 + HOSE * bar;   // cm^3 per caliper incl. its hose
+  const Vc = vol(Af) + vol(Ar), mcTravel = DEAD + n * Vc / (Amc * 1e4) * 10 + (o.fail ? FAIL_X : 0);   // mm
+  return { rod, out, boostHelp: out - rod, runout: (o.gain - 1) * rod > BOOST_MAX, bar, cf, cr, bf, br, Ftot, a, limited: demand > GRAV, front: bf / (bf + br),
+    mcTravel, pedal: Math.min(PEDAL_MAX, FREE + IP * mcTravel), stop100: (100 / 3.6) ** 2 / (2 * a) };
+}
+// schematic: pedal lever, booster, tandem master cylinder, two diagonal circuits to four calipers (car seen from above, front up)
+function drawSys(cx, col, x0, y0, w, h, o, B, hl, an) {
+  if (an === undefined) an = 1;
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const arrow = (xa, ya, xb, yb, c, lw) => { line([[xa, ya], [xb, yb]], c, lw); const an = Math.atan2(yb - ya, xb - xa); line([[xb - 8 * Math.cos(an - 0.45), yb - 8 * Math.sin(an - 0.45)], [xb, yb], [xb - 8 * Math.cos(an + 0.45), yb - 8 * Math.sin(an + 0.45)]], c, lw); };
+  const lab = (t, px, py, c, al, bold) => { cx.font = (bold ? "bold " : "") + "11px sans-serif"; cx.fillStyle = c; cx.textAlign = al || "center"; cx.fillText(t, px, py); };
+  cx.save(); cx.textBaseline = "middle";
+  const u = Math.min(w / 640, h / 290), X = (x) => x0 + x * u * (w / (640 * u)), Y = (y) => y0 + y * u;   // design grid 640 x 290, stretched to the width
+  const press = Math.min(1, B.bar / 120);
+  // pedal lever: pivot, pad, pushrod attachment at a quarter of the length
+  const pvx = X(46), pvy = Y(40), Lp = 170 * u, ang = Math.min(0.5, B.pedal / 1000 / 0.28);
+  const padx = pvx + Math.sin(ang) * Lp, pady = pvy + Math.cos(ang) * Lp, atx = pvx + Math.sin(ang) * Lp / IP, aty = pvy + Math.cos(ang) * Lp / IP;
+  line([[pvx, pvy], [padx, pady]], col(hl === 0 ? "s4" : "ink"), 5); cx.beginPath(); cx.arc(pvx, pvy, 5, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.fill();
+  line([[padx - 4, pady - 14], [padx + 4, pady + 14]], col("ink"), 7);
+  if (o.F > 0) arrow(padx - 50 - Math.min(40, o.F / 10), pady, padx - 8, pady, col("s4"), 3);
+  lab("foot " + Math.round(o.F) + " N", padx - 40, pady + 22, col("s4"), "center", hl === 0);
+  lab("pedal ×" + IP, pvx + 16, pvy - 10, col("ink2"), "left");
+  // booster
+  const bx = X(170), by = aty, br = 46 * u;
+  line([[atx, aty], [bx - br, aty]], col("ink"), 3);
+  cx.beginPath(); cx.arc(bx, by, br, 0, 2 * Math.PI); cx.globalAlpha = hl === 1 ? 0.35 : 0.15; cx.fillStyle = col("s7"); cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = col("s7"); cx.lineWidth = 2; cx.stroke();
+  line([[bx, by - br], [bx, by + br]], col("s7"), 2, [3, 3]);
+  lab("booster", bx, by - 10, col("s7"), "center", true); lab("gain " + Math.round(o.gain * 10) / 10, bx, by + 6, col("s7"));
+  lab(Math.round(B.rod) + " N → " + Math.round(B.out) + " N" + (B.runout ? " (at its limit)" : ""), bx, by + br + 14, col(hl === 1 ? "s7" : "ink2"), "center", hl === 1);
+  // tandem master cylinder with reservoir
+  const mx0 = bx + br + 8 * u, mx1 = X(370), my = by, mh = 26 * u, stroke = Math.min(1, B.mcTravel / 35) * (mx1 - mx0) * 0.35;
+  line([[bx + br, my], [mx0 + 6 + stroke, my]], col("ink"), 3);
+  const c1 = mx0 + 10 + stroke, mid = (mx0 + mx1) / 2 + stroke * 0.6;
+  cx.globalAlpha = 0.25 + 0.6 * press; cx.fillStyle = col("s1"); cx.fillRect(c1, my - mh / 2, mid - c1, mh); cx.fillStyle = col("s2"); cx.fillRect(mid + 6, my - mh / 2, mx1 - mid - 6, mh);
+  if (o.fail) { cx.fillStyle = col("surface"); cx.fillRect(mid + 6, my - mh / 2, mx1 - mid - 6, mh); }
+  cx.globalAlpha = 1; cx.strokeStyle = col(hl === 2 ? "s1" : "ink"); cx.lineWidth = hl === 2 ? 3 : 2; cx.strokeRect(mx0, my - mh / 2, mx1 - mx0, mh);
+  cx.fillStyle = col("ink"); cx.fillRect(c1 - 6, my - mh / 2 + 2, 6, mh - 4); cx.fillRect(mid, my - mh / 2 + 2, 6, mh - 4);
+  cx.globalAlpha = 0.2; cx.fillStyle = col("s4"); cx.fillRect(mx0 + 20 * u, my - mh / 2 - 20 * u, mx1 - mx0 - 40 * u, 18 * u); cx.globalAlpha = 1; cx.strokeStyle = col("ink2"); cx.lineWidth = 1; cx.strokeRect(mx0 + 20 * u, my - mh / 2 - 20 * u, mx1 - mx0 - 40 * u, 18 * u);
+  lab("reservoir", (mx0 + mx1) / 2, my - mh / 2 - 11 * u, col("ink2"));
+  lab("master cylinder Ø " + o.dmc + " mm", (mx0 + mx1) / 2, my - mh / 2 - 30 * u, col(hl === 2 ? "s1" : "ink"), "center", hl === 2);
+  lab(B.bar.toFixed(0) + " bar", (c1 + mid) / 2, my, col("ink"), "center", true);
+  lab(o.fail ? "0 bar" : B.bar.toFixed(0) + " bar", (mid + mx1) / 2 + 3, my, col(o.fail ? "s8" : "ink"), "center", true);
+  // the car from above: calipers at the four wheels; circuit 1 (FL + RR) blue, circuit 2 (FR + RL) orange
+  const cxl = X(432), cxr = X(565), cyf = Y(52), cyr = Y(250), t1 = X(487), t2 = X(510);
+  cx.globalAlpha = 0.08; cx.fillStyle = col("ink"); cx.fillRect(cxl - 16, cyf - 40, cxr - cxl + 32, cyr - cyf + 80); cx.globalAlpha = 1;
+  lab("front", (cxl + cxr) / 2, cyf - 30, col("ink2"));
+  const o1 = [(c1 + mid) / 2, my + mh / 2], o2 = [(mid + mx1) / 2, my + mh / 2];
+  const along = (pts, f) => { const seg = pts.slice(1).map((q, j) => Math.hypot(q[0] - pts[j][0], q[1] - pts[j][1])), tot = seg.reduce((a, b) => a + b, 0); let d = f * tot;
+    for (let j = 0; j < seg.length; j++) { if (d <= seg[j]) { const t = d / seg[j]; return [pts[j][0] + t * (pts[j + 1][0] - pts[j][0]), pts[j][1] + t * (pts[j + 1][1] - pts[j][1])]; } d -= seg[j]; } return pts[pts.length - 1]; };
+  const pipe = (pts, tone, dead) => { line(pts, col(dead ? "s8" : tone), dead ? 1.5 : 1.5 + 3 * press, dead ? [5, 4] : null);
+    if (hl === 2 && !dead) for (let j = 0; j < 5; j++) { const f = (j / 5 + an * 0.6) % 1; if (f > an) continue; const [qx, qy] = along(pts, f); cx.beginPath(); cx.arc(qx, qy, 4, 0, 2 * Math.PI); cx.fillStyle = col(tone); cx.fill(); } };
+  pipe([o1, [o1[0], Y(195)], [t1, Y(195)], [t1, cyf], [cxl + 12, cyf]], "s1", false);
+  pipe([[t1, Y(195)], [t1, Y(278)], [cxr, Y(278)], [cxr, cyr + 22]], "s1", false);
+  pipe([o2, [o2[0], Y(170)], [t2, Y(170)], [t2, cyf], [cxr - 12, cyf]], "s2", o.fail);
+  pipe([[t2, Y(170)], [t2, Y(222)], [cxl, Y(222)], [cxl, cyr - 22]], "s2", o.fail);
+  const cal = (x, y, front, dead, side) => {
+    const clamp = dead ? 0 : front ? B.cf : B.cr;
+    cx.fillStyle = col("ink"); cx.globalAlpha = 0.55; cx.fillRect(x - 8, y - 22, 16, 44); cx.globalAlpha = 1;
+    cx.fillStyle = col(dead ? "s8" : hl === 3 ? "s2" : "s4"); cx.fillRect(x - 12, y - 9, 24, 18);
+    lab(dead ? "0 kN" : (clamp / 1000).toFixed(1) + " kN", x + side * 20, y - 6, col(dead ? "s8" : "ink"), side > 0 ? "left" : "right", hl === 3);
+    lab("clamp", x + side * 20, y + 8, col("ink2"), side > 0 ? "left" : "right");
+    if (hl === 3 && !dead) { const L1 = 4 + 10 * an; arrow(x - 12 - L1 - 6, y, x - 13, y, col("s2"), 2.5); arrow(x + 12 + L1 + 6, y, x + 13, y, col("s2"), 2.5); }
+  };
+  cal(cxl, cyf, true, false, -1); cal(cxr, cyf, true, o.fail, 1); cal(cxl, cyr, false, o.fail, -1); cal(cxr, cyr, false, false, 1);
+  lab("Ø " + o.dfc + " mm", cxl, cyf + 34, col("ink2")); lab("Ø " + D_REAR + " mm", cxr, cyr - 34, col("ink2"));
+  if (o.fail) lab("circuit 2 leaking", t2 + 6, Y(120), col("s8"), "left", true);
+  const dec = B.a / GRAV;
+  if (hl === 4) { const ccx = (cxl + cxr) / 2 - 40, L2 = 20 + 70 * an * Math.min(1, B.Ftot / 12000); arrow(ccx, (cyf + cyr) / 2 - 40, ccx, (cyf + cyr) / 2 - 40 + L2, col("s3"), 4); lab((B.Ftot / 1000 * an).toFixed(1) + " kN", ccx - 6, (cyf + cyr) / 2 - 30, col("s3"), "right", true); }
+  lab("braking force " + (B.Ftot / 1000).toFixed(1) + " kN → " + B.a.toFixed(2) + " m/s² (" + dec.toFixed(2) + " g)" + (B.limited ? ", tyre limit" : ""), x0 + 6, y0 + h - 10, col(hl === 4 ? "s3" : "ink"), "left", true);
+  lab("pedal travel " + Math.round(B.pedal) + " mm", x0 + 6, y0 + 10, col(hl === 5 ? "s8" : "ink2"), "left", hl === 5);
+  cx.restore();
+}
+const PS = new L.Plot("#sys", { height: 290, xlim: [0, 1], ylim: [0, 1] });
+const PD = new L.Plot("#dec", { height: 200, xlim: [0, 500], ylim: [0, 10.5], pad: { l: 52, b: 32 } });
+const PV = new L.Plot("#trv", { height: 150, xlim: [0, 500], ylim: [0, 150], pad: { l: 52, b: 32 } });
+const ui = L.controls("#ctl", {
+  F: { label: "pedal force", min: 0, max: 500, step: 10, value: 100, fmt: (v) => v + " N (" + Math.round(v / 4.448) + " lbf)" },
+  gain: { label: "booster gain (1 = engine off)", min: 1, max: 7, step: 0.5, value: 4, fmt: (v) => "× " + v },
+  dmc: { label: "master-cylinder bore", min: 19, max: 28, step: 0.1, value: 22.2, fmt: (v) => v.toFixed(1) + " mm" },
+  dfc: { label: "front caliper piston", min: 40, max: 60, step: 1, value: 54, fmt: (v) => v + " mm" },
+  fail: { type: "check", label: "circuit 2 (front right + rear left) has failed", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Press the pedal", primary: true, id: "play" }] },
+}, () => draw());
+function draw() {
+  const o = ui.v, B = brake(o);
+  PS.clear(); drawSys(PS.ctx, L.col, 0, 0, PS.W, PS.H, o, B, null);
+  const Fs = L.linspace(0, 500, 101), cur = Fs.map((F) => brake(Object.assign({}, o, { F }))), nob = Fs.map((F) => brake(Object.assign({}, o, { F, gain: 1 }))), one = Fs.map((F) => brake(Object.assign({}, o, { F, fail: true })));
+  PD.clear().axes({ xlabel: "pedal force (N)", ylabel: "deceleration (m/s²)", grid: true });
+  PD.hline(6.43, { color: L.col("ink2"), dash: [3, 4], width: 1 }); PD.text("R13-H service 6.43", 495, 6.43, { align: "right", dy: -8, size: 10.5, color: L.col("ink2") });
+  PD.hline(2.44, { color: L.col("ink2"), dash: [3, 4], width: 1 }); PD.text("R13-H after a failure 2.44", 495, 2.44, { align: "right", dy: -8, size: 10.5, color: L.col("ink2") });
+  PD.line(Fs, nob.map((b) => b.a), { color: L.col("s7"), width: 1.6, dash: [6, 4] });
+  if (!o.fail) PD.line(Fs, one.map((b) => b.a), { color: L.col("s8"), width: 1.6, dash: [6, 4] });
+  PD.line(Fs, cur.map((b) => b.a), { color: L.col("s1"), width: 3 });
+  PD.dot(o.F, B.a, { r: 6, color: L.col("s2") });
+  PV.clear().axes({ xlabel: "pedal force (N)", ylabel: "pedal travel (mm)", grid: true });
+  if (!o.fail) PV.line(Fs, one.map((b) => b.pedal), { color: L.col("s8"), width: 1.6, dash: [6, 4] });
+  PV.line(Fs, cur.map((b) => b.pedal), { color: L.col("s1"), width: 3 }); PV.dot(o.F, B.pedal, { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "line pressure": B.bar.toFixed(0) + " bar (" + Math.round(B.bar * 14.5) + " psi)", "force on master cylinder": Math.round(B.out) + " N",
+    "clamp front / rear caliper": (B.cf / 1000).toFixed(1) + " / " + (B.cr / 1000).toFixed(1) + " kN", "braking force": (B.Ftot / 1000).toFixed(1) + " kN (front " + Math.round(B.front * 100) + " %)",
+    "deceleration": B.a.toFixed(2) + " m/s² (" + (B.a / GRAV).toFixed(2) + " g)" + (B.limited ? " tyre limit" : ""), "pedal travel": Math.round(B.pedal) + " mm",
+    "stop from 100 km/h": B.a > 0.05 ? B.stop100.toFixed(0) + " m (braking only)" : "—",
+  });
+}
+PS.ondraw = draw; PD.ondraw = draw; PV.ondraw = draw;
+L.legend("#leg", [{ label: "these settings", color: L.col("s1"), kind: "line" }, { label: "booster off", color: L.col("s7"), kind: "dash" }, { label: "one circuit failed", color: L.col("s8"), kind: "dash" }, { label: "now", color: L.col("s2"), kind: "dot" }]);
+let ramp = null;
+const loop = L.loop((dt) => { if (ramp === null) ramp = 0; ramp = Math.min(300, ramp + 120 * dt); ui.set("F", Math.round(ramp / 10) * 10, false); draw(); if (ramp >= 300) { ramp = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Press the pedal", "⏸ Pause"]);
+function init() { ramp = null; }
+
+// mechanism flow: 100 N on the pedal of the default car, then circuit 2 fails
+(() => {
+  const o = { F: 100, gain: 4, dmc: 22.2, dfc: 54, fail: false }, B = brake(o), Bf = brake(Object.assign({}, o, { fail: true }));
+  const pic = (g, oo, hl, an) => drawSys(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, oo, brake(oo), hl, an);
+  const withF = (F) => Object.assign({}, o, { F });
+  const steps = [
+    { how: 0, title: "The foot pushes a lever", dur: 3.5, text: "A firm 100 N push (the weight of about 10 kg) on the pedal. The pedal is a 4:1 lever, so the pushrod pushes with " + Math.round(B.rod) + " N.",
+      draw(g, p) { pic(g, withF(100 * g.seg(p, 0, 0.8)), 0); } },
+    { how: 1, title: "The booster adds three times more", dur: 3.5, text: "Engine vacuum on one side of the booster's diaphragm, outside air let in on the other: the pressure difference adds " + Math.round(B.boostHelp) + " N, so " + Math.round(B.out) + " N reach the master cylinder.",
+      draw(g, p) { pic(g, Object.assign({}, o, { gain: 1 + 3 * g.seg(p, 0.1, 0.8) }), 1); } },
+    { how: 2, title: "The master cylinder makes pressure", dur: 3.5, text: "Its two pistons, 22.2 mm across (3.87 cm²), turn " + Math.round(B.out) + " N into " + B.bar.toFixed(0) + " bar in both circuits: the same pressure in every pipe.",
+      draw(g, p) { pic(g, o, 2, p); } },
+    { how: 3, title: "The calipers clamp", dur: 3.5, text: "Each 54 mm front caliper piston has six times the master cylinder's area: " + B.bar.toFixed(0) + " bar clamps the pads with " + (B.cf / 1000).toFixed(1) + " kN. The 36 mm rear pistons clamp with " + (B.cr / 1000).toFixed(1) + " kN.",
+      draw(g, p) { pic(g, o, 3, g.seg(p, 0, 0.6)); } },
+    { how: 4, title: "Friction slows the car", dur: 3.5, text: "Pad friction on the four discs, passed through the tyres, pushes back on the road with " + (B.Ftot / 1000).toFixed(1) + " kN: " + B.a.toFixed(2) + " m/s², " + (B.a / GRAV).toFixed(2) + " g, a firm stop.",
+      draw(g, p) { pic(g, o, 4, g.seg(p, 0, 0.7)); } },
+    { how: 5, title: "One circuit fails: half the brakes remain", dur: 4.5, text: "If circuit 2 leaks, its piston travels on until it pushes directly: the pedal goes from " + Math.round(B.pedal) + " to " + Math.round(Bf.pedal) + " mm. The front-left and rear-right brakes still give " + Bf.a.toFixed(2) + " m/s²; double the push gets back to " + brake(Object.assign({}, o, { F: 200, fail: true })).a.toFixed(2) + ".",
+      draw(g, p) { pic(g, Object.assign({}, o, { fail: true }), 5); } },
+  ];
+  L.flow({ title: "Watch the force travel from foot to disc", steps, height: (w) => Math.max(280, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -82,6 +82,21 @@ window.TOPICS = [
   { slug: "slip-angle", cat: "tyre", year: null, title: "Slip angle & cornering force",
     who: "", paper: "",
     blurb: "A cornering tyre points slightly away from where it travels; that slip angle twists the contact patch and makes the sideways force, until the patch slides." },
+  { slug: "quarter-car-suspension", cat: "chassis", year: null, title: "Springs & dampers: the quarter-car",
+    who: "Maurice Olley (General Motors, 1930s)", paper: "",
+    blurb: "The spring carries the body and soaks up bumps, the damper stops the bouncing: one corner of a car, a heavy body and a light wheel, rides over a bump." },
+  { slug: "rack-and-pinion", cat: "chassis", year: null, title: "Rack-and-pinion steering",
+    who: "BMW 303 (1933); Ackermann geometry (Lankensperger and Ackermann, 1817–1818)", paper: "",
+    blurb: "The steering wheel turns a small pinion that slides a toothed rack sideways; tie rods swing the front wheels, and the steering ratio sets how many turns it takes from lock to lock." },
+  { slug: "understeer-oversteer", cat: "chassis", year: 1940, title: "Understeer & oversteer",
+    who: "Maurice Olley (1930s); P. Riekert and T. E. Schunck (1940); L. Segel (1956)", paper: "Riekert and Schunck, \"Zur Fahrmechanik des gummibereiften Kraftfahrzeugs\" (1940)",
+    blurb: "When the front tyres need more slip angle than the rears the car runs wide (understeer); when the rears need more, the tail swings out (oversteer)." },
+  { slug: "brake-hydraulics", cat: "brake", year: 1921, title: "Brake hydraulics: pedal, booster & master cylinder",
+    who: "Fred Duesenberg (Duesenberg Model A, 1921); Malcolm Loughead (Lockheed)", paper: "",
+    blurb: "The pedal lever and booster multiply your foot force, the master cylinder turns it into fluid pressure and the caliper pistons into a clamping force, with two circuits as a backup." },
+  { slug: "abs", cat: "brake", year: 1978, title: "ABS: anti-lock brakes",
+    who: "Bosch and Mercedes-Benz (S-Class, 1978); Dunlop Maxaret (aircraft, 1950s; Jensen FF, 1966)", paper: "",
+    blurb: "Wheel-speed sensors spot a wheel about to lock and valves pulse its brake pressure several times a second, keeping the tyre near its peak grip and the car steerable." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

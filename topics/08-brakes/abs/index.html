@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABS: anti-lock brakes</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="abs" data-noterms="inlet valve">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>An amber ABS warning light means the anti-lock function may be switched off. Ordinary braking usually still works, but the wheels can lock in a hard stop: drive gently, leave more distance, and have the car checked soon. If the red brake warning light comes on as well, stop: that points to a fault in the brakes themselves. Repairs to the ABS unit, its sensors and the brake hydraulics are for a qualified mechanic.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A tyre grips best when it is still turning, slipping only 10 to 20 per cent slower than the road passes beneath it. Press the brake too hard and the wheel stops turning: a locked tyre slides, grips less and, worst of all, cannot steer, because a sliding tyre pushes only against the direction of the slide. Good drivers once "cadence braked", pumping the pedal about once a second. ABS does the same thing at each wheel separately, several times a second: it watches every wheel's speed, and the moment one starts to slow down far faster than the car could, it lets some pressure out of that wheel's brake, then lets it back in.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A toothed ring on each wheel passes a sensor, which tells the ABS computer how fast that wheel turns, many times a second.</li>
+    <li>In a hard stop the brake pressure rises until a wheel slows much faster than the car can: its slip passes the peak of the slip curve and it is about to lock.</li>
+    <li>The computer closes that wheel's inlet valve and opens its outlet valve: the pressure drops, the fluid goes into a small accumulator, and a pump returns it towards the master cylinder (you feel this as the pedal pulsing).</li>
+    <li>The wheel spins up again. Once it rolls near the peak again, the inlet valve lets pressure back in, in small steps, until the wheel is close to locking again: the cycle repeats several times a second.</li>
+    <li>Because the tyre keeps rolling at a small slip, near its peak grip, it still produces side force: the driver can steer around an obstacle while braking as hard as possible.</li>
+  </ol>
+</div>
+<h2>From aircraft to every car</h2>
+<p>Anti-skid brakes began on aircraft: Dunlop's mechanical Maxaret system of the 1950s stopped airliner wheels from locking on landing, and the Jensen FF of 1966 used it in a car. Practical car ABS needed fast electronics: in 1978 Bosch and Mercedes-Benz introduced the first series-production electronic ABS on the S-Class. Today the same hydraulic unit, with more valves and software, also does traction control and electronic stability control, and ABS is fitted to every new car sold in Europe and North America. Typical systems check the wheels every few milliseconds and cycle the pressure up to about 15 times a second at each wheel.</p>
+$$ \lambda = \frac{v - \omega r}{v} $$
+<span class="fx"><b>In words:</b> the brake slip compares how fast the tyre's tread moves with how fast the car moves. A freely rolling wheel has 0 per cent slip, a locked wheel 100 per cent. ABS has no direct measure of the car's speed, so it estimates it from all four wheels and from how fast the car can possibly slow down (see <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">the tyre slip curve</a>).<span class="sym">$\lambda$ — brake slip (0 to 1); $v$ — speed of the car (m/s); $\omega$ — wheel's rotation speed (rad/s); $r$ — tyre's rolling radius (m)</span></span>
+$$ J\,\dot\omega = F_x\, r - T_b $$
+<span class="fx"><b>In words:</b> a wheel speeds up or slows down according to the difference between two torques: the road's grip pulling it round and the brake holding it back. While the brake torque is less than the most the road can give, the wheel finds a steady slip. If the brake asks for more than the road's peak, nothing balances the difference: the wheel slows ever faster and locks within a few hundredths of a second. That sudden deceleration of the wheel is what ABS watches for.<span class="sym">$J$ — moment of inertia of the wheel, tyre and brake disc (kg·m², about 1 per wheel); $\dot\omega$ — wheel's angular acceleration (rad/s²); $F_x$ — tyre's braking force (N); $T_b$ — brake torque (N·m)</span></span>
+$$ \vec F = \mu(\sigma)\,F_z\,\frac{\vec\sigma}{\sigma}, \qquad \vec\sigma = (\lambda,\ \tan\alpha) $$
+<span class="fx"><b>In words:</b> a tyre's force points along its total slip, the mix of slipping lengthwise (braking) and sideways (steering). A rolling wheel at 15 per cent slip, steered at a 4° slip angle, has a slip vector tilted about 25° sideways, so a good share of its grip pushes the car sideways. A locked wheel has a slip of 100 per cent; the same 4° then tilts the force only about 4° sideways: almost all of it goes along the slide, and the car goes straight on whatever the steering wheel does.<span class="sym">$\vec F$ — tyre force (N); $\mu(\sigma)$ — grip at the total slip $\sigma$ (the slip curve); $F_z$ — load on the tyre (N); $\alpha$ — slip angle (see <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a>)</span></span>
+<h2>What ABS can and cannot do</h2>
+<p>ABS does not add grip: on a dry road it gains a few metres over locked wheels, on wet asphalt more, because there the gap between the peak and the sliding grip is larger. Its main gift is steering: a car with locked front wheels goes straight on, while with ABS the driver can brake fully and steer at the same time. In an emergency the rule for a car with ABS is simple: stamp on the brake as hard as you can, keep it down even when the pedal pulses and buzzes, and steer where you want to go. On loose gravel or deep fresh snow, a locked wheel pushes up a wedge of material and can stop shorter, so ABS stopping distances there can be longer. When the grip differs from side to side (one side on ice, the other on asphalt), braking the high-grip side hard would swing the car round: real systems therefore build pressure on the high-grip front wheel more slowly and brake both rear wheels to the level of the worse one. The total stopping distance is set by more than the brakes: see <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a>; the pressure ABS modulates comes from the <a href="../../08-brakes/brake-hydraulics/index.html">brake hydraulics</a>.</p>
+<div class="callout"><b>Common misconception</b>"With ABS, pump the brake pedal." Pumping was a technique for cars without ABS. With ABS, pumping only releases the brakes you need: press hard, hold, and steer.</div>
+<p><b>About the model.</b> A 1,500 kg car stopped by four wheels lumped into a left and a right side, each wheel carrying a quarter of the weight (no weight transfer to the front) and each with its own ABS channel. The tyre forces use the same Magic Formula curves as <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">the slip-curve page</a> (peak at 12 per cent slip on dry asphalt, 10 wet, 18 on packed snow, 8 on ice), with the force pointing along the total slip. Wheel inertia 1 kg·m² per wheel, 15 N·m of brake torque per bar, tyre radius 0.31 m. The driver's pressure rises at 1,000 bar per second to 150 bar. The controller looks at the wheels every 5 ms; it knows the true slip (real ABS estimates the car's speed) and releases pressure at 1,000 bar per second when the slip passes 15 per cent while the wheel is still slowing, holds while it recovers, and rebuilds at 250 bar per second below 8 per cent. When steering, the driver holds the tyres at a 4° slip angle until the car has moved 1.4 m to the side, then straightens it; the car is a point with no yaw, so a split-grip stop shows the pulling moment as a number but does not rotate the car. The obstacle is placed at 90 per cent of the locked-wheel stopping distance. In the top view the sideways distances are stretched.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (dry, 100 km/h, ABS on): the car stops in 41.2 m with an average deceleration of 0.95 g; the pressure saw-tooth cycles about 8 times a second and the slip dots stay near the curve's peak. Turn ABS off: the wheels lock after 0.18 s, the stop takes 50.0 m, and the car reaches the obstacle still doing 38 km/h.</li>
+  <li>Switch to wet asphalt: 56.2 m with ABS against 81.1 m with locked wheels, a much bigger gain than on the dry road.</li>
+  <li>Tick "swerve": with ABS the car moves 2.3 m across and passes the obstacle; with ABS off the turned wheels drag it only 1.45 m to the side, and it still hits the obstacle at 38 km/h.</li>
+  <li>Try split grip (left side on ice): with ABS the left wheels brake at low pressure and the right ones near full, so the stop takes 74.0 m from 100 km/h (92.1 m with locked wheels) with a pull of 5.0 kN·m to the right; the driver would have to counter-steer.</li>
+</ul></div>
+<div class="refs">References: K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapters on ABS (control cycle, yaw-moment build-up delay, select-low); Bosch Mobility, "Antilock braking system" (product information); Mercedes-Benz, "World premiere in 1978 in the Mercedes-Benz S-Class: anti-lock braking system 40 years old" (press release, 2018); H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), chapters 1 and 4 (Magic Formula, combined slip); R. Limpert, "Brake Design and Safety" (3rd ed., SAE, 2011), chapter on anti-lock brake systems.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="road"></canvas></div>
+  <div class="viz"><canvas id="spd"></canvas></div>
+  <div class="viz"><canvas id="prs"></canvas></div>
+  <div class="viz"><canvas id="crv"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const SURF = {   // Magic Formula coefficients of the slip-curve page: peak at 12, 10, 18 and 8 per cent slip
+  dry: { name: "dry asphalt", mu: 1.0, B: 16.7, C: 1.5, E: 0.3 }, wet: { name: "wet asphalt", mu: 0.75, B: 15.7, C: 1.65, E: 0.3 },
+  snow: { name: "packed snow", mu: 0.30, B: 12.8, C: 1.5, E: 0.5 }, ice: { name: "ice", mu: 0.10, B: 20.7, C: 1.65, E: 0.4 },
+};
+const MASS = 1500, GRAV = 9.81, FZW = MASS * GRAV / 4, R_T = 0.31, J_SIDE = 2.0, KB = 15, FZ0 = 4000, TRACK = 1.55;
+const P_MAX = 150, RATE_FIRST = 1000, RATE_UP = 250, RATE_DN = 1000, K_HI = 0.15, K_LO = 0.08, ECU = 0.005, DT = 0.0002, REC = 10, DEG = Math.PI / 180;
+function mf(s, sig, Fz) { const c = SURF[s], x = c.B * sig, mu = c.mu * (1 - 0.1 * (Fz - FZ0) / FZ0); return mu * Fz * Math.sin(c.C * Math.atan(x - c.E * (x - Math.atan(x)))); }
+const surfOf = (key) => key === "split" ? ["ice", "dry"] : [key, key];   // [left, right]
+function simulate(o) {   // o: { surf, v0 (m/s), abs (bool), steer (bool) }
+  const ss = surfOf(o.surf);
+  const sides = ss.map((s) => ({ s, w: o.v0 / R_T, p: 0, mode: 0, active: false, lastw: o.v0 / R_T, cyc: 0, Fx: 0 }));   // mode: 0 first build, 1 build, 2 hold, 3 dump
+  let v = o.v0, x = 0, y = 0, chi = 0, t = 0, nxt = 0, ph = 0, alpha = 0, Fsum = 0, i = 0, yawSum = 0, yawN = 0, lockT = null;
+  const S = { t: [], x: [], y: [], v: [], wL: [], wR: [], pL: [], pR: [], kL: [], kR: [], muL: [], muR: [], mode: [], o, ss };
+  while (v > 0.5 && t < 40) {
+    if (o.steer && ph === 0 && t >= 0.3) ph = 1;
+    if (ph === 1 && y >= 1.4) ph = 2;
+    if (ph === 2 && chi <= 0) ph = 3;
+    alpha = ph === 1 ? 4 * DEG : ph === 2 ? -4 * DEG : 0;
+    if (t >= nxt - 1e-12) {   // the ECU looks at the wheels every 5 ms
+      nxt += ECU;
+      for (const sd of sides) {
+        const kap = (v - sd.w * R_T) / v, aw = (sd.w - sd.lastw) / ECU * R_T; sd.lastw = sd.w;
+        if (!o.abs) { sd.mode = 0; continue; }
+        const old = sd.mode;
+        if (kap > K_HI && aw < 0) { sd.mode = 3; sd.active = true; }
+        else if (sd.active && kap < K_LO) sd.mode = 1;
+        else if (sd.active && kap > K_HI) sd.mode = 2;
+        else if (sd.active) sd.mode = old === 1 ? 1 : 2;
+        if (old === 3 && sd.mode !== 3) sd.cyc++;
+      }
+    }
+    let FxT = 0, FyT = 0;
+    for (const sd of sides) {
+      const rate = sd.mode === 0 ? RATE_FIRST : sd.mode === 1 ? RATE_UP : sd.mode === 3 ? -RATE_DN : 0;
+      sd.p = Math.min(P_MAX, Math.max(0, sd.p + rate * DT));
+      const kap = (v - sd.w * R_T) / v, sy = Math.tan(alpha), sg = Math.hypot(kap, sy);
+      const F = sg > 1e-9 ? 2 * mf(sd.s, sg, FZW) : 0, Fx = sg > 1e-9 ? F * kap / sg : 0, Fy = sg > 1e-9 ? F * sy / sg : 0;
+      const net = Fx * R_T - 2 * KB * sd.p, wdot = sd.w > 0 || net > 0 ? net / J_SIDE : 0;
+      sd.w = Math.max(0, sd.w + wdot * DT); sd.Fx = Fx; sd.kap = kap; FxT += Fx; FyT += Fy;
+    }
+    if (lockT === null && sides.some((sd) => sd.w <= 0)) lockT = t;
+    yawSum += (sides[1].Fx - sides[0].Fx) * TRACK / 2; yawN++;
+    if (i % REC === 0) {
+      S.t.push(t); S.x.push(x); S.y.push(y); S.v.push(v * 3.6); S.wL.push(sides[0].w * R_T * 3.6); S.wR.push(sides[1].w * R_T * 3.6);
+      S.pL.push(sides[0].p); S.pR.push(sides[1].p); S.kL.push(sides[0].kap); S.kR.push(sides[1].kap);
+      S.muL.push(sides[0].Fx / (2 * FZW)); S.muR.push(sides[1].Fx / (2 * FZW)); S.mode.push(sides[0].mode);
+    }
+    v -= FxT / MASS * DT; if (v > 1) chi += FyT / (MASS * v) * DT;
+    x += v * Math.cos(chi) * DT; y += v * Math.sin(chi) * DT; t += DT; i++; Fsum = FxT;
+  }
+  const a = Fsum / MASS;
+  S.dist = x + (a > 0 ? v * v / (2 * a) : 0); S.tStop = t + (a > 0 ? v / a : 0); S.yEnd = y; S.lockT = lockT;
+  S.cycPerS = sides.map((sd) => sd.cyc / t); S.meanG = o.v0 * o.v0 / (2 * S.dist) / GRAV; S.yaw = yawSum / Math.max(1, yawN);
+  return S;
+}
+function impact(S, xObs) {   // first moment the car's front reaches the obstacle while still in its lane
+  for (let k = 0; k < S.x.length; k++) if (S.x[k] + 2.2 >= xObs) return Math.abs(S.y[k]) < 1.8 ? { k, v: S.v[k] } : null;
+  return null;
+}
+const PR = new L.Plot("#road", { height: 190, xlim: [-5, 60], ylim: [-2.5, 6], pad: { l: 40, b: 30 } });
+const PV = new L.Plot("#spd", { height: 160, xlim: [0, 3], ylim: [0, 110], pad: { l: 52, b: 32 } });
+const PP = new L.Plot("#prs", { height: 140, xlim: [0, 3], ylim: [0, 160], pad: { l: 52, b: 32 } });
+const PC = new L.Plot("#crv", { height: 170, xlim: [0, 1], ylim: [0, 1.1], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  surf: { type: "select", label: "road surface", options: { dry: "dry asphalt", wet: "wet asphalt", snow: "packed snow", ice: "ice", split: "split: left side on ice, right on asphalt" }, value: "dry" },
+  v: { label: "speed when braking starts", min: 30, max: 130, step: 10, value: 100, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  abs: { type: "check", label: "ABS on", value: true },
+  steer: { type: "check", label: "swerve around the obstacle while braking", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Brake hard", primary: true, id: "play" }] },
+}, () => { resim(); draw(); });
+let S = null, SO = null, xObs = 0, tc = 0;   // S: this setting, SO: the same stop with ABS switched the other way
+function resim() {
+  const o = { surf: ui.v.surf, v0: ui.v.v / 3.6, abs: ui.v.abs, steer: ui.v.steer };
+  S = simulate(o); SO = simulate(Object.assign({}, o, { abs: !o.abs }));
+  xObs = 0.9 * (o.abs ? SO.dist : S.dist); tc = S.t[S.t.length - 1];
+}
+const kAt = (S, t) => Math.max(0, Math.min(S.t.length - 1, Math.round(t / (DT * REC))));
+function drawRoad(P, S, SO, k) {
+  const xmax = Math.max(S.dist, SO.dist, xObs + 5) * 1.06;
+  P.setLimits([-0.04 * xmax, xmax], [-2.5, 6]); P.clear().axes({ xlabel: "distance (m)", ylabel: "sideways (m)" });
+  if (S.o.surf === "split") P.rect(-0.04 * xmax, 0, xmax, 1.75, { fill: L.col("s1"), alpha: 0.12 });
+  [-1.75, 5.25].forEach((yy) => P.hline(yy, { color: L.col("ink2"), width: 1.5 })); P.hline(1.75, { color: L.col("ink2"), width: 1, dash: [8, 8] });
+  P.rect(xObs, -0.9, xObs + 4.5, 0.9, { fill: L.col("s8"), alpha: 0.35, stroke: L.col("s8"), width: 1.5 }); P.text("obstacle", xObs + 2.25, -1.3, { size: 11, color: L.col("s8") });
+  const cut = (T) => { const hit = impact(T, xObs); const n = hit ? hit.k + 1 : T.x.length; return [T.x.slice(0, n), T.y.slice(0, n), hit]; };
+  const [ox, oy] = cut(SO), [sx, sy, hit] = cut(S);
+  P.line(ox, oy, { color: L.col("ink2"), width: 1.5, dash: [5, 4] });
+  P.line(sx, sy, { color: L.col(S.o.abs ? "s1" : "s8"), width: 3 });
+  const kk = Math.min(k, sx.length - 1), cx = sx[kk], cy = sy[kk];
+  P.rect(cx - 2.2, cy - 0.9, cx + 2.2, cy + 0.9, { fill: L.col(S.o.abs ? "s1" : "s8"), alpha: 0.6, stroke: L.col("ink"), width: 1 });
+  if (!hit) { P.vline(S.dist, { color: L.col(S.o.abs ? "s1" : "s8"), dash: [3, 3], width: 1 }); P.text("stops at " + S.dist.toFixed(1) + " m", S.dist, 4.6, { size: 11, align: "right", dx: -4, color: L.col("ink") }); }
+  else P.text("hits it at " + Math.round(hit.v) + " km/h", xObs, 4.6, { size: 11, align: "right", dx: -4, color: L.col("s8") });
+  if (S.o.surf === "split") P.text("ice under the left wheels", 0, 1.2, { size: 10.5, color: L.col("s1"), align: "left" });
+  return hit;
+}
+function draw() {
+  if (!S) resim();
+  const k = kAt(S, tc), split = S.o.surf === "split", tEnd = S.t[S.t.length - 1];
+  const hit = drawRoad(PR, S, SO, k);
+  PV.setLimits([0, tEnd * 1.02], [0, S.o.v0 * 3.6 * 1.1]); PV.clear().axes({ xlabel: "time (s)", ylabel: "speed (km/h)", grid: true });
+  PV.line(S.t, S.v, { color: L.col("ink"), width: 2 }); PV.line(S.t, S.wL, { color: L.col("s2"), width: 1.6 }); if (split) PV.line(S.t, S.wR, { color: L.col("s3"), width: 1.6 });
+  PV.vline(S.t[k], { color: L.col("ink2"), width: 1, dash: [2, 3] });
+  PP.setLimits([0, tEnd * 1.02], [0, 160]); PP.clear().axes({ xlabel: "time (s)", ylabel: "pressure (bar)", grid: true });
+  PP.line([0, P_MAX / RATE_FIRST, tEnd], [0, P_MAX, P_MAX], { color: L.col("ink2"), width: 1.2, dash: [5, 4] });
+  PP.line(S.t, S.pL, { color: L.col("s4"), width: 1.8 }); if (split) PP.line(S.t, S.pR, { color: L.col("s7"), width: 1.8 });
+  PP.vline(S.t[k], { color: L.col("ink2"), width: 1, dash: [2, 3] });
+  const muTop = Math.max(...S.ss.map((s) => SURF[s].mu)) * 1.15;
+  PC.setLimits([0, 1], [0, muTop]); PC.clear().axes({ xlabel: "brake slip (0 = rolling, 1 = locked)", ylabel: "braking grip Fx / Fz", grid: true });
+  [...new Set(S.ss)].forEach((s, j) => PC.fn((sl) => mf(s, sl, FZW) / FZW, { from: 0, to: 1, n: 200, color: L.col(j === 0 ? "s2" : "s3"), width: 2.2 }));
+  const trail = (ks, ms, tone) => { const pts = []; for (let j = Math.max(0, k - 125); j <= k; j += 3) pts.push([Math.min(1, ks[j]), ms[j]]); PC.points(pts, { r: 2.5, color: L.col(tone), alpha: 0.5, ring: false }); PC.dot(Math.min(1, ks[k]), ms[k], { r: 6, color: L.col(tone) }); };
+  trail(S.kL, S.muL, "s2"); if (split) trail(S.kR, S.muR, "s3");
+  const ro = {
+    "stopping distance": S.dist.toFixed(1) + " m (ABS " + (S.o.abs ? "off" : "on") + ": " + SO.dist.toFixed(1) + " m)", "average deceleration": S.meanG.toFixed(2) + " g",
+    "stopping time": S.tStop.toFixed(2) + " s", "ABS cycles": S.o.abs ? S.cycPerS.map((c) => c.toFixed(1)).join(" / ") + " per second" : "— (wheels lock after " + (S.lockT === null ? "—" : S.lockT.toFixed(2) + " s") + ")",
+    "sideways move": S.yEnd.toFixed(2) + " m", "obstacle": hit ? "hit at " + Math.round(hit.v) + " km/h" : S.dist + 2.2 < xObs ? "front stops " + (xObs - S.dist - 2.2).toFixed(1) + " m short" : "steered past",
+  };
+  if (split) ro["pull to the right (yaw moment)"] = (S.yaw / 1000).toFixed(1) + " kN·m";
+  L.readout("#ro", ro);
+}
+PR.ondraw = draw; PV.ondraw = draw; PP.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "car speed", color: L.col("ink"), kind: "line" }, { label: "left wheel (speed, pressure, slip)", color: L.col("s2"), kind: "line" }, { label: "right wheel (split grip)", color: L.col("s3"), kind: "line" }, { label: "brake pressure", color: L.col("s4"), kind: "line" }, { label: "driver's pressure", color: L.col("ink2"), kind: "dash" }, { label: "path with ABS", color: L.col("s1"), kind: "line" }, { label: "path with locked wheels", color: L.col("s8"), kind: "line" }]);
+let playing = false;
+const loop = L.loop((dt) => {
+  const tEnd = S.t[S.t.length - 1];
+  if (!playing) { tc = 0; playing = true; }
+  tc = Math.min(tEnd, tc + dt * Math.max(0.5, tEnd / 8)); draw();
+  if (tc >= tEnd) { playing = false; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Brake hard", "⏸ Pause"]);
+function init() { playing = false; resim(); }
+
+// mechanism flow: one wheel's first ABS cycles in a 100 km/h stop on dry asphalt, then the swerve
+(() => {
+  const A = simulate({ surf: "dry", v0: 100 / 3.6, abs: true, steer: false });
+  const Sw = simulate({ surf: "dry", v0: 100 / 3.6, abs: true, steer: true }), Lk = simulate({ surf: "dry", v0: 100 / 3.6, abs: false, steer: true });
+  const firstOf = (m, from) => { for (let k = from; k < A.mode.length; k++) if (A.mode[k] === m) return k; return A.mode.length - 1; };
+  const kD = firstOf(3, 0), kH = (() => { for (let k = kD; k < A.mode.length; k++) if (A.mode[k] !== 3) return k; return kD; })();
+  const kB = firstOf(1, kH), kEnd = kAt(A, A.t[kB] + 0.45);
+  const tWin = [0, A.t[kEnd]];
+  const pk = (() => { let b = 0, kb = 0; for (let s = 0.001; s < 1; s += 0.001) { const f = mf("dry", s, FZW); if (f > b) { b = f; kb = s; } } return kb; })();
+  const cyc = (() => { let n = 0; for (let k = kD + 1; k <= kEnd; k++) if (A.mode[k - 1] === 3 && A.mode[k] !== 3) n++; return n; })();
+  const MODE = ["build", "build", "hold", "release"];
+  function frame(g, k, hl) {
+    const W = g.W, H = g.H, ctx = g.ctx, m = A.mode[k];
+    // left: the valves of one wheel's channel
+    const lx = 10, lw = Math.min(210, W * 0.36);
+    g.box(lx, 12, lw, 34, { text: "master cylinder", sub: "driver: " + Math.round(Math.min(P_MAX, RATE_FIRST * A.t[k])) + " bar", size: 11 });
+    const inOpen = m === 0 || m === 1, outOpen = m === 3;
+    g.box(lx, 66, lw * 0.46, 40, { text: "inlet valve", sub: inOpen ? "open" : "closed", tone: inOpen ? "s3" : "s8", glow: hl === 3 && inOpen ? 1 : 0, size: 11 });
+    g.box(lx + lw * 0.54, 66, lw * 0.46, 40, { text: "outlet valve", sub: outOpen ? "open" : "closed", tone: outOpen ? "s3" : "s8", glow: hl === 2 && outOpen ? 1 : 0, size: 11 });
+    g.box(lx, 126, lw, 40, { text: "brake caliper", sub: Math.round(A.pL[k]) + " bar", tone: "s4", size: 11 });
+    g.box(lx + lw * 0.54, 186, lw * 0.46, 36, { text: "pump", sub: "back to master", size: 10.5, tone: outOpen ? "s7" : null });
+    g.arrow(lx + lw * 0.23, 46, lx + lw * 0.23, 66, { color: inOpen ? "s4" : "grid", lw: 2.5 });
+    g.arrow(lx + lw * 0.23, 106, lx + lw * 0.23, 126, { color: inOpen ? "s4" : "grid", lw: 2.5 });
+    g.arrow(lx + lw * 0.77, 126, lx + lw * 0.77, 106, { color: outOpen ? "s7" : "grid", lw: 2.5 });
+    g.arrow(lx + lw * 0.77, 106, lx + lw * 0.9, 186, { color: outOpen ? "s7" : "grid", lw: 2.5, bend: 0.3 });
+    // wheel with its tone ring and sensor
+    const wx = lx + lw * 0.3, wy = Math.max(262, H - 44), wr = 26, rot = (A.wL[k] / 3.6 / R_T) * A.t[k];
+    g.ring(wx, wy, wr, { tone: "ink", lw: 5 });
+    for (let j = 0; j < 12; j++) { const a = rot * 0.05 + j * Math.PI / 6; g.line([[wx + Math.cos(a) * wr * 0.55, wy + Math.sin(a) * wr * 0.55], [wx + Math.cos(a) * wr * 0.75, wy + Math.sin(a) * wr * 0.75]], { color: "ink2", lw: 3 }); }
+    g.dot(wx + wr + 10, wy, 5, { tone: hl === 0 ? "s1" : "ink2" });
+    g.text(wx + wr + 20, wy - 8, "sensor: " + Math.round(A.wL[k]) + " km/h", { size: 11, color: hl === 0 ? "s1" : "ink", align: "left" });
+    g.text(wx + wr + 20, wy + 8, "slip " + Math.round(Math.min(1, A.kL[k]) * 100) + " %", { size: 11, color: A.kL[k] > K_HI ? "s8" : "ink", align: "left" });
+    // right: speeds, pressure and the slip curve over the window
+    const rx = lx + lw + 24, rw = W - rx - 10, ph = (H - 70) / 3;
+    const Xt = (t) => rx + (t - tWin[0]) / (tWin[1] - tWin[0]) * rw;
+    const v0 = A.v[0], y1 = 22, y2 = y1 + ph + 18, y3 = y2 + ph + 18;
+    const Ys = (s) => y1 + ph - (s - 0.6 * v0) / (0.42 * v0) * ph, Yp = (p) => y2 + ph - p / 160 * ph;
+    const k0 = kAt(A, tWin[0]);
+    ctx.save(); ctx.beginPath(); ctx.rect(rx, y1 - 4, rw, ph + 8); ctx.clip();
+    g.line(A.t.slice(k0, k + 1).map((t, j) => [Xt(t), Ys(A.v[k0 + j])]), { color: "ink", lw: 2 });
+    g.line(A.t.slice(k0, k + 1).map((t, j) => [Xt(t), Ys(A.wL[k0 + j])]), { color: "s2", lw: 2 });
+    ctx.restore();
+    g.line(A.t.slice(k0, k + 1).map((t, j) => [Xt(t), Yp(A.pL[k0 + j])]), { color: "s4", lw: 2 });
+    g.line([[rx, y1 + ph], [rx + rw, y1 + ph]], { color: "axis", lw: 1 }); g.line([[rx, y2 + ph], [rx + rw, y2 + ph]], { color: "axis", lw: 1 });
+    g.text(rx, y1 - 10, "speed: car (plain line), wheel (orange) · first " + (tWin[1] * 1000).toFixed(0) + " ms", { size: 10.5, color: "ink2", align: "left" });
+    g.text(rx, y2 - 10, "brake pressure at the wheel (0–160 bar)", { size: 10.5, color: "ink2", align: "left" });
+    g.text(rx, y3 - 10, "slip curve: braking grip against slip (0–60 %)", { size: 10.5, color: "ink2", align: "left" });
+    const ch = H - y3 - 8, Xs = (s) => rx + s / 0.6 * rw, Ym = (u) => y3 + ch - u / 1.1 * ch;
+    const curve = []; for (let s = 0; s <= 0.6; s += 0.01) curve.push([Xs(s), Ym(mf("dry", s, FZW) / FZW)]);
+    g.line(curve, { color: "s2", lw: 2 }); g.line([[rx, y3 + ch], [rx + rw, y3 + ch]], { color: "axis", lw: 1 });
+    g.line([[Xs(pk), y3 + ch], [Xs(pk), y3 + 2]], { color: "ink2", lw: 1, dash: [3, 3] }); g.text(Xs(pk) + 4, y3 + ch - 8, "peak " + Math.round(pk * 100) + " %", { size: 10.5, color: "ink2", align: "left" });
+    for (let j = Math.max(0, k - 40); j <= k; j += 2) g.dot(Xs(Math.min(0.6, A.kL[j])), Ym(A.muL[j]), 2.5, { tone: "s2", alpha: 0.45 });
+    g.dot(Xs(Math.min(0.6, A.kL[k])), Ym(A.muL[k]), 6, { tone: A.kL[k] > K_HI ? "s8" : "s2" });
+    g.chip(rx + rw - 4, y2 + 10, MODE[m], { tone: m === 3 ? "s8" : m === 2 ? "s4" : "s3", align: "right" });
+  }
+  function swerve(g, p) {
+    const T = Sw, U = Lk, xo = 0.9 * U.dist, xmax = Math.max(T.dist, U.dist) * 1.05, W = g.W, H = g.H;
+    const X = (x) => 14 + x / xmax * (W - 28), Y = (y) => H * 0.62 - y * H * 0.09;
+    [-1.75, 1.75, 5.25].forEach((yy, j) => g.line([[X(0), Y(yy)], [X(xmax), Y(yy)]], { color: "ink2", lw: j === 1 ? 1 : 1.5, dash: j === 1 ? [8, 8] : null }));
+    g.box(X(xo), Y(0.9), X(xo + 4.5) - X(xo), Y(-0.9) - Y(0.9), { tone: "s8", alpha: 0.5 }); g.text(X(xo + 2.25), Y(-0.9) + 12, "obstacle", { size: 11, color: "s8", align: "center" });
+    const run = (S, tone) => { const hit = impact(S, xo), n = hit ? hit.k + 1 : S.x.length, kk = Math.min(n - 1, Math.round(p * (n - 1)));
+      g.line(S.x.slice(0, kk + 1).map((x, j) => [X(x), Y(S.y[j])]), { color: tone, lw: 3 }); g.dot(X(S.x[kk]), Y(S.y[kk]), 7, { tone }); return hit; };
+    const h1 = run(Lk, "s8"), h2 = run(Sw, "s1");
+    g.text(14, 16, "with ABS: steers past, stops after " + Sw.dist.toFixed(1) + " m", { size: 11.5, color: "s1", align: "left" });
+    g.text(14, 34, "locked wheels: slides on" + (h1 ? ", hits the obstacle at " + Math.round(h1.v) + " km/h" : ""), { size: 11.5, color: "s8", align: "left" });
+    g.text(W - 14, H - 12, "top view, sideways distances stretched", { size: 10.5, color: "ink2", align: "right" });
+  }
+  const steps = [
+    { how: 0, title: "Sensors watch every wheel", dur: 3, text: "At 100 km/h the driver stamps on the brake. The sensor reads the toothed ring: the wheel still turns at almost road speed (a slip of a few per cent), and the open inlet valve lets the driver's pressure through.",
+      draw(g, p) { frame(g, Math.round(g.lerp(0, kAt(A, 0.04), p)), 0); } },
+    { how: 1, title: "The wheel nears locking", dur: 4, text: "The pressure climbs to " + Math.round(A.pL[kD]) + " bar in " + (A.t[kD] * 1000).toFixed(0) + " ms. The wheel slows faster than the car and its slip passes the peak at " + Math.round(pk * 100) + " per cent: it is about to lock.",
+      draw(g, p) { frame(g, Math.round(g.lerp(kAt(A, 0.04), kD, p)), 1); } },
+    { how: 2, title: "Release: inlet shut, outlet open", dur: 4, text: "The computer shuts the inlet valve and opens the outlet: in " + ((A.t[kH] - A.t[kD]) * 1000).toFixed(0) + " ms the pressure falls to " + Math.round(A.pL[kH]) + " bar, the fluid goes to the pump, and the wheel stops slowing.",
+      draw(g, p) { frame(g, Math.round(g.lerp(kD, kH, p)), 2); } },
+    { how: 3, title: "Hold, rebuild, repeat", dur: 5, text: "Both valves hold while the wheel spins up; below 8 per cent slip the inlet lets pressure back in, more slowly. " + cyc + " more releases follow in the next " + ((A.t[kEnd] - A.t[kH]) * 1000).toFixed(0) + " ms: about " + A.cycPerS[0].toFixed(0) + " cycles a second over the whole stop.",
+      draw(g, p) { frame(g, Math.round(g.lerp(kH, kEnd, p)), 3); } },
+    { how: 4, title: "A rolling tyre can still steer", dur: 5, text: "Because the tyres keep rolling near their peak, they still push sideways: the driver swerves " + Sw.yEnd.toFixed(1) + " m across and passes the obstacle. With locked wheels the car goes straight on.",
+      draw(g, p) { swerve(g, p); } },
+  ];
+  L.flow({ title: "Watch ABS catch a wheel", steps, height: (w) => Math.max(320, Math.min(360, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

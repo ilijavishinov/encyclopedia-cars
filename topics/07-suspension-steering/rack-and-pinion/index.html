@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rack-and-pinion steering</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="rack-and-pinion">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Turn the steering wheel and a small gear wheel, the pinion, turns at the bottom of the steering column. Its teeth mesh with a toothed bar lying across the car, the rack, so turning the pinion slides the rack sideways, the way a gear on a toy railway moves a cog rail. At each end of the rack a rod, the tie rod, pushes or pulls a short lever on the wheel's hub, the steering arm, and the wheel swings about its pivot. The gearing is slow on purpose: you turn the steering wheel about 15 degrees for every degree the road wheels turn, which makes the car calm to steer and light enough to turn.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Turning the steering wheel turns the steering column and the small pinion gear at its end through the same angle.</li>
+    <li>The pinion's teeth mesh with the teeth of the rack, a toothed bar across the car, and slide it sideways: about 59 mm (2.3 in) for each full turn of the steering wheel with a 15:1 steering.</li>
+    <li>Tie rods at the rack's ends push and pull the steering arms, which swing each front wheel about its pivot, the kingpin axis.</li>
+    <li>The steering arms are angled so that the inner wheel turns more than the outer one (Ackermann geometry): both wheels then roll around the same centre without scrubbing.</li>
+    <li>The wheel angle sets the circle the car drives: the larger the angle and the shorter the wheelbase, the tighter the turn, until the rack reaches its end stop at full lock.</li>
+  </ol>
+</div>
+<h2>From tiller to rack</h2>
+<p>The first cars were steered with a tiller, like a boat. In 1817 the carriage builder Georg Lankensperger in Munich worked out how to make the two front wheels turn about one common centre, and Rudolph Ackermann patented the idea in London in 1818: it still carries his name. Early steering boxes (worm and sector, later recirculating ball) turned a lever that moved the wheels through a set of rods. In the early 1930s BMW made the simpler, more direct rack-and-pinion practical (the BMW 303 of 1933 had it). Because it has few joints, little play and a direct feel, it spread through small European cars after the Second World War and is now used in almost every passenger car. Power assistance came first as hydraulic power steering (the 1951 Chrysler Imperial was the first car to offer it) and today mostly as an electric motor on the column or the rack.</p>
+$$ \delta = \frac{\theta_\text{sw}}{N} $$
+<span class="fx"><b>In words:</b> the road wheels turn the steering-wheel angle divided by the steering ratio. With a 15:1 ratio, a quarter turn of the steering wheel (90°) turns the wheels 6°. A "quick" ratio (smaller $N$) needs less turning for the same corner but more force at the rim and makes the car twitchier at speed.<span class="sym">$\delta$ — road-wheel angle (degrees; here the average of the two front wheels); $\theta_\text{sw}$ — steering-wheel angle (degrees); $N$ — overall steering ratio (no unit, typically 12 to 18)</span></span>
+$$ x = r_p\,\theta_\text{sw} $$
+<span class="fx"><b>In words:</b> the rack moves the length of arc the pinion rolls along it: the pinion's radius times the angle it turns (in radians). A pinion with a pitch radius of 9.3 mm moves the rack 2π × 9.3 = 58.6 mm per turn. Together with the length of the steering arms, the pinion size sets the steering ratio.<span class="sym">$x$ — rack travel (m); $r_p$ — pinion pitch radius (m); $\theta_\text{sw}$ — steering-wheel angle (radians)</span></span>
+$$ \cot\delta_o - \cot\delta_i = \frac{T}{L} $$
+<span class="fx"><b>In words:</b> for both front wheels to roll around the same centre, which lies on the line of the rear axle, the inner wheel must turn more than the outer one, and the difference grows as the turn gets tighter. Steering arms that point roughly towards the middle of the rear axle give about this behaviour.<span class="sym">$\delta_i, \delta_o$ — angles of the inner and outer front wheel; $T$ — distance between the two front pivots, close to the track width (m); $L$ — wheelbase (m)</span></span>
+$$ R = \frac{L}{\tan\delta}, \qquad D \approx 2\left(\sqrt{(R + T/2)^2 + L^2} + \tfrac{b}{2}\right) $$
+<span class="fx"><b>In words:</b> at walking pace, where the tyres need no slip angle, the car turns about a point on the rear-axle line, at a distance that shrinks as the wheels turn further. The turning circle quoted in brochures (kerb to kerb) is the circle traced by the outer edge of the outer front tyre at full lock: about 10 to 12 m for a family car.<span class="sym">$R$ — radius from the turn centre to the middle of the rear axle (m); $D$ — kerb-to-kerb turning-circle diameter (m); $b$ — tyre width (m)</span></span>
+<h2>What the ratio does</h2>
+<p>A typical car needs about 2.5 to 3.5 turns of the steering wheel from full left to full right lock. The wheels themselves only turn about 35 to 40 degrees each way, limited by the space in the wheel arch; the rack's end stops set that limit. A quicker ratio means fewer turns for the same lock, so the turning circle stays the same but the force at the rim grows: without power assistance the quickest ratios would be too heavy for parking. Some racks have teeth cut to give a variable ratio (an idea developed by Arthur Bishop in the 1970s): slow around the centre for calm motorway driving, quicker towards lock for parking. At speed the tyres also need slip angles (see <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a>) and the car may not follow the geometric circle: that is <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer and oversteer</a>. The force you feel at the rim is the tyres' <a href="../../06-wheels-tyres/slip-angle/index.html">self-aligning torque</a>, passed back up through the rack.</p>
+<div class="callout"><b>Common misconception</b>"Both front wheels point the same way." In a tight turn the inner wheel is turned several degrees more than the outer one: in this lab, at full lock, about 41° against 30°. Wheels set exactly parallel would scrub their tyres sideways in every car park.</div>
+<div class="callout safety"><b>Safety first</b>Play or knocking in the steering, a steering wheel that is off-centre when driving straight, or uneven tyre wear on the front edges are signs of worn tie-rod ends, a worn rack or bad wheel alignment: have them checked by a workshop soon. Steering joints and the alignment (toe) are adjusted with the car on a lift or alignment rig: not a driveway job.</div>
+<p><b>About the model.</b> Kinematics at walking pace: the tyres roll without slip, the average road-wheel angle is the steering-wheel angle divided by the ratio (constant over the whole travel), and the inner and outer wheel angles follow ideal Ackermann geometry about a centre on the rear-axle line. The rack travel is linear in the wheel angle with 140 mm steering arms. The front pivots are 1.55 m apart, the tyres 0.2 m wide, and full lock is an average road-wheel angle of 35°. Real linkages are only close to Ackermann, and the ratio changes a little over the travel. In the upper picture the pinion and the rack's teeth are drawn larger than life; the lower picture is to scale.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (a quarter turn, 90°, at 15:1, 2.65 m wheelbase): the road wheels turn 6° on average (6.2° inner, 5.8° outer), the rack moves 14.7 mm and the car would turn on a 52.4 m circle.</li>
+  <li>Press ▶ Lock to lock: full lock comes at 525° (1.46 turns), so 2.92 turns from lock to lock; the inner wheel is at 41.4°, the outer at 30.2°, the rack has moved 85.5 mm, and the turning circle is 10.7 m.</li>
+  <li>Make the steering quicker, 12:1: the same 90° now gives 7.5° at the wheels, and lock to lock takes only 2.33 turns, but the turning circle at full lock stays 10.7 m.</li>
+  <li>At full lock, stretch the wheelbase to 3.20 m (a long saloon or a van): the turning circle grows to 12.7 m; at 2.30 m (a city car) it shrinks to 9.5 m.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 8 on steering systems (steering ratio, Ackermann geometry); J. C. Dixon, "Tires, Suspension and Handling" (2nd ed., SAE, 1996), chapter on steering geometry; K. Reif (ed.), "Bosch Automotive Handbook" (Bosch/Wiley), chapter on steering; BMW Group Classic, "A face in the crowd: the BMW 303" (rack-and-pinion steering, 1933); R. Ackermann, British patent 4212 (1818) for the steering geometry worked out by G. Lankensperger.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="mech"></canvas></div>
+  <div class="viz"><canvas id="plan"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const TRACK = 1.55, ARM = 0.14, TYRE_W = 0.2, LOCK = 35, DEG = Math.PI / 180;
+function steer(th, N, Lb) {   // th: steering-wheel angle (deg, + = left), N: ratio, Lb: wheelbase (m)
+  const lockSw = LOCK * N, thc = L.clamp(th, -lockSw, lockSw), d = thc / N, ad = Math.abs(d) * DEG, sg = Math.sign(d) || 1;
+  const R = ad > 1e-6 ? Lb / Math.tan(ad) : Infinity;
+  const di = ad > 1e-6 ? Math.atan(Lb / (R - TRACK / 2)) / DEG : 0, dO = ad > 1e-6 ? Math.atan(Lb / (R + TRACK / 2)) / DEG : 0;
+  const D = isFinite(R) ? 2 * (Math.hypot(R + TRACK / 2, Lb) + TYRE_W / 2) : Infinity;
+  return { th: thc, atLock: Math.abs(th) >= lockSw - 1e-9, d, sg, R, di, dO, D, rp: ARM / N, x: ARM / N * thc * DEG, lockSw, turns: 2 * lockSw / 360,
+    dl: sg > 0 ? di * sg : dO * sg, dr: sg > 0 ? dO * sg : di * sg };   // left and right wheel angles (+ = pointing left)
+}
+// top view of the front axle: steering wheel, pinion, rack, tie rods, steering arms and wheels (y up = forward on screen = up)
+function drawMech(cx, col, x0, y0, w, h, st, hl) {
+  const s = Math.min(w * 0.78 / (TRACK + 0.5), h * 0.9 / 1.25), ox = x0 + w * 0.53, oy = y0 + h * 0.36;
+  const X = (x) => ox + x * s, Y = (y) => oy - y * s;
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const lab = (t, px, py, c, al) => { cx.fillStyle = c; cx.textAlign = al || "center"; cx.fillText(t, px, py); };
+  const rot = (vx, vy, a) => [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)];
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle";
+  const phi0 = Math.atan((TRACK / 2) / 2.65), armY = -ARM * Math.cos(phi0), trLen = 0.33, rackHalf = TRACK / 2 - ARM * Math.sin(phi0) - trLen;
+  const shift = st.x;   // rack moves right (+x) for a left turn: the arms sit behind the wheel centres
+  // rack housing and rack
+  cx.globalAlpha = 0.15; cx.fillStyle = col("ink2"); cx.fillRect(X(-rackHalf + 0.03), Y(armY + 0.035), (2 * rackHalf - 0.06) * s, 0.07 * s); cx.globalAlpha = 1;
+  line([[-rackHalf + shift, armY], [rackHalf + shift, armY]], col(hl === 1 ? "s2" : "ink"), hl === 1 ? 6 : 5);
+  const tp = 0.035; for (let t = -0.32; t <= 0.12; t += tp) { const xx = t + ((shift % tp) + tp) % tp; line([[xx, armY + 0.012], [xx, armY + 0.03]], col(hl === 1 ? "s2" : "ink2"), 1.5); }
+  // pinion on the driver's side (left-hand drive), drawn larger than life
+  const px0 = -0.2, pr = Math.max(9, 0.05 * s), pang = st.th * DEG;
+  cx.beginPath(); cx.arc(X(px0), Y(armY + 0.03) - pr, pr, 0, 2 * Math.PI); cx.fillStyle = col(hl === 0 ? "s1" : "surface"); cx.globalAlpha = hl === 0 ? 0.35 : 1; cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = col("s1"); cx.lineWidth = 2; cx.stroke();
+  for (let j = 0; j < 8; j++) { const a = -pang + j * Math.PI / 4; cx.beginPath(); cx.moveTo(X(px0) + Math.cos(a) * pr * 0.35, Y(armY + 0.03) - pr + Math.sin(a) * pr * 0.35); cx.lineTo(X(px0) + Math.cos(a) * pr, Y(armY + 0.03) - pr + Math.sin(a) * pr); cx.strokeStyle = col("s1"); cx.lineWidth = j === 0 ? 3 : 1.2; cx.stroke(); }
+  lab("pinion", X(px0), Y(armY + 0.03) - 2 * pr - 8, col("s1"));
+  lab("rack " + (shift >= 0 ? "→ " : "← ") + Math.abs(shift * 1000).toFixed(1) + " mm", X(0.12), Y(armY) + 18, col(hl === 1 ? "s2" : "ink"));
+  // wheels, steering arms, tie rods
+  [[-1, st.dl], [1, st.dr]].forEach(([side, dd]) => {
+    const kx = side * TRACK / 2, a = dd * DEG;
+    const [ax, ay] = rot(-side * ARM * Math.sin(phi0), -ARM * Math.cos(phi0), a), ex = kx + ax, ey = ay;
+    const corners = [[-TYRE_W / 2, 0.32], [TYRE_W / 2, 0.32], [TYRE_W / 2, -0.32], [-TYRE_W / 2, -0.32]].map(([u, v]) => { const [p, q] = rot(u, v, a); return [kx + p, q]; });
+    cx.beginPath(); corners.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.closePath(); cx.fillStyle = col("ink"); cx.globalAlpha = hl === 2 || hl === 3 ? 0.75 : 0.55; cx.fill(); cx.globalAlpha = 1;
+    const [fx, fy] = rot(0, 0.45, a); line([[kx, 0], [kx + fx, fy]], col("s2"), 1.5, [4, 3]);
+    line([[kx, 0], [ex, ey]], col(hl === 2 ? "s3" : "s7"), hl === 2 ? 5 : 4);
+    line([[side * rackHalf + shift, armY], [ex, ey]], col(hl === 2 ? "s3" : "s4"), hl === 2 ? 4 : 3);
+    cx.beginPath(); cx.arc(X(kx), Y(0), 4, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.fill();
+    const inner = (side < 0) === (st.sg > 0) && Math.abs(st.d) > 0.05;
+    lab(Math.abs(dd).toFixed(1) + "°" + (Math.abs(st.d) > 0.05 ? (inner ? " inner" : " outer") : ""), X(kx), Y(0.55), col(hl === 3 && inner ? "s8" : "ink"));
+  });
+  lab("tie rod", X(-rackHalf - trLen / 2 + shift), Y(armY) + 14, col("s4")); lab("steering arm", X(TRACK / 2 - 0.32), Y(armY - 0.1), col("s7"));
+  // steering wheel, driver's view, top left
+  const swx = x0 + 44, swy = y0 + h - 46, swr = 30;
+  cx.beginPath(); cx.arc(swx, swy, swr, 0, 2 * Math.PI); cx.strokeStyle = col(hl === 0 ? "s1" : "ink"); cx.lineWidth = 6; cx.stroke();
+  [0, 2 * Math.PI / 3, 4 * Math.PI / 3].forEach((b) => { const a = -Math.PI / 2 - pang + b; cx.beginPath(); cx.moveTo(swx, swy); cx.lineTo(swx + Math.cos(a) * swr, swy + Math.sin(a) * swr); cx.strokeStyle = col("ink2"); cx.lineWidth = 3; cx.stroke(); });
+  { const a = -Math.PI / 2 - pang; cx.beginPath(); cx.arc(swx + Math.cos(a) * swr, swy + Math.sin(a) * swr, 5, 0, 2 * Math.PI); cx.fillStyle = col("s8"); cx.fill(); }
+  lab("steering wheel " + Math.abs(st.th).toFixed(0) + "° " + (st.th > 0 ? "left" : st.th < 0 ? "right" : ""), swx + swr + 10, swy - 8, col("ink"), "left");
+  lab("(" + (Math.abs(st.th) / 360).toFixed(2) + " turns · ratio " + (st.th !== 0 ? (st.th / st.d).toFixed(1) : "") + ":1)", swx + swr + 10, swy + 8, col("ink2"), "left");
+  if (st.atLock) lab("full lock: rack at its end stop", x0 + w - 8, y0 + h - 12, col("s8"), "right");
+  lab("top view of the front axle · front of the car up · pinion and teeth drawn larger", x0 + 6, y0 + 10, col("ink2"), "left");
+  cx.restore();
+}
+const PM = new L.Plot("#mech", { height: 270, xlim: [0, 1], ylim: [0, 1] });
+const PP = new L.Plot("#plan", { height: 330, xlim: [-16, 16], ylim: [-9, 11], equal: true, pad: { l: 40, b: 30 } });
+const ui = L.controls("#ctl", {
+  th: { label: "steering-wheel angle (+ = left)", min: -720, max: 720, step: 5, value: 90, fmt: (v) => v + "°" },
+  N: { label: "steering ratio N", min: 10, max: 20, step: 0.5, value: 15, fmt: (v) => v + " : 1" },
+  Lb: { label: "wheelbase L", min: 2.3, max: 3.2, step: 0.05, value: 2.65, fmt: (v) => v.toFixed(2) + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Lock to lock", primary: true, id: "play" }] },
+}, () => draw());
+function drawPlan(st, Lb) {
+  PP.clear().axes({ xlabel: "metres", ylabel: "metres", grid: true });
+  const sg = st.sg, cxw = isFinite(st.R) ? -sg * st.R : null;   // turn centre on the rear-axle line (y = 0)
+  const rot = (vx, vy, a) => [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)];
+  if (cxw !== null && Math.abs(cxw) < 200) {
+    const Ro = Math.hypot(st.R + TRACK / 2, Lb) + TYRE_W / 2, Ri = st.R - TRACK / 2 - TYRE_W / 2;
+    const circ = (r) => { const xs = [], ys = []; for (let j = 0; j <= 240; j++) { const a = j / 240 * 2 * Math.PI; xs.push(cxw + r * Math.cos(a)); ys.push(r * Math.sin(a)); } return [xs, ys]; };
+    const [ax, ay] = circ(Ro); PP.line(ax, ay, { color: L.col("s2"), width: 2.5 });
+    if (Ri > 0) { const [bx, by] = circ(Ri); PP.line(bx, by, { color: L.col("s3"), width: 1.8, dash: [6, 4] }); }
+    PP.dot(cxw, 0, { r: 5, color: L.col("s8") });
+    [[-TRACK / 2, Lb], [TRACK / 2, Lb], [-TRACK / 2, 0], [TRACK / 2, 0]].forEach(([x, y]) => PP.line([cxw, x], [0, y], { color: L.col("ink2"), width: 1, dash: [3, 4] }));
+    if (Math.abs(cxw) < 14) PP.text("turn centre", cxw, 0, { dy: 14, size: 11, color: L.col("s8") });
+  } else { PP.line([TRACK / 2 + 0.1, TRACK / 2 + 0.1], [-9, 11], { color: L.col("s2"), width: 2.5 }); }
+  PP.rect(-0.9, -0.8, 0.9, Lb + 0.85, { fill: L.col("s1"), alpha: 0.12, stroke: L.col("s1"), width: 1.5 });
+  [[-TRACK / 2, Lb, st.dl], [TRACK / 2, Lb, st.dr], [-TRACK / 2, 0, 0], [TRACK / 2, 0, 0]].forEach(([x, y, dd]) => {
+    const pts = [[-0.1, 0.32], [0.1, 0.32], [0.1, -0.32], [-0.1, -0.32], [-0.1, 0.32]].map(([u, v]) => { const [p, q] = rot(u, v, dd * DEG); return [x + p, y + q]; });
+    PP.polyline(pts, { color: L.col("ink"), width: 2.5 });
+  });
+}
+function draw() {
+  const st = steer(ui.v.th, ui.v.N, ui.v.Lb);
+  PM.clear(); drawMech(PM.ctx, L.col, 0, 0, PM.W, PM.H, st, null);
+  drawPlan(st, ui.v.Lb);
+  L.readout("#ro", {
+    "road wheels (average)": Math.abs(st.d).toFixed(1) + "°", "inner / outer wheel": Math.abs(st.d) > 0.05 ? st.di.toFixed(1) + "° / " + st.dO.toFixed(1) + "°" : "0° / 0°",
+    "rack travel": (Math.abs(st.x) * 1000).toFixed(1) + " mm", "rack per steering turn": (2 * Math.PI * st.rp * 1000).toFixed(1) + " mm",
+    "turning circle (kerb to kerb)": isFinite(st.D) ? st.D.toFixed(1) + " m (" + (st.D * 3.281).toFixed(0) + " ft)" : "straight ahead",
+    "full lock at": st.lockSw.toFixed(0) + "° (" + (st.lockSw / 360).toFixed(2) + " turns)", "lock to lock": st.turns.toFixed(2) + " turns",
+  });
+}
+PM.ondraw = draw; PP.ondraw = draw;
+L.legend("#leg", [{ label: "turning circle (outer front tyre)", color: L.col("s2"), kind: "line" }, { label: "inner rear tyre path", color: L.col("s3"), kind: "dash" }, { label: "turn centre", color: L.col("s8"), kind: "dot" }, { label: "car body", color: L.col("s1"), kind: "box" }]);
+let sweep = null;
+const loop = L.loop((dt) => {
+  const lockSw = LOCK * ui.v.N;
+  if (sweep === null) sweep = { th: -lockSw, dir: 1 };
+  sweep.th += sweep.dir * 240 * dt;
+  if (sweep.th >= lockSw) { sweep.th = lockSw; ui.set("th", Math.round(sweep.th / 5) * 5, false); draw(); sweep = null; return false; }
+  ui.set("th", Math.round(sweep.th / 5) * 5, false); draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Lock to lock", "⏸ Pause"]);
+function init() { sweep = null; }
+
+// mechanism flow: a quarter turn to the left at 15:1, then on to full lock
+(() => {
+  const N = 15, Lb = 2.65, q = steer(90, N, Lb), lk = steer(525, N, Lb);
+  const pic = (g, th, hl) => drawMech(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, steer(th, N, Lb), hl);
+  const steps = [
+    { how: 0, title: "Turn the steering wheel a quarter turn", dur: 3.5, text: "The driver turns the steering wheel 90° to the left. The column turns the pinion at its bottom end through the same 90°.",
+      draw(g, p) { pic(g, 90 * g.seg(p, 0, 0.8), 0); } },
+    { how: 1, title: "The pinion slides the rack", dur: 3.5, text: "The pinion's 9.3 mm pitch radius rolls along the rack's teeth: 90° (a quarter of 58.6 mm per turn) moves the rack " + (q.x * 1000).toFixed(1) + " mm to the right.",
+      draw(g, p) { pic(g, 90, 1); } },
+    { how: 2, title: "Tie rods swing the wheels", dur: 3.5, text: "The rack pulls the left tie rod and pushes the right one. The steering arms, behind the wheel centres, swing both wheels to the left about their pivots, " + q.d.toFixed(1) + "° on average.",
+      draw(g, p) { pic(g, 90, 2); } },
+    { how: 3, title: "The inner wheel turns more", dur: 3.5, text: "The angled steering arms turn the inner (left) wheel " + q.di.toFixed(1) + "° and the outer one " + q.dO.toFixed(1) + "°, so both roll around the same centre, " + q.R.toFixed(1) + " m to the left of the rear axle.",
+      draw(g, p) { pic(g, 90, 3); } },
+    { how: 4, title: "On to full lock", dur: 4.5, text: "Keep turning: at " + lk.th + "° (" + (lk.th / 360).toFixed(2) + " turns) the rack, " + (lk.x * 1000).toFixed(1) + " mm off centre, hits its end stop. The wheels stand at " + lk.di.toFixed(1) + "° and " + lk.dO.toFixed(1) + "°: a " + lk.D.toFixed(1) + " m turning circle.",
+      draw(g, p) { pic(g, g.lerp(90, 525, g.seg(p, 0, 0.85)), 3); } },
+  ];
+  L.flow({ title: "Watch the steering turn the wheels", steps, height: (w) => Math.max(260, Math.min(320, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

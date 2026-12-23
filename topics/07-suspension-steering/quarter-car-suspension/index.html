@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Springs &amp; dampers: the quarter-car</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="quarter-car-suspension">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Picture one corner of a car as two weights stacked on two springs. At the top sits the heavy body (about a quarter of the car, 300–400 kg) on the soft suspension spring. Below it is the light wheel (about 40 kg), which stands on the tyre, itself a stiff spring made of air and rubber. A spring alone would bounce for ever, like a pogo stick. The damper (the shock absorber) is a sealed tube of oil that resists being moved quickly, turning the bounce into heat. Because there are two weights, the corner has two natural rhythms: the body sways slowly, about once a second, while the wheel can shake about twelve times a second.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The tyre meets the bump first. It is the stiff spring, so it squashes and pushes the wheel up hard.</li>
+    <li>The light wheel shoots up and compresses the soft suspension spring between it and the body.</li>
+    <li>The compressed spring pushes the heavy body up, but slowly: a heavy body on a soft spring answers at about 1 Hz, so a short bump hardly lifts it.</li>
+    <li>The damper pushes back against the speed of the movement between body and wheel, turning the energy of the bounce into heat, so body and wheel stop oscillating after a swing or two.</li>
+    <li>All the while the tyre's load on the road swings up and down; when it drops, the tyre can give less grip for steering and braking.</li>
+  </ol>
+</div>
+<h2>Soft springs, light wheels, the right damping</h2>
+<p>Early cars rode on stiff leaf springs carried over from horse carriages, with friction dampers or none at all. In the early 1930s engineers at General Motors around Maurice Olley studied ride on test rigs and found that a body bouncing about once a second felt far more comfortable than the stiff, fast-bouncing cars of the time. GM introduced independent front suspension with softer springs in 1934, and soft springs with hydraulic dampers became the norm. Today every suspension is first designed with the "quarter-car": one corner of the car, a sprung mass (the body) and an unsprung mass (wheel, tyre, brake and part of the suspension arms), two springs and a damper.</p>
+$$ f_\text{body} = \frac{1}{2\pi}\sqrt{\frac{k_\text{ride}}{m_s}}, \qquad k_\text{ride} = \frac{k_s\,k_t}{k_s + k_t} $$
+<span class="fx"><b>In words:</b> the body bounces at a rate set by how stiff its springs are compared with how heavy it is. The suspension spring and the tyre are in series, so the body feels a combined "ride rate" a little softer than the spring alone. A stiffer spring makes the body bounce faster; a heavier load (passengers, luggage) makes it bounce more slowly. Passenger cars sit at about 1 to 1.5 Hz.<span class="sym">$f_\text{body}$ — body bounce frequency (Hz); $k_s$ — suspension spring rate at the wheel (N/m); $k_t$ — tyre stiffness (N/m, about 200 kN/m); $k_\text{ride}$ — ride rate (N/m); $m_s$ — sprung mass on this corner (kg)</span></span>
+$$ f_\text{wheel} \approx \frac{1}{2\pi}\sqrt{\frac{k_s + k_t}{m_u}} $$
+<span class="fx"><b>In words:</b> the wheel is a small mass held between two springs at once, the suspension spring above and the tyre below, so it shakes much faster than the body: about 10 to 15 Hz. This is "wheel hop". A lighter wheel (alloy rims, aluminium arms) has a higher hop frequency and follows the road better.<span class="sym">$f_\text{wheel}$ — wheel-hop frequency (Hz); $m_u$ — unsprung mass on this corner (kg)</span></span>
+$$ \zeta = \frac{c}{2\sqrt{k_s\, m_s}} $$
+<span class="fx"><b>In words:</b> the damping ratio compares the damper with the amount of damping that would just stop the body from overshooting ($\zeta = 1$). Cars use about 0.2 to 0.4: enough to stop the bouncing after one or two swings, not so much that every bump is passed straight into the body.<span class="sym">$\zeta$ — damping ratio (no unit); $c$ — damper coefficient (N·s/m: newtons of force per metre per second of movement)</span></span>
+<h2>Comfort against grip</h2>
+<p>Two goals pull against each other. Comfort wants a body that barely moves: soft springs and not too much damping, so that a short bump is swallowed by the spring before it can lift the body. People are most sensitive to vertical shaking at about 4 to 8 Hz (ISO 2631-1), so the body is tuned well below that, at about 1 Hz, and the wheel's 12 Hz shaking is kept out of the body by the soft spring. Road holding wants the tyre pressed onto the road with a steady force, because a tyre whose load swings gives less grip on average and none at all when the wheel leaves the road. Firm damping keeps the wheel on the road, but sends more of each bump into the body. Speed changes the picture too: over a bump at walking pace the whole car simply rises and falls with the road; at 40 km/h (25 mph) the wheel takes the bump and the body hardly notices, but the tyre's load swings hard. This is why a car with worn dampers still rides softly but floats, bounces after dips and grips worse on bumpy roads, with longer stops on rough surfaces (compare <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a> and <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a>).</p>
+<div class="callout"><b>Common misconception</b>"Shock absorbers absorb the shock." The spring absorbs the bump by storing its energy; the damper's job is to get rid of that energy afterwards, so the car stops bouncing. A car with no dampers would still soak up a bump, but keep bouncing for seconds.</div>
+<div class="callout safety"><b>Safety first</b>A car's coil springs are held compressed with forces of several kilonewtons (hundreds of kilograms). Never undo the top nut of a strut or remove a spring without the proper spring compressor: replacing springs and dampers is a job for a workshop. Owners can watch for the signs: a car that keeps bouncing after a dip, nose-diving under braking, oil on the damper body, uneven tyre wear. Dampers wear slowly, so the change is easy to miss; they are checked at the periodic roadworthiness inspection.</div>
+<p><b>About the model.</b> A linear quarter-car: one corner of a 1,560 kg car, body mass (sprung, set by the slider) on the suspension spring and damper, a 40 kg wheel on a 200 kN/m tyre. The damper is linear (real dampers are stiffer in rebound than in bump and progressive), the tyre has no damping of its own and can lift off the road but not pull it, and the bump is a smooth cosine hump 1 m long. Real cars also pitch, because the front and rear wheels reach the bump at different times. Motions in the picture are drawn to scale; the parts of the car are not.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (22 kN/m spring, 1,600 N·s/m damper, 350 kg, 2 cm bump at 40 km/h): the body bounces at 1.20 Hz and the wheel at 11.9 Hz, with a damping ratio of 0.29. The body rises only 0.59 cm, but the tyre's load swings from 24 to 153 per cent of its static value.</li>
+  <li>Slow down to 10 km/h: now the whole body rises with the bump (2.01 cm), but the tyre load stays between 86 and 110 per cent. At 60 km/h the body hardly moves (0.41 cm) and the load drops to 3 per cent: the tyre almost leaves the road.</li>
+  <li>Set the damper to 0: the body and wheel never settle and the wheel is off the road for more than a second in total. At 5,000 N·s/m (damping ratio 0.90) the bouncing stops at once, but the peak body acceleration rises from 4.8 to 6.9 m/s²: a harsh ride.</li>
+  <li>Load the car: at 500 kg on this corner the body bounces more slowly (1.00 Hz) and the damping ratio falls to 0.24. A softer 12 kN/m spring at 350 kg gives 0.91 Hz.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 5 on ride (quarter-car model, ride rate, wheel hop, damping ratios of 0.2–0.4); W. F. Milliken and D. L. Milliken, "Chassis Design: Principles and Analysis" (SAE, 2002), based on Maurice Olley's technical notes; J. C. Dixon, "The Shock Absorber Handbook" (2nd ed., Wiley, 2007); ISO 2631-1:1997, "Mechanical vibration and shock: evaluation of human exposure to whole-body vibration"; K. Reif (ed.), "Bosch Automotive Handbook" (Bosch/Wiley), chapter on suspension.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="qc"></canvas></div>
+  <div class="viz"><canvas id="tr"></canvas></div>
+  <div class="viz"><canvas id="fz"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const MU = 40, KT = 200000, BUMP = 1.0, T_END = 4, T0 = 0.3, GRAV = 9.81, DT = 0.00025, EVERY = 4;
+function simulate(o) {   // o: { ks (N/m), c (N s/m), ms (kg), h (m), v (m/s) } -> traces every 1 ms
+  const Fst = (o.ms + MU) * GRAV, xb = o.v * T0, n = Math.round(T_END / DT);
+  let zs = 0, zu = 0, vs = 0, vu = 0, aMax = 0, air = 0, last = 0;
+  const S = { t: [], zr: [], zs: [], zu: [], load: [], o, Fst, aMax: 0, zMax: 0, lmin: 9, lmax: 0, comp: 0, ext: 0 };
+  for (let i = 0; i <= n; i++) {
+    const t = i * DT, x = o.v * t, zr = x > xb && x < xb + BUMP ? o.h / 2 * (1 - Math.cos(2 * Math.PI * (x - xb) / BUMP)) : 0;
+    const Fs = o.ks * (zu - zs) + o.c * (vu - vs);           // spring + damper force on the body (up +)
+    let Ft = KT * (zr - zu); if (Ft < -Fst) { Ft = -Fst; air += DT; }   // the tyre can push but not pull: lift-off
+    const as = Fs / o.ms, au = (Ft - Fs) / MU;
+    if (i % EVERY === 0) { S.t.push(t); S.zr.push(zr * 100); S.zs.push(zs * 100); S.zu.push(zu * 100); S.load.push(100 * (Fst + Ft) / Fst); }
+    aMax = Math.max(aMax, Math.abs(as)); S.zMax = Math.max(S.zMax, zs * 100);
+    S.lmin = Math.min(S.lmin, (Fst + Ft) / Fst); S.lmax = Math.max(S.lmax, (Fst + Ft) / Fst);
+    S.comp = Math.min(S.comp, (zs - zu) * 100); S.ext = Math.max(S.ext, (zs - zu) * 100);
+    if (Math.abs(zs) > 0.002) last = t;
+    vs += as * DT; vu += au * DT; zs += vs * DT; zu += vu * DT;
+  }
+  S.aMax = aMax; S.air = air; S.settle = last;
+  const kr = o.ks * KT / (o.ks + KT);
+  S.fb = Math.sqrt(kr / o.ms) / (2 * Math.PI); S.fw = Math.sqrt((o.ks + KT) / MU) / (2 * Math.PI); S.zeta = o.c / (2 * Math.sqrt(o.ks * o.ms));
+  return S;
+}
+const at = (S, t) => Math.max(0, Math.min(S.t.length - 1, Math.round(t * 1000)));
+// side view of one corner at sample k: road scrolling past, tyre, wheel, spring, damper, body; motions to scale (VS px per cm)
+function drawQC(cx, col, x0, y0, w, h, S, k, hl) {
+  const o = S.o, VS = Math.min(9, h / 26, 0.2 * h / Math.max(0.5, o.h * 100)), xw = x0 + w * 0.36, gy = y0 + h - 22, R = Math.min(30, h * 0.13), pxm = w / 5;
+  const xNow = o.v * S.t[k], xb = o.v * T0;
+  const road = (x) => (x > xb && x < xb + BUMP ? o.h / 2 * (1 - Math.cos(2 * Math.PI * (x - xb) / BUMP)) : 0) * 100;
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const lab = (s, x, y, c, al) => { cx.fillStyle = c; cx.textAlign = al || "left"; cx.fillText(s, x, y); };
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle";
+  // road
+  cx.beginPath(); cx.moveTo(x0, y0 + h);
+  for (let px = x0; px <= x0 + w; px += 2) cx.lineTo(px, gy - VS * road(xNow + (px - xw) / pxm));
+  cx.lineTo(x0 + w, y0 + h); cx.closePath(); cx.globalAlpha = 0.18; cx.fillStyle = col("ink2"); cx.fill(); cx.globalAlpha = 1;
+  cx.beginPath(); for (let px = x0; px <= x0 + w; px += 2) { const y = gy - VS * road(xNow + (px - xw) / pxm); px === x0 ? cx.moveTo(px, y) : cx.lineTo(px, y); } cx.strokeStyle = col("ink2"); cx.lineWidth = 2; cx.stroke();
+  // wheel: centre at static height minus its displacement; the tyre is clipped by the road where it is squashed
+  const wy = gy - R - VS * S.zu[k], by = gy - R - 0.42 * h - VS * S.zs[k], bh = Math.min(46, h * 0.2), bw = Math.min(150, w * 0.32);
+  cx.save(); cx.beginPath(); cx.rect(x0, y0, w, gy - VS * S.zr[k] - y0); cx.clip();
+  cx.beginPath(); cx.arc(xw, wy, R, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.globalAlpha = hl === 0 ? 0.75 : 0.55; cx.fill(); cx.globalAlpha = 1; cx.restore();
+  cx.beginPath(); cx.arc(xw, wy, R * 0.45, 0, 2 * Math.PI); cx.fillStyle = col("s2"); cx.fill();
+  // spring (zigzag) and damper between hub and body
+  const sx = xw - bw * 0.22, dx = xw + bw * 0.22, top = by, bot = wy - R * 0.5;
+  line([[xw - bw * 0.3, bot], [xw + bw * 0.3, bot]], col("s2"), 4);
+  const zz = [[sx, bot]]; for (let j = 1; j < 12; j++) zz.push([sx + (j % 2 ? 9 : -9), bot + (top - bot) * j / 12]); zz.push([sx, top]);
+  line(zz, col("s3"), hl === 1 ? 3.5 : 2.2);
+  const mid = (top + bot) / 2;
+  cx.globalAlpha = 0.25; cx.fillStyle = col("s7"); cx.fillRect(dx - 8, mid - 2, 16, bot - mid + 2); cx.globalAlpha = 1;
+  cx.strokeStyle = col("s7"); cx.lineWidth = hl === 3 ? 3 : 1.8; cx.strokeRect(dx - 8, mid - 2, 16, bot - mid + 2);
+  line([[dx, top], [dx, mid + 6]], col("s7"), hl === 3 ? 4 : 2.5); line([[dx - 6, mid + 6], [dx + 6, mid + 6]], col("s7"), 3);
+  // body
+  cx.globalAlpha = hl === 2 ? 0.5 : 0.3; cx.fillStyle = col("s1"); cx.fillRect(xw - bw / 2, by - bh, bw, bh); cx.globalAlpha = 1;
+  cx.strokeStyle = col("s1"); cx.lineWidth = 2; cx.strokeRect(xw - bw / 2, by - bh, bw, bh);
+  lab("body " + o.ms + " kg", xw, by - bh / 2, col("ink"), "center");
+  line([[xw + bw / 2 + 4, gy - R - 0.42 * h - bh / 2], [xw + bw / 2 + 22, gy - R - 0.42 * h - bh / 2]], col("ink2"), 1, [3, 3]);   // body rest level
+  lab((S.zs[k] >= 0 ? "+" : "") + S.zs[k].toFixed(2) + " cm", xw + bw / 2 + 26, by - bh / 2, col("s1"));
+  lab("spring", sx - 14, mid, col("s3"), "right"); lab("damper", dx + 14, mid, col("s7"));
+  lab("wheel " + MU + " kg  " + (S.zu[k] >= 0 ? "+" : "") + S.zu[k].toFixed(2) + " cm", xw + R + 8, wy, col("s2"));
+  // tyre-load bar
+  const bxp = x0 + w - 40, bh2 = h - 50, lv = S.load[k], yb = y0 + 22 + bh2;
+  cx.globalAlpha = 0.15; cx.fillStyle = col("ink2"); cx.fillRect(bxp, y0 + 22, 18, bh2); cx.globalAlpha = 1;
+  const lh = Math.min(1, lv / 250) * bh2; cx.fillStyle = col(lv < 30 ? "s8" : "s4"); cx.fillRect(bxp, yb - lh, 18, lh);
+  line([[bxp - 4, yb - bh2 * 100 / 250], [bxp + 22, yb - bh2 * 100 / 250]], col("ink"), 1.2);
+  lab("tyre load", bxp + 9, y0 + 10, col("ink2"), "center"); lab(Math.round(lv) + " %", bxp - 6, yb - lh, col(lv < 30 ? "s8" : "ink"), "right");
+  if (lv <= 0.01) lab("wheel in the air!", xw, gy + 12, col("s8"), "center");
+  lab("t = " + S.t[k].toFixed(2) + " s · " + Math.round(o.v * 3.6) + " km/h · motions to scale, parts not", x0 + 6, y0 + 10, col("ink2"));
+  line([[x0 + 14, y0 + 30], [x0 + 14, y0 + 30 + VS]], col("ink"), 2); lab("1 cm", x0 + 20, y0 + 30 + VS / 2, col("ink2"));
+  cx.restore();
+}
+const PQ = new L.Plot("#qc", { height: 230, xlim: [0, 1], ylim: [0, 1] });
+const PT = new L.Plot("#tr", { height: 190, xlim: [0, T_END], ylim: [-3, 3], pad: { l: 48, b: 32 } });
+const PF = new L.Plot("#fz", { height: 150, xlim: [0, T_END], ylim: [0, 200], pad: { l: 48, b: 32 } });
+const ui = L.controls("#ctl", {
+  ks: { label: "spring rate k_s", min: 10000, max: 50000, step: 1000, value: 22000, fmt: (v) => v / 1000 + " kN/m" },
+  c: { label: "damper c", min: 0, max: 5000, step: 100, value: 1600, fmt: (v) => v.toLocaleString("en") + " N·s/m" },
+  ms: { label: "body mass on this corner", min: 250, max: 500, step: 10, value: 350, fmt: (v) => v + " kg" },
+  h: { label: "bump height", min: 1, max: 8, step: 0.5, value: 2, fmt: (v) => v + " cm" },
+  v: { label: "speed", min: 5, max: 100, step: 5, value: 40, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive over the bump", primary: true, id: "play" }] },
+}, () => { resim(); draw(); });
+let S = null, tc = 0;
+function resim() { S = simulate({ ks: ui.v.ks, c: ui.v.c, ms: ui.v.ms, h: ui.v.h / 100, v: ui.v.v / 3.6 }); }
+function draw() {
+  if (!S) resim();
+  const k = at(S, tc);
+  PQ.clear(); drawQC(PQ.ctx, L.col, 0, 0, PQ.W, PQ.H, S, k, null);
+  const lo = Math.min(-1, ...S.zu, ...S.zs) * 1.15, hi = Math.max(ui.v.h, ...S.zu, ...S.zs) * 1.15;
+  PT.setLimits([0, T_END], [lo, hi]); PT.clear().axes({ xlabel: "time (s)", ylabel: "height (cm)", grid: true });
+  PT.line(S.t, S.zr, { color: L.col("ink2"), width: 1.5, dash: [5, 4] });
+  PT.line(S.t, S.zu, { color: L.col("s2"), width: 1.6 }); PT.line(S.t, S.zs, { color: L.col("s1"), width: 2.6 });
+  PT.vline(S.t[k], { color: L.col("ink"), width: 1, dash: [2, 3] });
+  const lmax = Math.max(200, Math.ceil(S.lmax * 100 / 50) * 50);
+  PF.setLimits([0, T_END], [0, lmax]); PF.clear().axes({ xlabel: "time (s)", ylabel: "tyre load (%)", grid: true });
+  PF.hline(100, { color: L.col("ink2"), dash: [4, 4], width: 1 }); PF.text("static load", T_END, 100, { align: "right", dy: -8, size: 11, color: L.col("ink2") });
+  PF.line(S.t, S.load, { color: L.col("s4"), width: 2 }); PF.vline(S.t[k], { color: L.col("ink"), width: 1, dash: [2, 3] });
+  L.readout("#ro", {
+    "body bounce": S.fb.toFixed(2) + " Hz", "wheel hop": S.fw.toFixed(1) + " Hz", "damping ratio ζ": S.zeta.toFixed(2),
+    "body rises": S.zMax.toFixed(2) + " cm", "peak body acceleration": S.aMax.toFixed(1) + " m/s² (" + (S.aMax / GRAV).toFixed(2) + " g)",
+    "tyre load range": Math.round(S.lmin * 100) + "–" + Math.round(S.lmax * 100) + " %", "wheel off the road": Math.round(S.air * 1000) + " ms",
+    "spring travel": Math.abs(S.comp).toFixed(1) + " cm bump, " + S.ext.toFixed(1) + " cm rebound",
+  });
+}
+PQ.ondraw = draw; PT.ondraw = draw; PF.ondraw = draw;
+PT.interact({ down(x) { tc = L.clamp(x, 0, T_END); draw(); return true; }, drag(x) { tc = L.clamp(x, 0, T_END); draw(); } });
+L.legend("#leg", [{ label: "road", color: L.col("ink2"), kind: "dash" }, { label: "wheel", color: L.col("s2"), kind: "line" }, { label: "body", color: L.col("s1"), kind: "line" }, { label: "tyre load", color: L.col("s4"), kind: "line" }]);
+let started = false;
+const loop = L.loop((dt) => { if (!started || tc >= T_END) { tc = 0; started = true; } tc = Math.min(T_END, tc + 0.35 * dt); draw(); if (tc >= T_END) return false; });   // slow motion: 0.35 x real time
+L.playButton(ui.els.play, loop, ["▶ Drive over the bump", "⏸ Pause"]);
+function init() { tc = 0.34; started = false; resim(); }
+
+// mechanism flow: the default corner over the 2 cm bump at 40 km/h, in slow motion
+(() => {
+  const F = simulate({ ks: 22000, c: 1600, ms: 350, h: 0.02, v: 40 / 3.6 });
+  const argOf = (arr, a, b, sgn) => { let best = a; for (let k = a; k <= b; k++) if (sgn * arr[k] > sgn * arr[best]) best = k; return best; };
+  const kHit = at(F, T0), kTop = argOf(F.load, kHit, kHit + 120, 1), kWu = argOf(F.zu, kHit, kHit + 150, 1), kBody = argOf(F.zs, kHit, kHit + 500, 1), kMin = argOf(F.load, kHit, kHit + 300, -1);
+  const comp = Math.min(...F.zs.slice(kHit, kHit + 150).map((z, j) => z - F.zu[kHit + j]));
+  const pic = (g, k, hl) => drawQC(g.ctx, (c) => g.c(c), 6, 4, g.W - 12, g.H - 8, F, Math.round(k), hl);
+  const steps = [
+    { how: 0, title: "The tyre squashes on the bump", dur: 3.5, text: "At 40 km/h the wheel reaches a 2 cm bump. The stiff tyre squashes first and its load on the road jumps to " + Math.round(F.load[kTop]) + " per cent of normal.",
+      draw(g, p) { pic(g, g.lerp(kHit - 20, kTop, p), 0); } },
+    { how: 1, title: "The wheel shoots up", dur: 3.5, text: "The 40 kg wheel is thrown up " + F.zu[kWu].toFixed(2) + " cm within a few hundredths of a second and squeezes the suspension spring by up to " + (-comp).toFixed(1) + " cm.",
+      draw(g, p) { pic(g, g.lerp(kTop, kWu, p), 1); } },
+    { how: 4, title: "The wheel overshoots: the load drops", dur: 3.5, text: "Past the crest the wheel keeps moving and the road falls away beneath it: the tyre's load falls to " + Math.round(F.load[kMin]) + " per cent. For that moment the tyre has little grip.",
+      draw(g, p) { pic(g, g.lerp(kWu, kMin, p), null); } },
+    { how: 2, title: "The body follows slowly", dur: 4, text: "The spring pushes the 350 kg body up, but the body answers at only " + F.fb.toFixed(1) + " Hz: by the time it moves, the bump is gone. It rises just " + F.zs[kBody].toFixed(2) + " cm, at " + F.t[kBody].toFixed(2) + " s.",
+      draw(g, p) { pic(g, g.lerp(kMin, kBody, p), 2); } },
+    { how: 3, title: "The damper calms it down", dur: 4.5, text: "The damper pushes against every movement between body and wheel and turns it into heat. With a damping ratio of " + F.zeta.toFixed(2) + " the body swings back once and is still within 2 mm of its rest height after " + F.settle.toFixed(2) + " s.",
+      draw(g, p) { pic(g, g.lerp(kBody, at(F, 2.2), p), 3); } },
+  ];
+  L.flow({ title: "Watch one corner ride over a bump", steps, height: (w) => Math.max(260, Math.min(330, w * 0.48)) });
+})();
+init(); draw();
+</script>
+</body></html>

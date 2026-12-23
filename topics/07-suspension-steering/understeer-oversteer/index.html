@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understeer &amp; oversteer</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="understeer-oversteer">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>In a bend every tyre must push the car sideways, and a tyre only pushes sideways when it rolls at a small angle to the way it is pointing: the slip angle. The front tyres steer, the rear tyres simply follow, and each axle has to carry its share of the cornering force. If the front tyres need a bigger slip angle than the rears to do their part, the car turns less than the steering asks for and drifts to the outside of the bend: understeer, "the car won't turn". If the rears need the bigger angle, the tail swings out and the car turns more than asked: oversteer, and past a point a spin. Which one happens depends on where the weight sits and how much grip each pair of tyres has, and it changes with speed.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The driver steers: the front tyres now point a little more into the bend than they travel, get a slip angle and push the front of the car sideways.</li>
+    <li>That push turns the car. As it starts to rotate, the rear tyres also travel at an angle to where they point and push sideways too.</li>
+    <li>In a steady bend the two axles share the cornering force the way they share the car's weight: the axle nearer the centre of gravity must push harder, and the slip angle it needs depends on its tyres and its load.</li>
+    <li>If the fronts need more slip angle than the rears, the car turns less than the steering asks for and runs wide: understeer. More speed, more understeer: the driver has to add steering or, better, slow down.</li>
+    <li>If the rears need more, the tail swings out and the car turns tighter than asked: oversteer. Near the rear tyres' limit this feeds on itself and the car spins unless the driver countersteers or the stability control brakes a wheel.</li>
+  </ol>
+</div>
+<h2>From Olley's rig to the bicycle model</h2>
+<p>In the 1930s Maurice Olley, a British engineer at Cadillac, measured how tyres build side force with slip angle and described why some cars run wide in a bend while others swing their tails: he gave us the words understeer and oversteer. In 1940 Riekert and Schunck in Germany reduced the car to a "single-track" or bicycle model, one wheel per axle, and in 1956 Leonard Segel at Cornell showed that such a model predicts a real car's response to the steering. Every vehicle-dynamics course and every electronic stability control (first sold by Bosch and Mercedes-Benz in 1995) still starts from it. Car makers deliberately tune road cars to understeer gently, because a car that runs wide when it reaches its limit is easier for an ordinary driver to handle than one that spins.</p>
+$$ \delta = \frac{L}{R} + K\,\frac{a_y}{g} $$
+<span class="fx"><b>In words:</b> the steering a car needs in a steady bend has two parts. The first, wheelbase over radius, is the geometric angle you would need at walking pace (see <a href="../../07-suspension-steering/rack-and-pinion/index.html">rack-and-pinion steering</a>). The second grows with the sideways acceleration: an understeering car ($K > 0$) needs more and more steering as it goes faster round the same bend; a neutral car ($K = 0$) needs the same angle at any speed; an oversteering car ($K &lt; 0$) needs less.<span class="sym">$\delta$ — average front-wheel steer angle (rad); $L$ — wheelbase (m); $R$ — radius of the turn (m); $K$ — understeer gradient (rad, or degrees, per g); $a_y$ — sideways (lateral) acceleration $v^2/R$ (m/s²); $g$ — 9.81 m/s²</span></span>
+$$ K = \frac{W_f}{C_f} - \frac{W_r}{C_r} = \alpha_f - \alpha_r \ \ \text{per g} $$
+<span class="fx"><b>In words:</b> each axle's slip angle is the force it must carry, its share of the weight times $a_y/g$, divided by how stiff its tyres are sideways. The understeer gradient is simply the front slip angle minus the rear one, per g of cornering. A nose-heavy car loads its front tyres more and, because tyres grow stiffer less than in proportion to their load, its front slip angle is the larger: it understeers.<span class="sym">$W_f, W_r$ — weight on the front and rear axle (N); $C_f, C_r$ — cornering stiffness of both tyres on the axle together (N/rad); $\alpha_f, \alpha_r$ — front and rear slip angles</span></span>
+$$ r = \frac{v}{L + K v^2/g}\,\delta $$
+<span class="fx"><b>In words:</b> how fast the car rotates (its yaw rate) for a given steering angle. At low speed it grows in proportion to the speed. For an understeering car the $K v^2$ term grows faster, so the car's response levels off: it becomes stable and less eager to turn. For an oversteering car the denominator shrinks with speed and reaches zero at the critical speed $\sqrt{g L / (-K)}$, above which the car is unstable and would spin from the smallest steering.<span class="sym">$r$ — yaw rate (rad/s); $v$ — speed (m/s)</span></span>
+<h2>Speed, weight and grip</h2>
+<p>The balance is not fixed. Tyres saturate: as a tyre approaches its grip limit, each extra newton of side force costs more and more slip angle (see <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle and cornering force</a>). The axle that reaches its limit first decides what happens at the limit. A nose-heavy front-wheel-drive family car reaches the limit at the front: it runs wide, steering harder does nothing, and the cure is to ease off. A rear-engined car or a car with worn or under-inflated rear tyres reaches the limit at the rear: the tail comes round, and the cure is to steer the front wheels into the direction of the slide. The sideways load transfer in a bend matters too: the axle that takes more of it loses more grip, which is why stiff front anti-roll bars add understeer. Throttle and brakes shift the balance again, since a tyre that brakes or drives has less side grip to give (see <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">tyre slip curve</a>): lifting off in a fast bend moves weight forward and can turn understeer into oversteer.</p>
+<div class="callout"><b>Common misconception</b>"Understeer means the front tyres slide." Not necessarily: in normal driving both axles have small slip angles and nothing slides. Understeer only says that the fronts need the larger slip angle, so the car needs more steering as it goes faster. Sliding comes only at the limit.</div>
+<div class="callout safety"><b>Safety first</b>Explore a car's limits only on a closed track or at a skid-control course, never on public roads. Keep tyres of the same type and similar wear on each axle and at the pressures on the door-pillar plate: a car with worn or soft rear tyres can oversteer suddenly in the wet.</div>
+<p><b>About the model.</b> A nonlinear bicycle model of a 1,500 kg car with a 2.65 m wheelbase, driven at constant speed while the steering is wound in over 0.5 s and then held. Each axle has two brush-model tyres (as on the <a href="../../06-wheels-tyres/slip-angle/index.html">slip-angle page</a>: 50 kN/rad at 4 kN, stiffness growing as load$^{0.7}$, friction falling 10 per cent from 4 to 8 kN) with the sideways load transfer of a 0.55 m high centre of gravity on a 1.55 m track, shared between the axles in proportion to their weight plus 5 per cent extra at the front (the anti-roll bar). The steering ratio is 15:1 and the yaw inertia is mass times $ab$. No roll steer, compliance, throttle or braking: real cars get much of their understeer from those, so this car is nearly neutral at low speed. The simulation stops when the body slip angle passes 20°, which counts as a spin. In the top view the car is drawn three times larger than the road; in the close-up the angles are drawn three times larger.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (50 km/h, 60° on the steering wheel, so 4° at the wheels, 60 per cent of the weight on the front, equal grip): the steering asks for a 37.9 m circle, but the car settles on 41.8 m at 0.47 g, with 2.77° of slip angle at the front and 2.41° at the rear: mild understeer.</li>
+  <li>Same steering at 80 km/h: the car runs wide on a 60.3 m circle at 0.83 g; the fronts now need 7.35° against 5.85° at the rear, and the gradient has grown from 0.77 to 1.78 degrees per g.</li>
+  <li>Back at 50 km/h, drop the rear grip to 0.6 (worn rear tyres on a wet road): the rear needs ever more slip angle, the tail swings out and the car spins after 3.4 s.</li>
+  <li>Put 40 per cent of the weight on the front (a rear-engined car): at 50 km/h it oversteers mildly, tightening to 34.4 m; at 70 km/h it spins.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 6 on steady-state cornering (understeer gradient, characteristic and critical speed); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE, 1995), chapters 5 and 6; H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), chapter 1; P. Riekert and T. E. Schunck, "Zur Fahrmechanik des gummibereiften Kraftfahrzeugs", Ingenieur-Archiv 11 (1940); L. Segel, "Theoretical prediction and experimental substantiation of the response of the automobile to steering control", Proceedings of the Institution of Mechanical Engineers, Automobile Division (1956).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="top"></canvas></div>
+  <div class="viz"><canvas id="yaw"></canvas></div>
+  <div class="viz"><canvas id="al"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const GRAV = 9.81, MASS = 1500, WB = 2.65, HCG = 0.55, TRK = 1.55, CA0 = 50000, FZ0 = 4000, RATIO = 15, T_END = 6, DT = 0.002, DEG = Math.PI / 180;
+function tyreFy(al, Fz, mu0) {   // brush model, as on the slip-angle page
+  if (Fz <= 0) return 0;
+  const mu = mu0 * (1 - 0.1 * (Fz - FZ0) / FZ0), C = CA0 * (Fz / FZ0) ** 0.7, x = Math.min(1, C * Math.abs(Math.tan(al)) / (3 * mu * Fz));
+  return Math.sign(al) * mu * Fz * (3 * x - 3 * x * x + x * x * x);
+}
+const axleFy = (al, Fz, dF, mu0) => tyreFy(al, Fz / 2 + dF, mu0) + tyreFy(al, Math.max(0, Fz / 2 - dF), mu0);
+function simulate(o) {   // o: { v (m/s), sw (deg at the steering wheel), wf (front weight share), muf, mur }
+  const d0 = o.sw / RATIO * DEG, a = WB * (1 - o.wf), b = WB * o.wf, Iz = MASS * a * b, Fzf = MASS * GRAV * o.wf, Fzr = MASS * GRAV * (1 - o.wf), rs = o.wf + 0.05;
+  let vy = 0, r = 0, ay = 0, X = 0, Y = 0, psi = 0, spun = false, af = 0, ar = 0, Ff = 0, Fr = 0, d = 0, beta = 0, t = 0;
+  const S = { t: [], X: [], Y: [], psi: [], r: [], af: [], ar: [], beta: [], Ff: [], Fr: [], d: [], ay: [], o, a, b, Fzf, Fzr, d0 };
+  const n = Math.round(T_END / DT);
+  for (let i = 0; i <= n; i++) {
+    t = i * DT; d = d0 * Math.min(1, t / 0.5);
+    af = d - Math.atan2(vy + a * r, o.v); ar = -Math.atan2(vy - b * r, o.v);
+    const dFf = Math.abs(rs * MASS * ay * HCG / TRK), dFr = Math.abs((1 - rs) * MASS * ay * HCG / TRK);
+    Ff = axleFy(af, Fzf, dFf, o.muf); Fr = axleFy(ar, Fzr, dFr, o.mur);
+    const Fy = Ff * Math.cos(d) + Fr; ay = Fy / MASS; beta = Math.atan2(vy, o.v);
+    if (i % 10 === 0) { S.t.push(t); S.X.push(X); S.Y.push(Y); S.psi.push(psi); S.r.push(r); S.af.push(af); S.ar.push(ar); S.beta.push(beta); S.Ff.push(Ff); S.Fr.push(Fr); S.d.push(d); S.ay.push(ay); }
+    if (Math.abs(beta) > 20 * DEG) { spun = true; break; }
+    vy += (Fy / MASS - o.v * r) * DT; r += (a * Ff * Math.cos(d) - b * Fr) / Iz * DT; psi += r * DT;
+    X += (-o.v * Math.sin(psi) - vy * Math.cos(psi)) * DT; Y += (o.v * Math.cos(psi) - vy * Math.sin(psi)) * DT;
+  }
+  const Cf = 2 * CA0 * (Fzf / 2 / FZ0) ** 0.7, Cr = 2 * CA0 * (Fzr / 2 / FZ0) ** 0.7;
+  S.spun = spun; S.tEnd = t; S.R0 = WB / Math.tan(d0); S.R = r > 1e-6 ? o.v / r : Infinity;
+  S.ayEnd = ay / GRAV; S.us = (d0 - WB / S.R) / DEG; S.grad = S.ayEnd > 0.01 ? S.us / S.ayEnd : 0; S.Klin = (Fzf / Cf - Fzr / Cr) / DEG;
+  S.afEnd = af / DEG; S.arEnd = ar / DEG; S.betaEnd = beta / DEG;
+  return S;
+}
+// close-up of the car: heading up, wheel directions, travel directions, slip angles (angles drawn ANG x larger), side forces
+const ANG = 3;
+function drawDetail(cx, col, x0, y0, w, h, S, k, hl) {
+  const s = Math.min(h / (WB + 2.6), w / 3.4), ox = x0 + w / 2, oy = y0 + h / 2 + (S.b - S.a) / 2 * s;   // CG at (ox, oy)
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const arrow = (xa, ya, xb, yb, c, lw) => { line([[xa, ya], [xb, yb]], c, lw); const an = Math.atan2(yb - ya, xb - xa); line([[xb - 8 * Math.cos(an - 0.45), yb - 8 * Math.sin(an - 0.45)], [xb, yb], [xb - 8 * Math.cos(an + 0.45), yb - 8 * Math.sin(an + 0.45)]], c, lw); };
+  const lab = (t, px, py, c, al) => { cx.fillStyle = c; cx.textAlign = al || "center"; cx.fillText(t, px, py); };
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle";
+  const d = S.d[k], af = S.af[k], ar = S.ar[k], beta = S.beta[k], yf = oy - S.a * s, yr = oy + S.b * s, Fmax = MASS * GRAV * 0.6;
+  cx.globalAlpha = 0.12; cx.fillStyle = col("s1"); cx.fillRect(ox - 0.9 * s, yf - 0.85 * s, 1.8 * s, (WB + 1.65) * s); cx.globalAlpha = 1;
+  cx.strokeStyle = col("s1"); cx.lineWidth = 1.5; cx.strokeRect(ox - 0.9 * s, yf - 0.85 * s, 1.8 * s, (WB + 1.65) * s);
+  line([[ox, yf], [ox, yr]], col("ink2"), 1.5);
+  const wheel = (y, ang, tone) => { const L2 = 0.33 * s, dx = Math.sin(ang) * L2, dy = Math.cos(ang) * L2; line([[ox - dx, y - dy], [ox + dx, y + dy]], col(tone), 7); };
+  const axle = (y, steer, al, F, tone, label, on) => {
+    const dirW = steer * ANG, dirV = (steer - al) * ANG, Lv = 0.95 * s;   // drawn angles, screen: 0 = straight up, + = to the left
+    wheel(y, dirW, on ? "ink" : "ink2");
+    line([[ox, y], [ox - Math.sin(dirW) * Lv, y - Math.cos(dirW) * Lv]], col("ink"), 1.5);
+    arrow(ox, y, ox - Math.sin(dirV) * Lv, y - Math.cos(dirV) * Lv, col("s1"), 2);
+    const lf = Math.max(0, Math.min(1.6, Math.abs(F) / Fmax)) * s * 1.2, sg = Math.sign(F) || 1;
+    if (lf > 3) arrow(ox, y, ox - sg * Math.cos(dirW) * lf, y + sg * Math.sin(dirW) * lf, col(tone), on ? 4 : 3);
+    lab(label + " α = " + Math.abs(al / DEG).toFixed(2) + "°", ox + 0.95 * s + 4, y - 7, col(tone), "left");
+    lab(Math.round(Math.abs(F)) + " N", ox + 0.95 * s + 4, y + 8, col(tone), "left");
+  };
+  axle(yf, d, af, S.Ff[k], "s2", "front", hl === 0 || hl === 3);
+  axle(yr, 0, ar, S.Fr[k], "s3", "rear", hl === 1 || hl === 4);
+  const bd = beta * ANG; arrow(ox, oy, ox - Math.sin(bd) * 0.7 * s, oy - Math.cos(bd) * 0.7 * s, col("s7"), 2);
+  cx.beginPath(); cx.arc(ox, oy, 4, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.fill();
+  lab("close-up · angles ×" + ANG, x0 + 6, y0 + 10, col("ink2"), "left");
+  lab("steer " + (d / DEG).toFixed(1) + "°", ox, yf - 0.85 * s - 10, col("ink"));
+  cx.restore();
+}
+// top view of the bend: intended circle, the path driven, the car (drawn larger)
+function drawPath(cx, col, x0, y0, w, h, S, k, ghost) {
+  const R0 = S.R0, arcLen = S.o.v * T_END, th = Math.min(arcLen / R0, 2 * Math.PI);
+  const pts = []; for (let j = 0; j <= 80; j++) { const a = th * j / 80; pts.push([-R0 + R0 * Math.cos(a), R0 * Math.sin(a)]); }
+  const all = pts.concat(S.X.map((x, j) => [x, S.Y[j]])).concat(ghost ? ghost.X.map((x, j) => [x, ghost.Y[j]]) : []);
+  let xa = Math.min(...all.map((p) => p[0])), xb = Math.max(...all.map((p) => p[0])), ya = Math.min(...all.map((p) => p[1])), yb = Math.max(...all.map((p) => p[1]));
+  const pad = 8, sc = Math.min((w - 2 * pad - 20) / Math.max(10, xb - xa), (h - 2 * pad - 24) / Math.max(10, yb - ya));
+  const X = (x) => x0 + pad + 10 + (x - xa) * sc + ((w - 2 * pad - 20) - (xb - xa) * sc) / 2, Y = (y) => y0 + h - pad - 4 - (y - ya) * sc - ((h - 2 * pad - 24) - (yb - ya) * sc) / 2;
+  const line = (pp, c, lw, dash) => { cx.beginPath(); pp.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle";
+  line(pts, col("ink2"), 2, [6, 5]);
+  if (ghost) line(ghost.X.map((x, j) => [x, ghost.Y[j]]), col("s1"), 1.5, [2, 3]);
+  line(S.X.map((x, j) => [x, S.Y[j]]), col(S.spun ? "s8" : "s1"), 3);
+  const kk = Math.min(k, S.X.length - 1), ps = S.psi[kk], cxp = X(S.X[kk]), cyp = Y(S.Y[kk]), mag = 3;
+  cx.save(); cx.translate(cxp, cyp); cx.rotate(-ps);
+  cx.fillStyle = col("s2"); cx.globalAlpha = 0.85; cx.fillRect(-0.9 * sc * mag, -(WB / 2 + 0.85) * sc * mag, 1.8 * sc * mag, (WB + 1.65) * sc * mag); cx.globalAlpha = 1;
+  cx.fillStyle = col("ink"); cx.fillRect(-0.5 * sc * mag, -(WB / 2 + 0.4) * sc * mag, 1.0 * sc * mag, 0.35 * sc * mag);   // windscreen marks the front
+  cx.restore();
+  cx.fillStyle = col("ink2"); cx.textAlign = "left";
+  cx.fillText("top view · steering asks for R = " + R0.toFixed(1) + " m (dashed) · car drawn 3× larger", x0 + 6, y0 + 10);
+  if (S.spun) { cx.fillStyle = col("s8"); cx.font = "bold 12px sans-serif"; cx.fillText("spins after " + S.tEnd.toFixed(1) + " s", x0 + 6, y0 + 28); }
+  cx.restore();
+}
+const PT = new L.Plot("#top", { height: 300, xlim: [0, 1], ylim: [0, 1] });
+const PY = new L.Plot("#yaw", { height: 170, xlim: [0, T_END], ylim: [0, 30], pad: { l: 52, b: 32 } });
+const PA = new L.Plot("#al", { height: 160, xlim: [0, T_END], ylim: [0, 10], pad: { l: 52, b: 32 } });
+const ui = L.controls("#ctl", {
+  v: { label: "speed", min: 20, max: 130, step: 5, value: 50, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  sw: { label: "steering-wheel angle", min: 10, max: 180, step: 5, value: 60, fmt: (v) => v + "° (" + (v / RATIO).toFixed(1) + "° at wheels)" },
+  wf: { label: "weight on the front axle", min: 0.4, max: 0.65, step: 0.01, value: 0.6, fmt: (v) => Math.round(v * 100) + " %" },
+  muf: { label: "front tyre grip μ", min: 0.5, max: 1.1, step: 0.05, value: 1.0, fmt: (v) => v.toFixed(2) },
+  mur: { label: "rear tyre grip μ", min: 0.5, max: 1.1, step: 0.05, value: 1.0, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Drive the bend", primary: true, id: "play" }] },
+}, () => { resim(); draw(); });
+let S = null, kc = 0;
+function resim() { S = simulate({ v: ui.v.v / 3.6, sw: ui.v.sw, wf: ui.v.wf, muf: ui.v.muf, mur: ui.v.mur }); kc = S.t.length - 1; }
+function draw() {
+  if (!S) resim();
+  const k = Math.min(kc, S.t.length - 1), W = PT.W, H = PT.H, cx = PT.ctx;
+  PT.clear();
+  const wd = Math.min(W * 0.38, 230);
+  drawDetail(cx, L.col, 0, 0, wd, H, S, k, null);
+  drawPath(cx, L.col, wd, 0, W - wd, H, S, k, null);
+  const rDem = S.t.map((t, j) => S.o.v * Math.tan(S.d[j]) / WB / DEG), rAct = S.r.map((x) => x / DEG);
+  const ymax = Math.max(5, ...rDem, ...rAct) * 1.1;
+  PY.setLimits([0, T_END], [Math.min(0, ...rAct) * 1.1, ymax]); PY.clear().axes({ xlabel: "time (s)", ylabel: "yaw rate (°/s)", grid: true });
+  PY.line(S.t, rDem, { color: L.col("ink2"), width: 1.6, dash: [6, 4] }); PY.line(S.t, rAct, { color: L.col("s7"), width: 2.4 });
+  PY.vline(S.t[k], { color: L.col("ink"), width: 1, dash: [2, 3] });
+  const amax = Math.max(4, ...S.af.map((x) => Math.abs(x / DEG)), ...S.ar.map((x) => Math.abs(x / DEG))) * 1.1;
+  PA.setLimits([0, T_END], [0, Math.min(30, amax)]); PA.clear().axes({ xlabel: "time (s)", ylabel: "slip angle (°)", grid: true });
+  PA.line(S.t, S.af.map((x) => Math.abs(x / DEG)), { color: L.col("s2"), width: 2.4 }); PA.line(S.t, S.ar.map((x) => Math.abs(x / DEG)), { color: L.col("s3"), width: 2.4 });
+  PA.vline(S.t[k], { color: L.col("ink"), width: 1, dash: [2, 3] });
+  const verdict = S.spun ? "spins (oversteer at the limit)" : S.us > 0.05 ? "understeer: runs wide" : S.us < -0.05 ? "oversteer: turns tighter" : "about neutral";
+  L.readout("#ro", {
+    "steering asks for": "R = " + S.R0.toFixed(1) + " m", "car drives": S.spun ? "—" : "R = " + (isFinite(S.R) ? S.R.toFixed(1) : "∞") + " m",
+    "lateral acceleration": S.spun ? "—" : S.ayEnd.toFixed(2) + " g", "front / rear slip angle": S.spun ? "—" : S.afEnd.toFixed(2) + "° / " + S.arEnd.toFixed(2) + "°",
+    "understeer gradient": S.spun ? "—" : S.grad.toFixed(2) + " °/g (linear " + S.Klin.toFixed(2) + ")", "body slip angle": S.betaEnd.toFixed(1) + "°", "verdict": verdict,
+  });
+}
+PT.ondraw = draw; PY.ondraw = draw; PA.ondraw = draw;
+L.legend("#leg", [{ label: "line the steering asks for", color: L.col("ink2"), kind: "dash" }, { label: "path driven, travel direction", color: L.col("s1"), kind: "line" }, { label: "yaw rate", color: L.col("s7"), kind: "line" }, { label: "front slip angle", color: L.col("s2"), kind: "line" }, { label: "rear slip angle", color: L.col("s3"), kind: "line" }, { label: "body slip (velocity at the centre of gravity)", color: L.col("s7"), kind: "line" }]);
+let playing = false;
+const loop = L.loop((dt) => { if (!playing) { kc = 0; playing = true; } kc = Math.min(S.t.length - 1, kc + Math.max(1, Math.round(dt / 0.02))); draw(); if (kc >= S.t.length - 1) { playing = false; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Drive the bend", "⏸ Pause"]);
+function init() { playing = false; resim(); }
+
+// mechanism flow: the default car winding in the steering, then faster (understeer) and with worn rear tyres (oversteer)
+(() => {
+  const base = { v: 50 / 3.6, sw: 60, wf: 0.6, muf: 1.0, mur: 1.0 };
+  const A = simulate(base), B = simulate(Object.assign({}, base, { v: 80 / 3.6 })), C = simulate(Object.assign({}, base, { mur: 0.6 }));
+  const kOf = (S, t) => Math.min(S.t.length - 1, Math.round(t / 0.02));
+  const split = (g, S, k, hl, ghost) => { const wd = Math.min(g.W * 0.38, 240); drawDetail(g.ctx, (c) => g.c(c), 4, 4, wd, g.H - 8, S, k, hl); drawPath(g.ctx, (c) => g.c(c), wd + 4, 4, g.W - wd - 8, g.H - 8, S, k, ghost); };
+  const k1 = kOf(A, 0.25), k2 = kOf(A, 0.7), kE = A.t.length - 1;
+  const steps = [
+    { how: 0, title: "Steer: the front tyres push", dur: 3.5, text: "At 50 km/h the driver winds on 60° (4° at the wheels). The front tyres now point " + Math.abs(A.af[k1] / DEG).toFixed(1) + "° more into the bend than they travel and push sideways with " + Math.round(A.Ff[k1]) + " N; the rears do almost nothing yet.",
+      draw(g, p) { split(g, A, Math.round(g.lerp(0, k1, p)), 0); } },
+    { how: 1, title: "The car rotates: the rears join in", dur: 3.5, text: "The push turns the car. As it rotates, the rear tyres travel at an angle too (" + Math.abs(A.ar[k2] / DEG).toFixed(1) + "° after 0.7 s) and push with " + Math.round(A.Fr[k2]) + " N.",
+      draw(g, p) { split(g, A, Math.round(g.lerp(k1, k2, p)), 1); } },
+    { how: 2, title: "A steady bend: forces shared like the weight", dur: 4, text: "In the steady bend the front axle carries 60 per cent of the cornering force (" + Math.round(A.Ff[kE]) + " N) and the rear 40 per cent (" + Math.round(A.Fr[kE]) + " N), at " + A.ayEnd.toFixed(2) + " g. The fronts need " + A.afEnd.toFixed(2) + "°, the rears " + A.arEnd.toFixed(2) + "°.",
+      draw(g, p) { split(g, A, Math.round(g.lerp(k2, kE, p)), 2); } },
+    { how: 3, title: "Faster: understeer, the car runs wide", dur: 4.5, text: "Same steering at 80 km/h: the front tyres near their limit and need " + B.afEnd.toFixed(1) + "° against " + B.arEnd.toFixed(1) + "° at the rear. The car drives a " + B.R.toFixed(0) + " m circle instead of the 38 m the steering asks for.",
+      draw(g, p) { split(g, B, Math.round(g.lerp(0, B.t.length - 1, p)), 3); } },
+    { how: 4, title: "Worn rear tyres: oversteer and a spin", dur: 4.5, text: "Back at 50 km/h with rear grip 0.6: the rear tyres need more and more slip angle, the tail swings out, the car turns ever tighter and spins after " + C.tEnd.toFixed(1) + " s.",
+      draw(g, p) { split(g, C, Math.round(g.lerp(0, C.t.length - 1, p)), 4); } },
+  ];
+  L.flow({ title: "Watch the axles share a bend", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>
