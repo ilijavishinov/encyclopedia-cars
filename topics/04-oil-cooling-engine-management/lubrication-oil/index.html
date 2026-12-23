@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lubrication and engine oil</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="lubrication-oil">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>If the oil-pressure warning light (the red oil can) comes on while driving, stop as soon as it is safe and switch the engine off: without oil pressure the bearings can be destroyed within a minute. Check the level, and do not drive on if the light stays on with the level correct; have the car recovered. Checking the oil level is an owner's job: park on level ground, engine off for at least five minutes (hot engine and exhaust parts burn), pull the dipstick, wipe it, push it fully back in, pull it again and read the level between the MIN and MAX marks. Top up in small amounts with the grade in the handbook and never above MAX. Changing oil means working under the car and handling hot oil: do it only with the car on ramps or axle stands on firm level ground, never under a car held by a jack, or leave it to a workshop.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A crankshaft does not run on balls or rollers: it turns in plain shells, and in a healthy engine it never touches them. Think of a water-skier: at speed, the skis plane on the water instead of sinking. In a bearing the shaft drags oil round with it into the narrowing gap on one side, the oil cannot escape fast enough, and its pressure rises until it lifts the shaft. The shaft then floats on a film a few thousandths of a millimetre thick, and the only friction is the oil being sheared. Slow down, load it harder or thin the oil, and the film gets thinner until the highest bumps of the two surfaces start to touch: friction and wear jump.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The oil pump, driven by the engine, pushes oil from the sump through drillings to every bearing at about 1–5 bar.</li>
+    <li>At rest the shaft sits on the bottom of its shell: metal on metal, protected only by a thin layer of additives on the surfaces.</li>
+    <li>As the shaft turns it drags oil into the narrowing side of the gap, the wedge; the pressure there rises to hundreds of bar and lifts the shaft.</li>
+    <li>At running speed the shaft floats on a film a few micrometres thick: friction is only the shearing of the oil, a few thousandths of the load.</li>
+    <li>Thin oil (hot), low speed or a heavy load thin the film until the surface bumps touch: mixed and then boundary lubrication, where friction and wear rise sharply (the Stribeck curve). Every start begins here.</li>
+    <li>Worn bearings have more clearance, so oil escapes faster and the pressure in the system drops; when it falls below about 0.3–0.5 bar the warning light comes on.</li>
+  </ol>
+</div>
+<h2>Tower's plug and Reynolds's equation</h2>
+<p>In 1883 the engineer Beauchamp Tower was measuring friction in railway axle bearings for the Institution of Mechanical Engineers. He drilled an oil hole in the top of a bearing and found that the oil welled out of it; when he plugged the hole, the plug was forced out. The oil film was carrying the load under pressure. Osborne Reynolds explained why in 1886: a viscous fluid dragged into a narrowing gap builds pressure, and his equation (the Reynolds equation) is still the basis of every bearing calculation. Richard Stribeck measured how friction changes with speed and load in 1902; his curve shows the three regimes every engine passes through at each start.</p>
+$$ \Lambda = \frac{h_{\min}}{\sigma} $$
+<span class="fx"><b>In words:</b> what matters is the thinnest film compared with the roughness of the surfaces. Above about 3, the film separates the surfaces completely (hydrodynamic lubrication). Between 1 and 3 the highest bumps touch through the film (mixed lubrication). Below 1 they carry most of the load (boundary lubrication), and only the oil's additive layer stops the metals from welding together.<span class="sym">$\Lambda$ — film thickness ratio (no unit); $h_{\min}$ — minimum oil film thickness (µm); $\sigma$ — combined roughness of the two surfaces (µm; 0.4 µm in the lab)</span></span>
+$$ W = \frac{\mu U L^3}{4 c^2} \, \frac{\varepsilon}{(1-\varepsilon^2)^2} \sqrt{\pi^2 (1-\varepsilon^2) + 16\varepsilon^2}, \qquad h_{\min} = c\,(1-\varepsilon) $$
+<span class="fx"><b>In words:</b> this is Reynolds's equation solved for a short bearing (Ocvirk's solution). The load the film can carry grows in proportion to the oil's viscosity and the surface speed, and grows without limit as the shaft is pushed towards the shell (the eccentricity ratio $\varepsilon$ approaches 1). So the bearing finds the eccentricity at which the film carries exactly the load: more load or less speed or thinner oil pushes the shaft closer to the shell, and the film gets thinner.<span class="sym">$W$ — load on the bearing (N); $\mu$ — dynamic viscosity of the oil (Pa·s; 1 mPa·s = 0.001 Pa·s); $U$ — surface speed of the shaft (m/s); $L$ — bearing width (m; 20 mm in the lab); $c$ — radial clearance, the gap with the shaft centred (m; 25 µm in the lab); $\varepsilon$ — eccentricity ratio, how far the shaft has moved off centre as a fraction of $c$ (no unit)</span></span>
+$$ \text{Hersey number} = \frac{\mu N}{P}, \qquad P = \frac{W}{L D} $$
+<span class="fx"><b>In words:</b> viscosity times speed divided by the pressure on the bearing's projected area: one number that says how favourable the conditions are for a film. On the Stribeck curve, friction is high at small Hersey numbers (boundary), falls to a minimum where the film just separates the surfaces, then rises slowly as more and more oil is sheared (hydrodynamic). Engine bearings are designed to run just to the right of the minimum.<span class="sym">$N$ — shaft speed (revolutions per second); $P$ — mean bearing pressure (Pa); $D$ — shaft diameter (m; 55 mm in the lab)</span></span>
+<h2>What the numbers on the oil can mean</h2>
+<p>Oil thins dramatically as it warms: a typical 5W-30 is about 55 times thicker at 0 °C than at 100 °C. The SAE J300 grades describe both ends. The number after the W is the hot grade, set by the viscosity at 100 °C (a "30" lies between 9.3 and 12.5 mm²/s) and by a minimum viscosity measured at 150 °C under the enormous shear rates of a bearing. The number before the W (with W for winter) limits how thick the oil may be when cold, so that it can be pumped and the engine can crank. Modern engines are designed around thin oils such as 0W-20, which waste less energy in shearing and reach the bearings quickly after a cold start; using a thicker oil than the handbook says does not protect such an engine better.</p>
+<p>The oil does more than lubricate: it carries heat away from the pistons and bearings, holds soot and wear particles in suspension until the next oil change, and neutralises acids from combustion. That is why it wears out and is changed at the intervals in the service schedule, even if it still looks fine. Friction appears on this site in other places too: the tyre on the road in <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a> wants as much of it as possible; the bearing wants as little.</p>
+<div class="callout"><b>Common misconception</b>"Thicker oil gives more protection." Only up to a point: a thicker film helps at high load and temperature, but thick oil flows slowly to the bearings after a cold start, when most wear happens, and costs fuel all the time. The right grade is the one the engine was designed for.</div>
+<p><b>About the model.</b> One crankshaft main bearing: 55 mm diameter, 20 mm wide, 25 µm radial clearance when new, combined surface roughness 0.4 µm, with a steady load (in a real engine the load swings with every firing stroke). The film follows Ocvirk's short-bearing solution of the Reynolds equation, with the oil at the sump temperature (real films run 10–30 °C hotter) and always enough oil supplied. Friction is the film's shear friction plus, as the film thins, a boundary friction of 0.12 weighted by a smooth function of Λ (a common way to sketch the Stribeck curve, not a contact model). The four oils are typical of their grades, with their viscosity at other temperatures interpolated with Walther's equation (ASTM D341); shear thinning is left out. The oil pressure is the pump's flow (proportional to rpm) pushed through the engine's oil passages, half of whose leakage is through the bearings and grows with the clearance cubed; a relief valve caps it at 4.5 bar.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start with 5W-30 at 100 °C, 2,000 rpm and an 8 kN load: the shaft floats on a 3.5 µm film (Λ = 8.7), and friction is only 0.0020 of the load. Lower the speed to 200 rpm (cranking): the film shrinks to 1.1 µm, Λ = 2.8, and the friction coefficient climbs almost fivefold to 0.0095: mixed lubrication.</li>
+  <li>Back at 2,000 rpm, raise the load to 30 kN: the film thins to 1.8 µm but stays in full-film territory (Λ = 4.5). Drop the speed to 800 rpm with that load and Λ falls to 2.9: lugging an engine at low revs and high load is hard on its bearings.</li>
+  <li>At idle (800 rpm), 100 °C and new bearings, the oil pressure is 1.5 bar. Add 25 µm of wear: the clearance doubles, eight times as much oil leaks through the bearings, the pressure falls to 0.33 bar and the warning light comes on.</li>
+  <li>Cool the oil to 0 °C at 2,000 rpm: its viscosity rises from 8.8 to about 490 mPa·s, the relief valve caps the pressure at 4.5 bar, and the film grows to 19 µm, but shearing the thick oil turns 2.3 kW into heat in this one bearing instead of 92 W.</li>
+</ul></div>
+<div class="refs">References: O. Reynolds, "On the theory of lubrication and its application to Mr. Beauchamp Tower's experiments", Philosophical Transactions of the Royal Society 177 (1886) 157–234; B. Tower, "First report on friction experiments", Proceedings of the Institution of Mechanical Engineers (1883); R. Stribeck, "Die wesentlichen Eigenschaften der Gleit- und Rollenlager", Zeitschrift des VDI 46 (1902); B. J. Hamrock, S. R. Schmid and B. O. Jacobson, "Fundamentals of Fluid Film Lubrication" (2nd ed., Marcel Dekker, 2004), short-bearing theory; SAE J300, "Engine Oil Viscosity Classification"; ASTM D341, viscosity–temperature equations for liquid petroleum products; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), engine lubrication.</div>
+</article>
+<aside class="lab">
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="brg"></canvas></div><div class="viz"><canvas id="str"></canvas></div></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</aside>
+</div>
+<script>
+const OILS = { "0W-20": [44, 8.4], "5W-30": [64, 10.8], "10W-40": [95, 14.5], "20W-50": [160, 18.5] };   // kinematic viscosity at 40 and 100 °C (mm²/s)
+const DB = 0.055, RB = DB / 2, LB = 0.020, C0 = 25e-6, SIG = 0.4e-6, FB = 0.12, PRELIEF = 4.5, PWARN = 0.4;
+const lglg = (n) => Math.log10(Math.log10(n + 0.7));
+function nu(oil, T) {   // Walther / ASTM D341 interpolation through the 40 and 100 °C values
+  const [n40, n100] = OILS[oil], B = (lglg(n40) - lglg(n100)) / (Math.log10(373.15) - Math.log10(313.15)), A = lglg(n40) + B * Math.log10(313.15);
+  return Math.pow(10, Math.pow(10, A - B * Math.log10(T + 273.15))) - 0.7;
+}
+const visc = (oil, T) => nu(oil, T) * 1e-6 * (870 - 0.6 * (T - 15));   // Pa·s
+const MUREF = visc("5W-30", 100);
+const loadOf = (e, mu, U, c) => mu * U * LB ** 3 / (4 * c * c) * e / (1 - e * e) ** 2 * Math.sqrt(Math.PI ** 2 * (1 - e * e) + 16 * e * e);
+function bearing(mu, rpm, W, c) {
+  const U = Math.max(1e-6, rpm * 2 * Math.PI / 60 * RB);
+  let lo = 0, hi = 0.99999; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (loadOf(m, mu, U, c) < W) lo = m; else hi = m; }
+  const e = lo, h = c * (1 - e), lam = h / SIG, phi = Math.atan2(Math.PI * Math.sqrt(1 - e * e), 4 * e);
+  const fh = mu * U * 2 * Math.PI * RB * LB / (c * Math.sqrt(1 - e * e)) / W + c / (2 * RB) * e * Math.sin(phi);
+  const a = 1 / (1 + (lam / 1.5) ** 4), f = (1 - a) * fh + a * FB;
+  // peak film pressure (short bearing, centre plane): p = 3 mu U / (R c²) · (L/2)² · e sin θ / (1 + e cos θ)³
+  let pk = 0, thpk = 0; for (let k = 1; k < 180; k++) { const th = k * Math.PI / 180, v = e * Math.sin(th) / (1 + e * Math.cos(th)) ** 3; if (v > pk) { pk = v; thpk = th; } }
+  pk *= 3 * mu * U / (RB * c * c) * (LB / 2) ** 2;
+  return { e, h, lam, phi, f, fh, a, U, pk, thpk, H: mu * rpm / 60 / (W / (LB * DB)), loss: f * W * U };
+}
+function state(o) {
+  const mu = visc(o.oil, o.T), c = C0 + o.wear * 1e-6, b = bearing(mu, o.rpm, o.W * 1000, c);
+  const G = 0.5 + 0.5 * (c / C0) ** 3, p = Math.min(PRELIEF, 1.5 * (o.rpm / 800) * (mu / MUREF) / G);
+  const regime = b.lam > 3 ? "full film (hydrodynamic)" : b.lam > 1 ? "mixed" : "boundary";
+  return Object.assign(b, { mu, c, p, warn: p < PWARN, regime });
+}
+
+// the bearing seen end-on: shell, oil film, journal, pressure wedge; clearance hugely exaggerated
+function drawBearing(cv, col, x0, y0, w, h, s, rot, o = {}) {
+  const cx = x0 + w * 0.5, cy = y0 + h * 0.47, Rs = Math.min(w, h) * 0.34, cp = Rs * 0.14 * (s.c / C0) ** 0.5, Rj = Rs - cp;
+  const ex = s.e * cp * Math.sin(s.phi), ey = s.e * cp * Math.cos(s.phi), jx = cx + ex, jy = cy + ey;
+  // shell
+  cv.save(); cv.fillStyle = col("ink2"); cv.globalAlpha = 0.35; cv.beginPath(); cv.arc(cx, cy, Rs + 12, 0, 2 * Math.PI); cv.arc(cx, cy, Rs, 0, 2 * Math.PI, true); cv.fill(); cv.restore();
+  // oil film
+  cv.save(); cv.fillStyle = col("s4"); cv.globalAlpha = 0.55; cv.beginPath(); cv.arc(cx, cy, Rs, 0, 2 * Math.PI); cv.arc(jx, jy, Rj, 0, 2 * Math.PI, true); cv.fill(); cv.restore();
+  // pressure wedge: half-Sommerfeld profile, plotted outside the shell; θ measured from the thickest film in the turning direction
+  const a0 = Math.atan2(-ey, -ex);   // direction of the thickest film
+  let pmax = 0; for (let k = 1; k < 180; k++) { const t = k * Math.PI / 180; pmax = Math.max(pmax, s.e * Math.sin(t) / (1 + s.e * Math.cos(t)) ** 3); }
+  cv.save(); cv.fillStyle = L.rgba(col("s2"), 0.45); cv.strokeStyle = col("s2"); cv.lineWidth = 1.5; cv.beginPath();
+  for (let k = 0; k <= 180; k += 3) { const t = k * Math.PI / 180, v = pmax > 0 ? s.e * Math.sin(t) / (1 + s.e * Math.cos(t)) ** 3 / pmax : 0, ang = a0 - t, r = Rs + 12 + v * Rs * 0.38; const px = cx + r * Math.cos(ang), py = cy + r * Math.sin(ang); k ? cv.lineTo(px, py) : cv.moveTo(px, py); }
+  for (let k = 180; k >= 0; k -= 3) { const ang = a0 - k * Math.PI / 180; cv.lineTo(cx + (Rs + 12) * Math.cos(ang), cy + (Rs + 12) * Math.sin(ang)); }
+  cv.closePath(); cv.fill(); cv.stroke(); cv.restore();
+  // journal, turning anticlockwise on screen
+  cv.save(); cv.fillStyle = col("neutral"); cv.strokeStyle = col("ink"); cv.lineWidth = 2; cv.beginPath(); cv.arc(jx, jy, Rj, 0, 2 * Math.PI); cv.fill(); cv.stroke();
+  cv.strokeStyle = col("s1"); cv.lineWidth = 3; cv.beginPath(); cv.moveTo(jx, jy); cv.lineTo(jx + Rj * 0.85 * Math.cos(-rot), jy + Rj * 0.85 * Math.sin(-rot)); cv.stroke();
+  cv.beginPath(); cv.arc(jx, jy, Rj * 0.55, -0.4, -1.6, true); cv.stroke();
+  cv.fillStyle = col("s1"); cv.beginPath(); const ta = -1.6; cv.moveTo(jx + Rj * 0.55 * Math.cos(ta) - 5, jy + Rj * 0.55 * Math.sin(ta) + 2); cv.lineTo(jx + Rj * 0.55 * Math.cos(ta) + 4, jy + Rj * 0.55 * Math.sin(ta) - 5); cv.lineTo(jx + Rj * 0.55 * Math.cos(ta) + 5, jy + Rj * 0.55 * Math.sin(ta) + 5); cv.fill();
+  // load arrow
+  cv.strokeStyle = col("ink"); cv.fillStyle = col("ink"); cv.lineWidth = 3; cv.beginPath(); cv.moveTo(jx, jy - Rj * 0.25); cv.lineTo(jx, jy + Rj * 0.3); cv.stroke();
+  cv.beginPath(); cv.moveTo(jx - 7, jy + Rj * 0.3 - 4); cv.lineTo(jx + 7, jy + Rj * 0.3 - 4); cv.lineTo(jx, jy + Rj * 0.3 + 8); cv.fill();
+  cv.font = "12px sans-serif"; cv.textAlign = "right"; cv.lineWidth = 4; cv.strokeStyle = col("surface"); cv.strokeText("load " + o.W + " kN", jx - 10, jy + Rj * 0.28); cv.fillText("load " + o.W + " kN", jx - 10, jy + Rj * 0.28);
+  // minimum film marker
+  const mx = cx + Rs * Math.sin(s.phi), my = cy + Rs * Math.cos(s.phi);
+  cv.fillStyle = col(s.lam > 3 ? "s3" : s.lam > 1 ? "s4" : "s8"); cv.beginPath(); cv.arc(mx, my, 5, 0, 2 * Math.PI); cv.fill();
+  cv.font = "bold 12px sans-serif"; cv.textAlign = "center"; cv.fillText("thinnest film " + (s.h * 1e6).toFixed(1) + " µm", cx, y0 + h - 6);
+  cv.restore();
+}
+function drawGauge(cv, col, x, y, r, p, warn) {
+  cv.save(); cv.strokeStyle = col("ink2"); cv.lineWidth = 2; cv.beginPath(); cv.arc(x, y, r, Math.PI, 2 * Math.PI); cv.stroke();
+  const ang = (v) => Math.PI + Math.PI * Math.min(6, v) / 6;
+  cv.strokeStyle = col("s8"); cv.lineWidth = 5; cv.beginPath(); cv.arc(x, y, r - 3, ang(0), ang(PWARN)); cv.stroke();
+  cv.font = "10.5px sans-serif"; cv.fillStyle = col("ink2"); cv.textAlign = "center";
+  [0, 2, 4, 6].forEach((v) => cv.fillText(v, x + (r + 9) * Math.cos(ang(v)), y + (r + 9) * Math.sin(ang(v)) + 3));
+  cv.strokeStyle = col("ink"); cv.lineWidth = 2.5; cv.beginPath(); cv.moveTo(x, y); cv.lineTo(x + r * 0.85 * Math.cos(ang(p)), y + r * 0.85 * Math.sin(ang(p))); cv.stroke();
+  cv.fillStyle = col("ink"); cv.fillText("oil " + p.toFixed(2) + " bar", x, y + 15);
+  cv.fillStyle = warn ? col("s8") : L.rgba(col("ink2"), 0.3); cv.beginPath(); cv.arc(x + r + 12, y + 14, 7, 0, 2 * Math.PI); cv.fill();
+  cv.restore();
+}
+
+const BG = new L.Plot("#brg", { height: 330, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const ST = new L.Plot("#str", { height: 330, xlim: [-10, -4.5], ylim: [-3.5, -0.7], pad: { l: 52, b: 36, r: 10 } });
+const ui = L.controls("#ctl", {
+  oil: { type: "select", label: "oil grade", options: { "0W-20": "SAE 0W-20", "5W-30": "SAE 5W-30", "10W-40": "SAE 10W-40", "20W-50": "SAE 20W-50" }, value: "5W-30" },
+  T: { label: "oil temperature", min: -20, max: 140, step: 5, value: 100, fmt: (v) => v + " °C" },
+  rpm: { label: "engine speed", min: 100, max: 7000, step: 50, value: 2000, fmt: (v) => v + " rpm" },
+  W: { label: "load on the bearing", min: 1, max: 30, step: 1, value: 8, fmt: (v) => v + " kN" },
+  wear: { label: "bearing wear (extra clearance)", min: 0, max: 30, step: 1, value: 0, fmt: (v) => v + " µm" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn the shaft", primary: true, id: "play" }] },
+}, () => { curve = null; draw(); });
+let rot = 0, curve = null;
+function stribeck(o) {   // sweep the speed at the present oil, load and clearance
+  const mu = visc(o.oil, o.T), c = C0 + o.wear * 1e-6, pts = [];
+  for (let k = 0; k <= 140; k++) { const rpm = Math.pow(10, -0.5 + 5 * k / 140), b = bearing(mu, rpm, o.W * 1000, c); pts.push([Math.log10(b.H), Math.log10(b.f), b.lam]); }
+  return pts;
+}
+function draw() {
+  const s = state(ui.v);
+  BG.clear(); drawBearing(BG.ctx, L.col, 0, 6, BG.W, BG.H - 10, s, rot, { W: ui.v.W });
+  drawGauge(BG.ctx, L.col, BG.W - 58, 44, 30, s.p, s.warn);
+  BG.text("clearance drawn ~2,000× too big", 8, 14, { px: true, size: 10.5, color: L.col("ink2"), align: "left" });
+  if (!curve) curve = stribeck(ui.v);
+  ST.clear().axes({ xlabel: "Hersey number μN/P", ylabel: "friction coefficient", xticks: [-10, -9, -8, -7, -6, -5], yticks: [-3, -2, -1], xfmt: (v) => "10" + String(v).replace(/-/g, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]), yfmt: (v) => L.fmt(10 ** v, 3) });
+  ST.clip(true);
+  for (let k = 1; k < curve.length; k++) { const lam = curve[k][2]; ST.line([curve[k - 1][0], curve[k][0]], [curve[k - 1][1], curve[k][1]], { color: L.col(lam > 3 ? "s3" : lam > 1 ? "s4" : "s8"), width: 3 }); }
+  ST.dot(Math.log10(s.H), Math.log10(s.f), { r: 7, color: L.col("s1") });
+  ST.clip(false);
+  ST.text("boundary", -9.9, -0.9, { size: 11, align: "left", color: L.col("s8") });
+  ST.text("hydrodynamic", -4.6, -3.35, { size: 11, align: "right", color: L.col("s3") });
+  L.readout("#ro", {
+    "oil viscosity now": L.fmt(s.mu * 1000, 1) + " mPa·s",
+    "thinnest oil film": L.fmt(s.h * 1e6, 2) + " µm",
+    "film ratio Λ": L.fmt(s.lam, 1) + " — " + s.regime,
+    "friction coefficient": s.f < 0.01 ? s.f.toFixed(4) : s.f.toFixed(3),
+    "heat from friction in this bearing": L.fmt(s.loss, 0) + " W",
+    "peak pressure in the oil film": L.fmt(s.pk / 1e5, 0) + " bar",
+    "oil pressure (gallery)": L.fmt(s.p, 2) + " bar" + (s.warn ? " — WARNING LIGHT ON" : ""),
+    "shaft position (eccentricity ε)": L.fmt(s.e, 3),
+  });
+}
+BG.ondraw = draw; ST.ondraw = draw;
+L.legend("#leg", [{ label: "oil film", color: L.col("s4"), kind: "box" }, { label: "film pressure (the wedge)", color: L.col("s2"), kind: "box" },
+  { label: "full film Λ > 3", color: L.col("s3"), kind: "line" }, { label: "mixed 1–3", color: L.col("s4"), kind: "line" }, { label: "boundary Λ < 1", color: L.col("s8"), kind: "line" }, { label: "operating point", color: L.col("s1"), kind: "dot" }]);
+const loop = L.loop((dt) => { rot += dt * ui.v.rpm / 60 * 2 * Math.PI / 200; draw(); });
+L.playButton(ui.els.play, loop, ["▶ Turn the shaft", "⏸ Pause"]);
+function init() { rot = 0; curve = null; }
+
+// mechanism flow: one start of a warm engine, then worn bearings
+(() => {
+  const col = (n) => L.col(n), base = { oil: "5W-30", T: 100, W: 8, wear: 0 };
+  const S = (o) => state(Object.assign({}, base, o));
+  const s0 = S({ rpm: 0.5 }), s200 = S({ rpm: 200 }), s800 = S({ rpm: 800 }), s2k = S({ rpm: 2000 }), sw = S({ rpm: 800, wear: 25 });
+  const pic = (g, s, rot, W) => { drawBearing(g.ctx, col, 0, 4, g.W * 0.62, g.H - 8, s, rot, { W: W || 8 }); drawGauge(g.ctx, col, g.W * 0.8, g.H * 0.3, Math.min(34, g.W * 0.07), s.p, s.warn); };
+  const info = (g, lines) => lines.forEach((t, k) => g.text(g.W * 0.8, g.H * 0.48 + k * 18, t, { size: 11.5, color: k ? "ink2" : "ink", bold: !k, align: "center" }));
+  const steps = [
+    { how: 0, title: "The pump feeds the bearings", dur: 3.5,
+      text: "The pump turns with the engine and pushes oil from the sump to every bearing. Hot oil at idle reaches about " + s800.p.toFixed(1) + " bar in the gallery.",
+      draw(g, p) { pic(g, s800, 0, 8); const R = Math.min(g.W * 0.62, g.H) * 0.34, cx = g.W * 0.31, cy = g.H * 0.47; const yA = Math.max(6, cy - R - 44), yB = cy - R - 14; g.line([[cx, yA], [cx, yB]], { color: "s4", lw: 2, dash: [3, 3] }); for (let k = 0; k < 4; k++) { const u = (k / 4 + p) % 1; g.dot(cx, yA + u * (yB - yA), 4, { tone: "s4" }); } info(g, ["oil supply", "1.5 bar at idle"]); } },
+    { how: 1, title: "At rest: metal on metal", dur: 3.5,
+      text: "Standing still, the shaft rests on the bottom of the shell: the film is almost gone and only the additive layer separates the metals. Every start begins with a moment of boundary friction.",
+      draw(g, p) { pic(g, s0, 0, 8); info(g, ["at rest", "film " + (s0.h * 1e6).toFixed(2) + " µm"]); } },
+    { how: 2, title: "Cranking: the wedge builds", dur: 4,
+      text: "At 200 rpm the turning shaft drags oil into the narrowing gap. Pressure builds in the wedge (orange) and lifts the shaft to a " + (s200.h * 1e6).toFixed(1) + " µm film, Λ = " + s200.lam.toFixed(1) + ": mixed lubrication, friction " + s200.f.toFixed(4) + ".",
+      draw(g, p) { pic(g, s200, p * 1.2, 8); info(g, ["200 rpm", "Λ = " + s200.lam.toFixed(1) + " (mixed)", "friction " + s200.f.toFixed(4)]); } },
+    { how: 3, title: "Running: the shaft floats", dur: 4,
+      text: "At 2,000 rpm the film is " + (s2k.h * 1e6).toFixed(1) + " µm thick (Λ = " + s2k.lam.toFixed(1) + "), carried by up to " + Math.round(s2k.pk / 1e5) + " bar in the wedge. Friction falls to " + s2k.f.toFixed(4) + " of the load.",
+      draw(g, p) { pic(g, s2k, 1.2 + p * 6, 8); info(g, ["2,000 rpm", "Λ = " + s2k.lam.toFixed(1) + " (full film)", "friction " + s2k.f.toFixed(4)]); } },
+    { how: 4, title: "Heavy load, low speed", dur: 4,
+      text: "Lugging at 800 rpm with 30 kN on the bearing squeezes the film to " + (S({ rpm: 800, W: 30 }).h * 1e6).toFixed(1) + " µm: Λ = " + S({ rpm: 800, W: 30 }).lam.toFixed(1) + ", back in the mixed zone where the surface peaks touch.",
+      draw(g, p) { const s = S({ rpm: 800, W: 30 }); pic(g, s, p * 2, 30); info(g, ["800 rpm, 30 kN", "Λ = " + s.lam.toFixed(1) + " (mixed)"]); } },
+    { how: 5, title: "Worn bearings: pressure drops", dur: 4,
+      text: "With 25 µm of wear the clearance doubles and the bearings leak eight times as much oil. At hot idle the gallery pressure falls to " + sw.p.toFixed(2) + " bar, below the switch point, and the warning light comes on.",
+      draw(g, p) { const s = p < 0.3 ? s800 : sw; pic(g, s, p * 2, 8); info(g, [p < 0.3 ? "new bearings" : "worn bearings", "oil " + s.p.toFixed(2) + " bar"]); } },
+  ];
+  L.flow({ title: "Watch the shaft lift off its bearing", steps, height: (w) => Math.max(320, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

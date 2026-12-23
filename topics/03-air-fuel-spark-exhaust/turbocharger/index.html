@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbochargers</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="turbocharger">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>An engine's power is limited by the air it can swallow: the fuel is metered to match the air, so more air means more power. A turbocharger forces extra air in, and it pays for the work with energy the engine would otherwise throw away. The exhaust leaving the cylinders is still hot and under pressure; the turbo lets it spin a small turbine wheel, and on the other end of the same shaft a compressor wheel squeezes the incoming air. The catch is a chicken-and-egg loop: the turbine needs exhaust to spin, and plenty of exhaust only comes once the engine is breathing hard. That is the delay you feel as turbo lag.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Hot exhaust gas (about 900 °C at full load in a petrol engine) flows through the turbine housing and spins the turbine wheel, at up to about 200,000 rpm.</li>
+    <li>The shaft drives the compressor wheel in the intake, which squeezes the incoming air to 1.5–2.5 times atmospheric pressure ("boost" of 0.5–1.5 bar).</li>
+    <li>Squeezing heats the air; an intercooler cools it again, so each litre holds even more air.</li>
+    <li>Denser air fills each cylinder with more oxygen, the engine computer adds the matching fuel, and every cycle delivers more work: the torque rises.</li>
+    <li>Floor the throttle at low rpm and there is little exhaust to drive the turbine: the boost builds over a second or more, each bit of extra air making more exhaust that spins the turbo faster (lag).</li>
+    <li>When the boost reaches its target, the wastegate opens and lets part of the exhaust bypass the turbine, which caps the boost.</li>
+  </ol>
+</div>
+<h2>Büchi's idea (1905) and the long road into cars</h2>
+<p>The Swiss engineer Alfred Büchi patented an engine whose exhaust drove a turbine and a compressor on a common shaft in 1905. The first practical use came in 1925, on the diesel engines of two German passenger ships; aircraft engines used turbochargers to keep their power in thin, high-altitude air in the Second World War, and lorry diesels adopted them from the 1950s. The first turbocharged production cars, the Chevrolet Corvair Monza Spyder and the Oldsmobile Jetfire, appeared in 1962, but were troublesome. The oil crisis and racing brought them back in the 1970s (BMW 2002 Turbo, Porsche 911 Turbo, Saab 99 Turbo), and since the 2000s almost every diesel car and most new petrol engines are turbocharged: a small turbocharged engine can make the power of a big one while using less fuel when cruising, which is called downsizing.</p>
+$$ T_2 = T_1 \left[ 1 + \frac{\pi_c^{(\gamma - 1)/\gamma} - 1}{\eta_c} \right] $$
+<span class="fx"><b>In words:</b> compressing a gas quickly heats it, and the more you squeeze, the hotter it gets; a real compressor heats it a little more than an ideal one because of friction in the flow. At a pressure ratio of 2 (1 bar of boost) air at 25 °C leaves the compressor at about 115 °C. Hot air is thin air, which is why an intercooler sits between the compressor and the engine.<span class="sym">$T_1$, $T_2$ — air temperature before and after the compressor (K); $\pi_c$ — compressor pressure ratio, outlet pressure ÷ inlet pressure (no unit); $\gamma$ — ratio of specific heats of air, 1.4; $\eta_c$ — compressor efficiency, about 0.7</span></span>
+$$ \dot m_a = \eta_v \, \frac{\pi_c \, p_1}{R \, T_{\text{man}}} \, V_d \, \frac{n}{120} $$
+<span class="fx"><b>In words:</b> the air the engine swallows each second is the volume its cylinders sweep, times how full they get, times the density of the air in the intake manifold. The density grows with the pressure and falls with the temperature, so doubling the pressure (with the intercooler holding the temperature down) nearly doubles the air, the fuel and the torque. The lab's 2.0-litre engine makes about 165 N·m without boost and about 300 N·m with 1 bar.<span class="sym">$\dot m_a$ — air mass flow into the engine (kg/s); $\eta_v$ — volumetric efficiency, how full the cylinders get (0.9 in the lab); $p_1$ — ambient pressure (Pa); $R$ — gas constant of air, 287 J/(kg·K); $T_{\text{man}}$ — air temperature in the manifold after the intercooler (K); $V_d$ — engine displacement (m³); $n$ — engine speed (rpm)</span></span>
+$$ \frac{d}{dt}\left(\tfrac{1}{2} I \omega^2\right) = P_{\text{turbine}} - P_{\text{compressor}} - P_{\text{friction}} $$
+<span class="fx"><b>In words:</b> the turbo shaft speeds up only while the turbine delivers more power than the compressor and the bearings take. After you floor the throttle, the extra air makes more exhaust, the exhaust makes more turbine power, and the shaft gains speed and boost faster and faster, until the wastegate stops it. A heavy, large turbo stores more energy at speed and needs more exhaust to get going, so it lags more; a small one spools quickly but chokes the exhaust at high rpm.<span class="sym">$I$ — moment of inertia of the rotor (kg·m²; about 3 × 10⁻⁵ for the lab's medium turbo); $\omega$ — shaft speed (rad/s); $P$ — power (W)</span></span>
+<h2>Lag, wastegates and living with a turbo</h2>
+<p>Turbo lag is mostly a shortage of exhaust energy, not a slow turbo: at 1,500 rpm a 2.0-litre engine pushes out too little gas to drive a large turbine hard. Engineers fight it with smaller, lighter turbos, twin-scroll housings that keep exhaust pulses apart, two turbos of different sizes, variable-geometry turbines (common on diesels) whose guide vanes narrow the inlet at low flow, and lately electric motors that spin the shaft directly. The wastegate is a flap valve at the turbine inlet, opened by a diaphragm that feels the boost pressure or by a motor that the engine computer commands; without it, the turbo would keep speeding up and over-boost the engine.</p>
+<p>The boost reaches the cylinders as more air, and the <a href="../../03-air-fuel-spark-exhaust/fuel-injection/index.html">fuel injection</a> adds the fuel to match; at high boost the dense, hot charge is prone to knock, so turbo petrol engines use direct injection, a lower compression ratio and spark timing pulled back by the knock sensor (see <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">ignition</a>). The result shows on a <a href="../../02-engine-basics/torque-power-curves/index.html">torque curve</a> as a flat plateau from low rpm, where a naturally aspirated engine has a hump.</p>
+<div class="callout"><b>Common misconception</b>"A turbo gives free power from waste heat." Partly: the turbine uses exhaust energy that would be wasted, but it also chokes the exhaust, so the pistons push against a higher back pressure. A well-matched turbo still comes out ahead; a turbo that is too small for the engine can cost power at high rpm.</div>
+<p><b>About the model.</b> A 2.0-litre petrol engine held at a fixed speed, as on a dynamometer, with 90 per cent volumetric efficiency, λ = 1 and 32 per cent efficiency. The throttle is modelled as the fraction of the compressed air that reaches the cylinders; it starts at 20 per cent (cruising) and steps up at time zero. The compressor's pressure ratio follows from its tip speed ($\pi_c = (1 + 0.63\,U^2 / c_p T_1)^{3.5}$, efficiency 72 per cent), the intercooler removes 70 per cent of the heat of compression, and the turbine is a nozzle (efficiency 65 per cent, exhaust at 900–1,150 °C depending on throttle). The wastegate acts like a simple controller that opens in proportion to the boost above its setting. Compressor surge and choke, heat soak, and the inertia of the engine and car are left out. Three turbos are offered: small (40 mm wheel, inertia 1.5 × 10⁻⁵ kg·m²), medium (48 mm, 3 × 10⁻⁵) and large (56 mm, 6 × 10⁻⁵).</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶ Floor it with the medium turbo at 2,500 rpm and the wastegate at 1.0 bar. The torque jumps at once to 163 N·m, what the engine makes without a turbo, then climbs to about 300 N·m as the boost builds: 90 per cent of the final boost arrives after 0.8 s, and the wastegate then holds it near 1.0 bar.</li>
+  <li>Swap in the large turbo: at 2,500 rpm it needs 4.2 s, and after 6 s it has only reached 0.97 bar. Drop to 1,500 rpm and it barely makes 0.17 bar: this is lag.</li>
+  <li>The small turbo at 1,500 rpm reaches its 1 bar in 1.8 s, but at 6,000 rpm it chokes the exhaust: the pressure ahead of the turbine reaches 2.65 bar (2.0 bar with the large turbo), and the engine makes about 6 kW less at the same boost.</li>
+  <li>Set the wastegate to 0.5 bar with the medium turbo at 4,000 rpm: the boost settles at 0.52 bar with the wastegate passing 42 per cent of the exhaust, and the torque falls from about 300 to 234 N·m.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), exhaust-gas turbocharging; J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on turbocharging; N. Watson and M. S. Janota, "Turbocharging the Internal Combustion Engine" (Macmillan, 1982); H. Hiereth and P. Prenninger, "Charging the Internal Combustion Engine" (Springer, 2007); A. Büchi, Swiss patent on a turbocharged compound engine (1905).</div>
+</article>
+<aside class="lab">
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="tb"></canvas></div><div class="viz"><canvas id="bp"></canvas><canvas id="tq"></canvas></div></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</aside>
+</div>
+<script>
+const PA = 1.013e5, TA = 298, RG = 287, CP = 1005, CPE = 1150, GE = 1.33, VD = 2e-3, VE = 0.9, AFR = 14.7, LHV = 44e6, ETAE = 0.32, TEND = 6;
+const SIZES = { small: { r: 0.020, I: 1.5e-5, K: 0.040 }, medium: { r: 0.024, I: 3e-5, K: 0.055 }, large: { r: 0.028, I: 6e-5, K: 0.075 } };
+const RPM2W = 2 * Math.PI / 60, WMIN = 20000 * RPM2W;
+// simulate a throttle step at time 0 after 3 s of cruising at 20 % throttle; the engine speed is held fixed
+function sim(o) {
+  const s = SIZES[o.size], dt = 0.002, wg = o.wg, rpm = o.rpm, out = { t: [], N: [], boost: [], byp: [], tq: [], P: [], ma: [], T2: [], Tm: [], p3: [], tqNA: 0 };
+  let w = 40000 * RPM2W, byp = 0;
+  for (let k = -1500; k <= TEND / dt; k++) {
+    const t = k * dt, thr = t < 0 ? 0.2 : o.thr / 100;
+    const U = w * s.r, pic = Math.pow(1 + 0.70 * 0.9 * U * U / (CP * TA), 3.5);
+    const T2 = TA * (1 + (Math.pow(pic, 0.2857) - 1) / 0.72), Tm = T2 - 0.7 * (T2 - TA);
+    const ma = VE * pic * PA / (RG * Tm) * VD * rpm / 120 * thr, boost = (pic - 1) * PA / 1e5;
+    byp += (L.clamp((boost - wg) * 20, 0, 0.95) - byp) * Math.min(1, dt / 0.05);
+    const me = ma * (1 + 1 / AFR) * (1 - byp), T3 = 900 + 250 * thr, K = s.K * Math.sqrt(1150 / T3), pit = Math.sqrt(1 + (me / K) ** 2);
+    const Pt = 0.65 * me * CPE * T3 * (1 - Math.pow(pit, -(GE - 1) / GE)), Pc = ma * CP * TA * (Math.pow(pic, 0.2857) - 1) / 0.72, Pf = 150 * (w / 20000) ** 2;
+    const P = ma / AFR * LHV * ETAE - (pit - pic) * PA * VD * rpm / 120;
+    if (k >= 0 && k % 10 === 0) {
+      out.t.push(t); out.N.push(w / RPM2W); out.boost.push(boost); out.byp.push(byp); out.tq.push(P / (rpm * RPM2W)); out.P.push(P);
+      out.ma.push(ma); out.T2.push(T2 - 273.15); out.Tm.push(Tm - 273.15); out.p3.push(pit);
+    }
+    const E = 0.5 * s.I * w * w + (Pt - Pc - Pf) * dt; w = Math.max(WMIN, Math.sqrt(Math.max(0, 2 * E / s.I)));
+  }
+  const maNA = VE * PA / (RG * TA) * VD * rpm / 120 * o.thr / 100;
+  out.tqNA = maNA / AFR * LHV * ETAE / (rpm * RPM2W);
+  const fin = out.boost[out.boost.length - 1], b0 = out.boost[0];
+  out.lag = fin - b0 > 0.05 ? out.t[out.boost.findIndex((b) => b >= b0 + 0.9 * (fin - b0))] : null;
+  return out;
+}
+
+// the turbo, intercooler and engine, drawn in pixels
+function drawTurbo(c, col, x0, y0, w, h, st, ph, o = {}) {
+  const yT = y0 + h * 0.26, xc = x0 + w * 0.3, xt = x0 + w * 0.72, R = Math.min(w * 0.13, h * 0.15);
+  const eng = [x0 + w * 0.34, y0 + h * 0.66, w * 0.32, h * 0.26], ic = [x0 + w * 0.04, y0 + h * 0.5, w * 0.2, h * 0.12];
+  const ln = (pts, tone, lw, dash) => { c.save(); c.strokeStyle = col(tone); c.lineWidth = lw; c.setLineDash(dash || []); c.lineJoin = "round"; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore(); };
+  // gas paths
+  const airIn = [[x0 + 2, yT], [xc - R, yT]], airOut = [[xc, yT + R], [xc, y0 + h * 0.44], [ic[0] + ic[2] / 2, y0 + h * 0.44], [ic[0] + ic[2] / 2, ic[1]]];
+  const airEng = [[ic[0] + ic[2] / 2, ic[1] + ic[3]], [ic[0] + ic[2] / 2, eng[1] + eng[3] * 0.4], [eng[0], eng[1] + eng[3] * 0.4]];
+  const exh = [[eng[0] + eng[2], eng[1] + eng[3] * 0.4], [xt, eng[1] + eng[3] * 0.4], [xt, yT + R]], exOut = [[xt + R, yT], [x0 + w - 2, yT]];
+  const wgP = [[xt, y0 + h * 0.5], [x0 + w * 0.94, y0 + h * 0.5], [x0 + w * 0.94, yT + 4]];
+  ln(airIn, "s1", 7); ln(airOut, "s1", 7); ln(airEng, "s1", 7); ln(exh, "s8", 7); ln(exOut, "s8", 7); ln(wgP, "s8", 4, [4, 4]);
+  c.save(); c.globalAlpha = 0.25; ln(airIn, "surface", 3); ln(airOut, "surface", 3); ln(airEng, "surface", 3); ln(exh, "surface", 3); ln(exOut, "surface", 3); c.restore();
+  // moving parcels: their speed follows the flows
+  const along = (pts, u) => { let len = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); len += d; } let s = u * len; for (let i = 0; i < seg.length; i++) { if (s <= seg[i]) { const f = s / seg[i]; return [pts[i - 0][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } s -= seg[i]; } return pts[pts.length - 1]; };
+  const dots = (pts, n, speed, tone, r) => { c.save(); c.fillStyle = col(tone); for (let i = 0; i < n; i++) { const [x, y] = along(pts, ((i / n + ph * speed) % 1 + 1) % 1); c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fill(); } c.restore(); };
+  const fa = st.ma / 0.25, fe = st.ma * (1 - st.byp) / 0.25;
+  dots(airIn.concat(airOut.slice(1)).concat(airEng.slice(1)), Math.round(8 + 22 * Math.min(1, st.boost)), 0.15 + 0.8 * fa, "s1", 2.6);
+  dots(exh.concat(exOut.slice(1)), Math.round(6 + 14 * fe), 0.15 + 0.8 * fe, "s8", 2.6);
+  if (st.byp > 0.02) dots(wgP, Math.round(3 + 8 * st.byp), 0.3 + st.byp, "s8", 2.2);
+  // wastegate flap
+  const fx = xt, fy = y0 + h * 0.5, fa2 = st.byp * 1.2;
+  c.save(); c.strokeStyle = col(st.byp > 0.02 ? "s4" : "ink"); c.lineWidth = 3; c.beginPath(); c.moveTo(fx + 3, fy - 8); c.lineTo(fx + 3 + 16 * Math.sin(fa2), fy - 8 + 16 * Math.cos(fa2)); c.stroke(); c.restore();
+  // shaft and the two wheels (drawn slowed down)
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 4; c.beginPath(); c.moveTo(xc, yT); c.lineTo(xt, yT); c.stroke(); c.restore();
+  const wheel = (x, tone, a) => { c.save(); c.fillStyle = L.rgba(col(tone), 0.15); c.strokeStyle = col(tone); c.lineWidth = 2; c.beginPath(); c.arc(x, yT, R, 0, 2 * Math.PI); c.fill(); c.stroke();
+    for (let k = 0; k < 8; k++) { const b = a + k * Math.PI / 4; c.beginPath(); c.moveTo(x + R * 0.18 * Math.cos(b), yT + R * 0.18 * Math.sin(b)); c.quadraticCurveTo(x + R * 0.7 * Math.cos(b + 0.5), yT + R * 0.7 * Math.sin(b + 0.5), x + R * 0.95 * Math.cos(b + 0.25), yT + R * 0.95 * Math.sin(b + 0.25)); c.stroke(); }
+    c.fillStyle = col("ink"); c.beginPath(); c.arc(x, yT, 4, 0, 2 * Math.PI); c.fill(); c.restore(); };
+  wheel(xc, "s1", st.ang); wheel(xt, "s8", -st.ang);
+  // boxes and labels
+  c.save(); c.fillStyle = col("surface"); c.fillRect(...ic); c.fillStyle = L.rgba(col("s3"), 0.2); c.strokeStyle = col("s3"); c.lineWidth = 1.5; c.fillRect(...ic); c.strokeRect(...ic);
+  c.fillStyle = L.rgba(col("ink2"), 0.15); c.strokeStyle = col("ink"); c.fillRect(...eng); c.strokeRect(...eng);
+  c.font = "11.5px sans-serif"; c.textAlign = "center"; c.fillStyle = col("ink");
+  c.fillText("intercooler", ic[0] + ic[2] / 2, ic[1] + ic[3] / 2 + 4); c.fillText("engine " + o.rpm + " rpm", eng[0] + eng[2] / 2, eng[1] + eng[3] / 2 + 4);
+  c.fillStyle = col("s1"); c.fillText("compressor", xc, yT - R - 8); c.fillStyle = col("s8"); c.fillText("turbine", xt, yT - R - 8);
+  c.fillStyle = col("ink2"); c.textAlign = "left"; c.fillText("air in", x0 + 4, yT - 9); c.textAlign = "right"; c.fillText("exhaust", x0 + w - 2, yT - R - 8);
+  c.fillStyle = col(st.byp > 0.02 ? "s4" : "ink2"); c.textAlign = "left"; c.fillText("wastegate", xt + 9, fy + 18); c.fillText(Math.round(st.byp * 100) + " % open", xt + 9, fy + 32);
+  c.fillStyle = col("ink"); c.font = "bold 13px sans-serif"; c.textAlign = "center";
+  c.fillText((st.N / 1000).toFixed(0) + ",000 rpm", (xc + xt) / 2, yT - 10);
+  c.fillStyle = col("s1"); c.textAlign = "left"; c.fillText("boost " + st.boost.toFixed(2) + " bar", xc + 10, Math.min(yT + R + 15, y0 + h * 0.44 - 6));
+  c.restore();
+}
+
+const TB = new L.Plot("#tb", { height: 340, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const BP = new L.Plot("#bp", { height: 170, xlim: [0, TEND], ylim: [0, 1.6], pad: { l: 46, b: 30, r: 10, t: 10 } });
+const TQ = new L.Plot("#tq", { height: 170, xlim: [0, TEND], ylim: [0, 350], pad: { l: 46, b: 30, r: 10, t: 10 } });
+const ui = L.controls("#ctl", {
+  rpm: { label: "engine speed (held fixed)", min: 1500, max: 6000, step: 250, value: 2500, fmt: (v) => v + " rpm" },
+  size: { type: "select", label: "turbo size", options: { small: "small (quick, chokes at high rpm)", medium: "medium", large: "large (laggy, free-breathing)" }, value: "medium" },
+  wg: { label: "wastegate setting (boost target)", min: 0.3, max: 1.5, step: 0.05, value: 1, fmt: (v) => (+v).toFixed(2) + " bar (" + (v * 14.504).toFixed(1) + " psi)" },
+  thr: { label: "throttle after the step", min: 30, max: 100, step: 5, value: 100, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Floor it", primary: true, id: "play" }] },
+}, () => { res = null; tNow = null; draw(); });
+let res = null, tNow = null, ang = 0, ph = 0;
+const result = () => res || (res = sim(ui.v));
+function draw() {
+  const r = result(), tc = tNow === null ? TEND : tNow, i = Math.min(r.t.length - 1, Math.round(tc / 0.02));
+  TB.clear();
+  drawTurbo(TB.ctx, L.col, 4, 8, TB.W - 8, TB.H - 12, { N: r.N[i], boost: r.boost[i], byp: r.byp[i], ma: r.ma[i], ang }, ph, { rpm: ui.v.rpm });
+  TB.text("wheels drawn 4,000× slower", 8, TB.H - 8, { px: true, size: 10.5, color: L.col("ink2"), align: "left" });
+  const ts = r.t.slice(0, i + 1);
+  BP.setLimits([0, TEND], [0, Math.max(1.6, ui.v.wg + 0.3)]);
+  BP.clear().axes({ xlabel: "time (s)", ylabel: "boost (bar)" });
+  BP.hline(ui.v.wg, { color: L.col("s4"), dash: [6, 4], width: 1.5 });
+  BP.line(ts, r.boost.slice(0, i + 1), { color: L.col("s1"), width: 2.5 });
+  if (r.lag !== null && tc >= r.lag) BP.vline(r.lag, { color: L.col("ink2"), dash: [2, 3], width: 1 });
+  TQ.clear().axes({ xlabel: "time (s)", ylabel: "torque (N·m)" });
+  TQ.hline(r.tqNA, { color: L.col("ink2"), dash: [5, 4], width: 1.5 });
+  TQ.line(ts, r.tq.slice(0, i + 1), { color: L.col("s2"), width: 2.5 });
+  L.readout("#ro", {
+    "turbo speed": L.fmt(r.N[i] / 1000, 0) + ",000 rpm",
+    "boost": L.fmt(r.boost[i], 2) + " bar (" + L.fmt(r.boost[i] * 14.504, 1) + " psi)",
+    "time to 90 % of final boost": r.lag === null ? "—" : L.fmt(r.lag, 2) + " s",
+    "wastegate open": L.pct(r.byp[i], 0),
+    "torque (without turbo)": L.fmt(r.tq[i], 0) + " N·m (" + L.fmt(r.tqNA, 0) + " N·m)",
+    "power": L.fmt(r.P[i] / 1000, 0) + " kW (" + L.fmt(r.P[i] / 745.7, 0) + " hp)",
+    "air temperature: compressor out → manifold": L.fmt(r.T2[i], 0) + " → " + L.fmt(r.Tm[i], 0) + " °C",
+    "exhaust back pressure": L.fmt(r.p3[i], 2) + " bar",
+  });
+}
+TB.ondraw = draw; BP.ondraw = draw; TQ.ondraw = draw;
+L.legend("#leg", [{ label: "boost", color: L.col("s1"), kind: "line" }, { label: "wastegate setting", color: L.col("s4"), kind: "dash" },
+  { label: "torque", color: L.col("s2"), kind: "line" }, { label: "same engine without turbo", color: L.col("ink2"), kind: "dash" }]);
+const loop = L.loop((dt) => {
+  const r = result(); if (tNow === null) tNow = 0;
+  tNow += dt; const i = Math.min(r.t.length - 1, Math.round(tNow / 0.02));
+  ang += dt * r.N[i] / 60 * 2 * Math.PI / 4000; ph += dt;
+  if (tNow >= TEND) { tNow = null; draw(); return false; }
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Floor it", "⏸ Pause"]);
+function init() { res = null; tNow = null; }
+
+// mechanism flow: the medium turbo at 2,500 rpm, floored, wastegate at 1.0 bar
+(() => {
+  const r = sim({ rpm: 2500, size: "medium", wg: 1, thr: 100 }), col = (n) => L.col(n), n = r.t.length - 1;
+  const at = (t) => Math.min(n, Math.round(t / 0.02)), st = (t, a) => { const i = at(t); return { N: r.N[i], boost: r.boost[i], byp: r.byp[i], ma: r.ma[i], ang: a }; };
+  const fr = (g, t, a, ph) => drawTurbo(g.ctx, col, 4, 6, g.W - 8, g.H - 10, st(t, a), ph, { rpm: 2500 });
+  const iEnd = n, i0 = 0, t90 = r.lag;
+  const steps = [
+    { how: 0, title: "Exhaust spins the turbine", dur: 4,
+      text: "Cruising at 2,500 rpm on 20 % throttle, the exhaust keeps the turbine turning at about " + Math.round(r.N[i0] / 1000) + ",000 rpm: almost no boost yet (" + r.boost[i0].toFixed(2) + " bar).",
+      draw(g, p) { fr(g, 0, p * 3, p * 3); } },
+    { how: 1, title: "Floor it: the loop starts", dur: 4.5,
+      text: "The throttle opens fully. More air flows, more exhaust reaches the turbine, the shaft speeds up and the compressor pushes harder. Half a second later the turbo turns at " + Math.round(r.N[at(0.5)] / 1000) + ",000 rpm and the boost is " + r.boost[at(0.5)].toFixed(2) + " bar.",
+      draw(g, p) { fr(g, 0.5 * p, 3 + p * 4, 3 + p * 3); } },
+    { how: 4, title: "Lag: building boost", dur: 4,
+      text: "Each bit of boost makes more exhaust, which makes more boost: 90 % of the final boost arrives after " + t90.toFixed(2) + " s. The torque grows with the boost, from " + Math.round(r.tq[0]) + " N·m with no boost towards " + Math.round(r.tq[n]) + " N·m.",
+      draw(g, p) { fr(g, 0.5 + (t90 - 0.5) * p, 7 + p * 6, 6 + p * 3); } },
+    { how: 2, title: "The intercooler", dur: 4,
+      text: "Squeezing 2 : 1 heats the air from 25 °C to " + Math.round(r.T2[iEnd]) + " °C; the intercooler brings it down to " + Math.round(r.Tm[iEnd]) + " °C, so the denser air carries more oxygen into the cylinders.",
+      draw(g, p) { fr(g, 2, 13 + p * 6, 9 + p * 3); g.chip(g.W * 0.05, g.H * 0.66, Math.round(r.T2[iEnd]) + " °C → " + Math.round(r.Tm[iEnd]) + " °C", { tone: "s3", align: "left" }); } },
+    { how: 5, title: "The wastegate caps the boost", dur: 4,
+      text: "At " + r.boost[iEnd].toFixed(2) + " bar the wastegate opens and lets " + Math.round(r.byp[iEnd] * 100) + " % of the exhaust bypass the turbine, so the turbo holds about " + Math.round(r.N[iEnd] / 1000) + ",000 rpm instead of speeding on.",
+      draw(g, p) { fr(g, 3 + 3 * p, 19 + p * 6, 12 + p * 3); } },
+    { how: 3, title: "More air, more torque", dur: 4,
+      text: "With " + (r.ma[iEnd] * 1000).toFixed(0) + " g/s of air (nearly twice the " + (VE * PA / (RG * TA) * VD * 2500 / 120 * 1000).toFixed(0) + " g/s it would breathe on its own) and the fuel to match, the engine makes " + Math.round(r.tq[iEnd]) + " N·m instead of " + Math.round(r.tqNA) + " N·m.",
+      draw(g, p) {
+        const x0 = g.W * 0.12, w = g.W * 0.76, y = g.H * 0.75, hmax = g.H * 0.55, sc = hmax / 320;
+        [[r.tqNA, "without turbo", "ink2"], [r.tq[iEnd] * g.seg(p, 0.1, 0.7) + r.tqNA * (1 - g.seg(p, 0.1, 0.7)), "with 1 bar of boost", "s2"]].forEach(([v, nm, tone], k) => {
+          const x = x0 + w * (0.2 + 0.45 * k), bw = w * 0.22; g.ctx.fillStyle = g.a(tone, 0.75); g.ctx.fillRect(x, y - v * sc, bw, v * sc);
+          g.text(x + bw / 2, y - v * sc - 8, Math.round(v) + " N·m", { size: 12.5, bold: true, color: tone, align: "center" }); g.text(x + bw / 2, y + 16, nm, { size: 11.5, color: "ink2", align: "center" }); });
+        g.line([[x0, y], [x0 + w, y]], { color: "axis", lw: 1.5 });
+      } },
+  ];
+  L.flow({ title: "Watch the turbo spool up", steps, height: (w) => Math.max(320, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

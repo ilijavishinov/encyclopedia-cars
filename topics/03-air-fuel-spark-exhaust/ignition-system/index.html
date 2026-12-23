@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignition: coil, spark plug and timing</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="ignition-system">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>An ignition system makes 20,000 to 40,000 volts. Keep your hands off coils, plug leads and plug caps while the engine runs or cranks: the shock is painful, makes people jerk into moving belts and fans, and is a real danger for anyone with a pacemaker. Never pull a plug lead off a running engine "to test it". Spark plugs are replaced at the interval in the service schedule; misfires, a flashing check-engine light or a cracked coil are for a mechanic to diagnose with the engine off and cold.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A spark has to jump about one millimetre of tightly squeezed gas, and squeezed gas is a good insulator: it takes tens of thousands of volts to break it down, while the battery has only twelve. The ignition coil bridges that gap with a trick from electromagnetism. Current from the battery flows through a coil of a few hundred turns and builds a magnetic field, slowly, like winding a spring. Then the current is switched off in an instant; the collapsing field induces a voltage in a second winding with about a hundred times as many turns, and that voltage shoots up until the gap gives way and a spark jumps. The spark ignites the mixture, and the timing of that moment, a few degrees of crankshaft rotation before the piston reaches the top, decides how well the engine runs.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Dwell: the engine computer switches the coil's primary winding on; the current climbs over about 2 ms and stores energy in the magnetic field.</li>
+    <li>At the firing moment the computer switches the current off; the magnetic field collapses within microseconds.</li>
+    <li>The collapsing field induces a voltage in the secondary winding, which has about 100 times as many turns; it rises within tens of microseconds and could reach 30–40 kV.</li>
+    <li>When the voltage reaches what the gap needs (about 10–30 kV), the gas breaks down and a spark jumps; the voltage falls to about 1 kV and the spark burns for about a millisecond, lighting the mixture.</li>
+    <li>As the revs rise, the computer fires earlier (more degrees before top dead centre), because the flame needs roughly the same time to get going.</li>
+  </ol>
+</div>
+<h2>From magnetos to a coil on every plug</h2>
+<p>Early engines lit their charge with a hot tube or with a "make-and-break" contact inside the cylinder. In 1902 Gottlob Honold, working for Robert Bosch, built the high-voltage magneto: a generator turned by the engine whose second winding produced a voltage high enough to jump the fixed gap of a spark plug. Bosch delivered the first units to Daimler that year. Charles Kettering then replaced the magneto with a battery, an ignition coil and contact-breaker points opened by a cam (Delco, early 1910s); with a distributor sending the spark to each cylinder in turn, this "Kettering ignition" served for some sixty years. Transistors took over the switching from the 1960s, engine computers took over the timing in the 1980s, and today most engines have a small coil sitting directly on each spark plug, switched by the engine computer.</p>
+$$ i(t) = \frac{U}{R}\left(1 - e^{-tR/L}\right), \qquad E = \tfrac{1}{2} L i^2 $$
+<span class="fx"><b>In words:</b> a coil resists a change in its current, so the current does not jump to its final value but climbs along a curve: quickly at first, then more and more slowly. The time the computer leaves it switched on is the dwell. The energy stored in the field grows with the square of the current, so the last fraction of a millisecond of dwell adds a lot of energy; the driver stage stops the current rising at a set limit (8 A in the lab) to protect the coil.<span class="sym">$i$ — primary current (A); $t$ — time since the coil was switched on (s); $U$ — supply voltage, about 14 V with the engine running; $R$ — resistance of the primary circuit (Ω); $L$ — inductance of the primary winding (H; the lab's coil has 2.5 mH); $E$ — energy stored in the magnetic field (J)</span></span>
+$$ \tfrac{1}{2} C_2 V_{\text{avail}}^2 = \eta \, \tfrac{1}{2} L i^2 \quad\Rightarrow\quad V_{\text{avail}} = i \sqrt{\frac{\eta L}{C_2}} $$
+<span class="fx"><b>In words:</b> when the current is cut, the stored energy charges up the small capacitance of the secondary side (the winding, the plug and its insulator). The voltage rises until that capacitance holds all the energy that reached it. A small capacitance means a high voltage, which is why coils sit right on the plug. With 8 A the lab's coil can reach about 35 kV, the "available voltage".<span class="sym">$V_{\text{avail}}$ — the highest secondary voltage the coil can reach (V); $C_2$ — capacitance of the secondary side (F; 80 pF in the lab); $\eta$ — the fraction of the energy that reaches the secondary (about 0.6 in the lab)</span></span>
+$$ V_{\text{req}} \approx 1.15\ \text{kV} + 3.3\ \tfrac{\text{kV}}{\text{mm}} \times \delta \times d $$
+<span class="fx"><b>In words:</b> the voltage needed to break down the gap grows with the gap width and with the gas density, because in denser gas the electrons collide more often before they can gain enough energy to ionise the gas (this is Paschen's law). Early NACA measurements found that a 0.5 mm gap needed about 2.8 kV in air at normal density and 9.4 kV at five times that density; the straight line through those two points is the lab's rule. A wider gap (from worn electrodes) and a higher cylinder pressure at the spark (full load, turbo boost) both raise the demand.<span class="sym">$V_{\text{req}}$ — breakdown voltage of the gap (kV); $\delta$ — gas density in the cylinder relative to air at 1 bar and 20 °C (no unit; about 5 at 10 bar); $d$ — electrode gap (mm)</span></span>
+$$ \theta_{\text{adv}} = \theta_0 + 0.006 \, n \, t_d $$
+<span class="fx"><b>In words:</b> after the spark, the flame needs a short, roughly fixed time to grow from a tiny kernel before it spreads through the cylinder. The faster the engine turns, the more degrees of crank rotation pass in that time (at $n$ rpm the crank turns $0.006\,n$ degrees per millisecond), so the spark must come earlier. The lab assumes a 0.6 ms delay and $\theta_0 = 12°$; real engines use maps measured on a test bench that also depend on load and knock.<span class="sym">$\theta_{\text{adv}}$ — spark advance, degrees before top dead centre; $\theta_0$ — the part of the advance that does not depend on speed (degrees); $n$ — engine speed (rpm); $t_d$ — flame kernel delay (ms)</span></span>
+<h2>Reserve, misfires and timing</h2>
+<p>A healthy system has a reserve: the available voltage stays well above what the gap demands. The demand is highest at full load (dense gas at the spark) and grows as the spark slowly erodes the electrodes and the gap widens. When demand overtakes supply, the spark fails under load first: the engine hesitates or jerks when you accelerate hard, the check-engine light flashes, and unburnt fuel goes into the catalytic converter, where it can overheat it. That is why plugs have a replacement interval, and why iridium and platinum plugs, whose fine electrodes wear slowly, last much longer.</p>
+<p>The timing follows the same logic as the <a href="../../02-engine-basics/four-stroke-cycle/index.html">four-stroke cycle</a> lab, where moving the spark changes the peak pressure and the work: fire too late and the pressure peaks while the piston is already running away; fire too early and the pressure fights the rising piston and can make the end of the charge knock. The computer aims for the best point (MBT) and retards when the knock sensor hears knocking. The fuel the spark lights comes from the <a href="../../03-air-fuel-spark-exhaust/fuel-injection/index.html">fuel injection</a>, metered to λ = 1.</p>
+<div class="callout"><b>Common misconception</b>"A bigger spark plug gap always gives a better spark." A wider gap does make a longer, stronger flame kernel, but it also raises the voltage needed; past the coil's reserve the spark fails exactly when it matters, at full load. Use the gap the engine maker specifies.</div>
+<p><b>About the model.</b> One coil-on-plug: primary 2.5 mH and 0.6 Ω on 14 V, current limited at 8 A; secondary with 100 times the turns, 80 pF of capacitance, and 60 per cent of the stored energy reaching it. The required voltage is the straight-line rule above, with the gas density worked out from the cylinder pressure assuming compression from 1 bar and 47 °C ($\delta = 0.904 \, p^{1/1.3}$, $p$ in bar); the real breakdown voltage scatters by several kilovolts from spark to spark. Once the gap breaks down, the spark burns at a steady 1.2 kV while its current falls linearly to zero; without a spark the voltage rings and dies away. The advance rule is a toy: a fixed 12° plus 0.6 ms of flame delay, whatever the load.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (dwell 2 ms, gap 1.0 mm, 10 bar, 3,000 rpm) the current reaches its 8 A limit, the coil stores 80 mJ and could make 34.6 kV; the gap needs 18.7 kV, so the spark jumps with almost 16 kV to spare and burns for 1.0 ms.</li>
+  <li>Shorten the dwell to 0.6 ms: the current only reaches 3.1 A, the coil can make just 13.6 kV, and there is no spark: the trace rings and dies.</li>
+  <li>Back at 2 ms, open the gap to 1.5 mm (a worn plug) and raise the pressure to 20 bar (full load): the gap now needs 46 kV and the spark fails. Drop the pressure to 10 bar (light load) and the same plug sparks again at 27.5 kV.</li>
+  <li>Raise the speed from 800 to 6,000 rpm: the advance grows from 14.9° to 33.6° before top dead centre, and the same 2 ms dwell now spans 72° of crank rotation instead of 10°.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), ignition systems and spark plugs; Robert Bosch GmbH, "Gasoline Engine Management" (Bosch Professional Automotive Information, Springer Vieweg, 2015), chapter on inductive ignition; L. B. Loeb and F. B. Silsbee, "Effect of temperature and pressure on the sparking voltage", NACA Report 54 (1920); F. B. Silsbee, "The sparking voltage of spark plugs", NACA Report 202 (1925); J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on ignition; Bosch press archive, "High-voltage magneto ignition with spark plug (1902)".</div>
+</article>
+<aside class="lab">
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="plug"></canvas></div><div class="viz"><canvas id="sec"></canvas></div></div>
+  <div class="viz"><canvas id="pri"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</aside>
+</div>
+<script>
+const U = 14, RP = 0.6, LP = 2.5e-3, ILIM = 8, NT = 100, C2 = 80e-12, ETA = 0.6, VBURN = 1.2, TD = 0.6, TH0 = 12;
+const TAU = LP / RP * 1000, OMEGA = 1 / Math.sqrt(NT * NT * LP * C2) / 1000;   // ms; rad per ms of the secondary ring
+const curr = (t) => (t <= 0 ? 0 : Math.min(ILIM, U / RP * (1 - Math.exp(-t / TAU))));
+function ign(o) {   // o: dwell (ms), gap (mm), p (bar at the spark), rpm
+  const i = curr(o.dwell), E = 0.5 * LP * i * i, Vav = i * Math.sqrt(ETA * LP / C2) / 1000;
+  const dens = 0.904 * Math.pow(o.p, 1 / 1.3), Vreq = 1.15 + 3.3 * dens * o.gap, ok = Vav >= Vreq;
+  const ts = i > 0 ? 2 * ETA * E / (VBURN * 1000 * i / NT) * 1000 : 0, tb = ok ? Math.asin(Vreq / Vav) / OMEGA : 0;
+  const adv = TH0 + 0.006 * o.rpm * TD, dwDeg = 0.006 * o.rpm * o.dwell;
+  return { i, E, Vav, Vreq, dens, ok, ts, tb, adv, dwDeg, reserve: Vav - Vreq, sparkDeg: 0.006 * o.rpm * ts, dwell: o.dwell, gap: o.gap };
+}
+// secondary voltage (kV) at time t (ms) after the primary is switched off
+function vsec(s, t) {
+  if (t < 0) return 0;
+  if (!s.ok) return s.Vav * Math.sin(OMEGA * t) * Math.exp(-Math.max(0, t - Math.PI / 2 / OMEGA) / 0.25);
+  if (t < s.tb) return s.Vav * Math.sin(OMEGA * t);
+  const te = s.tb + s.ts;
+  if (t < te) return VBURN * (1 + 0.25 * (t - s.tb) / s.ts);
+  return 3 * Math.sin(OMEGA * 0.7 * (t - te)) * Math.exp(-(t - te) / 0.12);
+}
+function trace(s, t0, t1) {
+  const ts = [];
+  for (let k = 0; k <= 600; k++) ts.push(t0 + (t1 - t0) * k / 600);
+  for (let k = 0; k <= 300; k++) ts.push(0.4 * k / 300);
+  ts.sort((a, b) => a - b);
+  return ts;
+}
+
+// spark plug and crank dial, drawn in pixels
+function drawPlug(c, col, x0, y0, w, h, s, o) {
+  const cx = x0 + w * 0.5, top = y0 + 8, gapPx = s.gap * 22, tipY = y0 + h * 0.55;
+  // insulator and centre electrode
+  c.save(); c.fillStyle = col("neutral"); c.strokeStyle = col("ink2"); c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(cx - 16, top); c.lineTo(cx + 16, top); c.lineTo(cx + 12, tipY - 26); c.lineTo(cx - 12, tipY - 26); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = col("ink2"); c.fillRect(cx - 26, tipY - 32, 52, 14);
+  c.fillStyle = col("ink"); c.fillRect(cx - 3, tipY - 26, 6, 26);
+  // ground electrode: from the shell, down and under the tip
+  c.strokeStyle = col("ink"); c.lineWidth = 6; c.lineCap = "butt"; c.beginPath(); c.moveTo(cx + 22, tipY - 18); c.lineTo(cx + 22, tipY + gapPx + 3); c.lineTo(cx - 6, tipY + gapPx + 3); c.stroke(); c.restore();
+  // spark bolt or nothing
+  if (o.spark > 0) {
+    c.save(); c.strokeStyle = col("s4"); c.lineWidth = 2.5; c.globalAlpha = Math.min(1, o.spark);
+    c.beginPath(); c.moveTo(cx, tipY); const n = 5; for (let k = 1; k <= n; k++) c.lineTo(cx + (k % 2 ? 5 : -5) * (k < n ? 1 : 0), tipY + gapPx * k / n); c.stroke();
+    c.fillStyle = L.rgba(col("s4"), 0.25 * o.spark); c.beginPath(); c.arc(cx, tipY + gapPx / 2, 10 + gapPx / 2, 0, 2 * Math.PI); c.fill(); c.restore();
+  }
+  c.save(); c.font = "11.5px sans-serif"; c.textAlign = "center"; c.fillStyle = col("ink2");
+  c.fillText("gap " + s.gap.toFixed(2) + " mm", cx, tipY + gapPx + 24);
+  if (o.label) { c.fillStyle = col(s.ok ? "s3" : "s8"); c.font = "bold 12px sans-serif"; c.fillText(s.ok ? "spark jumps" : "no spark (misfire)", cx, tipY + gapPx + 42); }
+  c.restore();
+}
+function drawDial(c, col, cx, cy, r, s, o) {
+  c.save(); c.strokeStyle = col("ink2"); c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, r, 0, 2 * Math.PI); c.stroke();
+  const ang = (deg) => -Math.PI / 2 - deg * Math.PI / 180;   // degrees before top dead centre, crank turning clockwise
+  const aS = ang(s.adv), aD = ang(Math.min(359, s.adv + s.dwDeg));
+  c.strokeStyle = col("s1"); c.lineWidth = 7; c.globalAlpha = 0.7; c.beginPath(); c.arc(cx, cy, r, aD, aS); c.stroke(); c.globalAlpha = 1;
+  c.strokeStyle = col("ink"); c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy - r - 6); c.lineTo(cx, cy - r + 6); c.stroke();
+  c.fillStyle = col("s4"); c.beginPath(); c.arc(cx + r * Math.cos(aS), cy + r * Math.sin(aS), 6, 0, 2 * Math.PI); c.fill();
+  if (o.crank !== undefined) { const a = ang(o.crank); c.strokeStyle = col("ink"); c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + r * 0.85 * Math.cos(a), cy + r * 0.85 * Math.sin(a)); c.stroke(); }
+  c.font = "11px sans-serif"; c.fillStyle = col("ink2"); c.textAlign = "center"; c.fillText("TDC", cx, cy - r - 10);
+  c.fillStyle = col("s4"); c.font = "bold 11.5px sans-serif"; c.fillText("spark " + s.adv.toFixed(1) + "° before TDC", cx, cy + r + 18);
+  c.restore();
+}
+
+const PG = new L.Plot("#plug", { height: 300, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const SV = new L.Plot("#sec", { height: 300, xlim: [-0.3, 2.5], ylim: [-8, 45], pad: { l: 46, b: 34, r: 10 } });
+const PR = new L.Plot("#pri", { height: 170, xlim: [-2.5, 2.5], ylim: [0, 10], pad: { l: 46, b: 34, r: 10 } });
+const ui = L.controls("#ctl", {
+  dwell: { label: "dwell (coil switched on)", min: 0.2, max: 6, step: 0.1, value: 2, fmt: (v) => (+v).toFixed(1) + " ms" },
+  gap: { label: "spark plug gap", min: 0.5, max: 2, step: 0.05, value: 1, fmt: (v) => (+v).toFixed(2) + " mm" },
+  p: { label: "cylinder pressure at the spark", min: 2, max: 25, step: 1, value: 10, fmt: (v) => v + " bar (" + Math.round(v * 14.504) + " psi)" },
+  rpm: { label: "engine speed", min: 800, max: 7000, step: 100, value: 3000, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [{ label: "▶ Fire (slow motion)", primary: true, id: "play" }] },
+}, () => { tNow = null; draw(); });
+let tNow = null;   // time cursor in ms (null = whole trace)
+function draw() {
+  const s = ign(ui.v), t0 = -(s.dwell + 0.5), t1 = 2.5, tc = tNow === null ? t1 : tNow;
+  // spark plug and crank dial
+  PG.clear(); const c = PG.ctx, sparkOn = s.ok && tc >= s.tb && tc < s.tb + s.ts ? 1 : 0;
+  drawPlug(c, L.col, 0, 6, PG.W * 0.5, PG.H - 10, s, { spark: tNow === null ? (s.ok ? 1 : 0) : sparkOn, label: tNow === null || tc > 0.1 });
+  const crank = s.adv + s.dwDeg * (-Math.min(0, tc) / s.dwell) - 0.006 * ui.v.rpm * Math.max(0, tc);
+  drawDial(c, L.col, PG.W * 0.76, PG.H * 0.42, Math.min(PG.W * 0.17, PG.H * 0.28), s, { crank: tNow === null ? undefined : crank });
+  // scope traces
+  SV.setLimits([-0.3, t1], [-10, Math.max(45, Math.ceil((s.Vreq + 6) / 5) * 5)]); PR.setLimits([t0, t1], [0, 10]);
+  const ts = trace(s, t0, t1).filter((t) => t <= tc);
+  SV.clear().axes({ xlabel: "ms after switch-off", ylabel: "secondary voltage (kV)" });
+  SV.hline(s.Vreq, { color: L.col("s8"), dash: [6, 4], width: 1.5 }); SV.hline(s.Vav, { color: L.col("s3"), dash: [2, 3], width: 1.5 });
+  SV.text("needed " + s.Vreq.toFixed(1) + " kV", t1, s.Vreq, { size: 11, align: "right", dy: -7, color: L.col("s8") });
+  SV.text("available " + s.Vav.toFixed(1) + " kV", -0.3, s.Vav, { size: 11, align: "left", dy: s.Vav > s.Vreq ? -7 : 12, dx: 4, color: L.col("s3") });
+  SV.clip(true); SV.line(ts, ts.map((t) => vsec(s, t)), { color: L.col("s7"), width: 2 }); SV.clip(false);
+  PR.clear().axes({ xlabel: "time (ms)", ylabel: "primary current (A)" });
+  PR.clip(true); PR.line(ts, ts.map((t) => (t < 0 && t >= -s.dwell ? curr(t + s.dwell) : 0)), { color: L.col("s1"), width: 2 }); PR.clip(false);
+  PR.hline(ILIM, { color: L.col("ink2"), dash: [3, 3], width: 1 }); PR.text("limit " + ILIM + " A", t0, ILIM, { size: 11, align: "left", dx: 4, dy: -7, color: L.col("ink2") });
+  if (tNow !== null) { SV.vline(tc, { color: L.col("ink2"), dash: [3, 3], width: 1 }); PR.vline(tc, { color: L.col("ink2"), dash: [3, 3], width: 1 }); }
+  L.readout("#ro", {
+    "primary current at switch-off": L.fmt(s.i, 2) + " A",
+    "energy stored in the coil": L.fmt(s.E * 1000, 1) + " mJ",
+    "available voltage": L.fmt(s.Vav, 1) + " kV",
+    "voltage the gap needs": L.fmt(s.Vreq, 1) + " kV",
+    "reserve": (s.ok ? "+" : "") + L.fmt(s.reserve, 1) + " kV" + (s.ok ? "" : " — misfire"),
+    "spark burns for": s.ok ? L.fmt(s.ts, 2) + " ms (" + L.fmt(s.sparkDeg, 0) + "° of crank)" : "—",
+    "spark advance at this speed": L.fmt(s.adv, 1) + "° before TDC",
+    "dwell in crank angle": L.fmt(s.dwDeg, 0) + "°",
+  });
+}
+PG.ondraw = draw; SV.ondraw = draw; PR.ondraw = draw;
+L.legend("#leg", [{ label: "secondary voltage (plug)", color: L.col("s7"), kind: "line" }, { label: "primary current (coil)", color: L.col("s1"), kind: "line" },
+  { label: "voltage the gap needs", color: L.col("s8"), kind: "dash" }, { label: "available voltage", color: L.col("s3"), kind: "dash" },
+  { label: "dwell on the crank dial", color: L.col("s1"), kind: "box" }, { label: "spark", color: L.col("s4"), kind: "dot" }]);
+const loop = L.loop((dt) => {
+  const s = ign(ui.v), t0 = -(s.dwell + 0.5);
+  if (tNow === null) tNow = t0;
+  tNow += dt * (tNow > -0.05 && tNow < 0.3 ? 0.05 : 1.2);   // slow motion, much slower around the switch-off
+  if (tNow >= 2.5) { tNow = null; draw(); return false; }
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Fire (slow motion)", "⏸ Pause"]);
+function init() { tNow = null; }
+
+// mechanism flow: one firing with the lab's starting values
+(() => {
+  const s = ign({ dwell: 2, gap: 1, p: 10, rpm: 3000 }), slow = ign({ dwell: 2, gap: 1, p: 10, rpm: 800 }), fast = ign({ dwell: 2, gap: 1, p: 10, rpm: 6000 });
+  const col = (n) => L.col(n);
+  const coil = (g, x, y, w, h, prim, sec, field) => {
+    g.box(x, y, w, h, { text: "", fill: "surface" });
+    g.text(x + w * 0.25, y + 16, "primary", { size: 11, color: prim > 0 ? "s1" : "ink2", align: "center" });
+    g.text(x + w * 0.75, y + 16, "secondary", { size: 11, color: sec > 0 ? "s7" : "ink2", align: "center" });
+    for (let k = 0; k < 6; k++) g.ring(x + w * 0.25, y + 34 + k * (h - 44) / 5, 9, { tone: prim > 0 ? "s1" : "ink2", lw: 2 });
+    for (let k = 0; k < 14; k++) g.ring(x + w * 0.75, y + 30 + k * (h - 36) / 13, 5, { tone: sec > 0 ? "s7" : "ink2", lw: 1.2 });
+    if (field > 0) for (let k = 0; k < 3; k++) g.ring(x + w * 0.5, y + h * 0.55, 14 + k * 12 * field, { tone: "s4", lw: 1.5, dash: [3, 3] });
+  };
+  const scope = (g, x, y, w, h, tEnd, showV) => {
+    const t0 = -2.5, t1 = 1.6, X = (t) => x + (t - t0) / (t1 - t0) * w, Yi = (i) => y + h - i / 10 * h * 0.45, Yv = (v) => y + h * 0.5 - v / 40 * h * 0.48;
+    g.line([[x, y + h], [x + w, y + h]], { color: "axis", lw: 1 }); g.line([[X(0), y], [X(0), y + h]], { color: "grid", lw: 1, dash: [3, 3] });
+    g.text(X(0), y + h + 13, "switch-off", { size: 10.5, color: "ink2", align: "center" });
+    const pi = [], pv = [];
+    for (let k = 0; k <= 400; k++) { const t = t0 + (t1 - t0) * k / 400; if (t > tEnd) break; pi.push([X(t), Yi(t < 0 && t >= -2 ? curr(t + 2) : 0)]); }
+    for (let k = 0; k <= 500; k++) { const t = k < 200 ? 0.15 * k / 200 : 0.15 + (t1 - 0.15) * (k - 200) / 300; if (t > tEnd) break; pv.push([X(t), Yv(vsec(s, t))]); }
+    if (pi.length > 1) g.line(pi, { color: "s1", lw: 2 });
+    if (showV && pv.length > 1) g.line(pv, { color: "s7", lw: 2 });
+    g.text(x, y - 4, "primary current (blue) · secondary voltage (purple)", { size: 10.5, color: "ink2", align: "left" });
+    return { X, Yv, Yi };
+  };
+  const layout = (g) => ({ cx: 8, cy: 30, cw: Math.min(150, g.W * 0.24), ch: g.H - 70, sx: Math.min(150, g.W * 0.24) + 30, sw: g.W - Math.min(150, g.W * 0.24) - 44 });
+  const steps = [
+    { how: 0, title: "Dwell: charge the coil", dur: 4,
+      text: "The engine computer switches 14 V onto the primary winding. The current climbs along its curve and reaches the 8 A limit after 1.75 ms; by the end of the 2 ms dwell the field holds " + (s.E * 1000).toFixed(0) + " mJ.",
+      draw(g, p) { const l = layout(g); coil(g, l.cx, l.cy, l.cw, l.ch, 1, 0, p); const r = scope(g, l.sx, l.cy + 20, l.sw, l.ch - 30, -2 + 2 * p, false); g.chip(r.X(-1), r.Yi(curr(2 * p)) - 16, curr(2 * p).toFixed(1) + " A", { tone: "s1" }); } },
+    { how: 1, title: "Switch off", dur: 3,
+      text: "At the firing point, " + s.adv.toFixed(1) + "° before top dead centre at 3,000 rpm, the computer cuts the primary current. The magnetic field starts to collapse.",
+      draw(g, p) { const l = layout(g); coil(g, l.cx, l.cy, l.cw, l.ch, 1 - p, 0, 1 - 0.7 * p); scope(g, l.sx, l.cy + 20, l.sw, l.ch - 30, 0.001, false); } },
+    { how: 2, title: "The voltage shoots up", dur: 4,
+      text: "The collapsing field induces a voltage in the secondary winding, with 100 times the turns. It would climb to " + s.Vav.toFixed(1) + " kV within about 70 microseconds if nothing stopped it.",
+      draw(g, p) { const l = layout(g); coil(g, l.cx, l.cy, l.cw, l.ch, 0, 1, 0.3 * (1 - p)); const r = scope(g, l.sx, l.cy + 20, l.sw, l.ch - 30, s.tb * g.seg(p, 0.1, 0.9), true); g.line([[l.sx, r.Yv(s.Vav)], [l.sx + l.sw, r.Yv(s.Vav)]], { color: "s3", lw: 1, dash: [2, 3] }); g.line([[l.sx, r.Yv(s.Vreq)], [l.sx + l.sw, r.Yv(s.Vreq)]], { color: "s8", lw: 1, dash: [6, 4] }); g.text(l.sx + l.sw, r.Yv(s.Vav) - 6, "available " + s.Vav.toFixed(1) + " kV", { size: 11, color: "s3", align: "right" }); g.text(l.sx + l.sw, r.Yv(s.Vreq) - 6, "gap needs " + s.Vreq.toFixed(1) + " kV", { size: 11, color: "s8", align: "right" }); } },
+    { how: 3, title: "The spark jumps", dur: 4.5,
+      text: "At " + s.Vreq.toFixed(1) + " kV the 1.0 mm gap at 10 bar breaks down. The voltage drops to about 1.2 kV and the spark burns for " + s.ts.toFixed(1) + " ms (18° of crank at 3,000 rpm), lighting the mixture.",
+      draw(g, p) { const l = layout(g); drawPlug(g.ctx, col, 0, 20, l.cw + 20, g.H - 30, s, { spark: p > 0.05 ? 1 : 0, label: true }); const r = scope(g, l.sx, l.cy + 20, l.sw, l.ch - 30, s.tb + (s.ts + 0.3) * p, true); g.line([[l.sx, r.Yv(s.Vreq)], [l.sx + l.sw, r.Yv(s.Vreq)]], { color: "s8", lw: 1, dash: [6, 4] }); } },
+    { how: 4, title: "Earlier at high revs", dur: 4.5,
+      text: "The flame needs about the same time to get going whatever the speed, so the spark moves earlier as the revs rise: " + slow.adv.toFixed(1) + "° before top dead centre at 800 rpm, " + s.adv.toFixed(1) + "° at 3,000 rpm and " + fast.adv.toFixed(1) + "° at 6,000 rpm.",
+      draw(g, p) {
+        const r = Math.min(g.W * 0.12, g.H * 0.26), y = g.H * 0.45;
+        [[slow, "800 rpm"], [s, "3,000 rpm"], [fast, "6,000 rpm"]].forEach(([q, nm], k) => { const x = g.W * (0.2 + 0.3 * k); g.ctx.globalAlpha = k === 0 || p > k / 3 ? 1 : 0.25; drawDial(g.ctx, col, x, y, r, q, {}); g.ctx.globalAlpha = 1; g.text(x, y + r + 38, nm, { size: 12, bold: true, color: "ink", align: "center" }); });
+      } },
+  ];
+  L.flow({ title: "Watch the coil fire one spark", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

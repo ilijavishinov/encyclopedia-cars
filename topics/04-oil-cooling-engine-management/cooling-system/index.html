@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooling system and thermostat</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="cooling-system">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Never open the radiator or expansion-tank cap on a hot engine: the coolant is under pressure and above 100 °C, and it can erupt as scalding steam. Wait until the engine is cold (at least an hour or two). The electric cooling fan can start by itself even with the ignition off: keep hands, hair and ties away from it. Coolant (ethylene glycol) is poisonous and tastes sweet: mop up spills and keep it away from children and pets. Checking the coolant is an owner's job: with the engine cold and the car level, the level in the translucent expansion tank should sit between its MIN and MAX marks; top up only with the coolant type and mix in the handbook. If the temperature warning comes on while driving, stop safely, switch the engine off and let it cool; do not drive on.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>An engine turns only about a third of its fuel's energy into work; most of the rest leaves as heat, about as much of it into the cylinder walls as into turning the wheels. A liquid (water with antifreeze) flows through passages around the cylinders, soaks up that heat and carries it to the radiator at the front of the car, where air passing through thin fins takes it away. But an engine must not be too cold either: oil stays thick, fuel condenses on cold walls and wear and emissions rise. So a thermostat, a valve that opens with temperature, keeps the coolant away from the radiator until the engine is warm, and then lets through just enough to hold it there, like a tap that a thermometer turns.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The water pump, driven by the engine, circulates coolant through the passages around the cylinders and the head, where it picks up heat.</li>
+    <li>When the engine is cold, the thermostat is shut: the coolant only circulates round the engine (and the heater), so it warms up quickly.</li>
+    <li>At its opening temperature (about 85–95 °C) the thermostat's wax pellet melts and expands and opens the valve: hot coolant flows to the radiator.</li>
+    <li>In the radiator, air flowing through the fins carries the heat away; the faster the car goes, the more air flows.</li>
+    <li>When the car is slow or stopped, an electric fan pulls air through the radiator, switched on and off by the coolant temperature.</li>
+    <li>If more heat comes in than the radiator can give off, the temperature keeps rising; the pressure cap lets it go above 100 °C without boiling, but past about 120 °C the warning light comes on.</li>
+  </ol>
+</div>
+<h2>From boiling radiators to sealed systems</h2>
+<p>Early cars cooled their engines with plain water, often with no pump at all: hot water rose from the engine to the top of the radiator and cooled water sank back (thermosiphon). They boiled in summer, froze and cracked in winter, and ran cold most of the time. Ethylene-glycol antifreeze arrived in the late 1920s; pressure caps raised the boiling point, and in 1934 Sergius Vernet invented the wax thermostat, whose pellet of wax expands strongly when it melts and pushes the valve open, unaffected by the system pressure. Today's systems are sealed, with an expansion tank, an electric fan controlled by the engine computer and often an electrically heated thermostat that lets the engine run hotter at light load (less friction) and cooler at full load (less knock).</p>
+$$ C \, \frac{dT}{dt} = \dot Q_{\text{in}} - \dot Q_{\text{rad}} - \dot Q_{\text{loss}} $$
+<span class="fx"><b>In words:</b> the engine and its coolant warm up as long as more heat comes in than goes out, and the rate depends on how much heat it takes to warm the whole mass of metal and liquid by one degree. A cold engine takes several minutes to reach working temperature; once there, the thermostat adjusts the radiator flow so that heat out matches heat in, and the temperature stays put. When the radiator cannot keep up even with the thermostat wide open, the temperature climbs without stopping: overheating.<span class="sym">$C$ — heat capacity of engine and coolant (J/K; about 70 kJ/K in the lab); $T$ — coolant temperature (°C); $\dot Q_{\text{in}}$ — heat flowing into the coolant from the engine (W); $\dot Q_{\text{rad}}$ — heat given off by the radiator (W); $\dot Q_{\text{loss}}$ — heat lost from the engine block and heater to the air (W)</span></span>
+$$ \dot Q_{\text{rad}} = \varepsilon \, C_{\min} \, (T - T_{\text{air}}), \qquad C_{\text{air}} = \dot m_{\text{air}} \, c_{p,\text{air}} $$
+<span class="fx"><b>In words:</b> a radiator gives off heat in proportion to how much hotter the coolant is than the outside air, and to the smaller of the two "heat-carrying capacities" flowing through it: the air's (how many kilograms of air pass each second, times the heat each kilogram can absorb) or the coolant's. At speed the air is plentiful; at a standstill only the fan moves it. On a hot day the temperature difference shrinks, so the same radiator gives off less: that is why cars overheat in summer traffic jams and when climbing with a trailer.<span class="sym">$\varepsilon$ — radiator effectiveness, the fraction of the largest possible heat transfer it achieves (0 to 1); $C_{\min}$ — the smaller of $C_{\text{air}}$ and $C_{\text{coolant}}$ (W/K); $\dot m_{\text{air}}$ — mass of air through the radiator per second (kg/s); $c_{p,\text{air}}$ — specific heat of air, about 1,005 J/(kg·K); $T_{\text{air}}$ — outside air temperature (°C)</span></span>
+<h2>Pressure, antifreeze and warning signs</h2>
+<p>Water boils at 100 °C only at atmospheric pressure. A pressure cap holds the system at about 1 bar (15 psi) above atmospheric when hot, and a 50/50 mix of water and ethylene glycol then boils at about 129 °C instead of about 107 °C open to the air; the same mix protects against freezing down to about −37 °C and carries the corrosion inhibitors that protect the aluminium and the water pump. A leak or a faulty cap loses that pressure and the margin with it. The warning signs of trouble: the temperature gauge above its usual middle position, the coolant level dropping in the tank, a sweet smell, steam from under the bonnet (hood), or the heater blowing cold. A thermostat stuck open shows the opposite: the engine takes ages to warm up and the heater stays lukewarm.</p>
+<p>The heat the coolant carries is the engine's inefficiency made visible: the <a href="../../02-engine-basics/four-stroke-cycle/index.html">four-stroke cycle</a> lab turns only about a third of the fuel's energy into work. The oil carries heat too, and its viscosity depends on the temperature the cooling system holds (see <a href="../../04-oil-cooling-engine-management/lubrication-oil/index.html">lubrication and engine oil</a>); a turbocharged engine adds the heat of its <a href="../../03-air-fuel-spark-exhaust/turbocharger/index.html">intercooler</a> to the load.</p>
+<div class="callout"><b>Common misconception</b>"Taking the thermostat out makes the engine run cooler and better." It does run cooler, too cool: it stays below working temperature on cold days, wears faster, uses more fuel and gives a weak heater. The thermostat does not limit the cooling at full load: then it is wide open anyway.</div>
+<p><b>About the model.</b> The engine and its coolant are one lump with a heat capacity of 70 kJ/K, starting cold at the outside temperature. Heat into the coolant is 90 per cent of the engine's power output plus 3 kW (friction and idling); about as much heat goes into the coolant as reaches the wheels, a rule of thumb from engine energy balances. The thermostat opens linearly from its set temperature to 12 °C above it, letting up to 1.2 kg/s of coolant to the radiator; the radiator has a 0.3 m² core with UA = 1.8 kW/K at 5 m/s of air, and the air speed through it is 30 per cent of the road speed, plus 3.5 m/s when the fan runs (the fan switches on at 102 °C and off at 97 °C). The block and heater lose a little extra heat to the air. Real radiators, fan stages and thermostat maps vary from car to car.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start with 20 kW (steady cruising), 20 °C outside and 60 km/h: the coolant climbs about 17 °C a minute, reaches the 88 °C opening temperature after 4.0 minutes and then settles at 89 °C, with the thermostat only 6 per cent open. At −20 °C outside it takes 6.6 minutes but settles at 88 °C all the same.</li>
+  <li>Set the power to 0 kW and the speed to 0 (idling while parked): with only 3 kW of heat the engine is at 68 °C after 20 minutes and needs 29 minutes to reach working temperature. Idling is the slowest way to warm an engine; driving off gently is better.</li>
+  <li>Now make it hard: 80 kW, 45 °C outside, 30 km/h (towing up a mountain pass). The thermostat opens fully and the fan runs, but the coolant still creeps up to 121 °C and the warning comes on after 5.2 minutes: the system is at its limit. Untick "fan works": the warning comes after 1.8 minutes and the 129 °C boiling point after 2.4 minutes.</li>
+  <li>Lower the thermostat setting from 88 °C to 75 °C at 20 kW and 60 km/h: the engine now runs at 76 °C. The thermostat sets the working temperature as long as the radiator has spare capacity.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), engine cooling; J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on engine heat transfer and energy balance; F. P. Incropera, D. P. DeWitt, T. L. Bergman and A. S. Lavine, "Fundamentals of Heat and Mass Transfer" (7th ed., Wiley, 2011), effectiveness–NTU method; S. Vernet, US patent 2,115,501 (filed 1934, issued 1938), thermostatic element; ExxonMobil, Mobil Delvac Extended Life 50/50 coolant product data (boiling point 129 °C with a 15 psi cap).</div>
+</article>
+<aside class="lab">
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="sch"></canvas></div><div class="viz"><canvas id="tt"></canvas><canvas id="qq"></canvas></div></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</aside>
+</div>
+<script>
+const CTH = 70e3, MCOOL = 1.2, CPC = 3600, AREA_RAD = 0.30, UA5 = 1800, FAN_V = 3.5, FAN_ON = 102, FAN_OFF = 97, T_WARN = 120, T_BOIL = 129, TEND = 30 * 60;
+// simulate a cold start: o.P engine power (kW), o.Ta outside (°C), o.v road speed (km/h), o.Topen thermostat (°C), o.fan (fan works)
+function sim(o) {
+  const out = { t: [], T: [], x: [], fan: [], Qin: [], Qr: [], open: null, warn: null, boil: null };
+  let T = o.Ta, fan = false; const Qin = (0.9 * o.P + 3) * 1000;
+  for (let s = 0; s <= TEND; s++) {
+    const x = L.clamp((T - o.Topen) / 12, 0, 1);
+    if (o.fan) { if (T >= FAN_ON) fan = true; if (T <= FAN_OFF) fan = false; } else fan = false;
+    const vc = Math.hypot(0.3 * o.v / 3.6, fan ? FAN_V : 0) + 0.2, Ca = 1.2 * AREA_RAD * vc * 1006, UA = UA5 * Math.sqrt(vc / 5), Cc = Math.max(1e-6, x * MCOOL * CPC);
+    const Cmin = Math.min(Ca, Cc), Cmax = Math.max(Ca, Cc), Cr = Cmin / Cmax, ntu = UA / Cmin;
+    const eps = Cr < 0.999 ? (1 - Math.exp(-ntu * (1 - Cr))) / (1 - Cr * Math.exp(-ntu * (1 - Cr))) : ntu / (1 + ntu);
+    const Qr = eps * Cmin * (T - o.Ta), Ql = (8 + 1.5 * o.v / 3.6) * (T - o.Ta);
+    if (s % 5 === 0) { out.t.push(s / 60); out.T.push(T); out.x.push(x); out.fan.push(fan); out.Qin.push(Qin / 1000); out.Qr.push(Qr / 1000); }
+    if (out.open === null && T >= o.Topen) out.open = s / 60;
+    if (out.warn === null && T >= T_WARN) out.warn = s / 60;
+    if (out.boil === null && T >= T_BOIL) out.boil = s / 60;
+    T += (Qin - Qr - Ql) / CTH;
+  }
+  return out;
+}
+
+const tcol = (T) => L.rgbStr(L.div(L.clamp((T - 70) / 55, -1, 1)));
+// the cooling circuit drawn in pixels: engine, pump, thermostat, bypass, radiator, fan
+function drawLoop(c, col, x0, y0, w, h, st, ph) {
+  const eng = [x0 + w * 0.04, y0 + h * 0.3, w * 0.34, h * 0.42], rad = [x0 + w * 0.72, y0 + h * 0.14, w * 0.14, h * 0.7];
+  const thX = x0 + w * 0.5, thY = y0 + h * 0.18, pumpX = x0 + w * 0.5, pumpY = y0 + h * 0.86;
+  const pTop = [[eng[0] + eng[2] * 0.7, eng[1]], [eng[0] + eng[2] * 0.7, thY], [thX, thY]], pRad = [[thX, thY], [rad[0] + rad[2] / 2, thY], [rad[0] + rad[2] / 2, rad[1]]];
+  const pDown = [[rad[0] + rad[2] / 2, rad[1] + rad[3]], [rad[0] + rad[2] / 2, pumpY], [pumpX, pumpY]], pBack = [[pumpX, pumpY], [eng[0] + eng[2] * 0.4, pumpY], [eng[0] + eng[2] * 0.4, eng[1] + eng[3]]];
+  const pBy = [[thX, thY], [thX, pumpY]];
+  const ln = (pts, color, lw, dash) => { c.save(); c.strokeStyle = color; c.lineWidth = lw; c.setLineDash(dash || []); c.lineJoin = "round"; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore(); };
+  const hot = tcol(st.T), cool = tcol(st.T - (st.x > 0 ? 25 * st.x : 0));
+  ln(pTop, hot, 7); ln(pBy, hot, 5, [6, 4]); ln(pRad, st.x > 0.01 ? hot : col("neutral"), 7); ln(pDown, st.x > 0.01 ? cool : col("neutral"), 7); ln(pBack, st.x > 0.01 ? cool : hot, 7);
+  // flowing parcels
+  const along = (pts, u) => { let len = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); len += d; } let s = u * len; for (let i = 0; i < seg.length; i++) { if (s <= seg[i]) { const f = s / seg[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } s -= seg[i]; } return pts[pts.length - 1]; };
+  const dots = (pts, n, sp) => { c.save(); c.fillStyle = col("ink"); c.globalAlpha = 0.6; for (let i = 0; i < n; i++) { const [x, y] = along(pts, ((i / n + ph * sp) % 1 + 1) % 1); c.beginPath(); c.arc(x, y, 2.4, 0, 2 * Math.PI); c.fill(); } c.restore(); };
+  dots(pTop, 5, 0.5); dots(pBack, 5, 0.5);
+  if (st.x > 0.01) { dots(pRad.concat(pDown.slice(1)), Math.round(4 + 10 * st.x), 0.15 + 0.35 * st.x); }
+  if (st.x < 0.99) dots(pBy, Math.round(2 + 4 * (1 - st.x)), 0.4);
+  // engine block
+  c.save(); c.fillStyle = tcol(st.T); c.globalAlpha = 0.55; c.fillRect(...eng); c.globalAlpha = 1; c.strokeStyle = col("ink"); c.lineWidth = 2; c.strokeRect(...eng);
+  for (let k = 0; k < 4; k++) { c.strokeStyle = col("ink2"); c.lineWidth = 1.5; c.strokeRect(eng[0] + eng[2] * (0.08 + 0.22 * k), eng[1] + eng[3] * 0.2, eng[2] * 0.17, eng[3] * 0.55); }
+  // radiator with fins and the fan behind it
+  c.fillStyle = col("surface"); c.fillRect(...rad); c.fillStyle = st.x > 0.01 ? tcol(st.T - 12 * st.x) : col("neutral"); c.globalAlpha = 0.5; c.fillRect(...rad); c.globalAlpha = 1;
+  c.strokeStyle = col("ink"); c.lineWidth = 2; c.strokeRect(...rad); c.strokeStyle = col("ink2"); c.lineWidth = 1;
+  for (let k = 1; k < 12; k++) { const y = rad[1] + rad[3] * k / 12; c.beginPath(); c.moveTo(rad[0], y); c.lineTo(rad[0] + rad[2], y); c.stroke(); }
+  const fx = rad[0] - w * 0.06, fy = rad[1] + rad[3] / 2, fr = rad[3] * 0.32;
+  c.save(); c.strokeStyle = col(st.fan ? "s1" : "ink2"); c.lineWidth = 1.5; c.beginPath(); c.ellipse(fx, fy, 7, fr, 0, 0, 2 * Math.PI); c.stroke(); c.lineWidth = 3; for (let k = 0; k < 4; k++) { const a = st.fanAng + k * Math.PI / 2; c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx + 6 * Math.cos(a), fy + fr * Math.sin(a)); c.stroke(); } c.restore();
+  // air arrows through the radiator, from the front (right) to the back (left)
+  const nA = Math.round(2 + 6 * Math.min(1, st.vc / 8));
+  c.save(); c.strokeStyle = col("s1"); c.lineWidth = 1.5; c.globalAlpha = 0.7;
+  for (let k = 0; k < nA; k++) { const y = rad[1] + rad[3] * (k + 0.5) / nA, u = ((ph * st.vc * 0.25 + k * 0.37) % 1), xa = x0 + w - 4 - u * (w * 0.26); c.beginPath(); c.moveTo(xa, y); c.lineTo(xa - 10, y); c.lineTo(xa - 6, y - 3); c.moveTo(xa - 10, y); c.lineTo(xa - 6, y + 3); c.stroke(); }
+  c.restore();
+  // thermostat valve and pump
+  c.fillStyle = col("surface"); c.strokeStyle = col(st.x > 0.01 ? "s3" : "ink"); c.lineWidth = 2; c.beginPath(); c.arc(thX, thY, 11, 0, 2 * Math.PI); c.fill(); c.stroke();
+  c.save(); c.translate(thX, thY); c.rotate(st.x * Math.PI / 2); c.strokeStyle = col(st.x > 0.01 ? "s3" : "ink"); c.lineWidth = 3; c.beginPath(); c.moveTo(0, -9); c.lineTo(0, 9); c.stroke(); c.restore();
+  c.fillStyle = col("surface"); c.strokeStyle = col("ink"); c.beginPath(); c.arc(pumpX, pumpY, 10, 0, 2 * Math.PI); c.fill(); c.stroke();
+  c.save(); c.translate(pumpX, pumpY); c.rotate(ph * 6); c.beginPath(); c.moveTo(-7, 0); c.lineTo(7, 0); c.moveTo(0, -7); c.lineTo(0, 7); c.stroke(); c.restore();
+  // labels
+  c.font = "11.5px sans-serif"; c.fillStyle = col("ink"); c.textAlign = "center";
+  c.fillText("engine", eng[0] + eng[2] * 0.3, eng[1] - 6); c.fillText("radiator", rad[0] + rad[2] / 2, rad[1] - 6);
+  c.fillStyle = col("ink2"); c.font = "11px sans-serif";
+  c.fillText("thermostat " + Math.round(st.x * 100) + " %", thX, thY - 16); c.fillText("pump", pumpX, pumpY + 23);
+  c.textAlign = "left"; c.fillText("bypass", thX + 5, (thY + pumpY) / 2);
+  c.fillStyle = col(st.fan ? "s1" : "ink2"); c.textAlign = "center"; c.fillText(st.fan ? "fan ON" : "fan off", fx, fy - fr - 8);
+  c.fillStyle = col("s1"); c.textAlign = "right"; c.fillText("air " + Math.round(st.v) + " km/h", x0 + w - 4, rad[1] + rad[3] + 32);
+  c.font = "bold 15px sans-serif"; c.textAlign = "center"; c.lineWidth = 4; c.strokeStyle = col("surface"); c.strokeText(st.T.toFixed(0) + " °C", eng[0] + eng[2] / 2, eng[1] + eng[3] / 2 + 5); c.fillStyle = col("ink"); c.fillText(st.T.toFixed(0) + " °C", eng[0] + eng[2] / 2, eng[1] + eng[3] / 2 + 5);
+  c.restore();
+}
+
+const SC = new L.Plot("#sch", { height: 330, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const TT = new L.Plot("#tt", { height: 200, xlim: [0, 30], ylim: [0, 140], pad: { l: 46, b: 30, r: 10, t: 10 } });
+const QQ = new L.Plot("#qq", { height: 140, xlim: [0, 30], ylim: [0, 120], pad: { l: 46, b: 30, r: 10, t: 10 } });
+const ui = L.controls("#ctl", {
+  P: { label: "engine power output", min: 0, max: 120, step: 5, value: 20, fmt: (v) => v + " kW (" + Math.round(v * 1.341) + " hp)" },
+  Ta: { label: "outside temperature", min: -20, max: 45, step: 1, value: 20, fmt: (v) => v + " °C" },
+  v: { label: "road speed", min: 0, max: 150, step: 5, value: 60, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  Topen: { label: "thermostat opening temperature", min: 75, max: 100, step: 1, value: 88, fmt: (v) => v + " °C" },
+  fan: { type: "check", label: "fan works", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Drive 30 minutes (in 20 s)", primary: true, id: "play" }] },
+}, () => { res = null; tNow = null; draw(); });
+let res = null, tNow = null, ph = 0, fanAng = 0;
+const result = () => res || (res = sim(ui.v));
+function draw() {
+  const r = result(), tc = tNow === null ? 30 : tNow, i = Math.min(r.t.length - 1, Math.round(tc * 12));
+  const vc = Math.hypot(0.3 * ui.v.v / 3.6, r.fan[i] ? FAN_V : 0);
+  SC.clear(); drawLoop(SC.ctx, L.col, 4, 6, SC.W - 8, SC.H - 12, { T: r.T[i], x: r.x[i], fan: r.fan[i], fanAng, vc, v: ui.v.v }, ph);
+  const ts = r.t.slice(0, i + 1);
+  TT.setLimits([0, 30], [Math.min(0, Math.floor(ui.v.Ta / 10) * 10), 140]);
+  TT.clear().axes({ xlabel: "time (minutes)", ylabel: "coolant (°C)" });
+  TT.hline(ui.v.Topen, { color: L.col("s3"), dash: [6, 4], width: 1.5 }); TT.hline(T_WARN, { color: L.col("s4"), dash: [6, 4], width: 1.5 }); TT.hline(T_BOIL, { color: L.col("s8"), dash: [2, 3], width: 1.5 });
+  TT.line(ts, r.T.slice(0, i + 1), { color: L.col("s2"), width: 2.5 });
+  QQ.setLimits([0, 30], [0, Math.max(40, Math.ceil(Math.max(...r.Qin, ...r.Qr) / 20) * 20 + 10)]);
+  QQ.clear().axes({ xlabel: "time (minutes)", ylabel: "heat (kW)" });
+  QQ.line(ts, r.Qin.slice(0, i + 1), { color: L.col("s8"), width: 2 }); QQ.line(ts, r.Qr.slice(0, i + 1), { color: L.col("s1"), width: 2 });
+  const T = r.T[i], status = T >= T_BOIL ? "BOILING — stop now" : T >= T_WARN ? "WARNING: overheating" : T < ui.v.Topen - 5 ? "warming up" : "at working temperature";
+  L.readout("#ro", {
+    "coolant temperature": L.fmt(T, 1) + " °C (" + L.fmt(T * 1.8 + 32, 0) + " °F)",
+    "status": status,
+    "thermostat open": L.pct(r.x[i], 0),
+    "fan": r.fan[i] ? "on" : "off",
+    "heat into coolant": L.fmt(r.Qin[i], 1) + " kW",
+    "heat out of the radiator": (r.Qr[i] < 0.05 ? "0" : L.fmt(r.Qr[i], 1)) + " kW",
+    "reached opening temperature after": r.open === null ? "not yet" : L.fmt(r.open, 1) + " min",
+    "warning (120 °C) after": r.warn === null ? "never" : L.fmt(r.warn, 1) + " min",
+  });
+}
+SC.ondraw = draw; TT.ondraw = draw; QQ.ondraw = draw;
+L.legend("#leg", [{ label: "coolant temperature", color: L.col("s2"), kind: "line" }, { label: "thermostat setting", color: L.col("s3"), kind: "dash" },
+  { label: "warning 120 °C", color: L.col("s4"), kind: "dash" }, { label: "boils 129 °C (1 bar cap)", color: L.col("s8"), kind: "dash" },
+  { label: "heat in", color: L.col("s8"), kind: "line" }, { label: "radiator heat out", color: L.col("s1"), kind: "line" }]);
+const loop = L.loop((dt) => {
+  if (tNow === null) tNow = 0;
+  tNow += 1.5 * dt; ph += dt; const r = result(), i = Math.min(r.t.length - 1, Math.round(tNow * 12)); if (r.fan[i]) fanAng += dt * 12;
+  if (tNow >= 30) { tNow = null; draw(); return false; }
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Drive 30 minutes (in 20 s)", "⏸ Pause"]);
+function init() { res = null; tNow = null; }
+
+// mechanism flow: a cold start at 20 kW, 20 °C, 60 km/h, then a hot climb with the fan
+(() => {
+  const col = (n) => L.col(n), a = sim({ P: 20, Ta: 20, v: 60, Topen: 88, fan: true }), b = sim({ P: 80, Ta: 45, v: 30, Topen: 88, fan: true }), nb = sim({ P: 80, Ta: 45, v: 30, Topen: 88, fan: false });
+  const at = (r, m) => Math.min(r.t.length - 1, Math.round(m * 12));
+  const pic = (g, r, m, v, ph, fa) => { const i = at(r, m); drawLoop(g.ctx, col, 4, 6, g.W * 0.66, g.H - 12, { T: r.T[i], x: r.x[i], fan: r.fan[i], fanAng: fa || 0, vc: Math.hypot(0.3 * v / 3.6, r.fan[i] ? FAN_V : 0), v }, ph); return i; };
+  const side = (g, lines) => lines.forEach((t, k) => g.text(g.W * 0.84, g.H * 0.3 + k * 19, t, { size: k ? 11.5 : 12.5, bold: !k, color: k ? "ink2" : "ink", align: "center", max: g.W * 0.3 }));
+  const steps = [
+    { how: 0, title: "The pump circulates coolant", dur: 3.5,
+      text: "Cold start at 20 °C, cruising at 60 km/h with 20 kW: " + (0.9 * 20 + 3) + " kW of heat flows into the coolant, which the pump drives through the passages around the cylinders.",
+      draw(g, p) { pic(g, a, 0.3 * p, 60, p * 2); side(g, ["cold start", "heat in " + (0.9 * 20 + 3) + " kW"]); } },
+    { how: 1, title: "Thermostat shut: fast warm-up", dur: 4,
+      text: "Below 88 °C the thermostat stays shut; the coolant only goes round the engine through the bypass, and the temperature climbs by about 17 °C a minute.",
+      draw(g, p) { const i = pic(g, a, 0.3 + 3.5 * p, 60, 2 + p * 3); side(g, ["warming up", (0.3 + 3.5 * p).toFixed(1) + " min", a.T[i].toFixed(0) + " °C"]); } },
+    { how: 2, title: "The wax melts: valve opens", dur: 4,
+      text: "After " + a.open.toFixed(1) + " minutes the coolant reaches 88 °C; the wax pellet melts, expands and pushes the valve open, and hot coolant starts to flow to the radiator.",
+      draw(g, p) { const i = pic(g, a, a.open + 1.5 * p, 60, 5 + p * 3); side(g, ["thermostat opens", "open " + Math.round(a.x[i] * 100) + " %", a.T[i].toFixed(1) + " °C"]); } },
+    { how: 3, title: "The radiator holds it steady", dur: 4,
+      text: "Air at 60 km/h carries heat out of the radiator. The thermostat settles about " + Math.round(a.x[a.x.length - 1] * 100) + " % open, where heat out matches the " + (0.9 * 20 + 3) + " kW coming in: the coolant holds " + a.T[a.T.length - 1].toFixed(0) + " °C.",
+      draw(g, p) { const i = pic(g, a, 8 + 12 * p, 60, 8 + p * 3); side(g, ["steady", "in " + a.Qin[i].toFixed(0) + " kW · out " + a.Qr[i].toFixed(1) + " kW", a.T[i].toFixed(0) + " °C"]); } },
+    { how: 4, title: "Slow and hot: the fan", dur: 4.5,
+      text: "Climbing at 30 km/h with 80 kW on a 45 °C day, the thermostat is fully open and the air from driving is not enough: at 102 °C the fan switches on, yet the coolant still creeps up to " + b.T[b.T.length - 1].toFixed(0) + " °C: the system is at its limit.",
+      draw(g, p) { const i = pic(g, b, 2 + 18 * p, 30, 11 + p * 3, p * 30); side(g, ["80 kW, 45 °C, 30 km/h", "fan " + (b.fan[i] ? "on" : "off"), b.T[i].toFixed(0) + " °C"]); } },
+    { how: 5, title: "Fan dead: overheating", dur: 4.5,
+      text: "With a dead fan, heat in beats heat out. The coolant passes the 120 °C warning after " + nb.warn.toFixed(1) + " minutes and reaches the 129 °C boiling point at " + nb.boil.toFixed(1) + " minutes: time to stop and switch off.",
+      draw(g, p) { const i = pic(g, nb, 1 + 3 * p, 30, 14 + p * 3); side(g, ["fan broken", "in " + nb.Qin[i].toFixed(0) + " kW · out " + nb.Qr[i].toFixed(0) + " kW", nb.T[i].toFixed(0) + " °C"]); } },
+  ];
+  L.flow({ title: "Watch the coolant warm up and settle", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

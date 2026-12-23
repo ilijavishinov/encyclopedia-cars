@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel injection: port and direct</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="fuel-injection">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>The fuel system stays under pressure after the engine stops: about 3 to 5 bar (45 to 70 psi) for port injection and up to about 350 bar (5,000 psi) in a direct-injection rail. Never loosen a fuel line, injector or rail fitting on a running or recently run engine: a jet of petrol at that pressure can pierce skin and catch fire on a hot exhaust. Work on the high-pressure system is a job for a trained mechanic with the maker's depressurising procedure. What an owner can do: notice the warning signs (a smell of petrol, rough idle, a check-engine light) and have them looked at.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>An injector is an electrically opened tap with a very fine nozzle. Petrol waits behind it at a steady pressure, so every millisecond the tap is open lets out the same small amount. The engine computer (ECU) therefore meters fuel by time: it measures how much air each cylinder takes in, works out the fuel that air can burn, and holds the injector open for just as many milliseconds as that fuel needs. A port injector sprays into the intake port, onto the back of the hot intake valve; a direct injector sits in the combustion chamber and sprays straight into the cylinder at a hundred times the pressure, which makes a much finer mist.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The ECU measures the air going in (with an air-mass meter, or from the manifold pressure and rpm) and so knows the air mass in each cylinder.</li>
+    <li>It works out the fuel that air needs: for complete burning, 1 kg of petrol needs about 14.7 kg of air (lambda λ = 1).</li>
+    <li>It turns that fuel into an opening time: fuel needed ÷ the injector's flow at the present fuel pressure.</li>
+    <li>Port injection: at 3–5 bar the injector sprays onto the closed intake valve; the fuel evaporates there and is drawn in with the air on the intake stroke.</li>
+    <li>Direct injection: at 100–350 bar the injector sprays into the cylinder during the intake stroke; the open time is a few milliseconds and must fit into a shorter window.</li>
+    <li>An oxygen sensor in the exhaust reports whether the mixture came out rich or lean, and the ECU trims the next pulses.</li>
+  </ol>
+</div>
+<h2>From carburettors to electronic injection</h2>
+<p>For most of the 20th century a carburettor mixed the fuel: air rushing through a narrow throat sucked petrol out of a jet, roughly in proportion to the airflow. Mechanical injection came first on aircraft and racing engines; the Mercedes-Benz 300 SL of 1954 had Bosch mechanical direct injection. Bendix's Electrojector (1957) tried electronic control but was unreliable, and Bosch bought the patents. Bosch's D-Jetronic, first fitted to the Volkswagen 1600 in 1967, was the first electronic petrol injection made in large series: it calculated the air from the manifold pressure and rpm and opened solenoid injectors in the intake ports. Tighter exhaust limits made electronic port injection standard in the 1980s and 1990s, because only a computer can hold the mixture as close to λ = 1 as a catalytic converter needs. Mitsubishi put petrol direct injection back into volume production with the GDI engine in 1996, and most new petrol engines now inject directly, many with both systems.</p>
+$$ \dot V = \dot V_{\text{rated}} \sqrt{\frac{\Delta p}{\Delta p_{\text{rated}}}}, \qquad m_f = \rho_f \, \dot V \, t_{\text{inj}} $$
+<span class="fx"><b>In words:</b> the fuel leaves the nozzle like water from a hose: the flow rises with the square root of the pressure difference, so doubling the pressure gives only 1.41 times the flow. The fuel delivered is the flow times the opening time times the fuel's density. Injectors are sold by their flow at a rated pressure; the lab's port injector delivers 250 cm³ per minute at 3 bar, about 3.1 mg of petrol per millisecond.<span class="sym">$\dot V$ — volume flow through the open injector (cm³/min or mm³/ms); $\dot V_{\text{rated}}$ — the flow stated at the rated pressure difference $\Delta p_{\text{rated}}$ (3 bar for port, 100 bar for direct injectors in this lab); $\Delta p$ — fuel pressure minus the pressure it sprays into (bar); $m_f$ — fuel mass per injection (mg); $\rho_f$ — density of petrol, about 0.745 g/cm³; $t_{\text{inj}}$ — the time the injector is open (ms)</span></span>
+$$ \lambda = \frac{m_a}{14.7 \, m_f} $$
+<span class="fx"><b>In words:</b> lambda compares the air in the cylinder with the air the fuel would need to burn completely. At λ = 1 the two match exactly; below 1 there is more fuel than the air can burn (rich, wasting fuel, black smoke), above 1 there is air left over (lean, which runs hotter and can misfire). A three-way catalytic converter cleans the exhaust well only in a narrow window around λ = 1, so the ECU aims there almost all the time.<span class="sym">$\lambda$ — lambda, the excess-air ratio (no unit); $m_a$ — air mass in the cylinder per cycle (mg); $m_f$ — fuel mass injected per cycle (mg); 14.7 — the stoichiometric air–fuel ratio of petrol (by mass)</span></span>
+$$ \text{duty cycle} = \frac{t_{\text{inj}}}{t_{\text{cycle}}}, \qquad t_{\text{cycle}} = \frac{120}{n} $$
+<span class="fx"><b>In words:</b> each cylinder runs one cycle every two crankshaft turns, so at 6,000 rpm a cycle lasts only 20 ms. The injector must fit its pulse into that time; a port injector open for more than about 80 to 85 per cent of the cycle is at its limit, and a bigger injector (or higher pressure) is needed. Direct injectors face a tighter limit, because they can only spray while the piston is drawing air in and early in compression.<span class="sym">$t_{\text{cycle}}$ — time of one engine cycle (s); $n$ — engine speed (revolutions per minute)</span></span>
+<h2>Port or direct?</h2>
+<p>Port injection is simple and gentle: low pressure, cheap injectors, and plenty of time for the fuel to evaporate on the hot valve and mix with the air. Its weakness is the wet film on the port walls, which makes the mixture lag behind sudden throttle changes and adds to the cold-start emissions. Direct injection sprays at 100 to 350 bar through holes a fraction of a millimetre wide: the spray leaves the nozzle at over 100 m/s and breaks into droplets a few hundredths of a millimetre across, which evaporate inside the cylinder. The evaporation cools the charge, so the engine resists knock better and can use a higher compression ratio or more turbo boost (see <a href="../../03-air-fuel-spark-exhaust/turbocharger/index.html">turbochargers</a>). The price is a high-pressure pump driven by the camshaft, costly injectors, more soot particles (many direct-injection cars now have a particle filter) and carbon deposits on intake valves that no fuel washes any more; this is one reason some engines keep port injectors as well.</p>
+<p>The air the ECU measures is the starting point of every calculation: in the <a href="../../02-engine-basics/four-stroke-cycle/index.html">four-stroke cycle</a> lab one 0.5-litre cylinder at full throttle takes in about 0.6 g of air. Close the throttle and the air, and with it the pulse, shrinks in proportion; that is why the torque on a <a href="../../02-engine-basics/torque-power-curves/index.html">torque curve</a> follows the air the engine can breathe.</p>
+<div class="callout"><b>Common misconception</b>"More fuel means more power." Only up to the air available: fuel beyond λ of about 0.85–0.9 has no oxygen to burn with and leaves as soot and carbon monoxide. Power comes from air; fuel is metered to match it.</div>
+<p><b>About the model.</b> One 0.5-litre cylinder at full load: it fills to 90 per cent at 25 °C and 1 bar, 533 mg of air per cycle, whatever the rpm. The injector is an ideal on/off tap whose flow follows the square-root law; the fraction of a millisecond it takes to open and close (which the ECU adds to every pulse) is left out, and the direct injector is assumed to spray against 1 bar during the intake stroke. Port injection may use the whole cycle up to an 85 per cent duty cycle; direct injection may spray from 30° to 330° of crank angle (intake and early compression). Petrol density 0.745 g/cm³, nozzle discharge coefficient 0.7 for the spray speed.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (port injector, 250 cm³/min, 3 bar, 3,000 rpm) a pulse of 11.65 ms delivers 36.2 mg of fuel: λ = 1.00. Shorten it to 10 ms and the readout shows λ = 1.17 (lean); lengthen it to 13.5 ms for λ = 0.86 (rich).</li>
+  <li>Back at 11.65 ms, raise the fuel pressure from 3 to 4 bar: the flow rises by the square root of 4/3, 15 per cent, and λ drops to 0.87. Press "ECU: set λ = 1" and the pulse shrinks to 10.1 ms.</li>
+  <li>With the 3-bar pulse of 11.65 ms, raise the speed to 6,000 rpm: the cycle now lasts 20 ms and the duty cycle is 58 per cent. Swap in a 150 cm³/min injector and let the ECU set λ = 1: the pulse becomes 19.5 ms, a duty cycle of 97 per cent, over the limit.</li>
+  <li>Switch to direct injection (900 cm³/min at 100 bar, rail at 200 bar): λ = 1 needs only 2.30 ms, and the spray leaves the nozzle at 162 m/s instead of 20 m/s. At 6,000 rpm that pulse spans 83° of crank angle, well inside the 300° window.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), gasoline injection and mixture formation; Robert Bosch GmbH, "Gasoline Engine Management" (Bosch Professional Automotive Information, Springer Vieweg, 2015); J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on mixture preparation; Bosch press archive, "Electronically controlled gasoline injection: Jetronic (1967)"; F. Zhao, M.-C. Lai and D. L. Harrington, "Automotive spark-ignited direct-injection gasoline engines", Progress in Energy and Combustion Science 25 (1999) 437–562.</div>
+</article>
+<aside class="lab">
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="eng"></canvas></div><div class="viz"><canvas id="tl"></canvas><canvas id="lam"></canvas></div></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</aside>
+</div>
+<script>
+const BORE = 0.086, STK = 0.086, CR = STK / 2, ROD = 0.1435, RC = 10.5, AREA = Math.PI / 4 * BORE * BORE, VD = AREA * STK, VC = VD / (RC - 1);
+const MAIR = 0.5e-3 * 1.184 * 0.9 * 1e6, AFR = 14.7, RHOF = 0.745, CD = 0.7, SLOW = 100;   // air in mg per cycle, petrol density in mg/mm³
+const PRESS = [2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 10, 20, 35, 50, 75, 100, 125, 150, 200, 250, 300, 350];
+const PORT_MAX = 7, DI_MIN = 9, DI_WIN = [30, 330], PORT_DUTY = 0.85;
+const STROKES = ["intake", "compression", "power", "exhaust"], STONE = ["s1", "s3", "s8", "s7"];
+const sOf = (th) => { const t = th * Math.PI / 180; return CR + ROD - (CR * Math.cos(t) + Math.sqrt(ROD * ROD - (CR * Math.sin(t)) ** 2)); };
+const strokeOf = (th) => Math.min(3, Math.floor(((th % 720) + 720) % 720 / 180));
+
+// the injection physics of one setting
+function calc(o) {
+  const di = o.type === "di", pr = di ? 100 : 3, dp = PRESS[o.pi] - (di ? 1 : 0);
+  const pRail = PRESS[o.pi], q = o.flow / 60 * Math.sqrt((di ? pRail - 1 : pRail) / pr);   // mm³ per ms
+  const rate = q * RHOF, mf = rate * o.pw, lam = MAIR / (AFR * mf), need = MAIR / AFR;
+  const tcyc = 120000 / o.rpm, duty = o.pw / tcyc, deg = o.pw * o.rpm * 6 / 1000;
+  const start = di ? DI_WIN[0] : 720 - deg, winDeg = di ? DI_WIN[1] - DI_WIN[0] : 720 * PORT_DUTY;
+  const vjet = CD * Math.sqrt(2 * dp * 1e5 / 745);
+  return { pw: o.pw, di, pRail, q, rate, mf, lam, need, tcyc, duty, deg, start, winDeg, over: deg > winDeg, vjet, pwNeed: need / rate };
+}
+const injOn = (r, th) => { const a = ((th - r.start) % 720 + 720) % 720; return a < r.deg ? a / Math.max(1, r.deg) : -1; };
+
+// one cylinder with its intake port and injector, drawn in pixels (crank-slider kinematics as on the four-stroke page)
+function drawCyl(c, col, x0, y0, w, h, th, r, o = {}) {
+  const k = Math.min(h / 0.4, w / 0.3), cx = x0 + w * 0.6, yc = y0 + h - 0.05 * k;
+  const t = th * Math.PI / 180, pinH = CR * Math.cos(t) + Math.sqrt(ROD * ROD - (CR * Math.sin(t)) ** 2);
+  const crownY = yc - (pinH + 0.03) * k, headY = yc - (CR + ROD + 0.03 + VC / AREA) * k, half = BORE / 2 * k;
+  const st = strokeOf(Math.max(0, th - 0.001)), u = injOn(r, th), spray = u >= 0 || o.spray;
+  // gas
+  c.save(); c.globalAlpha = st === 3 ? 0.2 : 0.16; c.fillStyle = col(st === 3 ? "ink2" : "s1"); c.fillRect(cx - half, headY, 2 * half, crownY - headY); c.restore();
+  // intake port: a duct from the left into the head
+  const vx = cx - half * 0.5, ex = cx + half * 0.5, pw2 = 0.016 * k;
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 2;
+  c.beginPath(); c.moveTo(x0 + 4, headY - 0.05 * k); c.lineTo(vx - pw2, headY - 0.05 * k); c.lineTo(vx - pw2 * 0.6, headY);
+  c.moveTo(x0 + 4, headY - 0.05 * k - 2 * pw2); c.lineTo(vx + pw2 * 0.5, headY - 0.05 * k - 2 * pw2); c.lineTo(vx + pw2, headY - 0.01 * k); c.stroke();
+  // cylinder walls and head
+  c.lineWidth = 3; c.beginPath(); c.moveTo(cx - half, headY); c.lineTo(cx - half, yc - (ROD - CR - 0.01) * k); c.moveTo(cx + half, headY); c.lineTo(cx + half, yc - (ROD - CR - 0.01) * k); c.stroke();
+  c.lineWidth = 2; c.beginPath(); c.moveTo(cx - half - 6, headY); c.lineTo(vx - pw2 * 0.6, headY); c.moveTo(vx + pw2, headY); c.lineTo(cx + half + 8, headY); c.stroke(); c.restore();
+  if (o.labels !== false) { c.save(); c.font = "11px sans-serif"; c.fillStyle = col("ink2"); c.textAlign = "left"; c.fillText("air in", x0 + 6, headY - 0.05 * k - 2 * pw2 - 6); c.restore(); }
+  // valves
+  const lift = (a, b) => (th > a && th < b ? Math.sin(Math.PI * (th - a) / (b - a)) : 0), Lmax = 0.009 * k;
+  [[vx, lift(0, 180), "s1"], [ex, lift(540, 720), "s7"]].forEach(([x, l, tone]) => {
+    const y = headY + l * Lmax;
+    c.save(); c.strokeStyle = col(tone); c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, headY - 0.07 * k); c.stroke();
+    c.lineWidth = 4; c.beginPath(); c.moveTo(x - 0.013 * k, y); c.lineTo(x + 0.013 * k, y); c.stroke(); c.restore();
+  });
+  // injector body and nozzle
+  let nx, ny, ang;
+  if (r.di) { nx = cx - half + 3; ny = headY + 5; ang = 0.75; }
+  else { nx = vx - 0.045 * k; ny = headY - 0.05 * k - 2 * pw2 - 2; ang = Math.atan2(headY - 0.004 * k - ny, vx - nx); }
+  const bx = nx - Math.cos(ang) * 0.035 * k, by = ny - Math.sin(ang) * 0.035 * k;
+  c.save(); c.strokeStyle = col(spray ? "s2" : "ink2"); c.lineWidth = 0.011 * k; c.lineCap = "round"; c.beginPath(); c.moveTo(bx, by); c.lineTo(nx, ny); c.stroke(); c.restore();
+  if (o.labels !== false) { c.save(); c.font = "11px sans-serif"; c.fillStyle = col(spray ? "s2" : "ink2"); c.textAlign = r.di ? "right" : "center"; c.fillText((r.di ? "direct injector " : "port injector ") + r.pRail + " bar", r.di ? bx - 4 : bx, r.di ? by + 16 : by - 8); c.restore(); }
+  // spray cone: length grows with jet speed, droplets get finer with pressure
+  if (spray) {
+    const len = (r.di ? 0.03 + 0.025 * Math.log(r.pRail / 10) / Math.log(35) : 0.03) * k, R = L.Random(7), n = Math.round(20 + 50 * Math.min(1, r.q / 20));
+    const rad = r.di ? 1.5 : 2.3, grow = o.grow === undefined ? Math.min(1, (u < 0 ? 1 : u * 6)) : o.grow;
+    c.save(); c.fillStyle = col("s2");
+    for (let i = 0; i < n; i++) {
+      const s = Math.sqrt(R.u()) * grow, a = ang + (R.u() - 0.5) * (r.di ? 0.5 : 0.35) * s;
+      c.globalAlpha = 0.9 - 0.4 * s; c.beginPath(); c.arc(nx + Math.cos(a) * len * s, ny + Math.sin(a) * len * s, rad, 0, 2 * Math.PI); c.fill();
+    }
+    c.restore();
+  }
+  // fuel mist in the cylinder after injection (port: drawn in with the air; direct: sprayed there)
+  const inCyl = r.di ? (th > r.start && th < 540 ? 1 : 0) : (st === 0 || st === 1 ? 1 : 0);
+  if (inCyl && !spray) { const R = L.Random(3); c.save(); c.fillStyle = col("s2"); c.globalAlpha = 0.35; for (let i = 0; i < 40; i++) { c.beginPath(); c.arc(cx - half + 4 + R.u() * (2 * half - 8), headY + 3 + R.u() * (crownY - headY - 6), 1.2, 0, 2 * Math.PI); c.fill(); } c.restore(); }
+  // piston, rod, crank
+  const pinX = cx + CR * Math.sin(t) * k, pinY = yc - CR * Math.cos(t) * k;
+  c.save(); c.fillStyle = col("ink2"); c.globalAlpha = 0.85; c.fillRect(cx - half + 2, crownY, 2 * half - 4, 0.045 * k); c.restore();
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(cx, crownY + 0.03 * k); c.lineTo(pinX, pinY); c.stroke();
+  c.lineWidth = 1.5; c.strokeStyle = col("ink2"); c.beginPath(); c.arc(cx, yc, CR * k, 0, 2 * Math.PI); c.stroke();
+  c.fillStyle = col("s4"); c.beginPath(); c.arc(pinX, pinY, 4.5, 0, 2 * Math.PI); c.fill(); c.restore();
+  return { cx, headY, half, k, nx, ny };
+}
+
+// timeline of one cycle (crank angle) and the lambda scale
+function drawTimeline(P, r, th) {
+  P.setLimits([0, 720], [0, 3]);
+  P.clear().axes({ xlabel: "crank angle (°)", y: false, grid: false, xticks: [0, 180, 360, 540, 720] });
+  for (let s = 0; s < 4; s++) { P.rect(s * 180, 2.15, s * 180 + 180, 2.85, { fill: L.col(STONE[s]), alpha: 0.22 }); P.text(STROKES[s], s * 180 + 90, 2.5, { size: 11, align: "center", baseline: "middle", color: L.col(STONE[s]) }); }
+  P.text("injector open", 4, 1.95, { size: 11, align: "left", color: L.col("ink2") });
+  const segs = [], a = ((r.start % 720) + 720) % 720, b = a + Math.min(r.deg, 720);
+  if (b <= 720) segs.push([a, b]); else { segs.push([a, 720]); segs.push([0, b - 720]); }
+  segs.forEach(([x0, x1]) => P.rect(x0, 1.15, x1, 1.75, { fill: L.col(r.over ? "s8" : "s2"), alpha: 0.8 }));
+  P.text("allowed", 4, 0.95, { size: 11, align: "left", color: L.col("ink2") });
+  if (r.di) P.rect(DI_WIN[0], 0.3, DI_WIN[1], 0.75, { fill: L.col("s3"), alpha: 0.35 });
+  else P.rect(0, 0.3, 720 * PORT_DUTY, 0.75, { fill: L.col("s3"), alpha: 0.35 });
+  P.vline(th, { color: L.col("ink"), width: 1.5, dash: [3, 3] });
+}
+function drawLambda(G, r) {
+  G.setLimits([0.6, 1.6], [0, 1.3]);
+  G.clear().axes({ xlabel: "lambda λ", y: false, grid: false, xticks: [0.6, 0.8, 1, 1.2, 1.4, 1.6], xfmt: (v) => v.toFixed(1) });
+  G.rect(0.6, 0.25, 0.97, 0.75, { fill: L.col("s2"), alpha: 0.25 }); G.rect(0.97, 0.25, 1.03, 0.75, { fill: L.col("s3"), alpha: 0.6 }); G.rect(1.03, 0.25, 1.6, 0.75, { fill: L.col("s1"), alpha: 0.2 });
+  G.text("rich", 0.63, 0.5, { size: 11, align: "left", baseline: "middle", color: L.col("ink2") }); G.text("lean", 1.57, 0.5, { size: 11, align: "right", baseline: "middle", color: L.col("ink2") });
+  const x = L.clamp(r.lam, 0.6, 1.6);
+  G.line([x, x], [0.15, 0.85], { color: L.col("ink"), width: 3 }); G.text("λ = " + r.lam.toFixed(2), x, 1.08, { size: 12, weight: 700, align: x > 1.45 ? "right" : x < 0.75 ? "left" : "center" });
+}
+
+const E = new L.Plot("#eng", { height: 340, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const T = new L.Plot("#tl", { height: 200, pad: { l: 12, r: 12, t: 12, b: 30 } });
+const G = new L.Plot("#lam", { height: 120, pad: { l: 12, r: 12, t: 10, b: 30 } });
+let th = 200;
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "injection type", options: { port: "port injection (rated at 3 bar)", di: "direct injection (rated at 100 bar)" }, value: "port" },
+  flow: { label: "injector size (flow at rated pressure)", min: 100, max: 1500, step: 10, value: 250, fmt: (v) => v + " cm³/min" },
+  pi: { label: "fuel pressure", min: 0, max: PRESS.length - 1, step: 1, value: 2, fmt: (v) => PRESS[v] + " bar (" + Math.round(PRESS[v] * 14.504) + " psi)" },
+  pw: { label: "pulse width (injector open time)", min: 0.5, max: 25, step: 0.05, value: 11.65, fmt: (v) => (+v).toFixed(2) + " ms" },
+  rpm: { label: "engine speed", min: 800, max: 7000, step: 100, value: 3000, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [
+    { label: "▶ Run (100× slow motion)", primary: true, id: "play" },
+    { label: "ECU: set λ = 1", onClick: () => { const r = calc(ui.v); ui.set("pw", Math.min(25, Math.round(r.pwNeed * 100) / 100)); draw(); } }] },
+}, (key) => {
+  if (key === "type") {
+    if (ui.v.type === "di") { ui.set("flow", 900); ui.set("pi", 16); ui.set("pw", 2.3); }
+    else { ui.set("flow", 250); ui.set("pi", 2); ui.set("pw", 11.65); }
+  }
+  if (ui.v.type === "port" && ui.v.pi > PORT_MAX) ui.set("pi", PORT_MAX);
+  if (ui.v.type === "di" && ui.v.pi < DI_MIN) ui.set("pi", DI_MIN);
+  draw();
+});
+function draw() {
+  const r = calc(ui.v);
+  E.clear(); drawCyl(E.ctx, L.col, 0, 34, E.W, E.H - 40, th, r);
+  const st = strokeOf(th);
+  E.text(STROKES[st] + " stroke · " + Math.round(th) + "°", 12, 16, { px: true, size: 14, weight: 700, color: L.col(STONE[st]) });
+  drawTimeline(T, r, th); drawLambda(G, r);
+  L.readout("#ro", {
+    "air in the cylinder": L.fmt(MAIR, 0) + " mg",
+    "fuel injected (needed for λ = 1)": L.fmt(r.mf, 1) + " mg (" + L.fmt(r.need, 1) + " mg)",
+    "lambda λ": r.lam.toFixed(2) + (Math.abs(r.lam - 1) <= 0.03 ? " (on target)" : r.lam < 1 ? " (rich)" : " (lean)"),
+    "injector flow now": L.fmt(r.rate, 2) + " mg/ms",
+    "pulse needed for λ = 1": L.fmt(r.pwNeed, 2) + " ms",
+    "duty cycle": L.pct(r.duty, 0) + " of a " + L.fmt(r.tcyc, 1) + " ms cycle",
+    "pulse in crank angle": L.fmt(r.deg, 0) + "° of " + L.fmt(r.winDeg, 0) + "° allowed" + (r.over ? " — too long!" : ""),
+    "spray speed at the nozzle": L.fmt(r.vjet, 0) + " m/s (" + L.fmt(r.vjet * 3.6, 0) + " km/h)",
+  });
+}
+E.ondraw = draw; T.ondraw = draw; G.ondraw = draw;
+L.legend("#leg", [{ label: "injector open", color: L.col("s2"), kind: "box" }, { label: "pulse too long for its window", color: L.col("s8"), kind: "box" },
+  { label: "allowed injection window", color: L.col("s3"), kind: "box" }, { label: "crank angle now", color: L.col("ink"), kind: "dash" }]);
+const loop = L.loop((dt) => { th += dt * ui.v.rpm * 6 / SLOW; if (th >= 720) { th = 0; draw(); return false; } draw(); });
+L.playButton(ui.els.play, loop, ["▶ Run (100× slow motion)", "⏸ Pause"]);
+function init() { th = 200; }
+
+// mechanism flow: one full-load cycle with the lab's port injector, then the direct injector
+(() => {
+  const port = calc({ type: "port", flow: 250, pi: 2, pw: 11.68, rpm: 3000 }), di = calc({ type: "di", flow: 900, pi: 16, pw: 2.3, rpm: 3000 });
+  const lean = calc({ type: "port", flow: 250, pi: 2, pw: 10.6, rpm: 3000 });
+  const col = (n) => L.col(n);
+  const chain = (g, hl, p) => {
+    const labels = [["air meter", Math.round(MAIR) + " mg air"], ["ECU", "÷ 14.7"], ["injector", "open " + port.pw.toFixed(2) + " ms"]];
+    const bw = Math.min(150, g.W * 0.26), gap = (g.W - 3 * bw) / 4, y = 26;
+    labels.forEach(([t, s], i) => g.box(gap + i * (bw + gap), y, bw, 54, { tone: i === hl ? ["s1", "s4", "s2"][i] : null, text: t, sub: s, glow: i === hl ? 1 : 0 }));
+    for (let i = 0; i < 2; i++) g.arrow(gap + i * (bw + gap) + bw + 4, y + 27, gap + (i + 1) * (bw + gap) - 4, y + 27, { p: i < hl ? 1 : i === hl ? p : 0, color: "ink2", lw: 2 });
+    return y + 70;
+  };
+  const steps = [
+    { how: 0, title: "Measure the air", dur: 3.5,
+      text: "The air-mass meter (or the manifold pressure and rpm) tells the ECU how much air each cylinder takes in: at full load this 0.5-litre cylinder holds " + Math.round(MAIR) + " mg of air per cycle.",
+      draw(g, p) { const y = chain(g, 0, p); for (let i = 0; i < 12; i++) { const u = (i / 12 + p * 0.6) % 1; g.dot(g.W * 0.06 + u * g.W * 0.3, y + 40 + 14 * Math.sin(i * 1.7), 4, { tone: "s1", alpha: 0.7 }); } g.chip(g.W * 0.5, y + 90, Math.round(MAIR) + " mg of air in each cylinder", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 1, title: "Work out the fuel", dur: 3.5,
+      text: "For λ = 1 every 14.7 mg of air needs 1 mg of petrol: " + Math.round(MAIR) + " ÷ 14.7 = " + port.need.toFixed(1) + " mg of fuel for this cycle.",
+      draw(g, p) { const y = chain(g, 1, p); g.chip(g.W * 0.5, y + 40, Math.round(MAIR) + " mg ÷ 14.7 = " + port.need.toFixed(1) + " mg of petrol", { tone: "s4", alpha: g.seg(p, 0.2, 0.6) }); } },
+    { how: 2, title: "Turn it into time", dur: 4,
+      text: "The 250 cm³/min injector at 3 bar passes " + port.rate.toFixed(2) + " mg per millisecond, so the ECU holds it open " + port.need.toFixed(1) + " ÷ " + port.rate.toFixed(2) + " = " + port.pwNeed.toFixed(2) + " ms.",
+      draw(g, p) {
+        const y = chain(g, 2, p), x0 = g.W * 0.12, w = g.W * 0.76, ms = 14, X = (t) => x0 + t / ms * w;
+        g.line([[x0, y + 70], [X(0), y + 70], [X(0), y + 40], [X(port.pw * g.seg(p, 0.1, 0.8)), y + 40], [X(port.pw * g.seg(p, 0.1, 0.8)), y + 70], [x0 + w, y + 70]], { color: "s2", lw: 2.5 });
+        g.text(x0, y + 86, "0 ms", { size: 11, color: "ink2", align: "left" }); g.text(X(port.pw), y + 86, port.pw.toFixed(2) + " ms", { size: 11, color: "s2", align: "center" });
+        g.text(x0 + w, y + 86, ms + " ms", { size: 11, color: "ink2", align: "right" }); g.text(x0, y + 30, "injector signal", { size: 11, color: "ink2", align: "left" });
+      } },
+    { how: 3, title: "Port injection", dur: 4.5,
+      text: "Timed to end as the intake valve opens, the injector sprays its " + port.need.toFixed(1) + " mg at 3 bar (about 20 m/s) onto the hot valve; the intake stroke then draws the evaporating fuel in with the air.",
+      draw(g, p) { const thn = 520 + 195 * p; drawCyl(g.ctx, col, 4, 30, g.W * 0.62, g.H - 34, thn, port, { labels: g.W > 520 }); g.text(g.W * 0.82, 50, "port: " + port.pRail + " bar", { size: 12.5, bold: true, color: "s2" }); g.text(g.W * 0.82, 70, port.pw.toFixed(2) + " ms, 20 m/s spray", { size: 11.5, color: "ink2" }); g.text(g.W * 0.82, 88, "crank " + Math.round(thn) + "°", { size: 11.5, color: "ink2" }); } },
+    { how: 4, title: "Direct injection", dur: 4.5,
+      text: "A direct injector at 200 bar delivers the same " + di.need.toFixed(1) + " mg in only " + di.pwNeed.toFixed(2) + " ms, straight into the cylinder early in the intake stroke; the jet leaves at " + Math.round(di.vjet) + " m/s and breaks into a fine mist.",
+      draw(g, p) { const thn = 20 + 45 * p; drawCyl(g.ctx, col, 4, 30, g.W * 0.62, g.H - 34, thn, di, { labels: g.W > 520, spray: thn > 30 && thn < 70, grow: L.clamp((thn - 30) / 20, 0, 1) }); g.text(g.W * 0.82, 50, "direct: " + di.pRail + " bar", { size: 12.5, bold: true, color: "s2" }); g.text(g.W * 0.82, 70, di.pwNeed.toFixed(2) + " ms, " + Math.round(di.vjet) + " m/s", { size: 11.5, color: "ink2" }); g.text(g.W * 0.82, 88, "crank " + Math.round(thn) + "°", { size: 11.5, color: "ink2" }); } },
+    { how: 5, title: "Check and trim", dur: 4,
+      text: "Suppose the pulse had come out at 10.6 ms: λ = " + lean.lam.toFixed(2) + ", slightly lean. The oxygen sensor in the exhaust reports it, and the ECU lengthens the next pulses until λ is back at 1.00.",
+      draw(g, p) {
+        const x0 = g.W * 0.1, w = g.W * 0.8, y = g.H * 0.45, X = (l) => x0 + (l - 0.8) / 0.4 * w;
+        g.line([[x0, y], [x0 + w, y]], { color: "axis", lw: 2 }); [0.8, 0.9, 1, 1.1, 1.2].forEach((l) => g.text(X(l), y + 18, l.toFixed(1), { size: 11, color: "ink2", align: "center" }));
+        g.text(x0, y - 40, "lambda measured in the exhaust", { size: 11.5, color: "ink2", align: "left" });
+        const l = g.lerp(lean.lam, 1.0, g.seg(p, 0.35, 0.9)); g.dot(X(l), y, 8, { tone: Math.abs(l - 1) < 0.01 ? "s3" : "s1" }); g.chip(X(l), y - 22, "λ = " + l.toFixed(2), { tone: Math.abs(l - 1) < 0.01 ? "s3" : "s1" });
+        g.chip(g.W / 2, y + 60, "pulse " + g.lerp(10.6, port.pwNeed, g.seg(p, 0.35, 0.9)).toFixed(2) + " ms", { tone: "s2", alpha: g.seg(p, 0.2, 0.4) });
+      } },
+  ];
+  L.flow({ title: "Watch the ECU meter one cylinder's fuel", steps, height: (w) => Math.max(300, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

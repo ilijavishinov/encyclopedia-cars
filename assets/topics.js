@@ -52,6 +52,21 @@ window.TOPICS = [
   { slug: "torque-power-curves", cat: "engine", year: null, title: "Torque & power curves",
     who: "James Watt (the horsepower, 1780s); Gaspard de Prony (brake dynamometer, 1821)", paper: "",
     blurb: "An engine's torque changes with rpm, and power is torque times rpm, so peak power arrives above peak torque." },
+  { slug: "fuel-injection", cat: "airfuel", year: 1967, title: "Fuel injection: port and direct",
+    who: "Bosch D-Jetronic (1967); Mitsubishi GDI (1996)", paper: "",
+    blurb: "The engine computer meters petrol by how long each injector stays open; port injectors spray at a few bar into the intake, direct injectors at a few hundred bar into the cylinder." },
+  { slug: "ignition-system", cat: "airfuel", year: 1902, title: "Ignition: coil, spark plug and timing",
+    who: "Gottlob Honold and Robert Bosch (1902); Charles Kettering (1910s)", paper: "Bosch high-voltage magneto ignition with spark plug (patent application 1902)",
+    blurb: "The ignition coil stores energy in a magnetic field and releases it as 20–40 kV, enough to jump the spark-plug gap, and the engine computer fires earlier as the revs rise." },
+  { slug: "turbocharger", cat: "airfuel", year: 1905, title: "Turbochargers",
+    who: "Alfred Büchi (patent 1905)", paper: "",
+    blurb: "Exhaust gas spins a turbine that drives a compressor, pushing denser air into the engine; it needs exhaust flow to spool up (lag), and a wastegate caps the boost." },
+  { slug: "lubrication-oil", cat: "ems", year: 1886, title: "Lubrication and engine oil",
+    who: "Beauchamp Tower (1883); Osborne Reynolds (1886); Richard Stribeck (1902)", paper: "O. Reynolds, \"On the theory of lubrication and its application to Mr. Beauchamp Tower's experiments\" (1886)",
+    blurb: "In plain bearings the shaft floats on a wedge of oil pumped in under pressure; viscosity, speed and load decide whether the film holds or metal touches metal." },
+  { slug: "cooling-system", cat: "ems", year: null, title: "Cooling system and thermostat",
+    who: "", paper: "",
+    blurb: "Coolant carries heat from the engine to the radiator; the thermostat holds the engine at its working temperature and the fan helps when the car is slow." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

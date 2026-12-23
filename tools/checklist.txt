@@ -33,10 +33,10 @@ Engine layouts, firing order & balance | inline, V and flat engines differ in sm
 Air intake, filter & throttle | a petrol engine controls its power by throttling the air, and a nearly closed throttle leaves the manifold under vacuum and costs pumping work
 Air–fuel ratio & lambda | petrol burns completely at about 14.7 kg of air per kg of fuel (lambda 1); slightly rich gives most power, lean saves fuel until it misfires, and each side makes different pollutants
 Fuel tank, pump & rail pressure | an electric pump in the tank pushes fuel to the rail and a regulator holds the pressure steady, so each injector opening delivers a known amount
-Fuel injection: port & direct | the ECU meters fuel by how long each injector stays open; port injectors spray into the intake port, direct injectors spray into the cylinder at up to a few hundred bar
+Fuel injection: port & direct | the ECU meters fuel by how long each injector stays open; port injectors spray into the intake port, direct injectors spray into the cylinder at up to a few hundred bar | fuel-injection
 Diesel common-rail injection | a high-pressure pump keeps a shared rail at up to about 2,000 bar so the ECU can fire several precise injections per stroke, making diesels quieter and cleaner
-Ignition: coil, spark plug & timing | the coil builds a magnetic field and collapses it to make 20–40 kV, enough to jump the plug gap, and the ECU fires the spark earlier as rpm rises
-Turbochargers | exhaust gas spins a turbine that drives a compressor, pushing denser air into the engine; it needs exhaust flow to spool up (lag), and a wastegate caps the boost
+Ignition: coil, spark plug & timing | the coil builds a magnetic field and collapses it to make 20–40 kV, enough to jump the plug gap, and the ECU fires the spark earlier as rpm rises | ignition-system
+Turbochargers | exhaust gas spins a turbine that drives a compressor, pushing denser air into the engine; it needs exhaust flow to spool up (lag), and a wastegate caps the boost | turbocharger
 Superchargers | a belt-driven compressor gives instant boost but costs crank power; Roots and screw types move a fixed volume per turn, centrifugal types build boost with rpm
 Intercoolers & charge-air temperature | compressing air heats it, which cuts its density and invites knock; an intercooler cools the charge back down before it enters the engine
 Exhaust manifold, silencer & backpressure | the exhaust carries away pulses of hot gas; tuned pipes help pull gas out of the cylinder, and the silencer (muffler) cancels and absorbs sound at the cost of some backpressure
@@ -44,9 +44,9 @@ Catalytic converter | a three-way catalyst turns CO, HC and NOx into CO₂, wate
 EGR, particulate filters & SCR | recirculated exhaust lowers flame temperature and NOx, a particulate filter traps soot and burns it off, and SCR uses urea (AdBlue) to turn NOx into nitrogen
 
 ## Oil, cooling & engine management
-Lubrication & engine oil | in plain bearings the shaft floats on a wedge of oil pumped in under pressure; viscosity, speed and load decide whether the film holds or metal touches metal
+Lubrication & engine oil | in plain bearings the shaft floats on a wedge of oil pumped in under pressure; viscosity, speed and load decide whether the film holds or metal touches metal | lubrication-oil
 Oil grades & viscosity (5W-30) | in a grade like 5W-30 the first number rates cold flow and the second hot viscosity: thin enough to reach the bearings at a cold start, thick enough to hold the film when hot
-Cooling system & thermostat | coolant carries heat from the engine to the radiator, the thermostat keeps the engine at working temperature and the fan helps when the car is slow
+Cooling system & thermostat | coolant carries heat from the engine to the radiator, the thermostat keeps the engine at working temperature and the fan helps when the car is slow | cooling-system
 Coolant, pressure cap & boiling point | the antifreeze mix and the pressure cap raise the boiling point and lower the freezing point, so a weak cap or the wrong mix boils over or freezes
 Heating & air conditioning | the heater borrows engine heat from the coolant, while air conditioning pumps heat out of the cabin with a compressor, condenser, expansion valve and evaporator
 Engine sensors | the ECU senses the engine through temperature, pressure, airflow, position and knock sensors that each turn a physical quantity into a voltage or a pulse train
