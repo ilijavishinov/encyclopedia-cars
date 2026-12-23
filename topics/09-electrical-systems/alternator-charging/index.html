@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternator &amp; charging</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="alternator-charging">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>The alternator is a small power station driven by the engine's belt. Inside, a spinning electromagnet sweeps its north and south poles past three fixed coils of copper wire, and every pole that passes pushes a pulse of voltage into each coil: three alternating voltages, one after the other. A set of six diodes, one-way valves for current, lets only the highest of them out and so turns the alternating voltage into a steady direct one. A regulator watches the result and turns the electromagnet's strength up or down so the car's supply stays near 14 V, whatever the engine speed and whatever is switched on. The battery sits on the same wire: when there is current to spare it soaks some up, and when the alternator cannot keep up, the battery makes up the difference.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The belt turns the alternator about 2.8 times faster than the engine; a small field current fed through two slip rings makes the rotor an electromagnet with 12 claw-shaped poles.</li>
+    <li>The poles sweep past three stator windings and induce three alternating voltages, each a third of a turn behind the last; at idle their frequency is about 220 Hz.</li>
+    <li>Six diodes in a bridge let current out only from the most positive winding and back only into the most negative one: the output is direct current with a small six-pulse ripple.</li>
+    <li>The regulator measures the system voltage and switches the field current on and off many times a second to hold about 14.2 V: more load means a stronger field.</li>
+    <li>The output is limited by speed: at idle this alternator can give about 85 A, at cruising speed about 120 A. If the load asks for more, the voltage sinks to the battery's and the battery supplies the rest.</li>
+    <li>When there is current to spare, the battery takes a charging current that depends on how empty it is: a lot when half empty, barely one ampere when full.</li>
+  </ol>
+</div>
+<h2>From the dynamo to the alternator</h2>
+<p>Until about 1960 cars made their electricity with a dynamo, a DC generator whose spinning winding fed its current out through a commutator and carbon brushes. The commutator wore, the brushes sparked, and a dynamo gave little or nothing at idle, so the battery drained in traffic. An alternator turns the idea inside out: the heavy current is made in the stationary windings and only the small field current goes through slip rings, while compact silicon diodes do the commutator's job without moving parts. Chrysler fitted an alternator as standard to the 1960 Valiant, several years ahead of Ford and General Motors; within the decade the dynamo had gone. Regulators changed from vibrating relay contacts to electronics, and in many modern cars the engine computer now sets the charging voltage itself, letting it drop during acceleration to save fuel and raising it when braking. Bosch names its alternators by two currents, for example "14 V 70/120 A": 70 A at 1,800 and 120 A at 6,000 alternator revolutions per minute, which is the alternator this lab models.</p>
+$$ n_\text{alt} = i\, n_\text{eng}, \qquad f = \frac{p\, n_\text{alt}}{60} $$
+<span class="fx"><b>In words:</b> the pulley ratio makes the alternator spin faster than the engine, so it gives useful current even at idle: 800 rpm at the crankshaft is 2,240 rpm at the alternator. Each of the rotor's pole pairs makes one full cycle of voltage per revolution, so with 6 pole pairs the windings see 224 cycles per second at idle and over 600 at 2,200 rpm.<span class="sym">$n_\text{eng}$ — engine speed (rpm); $i$ — pulley ratio (about 2.8 here; 2.5–3 is typical); $n_\text{alt}$ — alternator speed (rpm); $p$ — number of pole pairs (6 for 12 claw poles); $f$ — frequency of the induced voltage (Hz)</span></span>
+$$ I_\text{bat} = I_\text{alt} - I_\text{load} $$
+<span class="fx"><b>In words:</b> the battery is the buffer. Whatever the alternator delivers beyond what the car uses flows into the battery and charges it; if the car uses more than the alternator delivers, the difference flows out of the battery, and the battery current turns negative. At night in winter, with headlights, heater fan, rear-screen heater and seat heaters on, an idling car can run at a loss for as long as it idles.<span class="sym">$I_\text{alt}$ — alternator output current (A); $I_\text{load}$ — current drawn by everything switched on (A); $I_\text{bat}$ — battery current (A; positive = charging)</span></span>
+$$ P_\text{mech} = \frac{V\, I_\text{alt}}{\eta} $$
+<span class="fx"><b>In words:</b> electricity is not free: the belt must supply the electrical power plus the losses in the copper, the iron, the diodes and the fan. A claw-pole alternator's efficiency is only around 50–65 %, so 1 kW of electrical load costs the engine roughly 1.7 kW, and that costs fuel. This is why makers fight for every watt of electrical load and why "smart charging" lowers the voltage when the battery is full.<span class="sym">$V$ — system voltage (V); $I_\text{alt}$ — output current (A); $\eta$ — efficiency (about 0.6 in this lab); $P_\text{mech}$ — power taken from the engine (W)</span></span>
+<h2>Reading the charging system</h2>
+<p>The charge warning light, the red battery symbol on the dashboard, lights when the key is on and goes out once the alternator's output reaches the system: if it stays on or comes on while driving, the alternator is not charging and the car is running on <a href="../../09-electrical-systems/battery-12v/index.html">the battery</a> alone, which lasts somewhere between minutes and an hour depending on the load. The most common causes are a slipping or broken drive belt, worn brushes or a failed regulator or diode. A car that needs a jump start every few days after short trips may simply never be charged fully: at idle and with many loads on, the alternator has little to spare, and a battery takes its last few per cent of charge only slowly. The same belt-driven idea, run backwards, is the motor of a mild hybrid's belt starter-generator.</p>
+<div class="callout"><b>Common misconception</b>"A bigger alternator charges a flat battery faster." The battery decides how much charging current it will take at a given voltage; an alternator that could give 200 A still pushes only about 30 A into a half-empty 60 Ah battery at 14.2 V. A deeply flat battery is best recharged with a mains charger, not by idling the engine.</div>
+<div class="callout safety"><b>What an owner can check</b>With the engine running, a multimeter on the battery terminals should show about 13.8–14.7 V (a car with smart charging may show less for a while). Keep hands, hair, sleeves and tools away from the drive belt and the cooling fan, which can start by itself even with the engine off. Never disconnect the battery with the engine running: the voltage spike can destroy the car's electronics. Replacing the alternator or its belt is a job for a mechanic on most modern cars.</div>
+<p><b>About the model.</b> A 14 V 70/120 A claw-pole alternator with 12 poles (6 pole pairs) and a 2.8:1 pulley; its maximum current is a smooth curve through 0 A at 1,050, 70 A at 1,800 and 120 A at 6,000 alternator rpm, in the shape of Bosch's published characteristics. The regulator holds 14.2 V; field duty is shown simply as the share of the available current in use. The battery is the 60 Ah battery of the battery page at 20 °C: resting voltage from 11.76 V (empty) to 12.63 V (full); it takes a charging current of (14.2 V − resting voltage) divided by a charging resistance that grows sharply as it fills, and gives current through its small internal resistance. The phase voltages are drawn at the size the battery clamps them to (each a sine, the rectified output as the difference between the highest and lowest phase minus two diode drops of 0.8 V); the stator's inductance, heating of the windings and the regulator's temperature compensation are left out.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (idle at 800 rpm, 40 A load, battery 80 % charged): the alternator can give 85.5 A, delivers 51.0 A, holds 14.2 V and charges the battery with 11.0 A.</li>
+  <li>Raise the load to 100 A at idle: the alternator is at its limit, the voltage drops to 12.40 V and the battery has to supply 14.5 A. Lift the engine to 1,500 rpm and the alternator copes again (up to 112 A), back at 14.2 V.</li>
+  <li>With the defaults, drop the battery to 50 %: it now soaks up 29.8 A at 14.2 V. Fill it to 100 % and it takes only 0.9 A.</li>
+  <li>Watch the phase waves while you change the engine speed: at 800 rpm one cycle lasts 4.5 ms (224 Hz), at 3,000 rpm 1.2 ms (840 Hz); the rectified output ripples six times per cycle.</li>
+</ul></div>
+<div class="refs">References: K. Reif (ed.), "Automotive Electrics and Automotive Electronics" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapter on alternators; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), section on vehicle electrical systems and alternators; T. Denton, "Automobile Electrical and Electronic Systems" (5th ed., Routledge, 2017), chapter on charging systems; Bosch alternator test data sheets (rated currents at 1,800 and 6,000 rpm); Wikipedia, "Alternator (automotive)" (history: Chrysler Valiant 1960).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="sch"></canvas></div>
+  <div class="viz"><canvas id="wv"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="oc"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const RATIO = 2.8, POLES = 6, VSET = 14.2, VD = 0.8, ETA = 0.6, N0 = 1050, KI = 137.5, CI = -326;
+const imax = (nAlt) => nAlt <= N0 ? 0 : KI * (nAlt - N0) / (nAlt + CI);         // 70 A at 1800, 120 A at 6000 alternator rpm
+const OCV = (s) => 6 * (1.12 + 0.145 * s + 0.84);                                  // battery resting voltage, s = 0..1
+const RDIS = (s) => 0.00355 * Math.exp(5 / 54.5) * (1 + 1.5 * (1 - s) ** 2);       // discharge resistance at 20 deg C
+const RCH = (s) => 0.035 / (1.02 - s);                                             // charging resistance: rises as it fills
+const ibat = (V, s) => V >= OCV(s) ? (V - OCV(s)) / RCH(s) : (V - OCV(s)) / RDIS(s);
+function sys(o) {   // o: { rpm, load (A), soc (%) }
+  const s = o.soc / 100, nAlt = RATIO * o.rpm, Im = imax(nAlt), want = o.load + ibat(VSET, s);
+  let V, Ia, sat = false;
+  if (want <= Im) { V = VSET; Ia = want; }
+  else { sat = true; let lo = 6, hi = VSET; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (o.load + ibat(m, s) > Im) hi = m; else lo = m; } V = (lo + hi) / 2; Ia = Im; }
+  const Ib = ibat(V, s);
+  return { s, nAlt, Im, V, Ia, Ib, sat, duty: Im > 0 ? Ia / Im : 0, f: POLES * nAlt / 60, ocv: OCV(s), Pel: V * Ia, Pm: V * Ia / ETA };
+}
+// three phase voltages (sized so the rectified mean equals V + two diode drops) and the bridge output
+const phases = (S, t) => { const E = (S.V + 2 * VD) / (3 * Math.sqrt(3) / Math.PI), w = 2 * Math.PI * S.f; return [0, 1, 2].map((k) => E * Math.sin(w * t - k * 2 * Math.PI / 3)); };
+const rect = (ph) => Math.max(...ph) - Math.min(...ph) - 2 * VD;
+// schematic: rotor and stator, diode bridge, regulator, the supply wire with battery and loads
+function drawAlt(cx, col, x0, y0, w, h, S, st, hl) {
+  const u = Math.min(w / 640, h / 250), ox = x0 + (w - 640 * u) / 2, oy = y0 + (h - 250 * u) / 2, X = (x) => ox + x * u, Y = (y) => oy + y * u;
+  const lab = (t, px, py, c, al, sz, bold) => { cx.font = (bold ? "bold " : "") + Math.max(10.5, (sz || 12) * u) + "px sans-serif"; cx.fillStyle = c; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.fillText(t, px, py); };
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const box = (bx, by, bw, bh, on) => { cx.fillStyle = L.rgba(col("ink2"), 0.07); cx.fillRect(X(bx), Y(by), bw * u, bh * u); cx.strokeStyle = col(on ? "s4" : "ink2"); cx.lineWidth = on ? 3 : 1.5; cx.strokeRect(X(bx), Y(by), bw * u, bh * u); };
+  const dots = (path, n, phase, tone, r) => { const segs = []; let tot = 0; for (let k = 1; k < path.length; k++) { const d = Math.hypot(path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1]); segs.push(d); tot += d; }
+    for (let m = 0; m < n; m++) { let d = (((m / n + phase) % 1) + 1) % 1 * tot, k = 0; while (k < segs.length - 1 && d > segs[k]) { d -= segs[k]; k++; } const f = d / segs[k], px = path[k][0] + (path[k + 1][0] - path[k][0]) * f, py = path[k][1] + (path[k + 1][1] - path[k][1]) * f; cx.beginPath(); cx.arc(X(px), Y(py), r * u + 1, 0, 7); cx.fillStyle = col(tone); cx.fill(); } };
+  cx.save();
+  // stator ring with three coils, rotor with 12 poles
+  const rx = X(95), ry = Y(118), R1 = 78 * u, R0 = 44 * u;
+  cx.beginPath(); cx.arc(rx, ry, R1, 0, 7); cx.strokeStyle = col(hl === 1 ? "s4" : "ink2"); cx.lineWidth = hl === 1 ? 4 : 2.5; cx.stroke();
+  const pc = ["s1", "s2", "s3"];
+  for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3, c = col(pc[k]); cx.save(); cx.translate(rx + Math.cos(a) * (R1 - 9 * u), ry + Math.sin(a) * (R1 - 9 * u)); cx.rotate(a + Math.PI / 2); cx.fillStyle = L.rgba(c, 0.85); cx.fillRect(-15 * u, -7 * u, 30 * u, 14 * u); cx.restore();
+    lab(["U", "V", "W"][k], rx + Math.cos(a) * (R1 + 12 * u), ry + Math.sin(a) * (R1 + 12 * u), c, "center", 11, true); }
+  for (let k = 0; k < 12; k++) { const a0 = st.angle + k * Math.PI / 6, a1 = a0 + Math.PI / 6; cx.beginPath(); cx.moveTo(rx, ry); cx.arc(rx, ry, R0, a0, a1); cx.closePath(); cx.fillStyle = k % 2 ? L.rgba(col("s8"), 0.25 + 0.55 * S.duty) : L.rgba(col("s1"), 0.25 + 0.55 * S.duty); cx.fill(); }
+  cx.beginPath(); cx.arc(rx, ry, 9 * u, 0, 7); cx.fillStyle = col("surface"); cx.fill(); cx.strokeStyle = col(hl === 0 ? "s4" : "ink"); cx.lineWidth = hl === 0 ? 3 : 1.5; cx.stroke();
+  lab("rotor " + Math.round(S.nAlt).toLocaleString("en-US") + " rpm", rx, Y(222), col(hl === 0 ? "s4" : "ink"), "center", 11.5, hl === 0);
+  lab("stator: 3 windings", rx, Y(240), col(hl === 1 ? "s4" : "ink2"), "center", 11, hl === 1);
+  // diode bridge
+  box(205, 70, 90, 96, hl === 2); lab("6 diodes", X(250), Y(82), col(hl === 2 ? "s4" : "ink"), "center", 11.5, true);
+  for (let k = 0; k < 3; k++) { const dx = 222 + k * 28; for (const dy of [104, 140]) { cx.beginPath(); cx.moveTo(X(dx - 6), Y(dy + 6)); cx.lineTo(X(dx + 6), Y(dy + 6)); cx.lineTo(X(dx), Y(dy - 5)); cx.closePath(); cx.fillStyle = col(pc[k]); cx.fill(); line([[dx - 6, dy - 6], [dx + 6, dy - 6]], col("ink"), 2); } }
+  for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3; line([[95 + Math.cos(a) * 86, 118 + Math.sin(a) * 86], [180, 100 + k * 18], [205, 100 + k * 18]], col(pc[k]), 1.5); }
+  // regulator and field
+  box(205, 196, 90, 40, hl === 3); lab("regulator", X(250), Y(208), col(hl === 3 ? "s4" : "ink"), "center", 11.5, true);
+  lab("field " + Math.round(S.duty * 100) + " %", X(250), Y(225), col(hl === 3 ? "s4" : "ink2"), "center", 11);
+  line([[205, 216], [150, 216], [118, 175]], col("ink2"), 1.5, [4, 3]); line([[250, 196], [250, 166]], col("ink2"), 1.2, [3, 3]);
+  // supply wire
+  const vtone = S.sat ? "s8" : "s3";
+  line([[295, 118], [420, 118], [420, 60], [600, 60]], col("s8"), 3); line([[420, 118], [420, 170]], col("s8"), 3);
+  dots([[295, 118], [420, 118]], 5, st.phase * Math.min(1, S.Ia / 40), "s4", 3.5);
+  dots([[420, 118], [420, 60], [600, 60]], 7, st.phase * Math.min(1, S.Ia / 40), "s4", 3.5);
+  if (Math.abs(S.Ib) > 0.3) dots(S.Ib > 0 ? [[420, 118], [420, 170]] : [[420, 170], [420, 118]], 3, st.phase * Math.min(1, Math.abs(S.Ib) / 20), S.Ib > 0 ? "s3" : "s8", 3.5);
+  lab("alternator " + S.Ia.toFixed(1) + " A", X(357), Y(104), col(hl === 4 ? "s4" : "ink"), "center", 11.5, true);
+  lab((S.V).toFixed(2) + " V", X(340), Y(138), col(vtone), "center", 15, true);
+  // battery
+  box(380, 172, 80, 52, hl === 5); lab("battery", X(420), Y(188), col(hl === 5 ? "s4" : "ink"), "center", 11.5, true);
+  lab(Math.round(S.s * 100) + " %, " + S.ocv.toFixed(2) + " V", X(420), Y(207), col("ink2"), "center", 10.5);
+  lab(S.Ib >= 0 ? "charging " + S.Ib.toFixed(1) + " A" : "supplying " + (-S.Ib).toFixed(1) + " A", X(470), Y(150), col(S.Ib >= 0 ? "s3" : "s8"), "left", 11.5, true);
+  // loads: lamps
+  for (let k = 0; k < 4; k++) { const bx = 470 + k * 38, on = k < Math.min(4, Math.ceil(st.load / 30)); line([[bx, 60], [bx, 84]], col("ink2"), 1.5); cx.beginPath(); cx.arc(X(bx), Y(96), 11 * u, 0, 7); cx.fillStyle = on ? L.rgba(col("s4"), 0.75) : L.rgba(col("ink2"), 0.12); cx.fill(); cx.strokeStyle = col("ink2"); cx.lineWidth = 1.2; cx.stroke(); }
+  lab("loads " + Math.round(st.load) + " A", X(527), Y(126), col(hl === 4 ? "s4" : "ink"), "center", 11.5, true);
+  cx.restore();
+}
+const PS = new L.Plot("#sch", { height: 250, xlim: [0, 1], ylim: [0, 1] });
+const PW = new L.Plot("#wv", { height: 200, xlim: [0, 1], ylim: [-12, 16], pad: { l: 48, b: 34 } });
+const PO = new L.Plot("#oc", { height: 210, xlim: [0, 6500], ylim: [0, 150], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  rpm: { label: "engine speed", min: 600, max: 6500, step: 50, value: 800, fmt: (v) => v.toLocaleString("en-US") + " rpm" },
+  load: { label: "electrical load (lights, fans, heaters…)", min: 5, max: 150, step: 1, value: 40, fmt: (v) => v + " A (about " + Math.round(v * 14) + " W)" },
+  soc: { label: "battery state of charge", min: 20, max: 100, step: 5, value: 80, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Spin (slow motion)", primary: true, id: "play" }] },
+}, () => draw());
+let tt = 0, ang = 0;
+function draw() {
+  const o = ui.v, S = sys(o);
+  drawAlt(PS.ctx, L.col, 0, 0, PS.W, PS.H, S, { angle: ang, phase: tt * 0.6, load: o.load }, null);
+  const Tms = 1000 / S.f, span = 2 * Tms, t0 = tt * 0.004;   // slow motion: the waves drift by 4 ms of real time per second
+  PW.setLimits([0, span], [-12, 16]);
+  PW.clear().axes({ xlabel: "time (ms), two cycles at " + Math.round(S.f) + " Hz", ylabel: "voltage (V)", grid: true, xfmt: (v) => v.toFixed(span < 3 ? 2 : 1) });
+  const ts = L.linspace(0, span, 241), cols = [L.col("s1"), L.col("s2"), L.col("s3")];
+  for (let k = 0; k < 3; k++) PW.line(ts, ts.map((t) => phases(S, t / 1000 + t0)[k]), { color: cols[k], width: 1.6 });
+  PW.line(ts, ts.map((t) => rect(phases(S, t / 1000 + t0))), { color: L.col("s8"), width: 2.6 });
+  PW.hline(S.V, { color: L.col("ink2"), dash: [5, 4], width: 1.3 }); PW.text("system " + S.V.toFixed(2) + " V", span * 0.99, S.V, { align: "right", dy: -9, size: 10.5, color: L.col("ink2") });
+  PO.clear().axes({ xlabel: "engine speed (rpm)", ylabel: "current (A)", grid: true });
+  const rs = L.linspace(300, 6500, 125);
+  const IcapAt = rs.map((r) => imax(RATIO * r)), wantA = o.load + ibat(VSET, S.s);
+  PO.area(rs, IcapAt, { base: 0, alpha: 0.08, color: L.col("s1") });
+  PO.line(rs, IcapAt, { color: L.col("s1"), width: 2.6 });
+  PO.hline(o.load, { color: L.col("s8"), dash: [6, 4], width: 1.8 });
+  PO.hline(wantA, { color: L.col("s3"), dash: [3, 3], width: 1.4 });
+  PO.vline(o.rpm, { color: L.col("ink2"), dash: [3, 3], width: 1 });
+  PO.dot(o.rpm, S.Ia, { r: 6, color: L.col("s2") });
+  if (S.sat) PO.text("battery covers the gap", o.rpm, (S.Ia + o.load) / 2, { dx: 8, align: "left", size: 10.5, color: L.col("s8") });
+  L.readout("#ro", {
+    "alternator speed": Math.round(S.nAlt).toLocaleString("en-US") + " rpm", "phase frequency": Math.round(S.f) + " Hz",
+    "can deliver": S.Im.toFixed(1) + " A", "delivers": S.Ia.toFixed(1) + " A", "system voltage": S.V.toFixed(2) + " V" + (S.sat ? " (alternator at its limit)" : " (regulated)"),
+    "battery": S.Ib >= 0 ? "charging " + S.Ib.toFixed(1) + " A" : "supplying " + (-S.Ib).toFixed(1) + " A", "field duty": Math.round(S.duty * 100) + " %",
+    "power from the engine": (S.Pm / 1000).toFixed(2) + " kW (" + (S.Pm / 745.7).toFixed(1) + " hp)",
+  });
+}
+PS.ondraw = draw; PW.ondraw = draw; PO.ondraw = draw;
+L.legend("#leg", [{ label: "phase U", color: L.col("s1"), kind: "line" }, { label: "phase V", color: L.col("s2"), kind: "line" }, { label: "phase W", color: L.col("s3"), kind: "line" }, { label: "rectified output", color: L.col("s8"), kind: "line" }, { label: "system voltage", color: L.col("ink2"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "most the alternator can give", color: L.col("s1"), kind: "line" }, { label: "load", color: L.col("s8"), kind: "dash" }, { label: "load + battery charging at 14.2 V", color: L.col("s3"), kind: "dash" }, { label: "delivered now", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { tt += dt; ang += dt * 2 * Math.PI * RATIO * ui.v.rpm / 60 / 400; draw(); if (tt > 12) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Spin (slow motion)", "⏸ Pause"]);
+function init() { tt = 0; ang = 0; }
+
+// mechanism flow: from the spinning rotor to a battery that has to help out
+(() => {
+  const idle = sys({ rpm: 800, load: 40, soc: 80 }), heavy = sys({ rpm: 800, load: 100, soc: 80 }), half = sys({ rpm: 800, load: 40, soc: 50 });
+  const sch = (g, S, st, hl) => drawAlt(g.ctx, (c) => g.c(c), 6, 4, g.W - 12, g.H * 0.6, S, Object.assign({ angle: 0, phase: 0, load: 40 }, st), hl);
+  const waves = (g, S, p, mode) => {   // a small wave strip under the schematic
+    const x0 = 46, x1 = g.W - 16, y0 = g.H * 0.64, y1 = g.H * 0.84, ym = (v) => y1 - (v + 12) / 28 * (y1 - y0), span = 2 / S.f, n = 160;
+    g.line([[x0, ym(0)], [x1, ym(0)]], { color: "grid", lw: 1 });
+    g.text(x0 - 6, ym(14), "14 V", { size: 10.5, align: "right", color: "ink2" }); g.text(x0 - 6, ym(0), "0", { size: 10.5, align: "right", color: "ink2" });
+    const tOf = (j) => j / n * span + p * span * 0.5, xs = (j) => x0 + (x1 - x0) * j / n;
+    if (mode !== "rect") ["s1", "s2", "s3"].forEach((c, k) => g.line(L.range(n + 1).map((j) => [xs(j), ym(phases(S, tOf(j))[k])]), { color: c, lw: 1.6 }));
+    if (mode !== "phases") g.line(L.range(n + 1).map((j) => [xs(j), ym(rect(phases(S, tOf(j))))]), { color: "s8", lw: 2.6 });
+  };
+  const cap = (g, s, tone) => g.wrap(16, g.H * 0.88, s, g.W - 32, { size: 12, color: tone || "ink2" });
+  const steps = [
+    { how: 0, title: "The belt spins an electromagnet", dur: 3.5, text: "At idle, 800 rpm at the crankshaft is " + Math.round(idle.nAlt).toLocaleString("en-US") + " rpm at the alternator (2.8:1 pulley). A small field current through the slip rings magnetises the 12 claw poles: alternately north (blue) and south (red).",
+      draw(g, p) { sch(g, idle, { angle: p * 2.5 }, 0); cap(g, "The field current is only a few amperes; the heavy current is made in the stator, with no sliding contacts."); } },
+    { how: 1, title: "Three windings, three voltages", dur: 4.5, text: "Each passing pole pushes a voltage into the windings U, V and W, a third of a cycle apart. Six pole pairs make " + Math.round(idle.f) + " cycles per second at idle.",
+      draw(g, p) { sch(g, idle, { angle: p * 2.5 }, 1); waves(g, idle, p, "phases"); cap(g, "Three-phase AC: at every moment one winding is the most positive and one the most negative."); } },
+    { how: 2, title: "Diodes make it DC", dur: 4.5, text: "The six diodes connect the output to whichever winding is highest and the return to whichever is lowest. The difference, minus two diode drops, is a direct voltage that ripples six times per cycle; the battery smooths it to " + idle.V.toFixed(1) + " V.",
+      draw(g, p) { sch(g, idle, { angle: p * 2.5, phase: p }, 2); waves(g, idle, p, "both"); cap(g, "Red: the rectified output. The diodes also stop the battery draining back through the windings."); } },
+    { how: 3, title: "The regulator holds 14.2 V", dur: 4, text: "With 40 A of load and the battery taking " + idle.Ib.toFixed(1) + " A, the alternator needs to give " + idle.Ia.toFixed(1) + " A of the " + idle.Im.toFixed(1) + " A it could: the regulator switches the field on about " + Math.round(idle.duty * 100) + " % of the time.",
+      draw(g, p) { sch(g, idle, { angle: p * 2.5, phase: p * 1.2 }, 3); cap(g, "More load: longer field pulses, a stronger magnet, more current, the voltage stays at 14.2 V."); } },
+    { how: 4, title: "Too much load at idle", dur: 4.5, text: "Switch on 100 A of load at idle: the alternator is at its limit of " + heavy.Im.toFixed(1) + " A. The voltage sinks to " + heavy.V.toFixed(2) + " V, just under the battery's resting voltage, and the battery supplies the missing " + (-heavy.Ib).toFixed(1) + " A.",
+      draw(g, p) { sch(g, heavy, { angle: p * 2.5, phase: p * 1.2, load: 100 }, 4); cap(g, "Above about 1,460 rpm this alternator could cover 100 A plus charging again.", "s8"); } },
+    { how: 5, title: "The battery takes what it needs", dur: 4, text: "Back at 40 A of load, a battery at 50 % charge soaks up " + half.Ib.toFixed(1) + " A at 14.2 V; a full one takes under 1 A. The battery, not the alternator, decides its charging current.",
+      draw(g, p) { sch(g, half, { angle: p * 2.5, phase: p * 1.2 }, 5); cap(g, "Charging slows as the battery fills: the last 20 % takes much longer than the first."); } },
+  ];
+  L.flow({ title: "Watch the alternator charge", steps, height: (w) => Math.max(340, Math.min(440, w * 0.66)) });
+})();
+init(); draw();
+</script>
+</body></html>

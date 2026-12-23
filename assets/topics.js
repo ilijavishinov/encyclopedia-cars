@@ -97,6 +97,21 @@ window.TOPICS = [
   { slug: "abs", cat: "brake", year: 1978, title: "ABS: anti-lock brakes",
     who: "Bosch and Mercedes-Benz (S-Class, 1978); Dunlop Maxaret (aircraft, 1950s; Jensen FF, 1966)", paper: "",
     blurb: "Wheel-speed sensors spot a wheel about to lock and valves pulse its brake pressure several times a second, keeping the tyre near its peak grip and the car steerable." },
+  { slug: "battery-12v", cat: "elec", year: 1859, title: "The 12-volt battery",
+    who: "Gaston Planté (1859), Camille Faure (1881)", paper: "G. Planté, \"Recherches sur l'électricité\" (1879)",
+    blurb: "Lead plates in sulfuric acid store the energy that cranks the engine; the resting voltage tells how full the battery is, and cold takes power away just when the starter needs most." },
+  { slug: "alternator-charging", cat: "elec", year: 1960, title: "Alternator & charging",
+    who: "Chrysler (Valiant, 1960)", paper: "",
+    blurb: "A spinning electromagnet induces three-phase AC in the stator, six diodes turn it into DC and a regulator holds about 14 V to run the car and recharge the battery." },
+  { slug: "crumple-zones", cat: "safety", year: 1959, title: "Crumple zones & the safety cell",
+    who: "Béla Barényi (patent 1951/1952); Mercedes-Benz W111 (1959)", paper: "DE patent 854 157, \"Kraftfahrzeug, insbesondere zur Beförderung von Personen\" (1952)",
+    blurb: "The front and rear of a car are built to fold up progressively and soak up the crash energy, while a stiff cage around the occupants keeps its shape." },
+  { slug: "seat-belts", cat: "safety", year: 1959, title: "Seat belts, pretensioners & load limiters",
+    who: "Nils Bohlin, Volvo (1959); Mercedes-Benz (pretensioner 1981, load limiter 1995)", paper: "N. I. Bohlin, US patent 3,043,625, \"Three-point seat belt system\" (1962)",
+    blurb: "The belt ties you to the slowing car early; a pretensioner reels in the slack within milliseconds, and a load limiter lets the belt give a little to cap the force on your chest." },
+  { slug: "airbags", cat: "safety", year: 1981, title: "Airbags",
+    who: "John Hetrick and Walter Linderer (patents 1951–1953); Allen Breed (crash sensor, 1968); Mercedes-Benz S-Class (1981)", paper: "",
+    blurb: "Crash sensors decide within about 10–20 ms whether to fire, a gas generator fills the bag in about 30 ms, and the bag then vents to cushion you." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

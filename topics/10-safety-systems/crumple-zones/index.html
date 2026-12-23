@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumple zones &amp; the safety cell</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="crumple-zones">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Jumping off a wall, you bend your knees: the same fall, stopped over half a metre instead of a few centimetres, is far gentler. A car hitting a wall has to lose all its speed too, and the only question is over what distance. A crumple zone is a carefully designed length of steel rails and boxes in the nose and tail that folds up like an accordion, at a nearly steady force, and so turns the car's energy of motion into bent metal. Behind it sits the safety cell: the floor, sills, pillars, roof and bulkhead, made of the strongest steels in the car so that it keeps its shape. The trick is the balance: soft enough that the deceleration stays bearable, but strong enough that the zone does not run out of length before the car has stopped.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>At 56 km/h (35 mph) a 1,500 kg car carries 181 kJ of kinetic energy, as much as falling from a height of 12 m.</li>
+    <li>At the wall the bumper beam and the crash boxes behind it collapse first; then the long front rails fold up in a row of creases at a nearly constant force, here 300 kN.</li>
+    <li>Force times crush distance is the energy absorbed: the zone has to swallow all 181 kJ before it runs out of length; here it crushes 0.64 m of its 0.7 m.</li>
+    <li>A steady force means a steady deceleration, $a = F/m$: about 20 g for 80 milliseconds. The longer the crush, the gentler the stop.</li>
+    <li>The safety cell is many times stiffer and should not deform. If the zone is too short or too soft, the rest of the energy goes into the cell: the footwell and dashboard are pushed in and the deceleration spikes.</li>
+    <li>The seat belts and airbags then tie the occupants to the cell, so they ride down the same 20 g with it instead of hitting its inside.</li>
+  </ol>
+</div>
+<h2>Barényi's idea: soft at the ends, hard in the middle</h2>
+<p>Early cars were built to be as stiff as possible, on the reasoning that a strong car was a safe one. A stiff car stops in a few centimetres, though, and the people inside are thrown against it with crushing force. The Hungarian-Austrian engineer Béla Barényi, working for Daimler-Benz, divided the car into three parts: a rigid passenger cell and deformable zones in front and behind. The company filed his patent in 1951 (granted 1952 as DE 854 157), and the Mercedes-Benz W111 "Fintail" of 1959 was the first production car built fully to it; Mercedes also crash-tested it against a wall. Today every car is designed this way, with computer crash simulations and tests such as the US New Car Assessment Program's full-width impact at 56 km/h (35 mph) and Euro NCAP's full-width test at 50 km/h, where instrumented dummies measure what a person would feel.</p>
+$$ E = \tfrac12\, m\, v^2 $$
+<span class="fx"><b>In words:</b> the energy of motion grows with the square of the speed. Going from 50 to 70 km/h is 40 % faster but almost doubles the energy (×1.96) that the front of the car has to absorb. Mass counts only linearly: a 2,000 kg car at the same speed carries a third more than a 1,500 kg one.<span class="sym">$E$ — kinetic energy (J); $m$ — mass of the car (kg); $v$ — impact speed (m/s; 56 km/h = 15.6 m/s)</span></span>
+$$ E = \int_0^{s} F(x)\,dx \;\approx\; \bar F\, s $$
+<span class="fx"><b>In words:</b> the structure absorbs energy by being pushed in while it resists: force times distance, the area under the force–crush curve. A zone that collapses at a steady force uses its length most efficiently; a spring-like structure that starts soft and gets ever stiffer needs more length for the same energy, or reaches a higher peak force.<span class="sym">$F(x)$ — force the structure resists with after crushing by $x$ (N); $s$ — total crush distance (m); $\bar F$ — average crush force (N)</span></span>
+$$ \bar a = \frac{v^2}{2\,s} $$
+<span class="fx"><b>In words:</b> stopping from speed $v$ over distance $s$ takes this average deceleration, whatever the car is made of. From 56 km/h, 0.64 m of crush means 189 m/s², about 19 g; 10 cm, what a rigid car would give, means 123 g, far beyond what a body can survive. Doubling the crush distance halves the deceleration.<span class="sym">$\bar a$ — average deceleration (m/s²; 1 g = 9.81 m/s²); $v$ — impact speed (m/s); $s$ — crush distance (m)</span></span>
+<h2>Why not make the zone as soft as possible?</h2>
+<p>A soft zone gives a gentle deceleration, but only for as long as it lasts. Its length is limited by the car's shape, and the engine, gearbox and wheels inside it hardly crush at all. If the zone's force is too low, it is used up before the car has stopped, and the remaining energy goes into the next thing in line: the bulkhead and the footwell, where it injures legs and pushes the steering column and dashboard toward the occupants, and the deceleration jumps when the much stiffer cell takes over. A heavier car needs a stiffer front for the same zone length, which is why the masses of the two cars matter so much in a crash between them: the lighter one's zone is crushed further and it loses more speed. Rear zones work the same way for impacts from behind, and the side has hardly any room for a zone at all, which is why side impacts rely on strong pillars, door beams and side airbags. How the occupant is held to the cell is the subject of <a href="../../10-safety-systems/seat-belts/index.html">seat belts</a> and <a href="../../10-safety-systems/airbags/index.html">airbags</a>; the same <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping-distance</a> physics explains why the zone's length matters.</p>
+<div class="callout"><b>Common misconception</b>"Modern cars crumple too easily; old cars were tougher." An old car that comes out of a crash looking straight has passed the crash forces on to its occupants. A crumpled front with an intact cabin is the system working exactly as designed: the metal took the energy so the people did not. A car with a damaged crumple zone or a bent safety cell must be repaired to the maker's specifications, or it will not protect anyone in the next crash.</div>
+<p><b>About the model.</b> A full-width impact into a rigid wall, no rebound. The front structure's force rises linearly over the first 8 cm (bumper beam and crash boxes), then stays at the chosen crush force until the zone's length is used up. Beyond that the safety cell resists like a spring of 5,000 kN/m on top of that force, and anything it is pushed in counts as intrusion. Real force–crush curves are jagged (each fold of a rail makes a peak) and the engine block adds a stiff spike; the deceleration shown is that of the cell, which is what belts and airbags have to work with, not the dummy's own chest reading.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (1,500 kg, 56 km/h, 0.7 m zone, 300 kN): 181 kJ, crushed 0.64 m, no intrusion, a steady 20.4 g for 80 ms.</li>
+  <li>Shorten the zone to 0.4 m: it runs out after absorbing 108 kJ, the cell is pushed in by 12 cm and the deceleration peaks at 62 g.</li>
+  <li>Back at 0.7 m, make the zone stiff (600 kN): no intrusion, but it crushes only 0.34 m and the deceleration doubles to 41 g. Make it soft (150 kN): 15 cm of intrusion and a 63 g peak. The kindest setting just uses up the whole zone: about 275 kN gives 18.7 g.</li>
+  <li>Defaults, but a 2,000 kg car: the same structure now lets 8.6 cm into the cell. Or drive at 70 km/h instead of 56: the energy rises to 284 kJ, the intrusion to 13 cm and the peak to 66 g.</li>
+</ul></div>
+<div class="refs">References: B. Barényi (Daimler-Benz AG), German patent DE 854 157 (filed 1951, granted 1952), and the German Patent and Trade Mark Office (DPMA) exhibit "Knautschzone"; M. Huang, "Vehicle Crash Mechanics" (CRC Press, 2002), chapters on crash pulses and structural crush; U. Seiffert and L. Wech, "Automotive Safety Handbook" (2nd ed., SAE International, 2007); NHTSA, New Car Assessment Program frontal test at 35 mph; Euro NCAP, Full Width Rigid Barrier test protocol (50 km/h).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="car"></canvas></div>
+  <div class="viz"><canvas id="fx"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="at"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, RAMP = 0.08, KCELL = 5.0e6, CABIN = 2.4, REAR = 1.0, DT = 5e-5;
+const force = (x, o) => { const F0 = o.F * 1000; if (x <= o.Lz) return F0 * Math.min(1, x / RAMP); return F0 + KCELL * (x - o.Lz); };
+let cacheKey = "", cacheVal = null;
+function crash(o) {   // o: { v (km/h), m (kg), Lz (m), F (kN) }
+  const key = [o.v, o.m, o.Lz, o.F].join(","); if (key === cacheKey) return cacheVal;
+  let x = 0, v = o.v / 3.6, t = 0, peak = 0; const tr = [{ t: 0, x: 0, a: 0, v }];
+  while (v > 0 && t < 0.4) { const a = force(x, o) / o.m; v -= a * DT; x += v * DT; t += DT; peak = Math.max(peak, a); if (tr.length < 1e5 && Math.round(t / DT) % 4 === 0) tr.push({ t, x, a, v: Math.max(0, v) }); }
+  tr.push({ t, x, a: 0, v: 0 });
+  const E = 0.5 * o.m * (o.v / 3.6) ** 2, cap = o.F * 1000 * (o.Lz - RAMP / 2), intr = Math.max(0, x - o.Lz);
+  cacheVal = { tr, crush: x, intr, peak, dur: t, E, cap, zoneE: Math.min(E, cap), avg: (o.v / 3.6) / t, drop: (o.v / 3.6) ** 2 / (2 * G0) };
+  cacheKey = key; return cacheVal;
+}
+const at = (C, t) => { const tr = C.tr; if (t >= tr[tr.length - 1].t) return tr[tr.length - 1]; let lo = 0, hi = tr.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tr[m].t <= t) lo = m; else hi = m; } return tr[lo]; };
+// side view: wall on the left, folding front rails, safety cell with occupant, rear zone
+function drawCar(cx, col, x0, y0, w, h, o, x, hl) {
+  const u = Math.min(w / 640, h / 220), ox = x0 + (w - 640 * u) / 2, oy = y0 + (h - 220 * u) / 2, X = (p) => ox + p * u, Y = (q) => oy + q * u, K = 120;   // 120 design px per metre
+  const lab = (t, px, py, c, al, sz, bold) => { cx.font = (bold ? "bold " : "") + Math.max(10.5, (sz || 12) * u) + "px sans-serif"; cx.fillStyle = c; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.fillText(t, px, py); };
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  cx.save();
+  const ground = 186, wallX = 40;
+  cx.fillStyle = L.rgba(col("ink2"), 0.35); cx.fillRect(X(wallX - 16), Y(30), 16 * u, (ground - 30) * u);
+  for (let k = 0; k < 8; k++) line([[wallX - 16, 40 + k * 19], [wallX, 30 + k * 19]], col("ink2"), 1);
+  line([[0, ground], [640, ground]], col("ink2"), 1.5);
+  const zoneNow = Math.max(0, o.Lz - Math.min(x, o.Lz)), intr = Math.max(0, x - o.Lz);
+  const zf = wallX, zb = wallX + K * zoneNow, cf = zb, cb = cf + K * (CABIN - intr), rb = cb + K * REAR;
+  // front zone: two rails folding like an accordion (material length conserved)
+  const N = 7, seg = o.Lz / N, pitch = zoneNow / N, amp = 0.5 * Math.sqrt(Math.max(0, seg * seg - pitch * pitch)) * K;
+  for (const [yc, th] of [[118, 1], [150, 1]]) {
+    const pts = [[zf, yc]]; for (let k = 0; k < N; k++) { pts.push([zf + K * pitch * (k + 0.5), yc + (k % 2 ? -1 : 1) * Math.min(amp, 22)]); pts.push([zf + K * pitch * (k + 1), yc]); }
+    line(pts, col(hl === 1 || hl === 2 ? "s4" : "s2"), 4 * th);
+  }
+  cx.fillStyle = L.rgba(col("s2"), 0.10); cx.fillRect(X(zf), Y(104), (zb - zf) * u, 60 * u);
+  line([[zf, 104], [zb, 104]], col("ink2"), 1.2, [4, 3]);
+  // safety cell
+  const cellT = 60, cellB = 170, roofF = cf + K * 0.6, roofB = cb - K * 0.25;
+  cx.beginPath(); cx.moveTo(X(cf), Y(cellB)); cx.lineTo(X(cf), Y(104)); cx.lineTo(X(roofF), Y(cellT)); cx.lineTo(X(roofB), Y(cellT)); cx.lineTo(X(cb), Y(104)); cx.lineTo(X(cb), Y(cellB)); cx.closePath();
+  cx.fillStyle = L.rgba(col("s1"), 0.10); cx.fill(); cx.strokeStyle = col(hl === 4 ? "s4" : "s1"); cx.lineWidth = hl === 4 ? 5 : 4; cx.stroke();
+  if (intr > 0.002) { cx.fillStyle = L.rgba(col("s8"), 0.45); cx.fillRect(X(cf), Y(104), Math.max(3, K * intr * u), (cellB - 104) * u); lab("intrusion " + Math.round(intr * 100) + " cm", X(cf + 4), Y(92), col("s8"), "left", 12, true); }
+  // windows and occupant
+  line([[roofF + 8, cellT + 6], [cf + K * 0.95, cellT + 6], [cf + K * 0.95, 100], [cf + 12, 100], [roofF + 8, cellT + 6]], col("ink2"), 1.2);
+  const hx = cf + K * 1.25 + (intr > 0 ? 0 : 0); cx.beginPath(); cx.arc(X(hx), Y(84), 9 * u, 0, 7); cx.fillStyle = col(hl === 5 ? "s3" : "ink2"); cx.fill();
+  line([[hx + 2, 94], [hx + 10, 132], [hx - 26, 136], [hx - 46, 160]], col(hl === 5 ? "s3" : "ink2"), 5);
+  if (hl === 5) line([[hx + 12, 92], [hx - 14, 132]], col("s3"), 3);
+  // rear zone
+  cx.fillStyle = L.rgba(col("s2"), 0.10); cx.fillRect(X(cb), Y(104), (rb - cb) * u, 60 * u); line([[cb, 104], [rb, 104], [rb, 164], [cb, 164]], col("s2"), 2);
+  // wheels
+  for (const wx of [cf + K * 0.05, cb - K * 0.05]) { cx.beginPath(); cx.arc(X(wx), Y(ground - 18), 18 * u, 0, 7); cx.fillStyle = L.rgba(col("ink"), 0.75); cx.fill(); }
+  lab("crumple zone " + Math.round(zoneNow * 100) + " of " + Math.round(o.Lz * 100) + " cm", X(zf + 2), Y(20), col(hl === 2 ? "s4" : "s2"), "left", 12, true);
+  lab("safety cell", X((cf + cb) / 2 + 20), Y(46), col(hl === 4 ? "s4" : "s1"), "center", 12, true);
+  lab("rear zone", X((cb + rb) / 2), Y(176), col("ink2"), "center", 10.5);
+  cx.restore();
+}
+const PC = new L.Plot("#car", { height: 220, xlim: [0, 1], ylim: [0, 1] });
+const PF = new L.Plot("#fx", { height: 220, xlim: [0, 1.2], ylim: [0, 1000], pad: { l: 52, b: 34 } });
+const PA = new L.Plot("#at", { height: 210, xlim: [0, 160], ylim: [0, 80], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  Lz: { label: "crumple-zone length", min: 0.2, max: 1.0, step: 0.05, value: 0.7, fmt: (v) => v.toFixed(2) + " m" },
+  F: { label: "zone stiffness (crush force)", min: 100, max: 600, step: 5, value: 300, fmt: (v) => v + " kN" },
+  v: { label: "impact speed", min: 20, max: 80, step: 1, value: 56, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  m: { label: "car mass", min: 900, max: 2500, step: 50, value: 1500, fmt: (v) => v.toLocaleString("en-US") + " kg" },
+  btns: { type: "buttons", items: [{ label: "▶ Crash (slow motion)", primary: true, id: "play" }] },
+}, () => { ta = null; draw(); });
+let ta = null;   // animation time (s of crash time); null = show the finished crash
+function draw() {
+  const o = ui.v, C = crash(o), tNow = ta === null ? C.dur : ta, s = at(C, tNow);
+  PC.clear(); drawCar(PC.ctx, L.col, 0, 0, PC.W, PC.H, o, s.x, null);
+  PC.ctx.save(); PC.ctx.font = "11px sans-serif"; PC.ctx.fillStyle = L.col("ink2"); PC.ctx.textAlign = "right"; PC.ctx.textBaseline = "top";
+  PC.ctx.fillText("t = " + (tNow * 1000).toFixed(0) + " ms, " + (s.v * 3.6).toFixed(0) + " km/h", PC.W - 8, 6); PC.ctx.restore();
+  const xm = Math.max(1.2, C.crush + 0.1), Fm = Math.max(700, force(C.crush, o) / 1000 * 1.15);
+  PF.setLimits([0, xm], [0, Fm]);
+  PF.clear().axes({ xlabel: "crush distance (m)", ylabel: "crush force (kN)", grid: true });
+  const xs = L.linspace(0, xm, 241), Fs = xs.map((x) => force(x, o) / 1000);
+  const xa = xs.filter((x) => x <= s.x); PF.area(xa, xa.map((x) => force(x, o) / 1000), { base: 0, alpha: 0.22, color: L.col("s4") });
+  PF.clip(true); PF.line(xs, Fs, { color: L.col("s1"), width: 2.6 }); PF.clip(false);
+  PF.vline(o.Lz, { color: L.col("s8"), dash: [5, 4], width: 1.4 }); PF.text("zone used up", o.Lz, Fm * 0.72, { dx: 5, align: "left", size: 10.5, color: L.col("s8") });
+  PF.dot(s.x, force(s.x, o) / 1000, { r: 6, color: L.col("s2") });
+  PF.text("area = energy absorbed: " + (Math.min(C.E, energyTo(s.x, o)) / 1000).toFixed(0) + " of " + (C.E / 1000).toFixed(0) + " kJ", xm * 0.02, Fm * 0.93, { align: "left", size: 11, color: L.col("ink") });
+  const tm = Math.max(160, C.dur * 1000 + 10), am = Math.max(80, C.peak / G0 * 1.15);
+  PA.setLimits([0, tm], [0, am]);
+  PA.clear().axes({ xlabel: "time after contact (ms)", ylabel: "safety-cell deceleration (g)", grid: true });
+  const tr = C.tr.filter((p) => p.t <= tNow + 1e-9);
+  PA.line(tr.map((p) => p.t * 1000), tr.map((p) => p.a / G0), { color: L.col("s1"), width: 2.4 });
+  PA.hline(C.avg / G0, { color: L.col("s3"), dash: [5, 4], width: 1.4 });
+  PA.text("average " + (C.avg / G0).toFixed(1) + " g", tm * 0.98, C.avg / G0, { align: "right", dy: -9, size: 10.5, color: L.col("s3") });
+  L.readout("#ro", {
+    "kinetic energy": (C.E / 1000).toFixed(1) + " kJ (a fall from " + C.drop.toFixed(1) + " m)", "zone can absorb": (C.cap / 1000).toFixed(0) + " kJ",
+    "crush": C.crush.toFixed(2) + " m of " + o.Lz.toFixed(2) + " m", "cabin intrusion": C.intr > 0.0005 ? (C.intr * 100).toFixed(1) + " cm" : "none",
+    "average deceleration": (C.avg / G0).toFixed(1) + " g", "peak deceleration": (C.peak / G0).toFixed(1) + " g", "crash duration": (C.dur * 1000).toFixed(0) + " ms",
+  });
+}
+function energyTo(x, o) { const n = 200; let e = 0; for (let k = 0; k < n; k++) e += force((k + 0.5) / n * x, o) * x / n; return e; }
+PC.ondraw = draw; PF.ondraw = draw; PA.ondraw = draw;
+L.legend("#leg", [{ label: "force–crush curve", color: L.col("s1"), kind: "line" }, { label: "energy absorbed so far", color: L.col("s4"), kind: "box" }, { label: "end of the zone", color: L.col("s8"), kind: "dash" }, { label: "now", color: L.col("s2"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "deceleration of the safety cell", color: L.col("s1"), kind: "line" }, { label: "average = v / duration", color: L.col("s3"), kind: "dash" }]);
+const loop = L.loop((dt) => { const C = crash(ui.v); if (ta === null) ta = 0; ta = Math.min(C.dur, ta + dt * 0.035); draw(); if (ta >= C.dur) { ta = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Crash (slow motion)", "⏸ Pause"]);
+function init() { ta = null; }
+
+// mechanism flow: one 56 km/h impact, then the same car with a zone that is too short
+(() => {
+  const o = { v: 56, m: 1500, Lz: 0.7, F: 300 }, C = crash(o), sh = { v: 56, m: 1500, Lz: 0.4, F: 300 };
+  const Cs = Object.assign({}, crash(sh)); crash(o);   // keep both results (the cache holds one)
+  const tAt = (CC, x) => { const p = CC.tr.find((q) => q.x >= x); return p ? p : CC.tr[CC.tr.length - 1]; };
+  const car = (g, oo, x, hl) => drawCar(g.ctx, (c) => g.c(c), 6, 4, g.W - 12, g.H * 0.62, oo, x, hl);
+  const strip = (g, CC, tEnd, hlc) => {   // small deceleration trace under the car
+    const x0 = 56, x1 = g.W - 16, y0 = g.H * 0.66, y1 = g.H * 0.86, tm = 0.12, am = 70, X = (t) => x0 + (x1 - x0) * t / tm, Y = (a) => y1 - (y1 - y0) * a / am;
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.line([[x0, y0], [x0, y1]], { color: "axis", lw: 1 });
+    g.text(x0 - 6, Y(20), "20 g", { size: 10.5, align: "right", color: "ink2" }); g.text(x0 - 6, Y(60), "60 g", { size: 10.5, align: "right", color: "ink2" });
+    g.text(x1, y1 + 10, "120 ms", { size: 10.5, align: "right", color: "ink2" });
+    const pts = CC.tr.filter((q) => q.t <= tEnd).map((q) => [X(q.t), Y(q.a / G0)]); if (pts.length > 1) g.line(pts, { color: hlc || "s1", lw: 2.4 });
+  };
+  const cap = (g, s, tone) => g.wrap(16, g.H * 0.9, s, g.W - 32, { size: 12, color: tone || "ink2" });
+  const v0 = 56 / 3.6, ramp = tAt(C, RAMP), endP = C.tr[C.tr.length - 1];
+  const steps = [
+    { how: 0, title: "56 km/h at the wall", dur: 3, text: "A 1,500 kg car meets a rigid wall at 56 km/h (15.6 m/s) carrying " + (C.E / 1000).toFixed(0) + " kJ, the energy of a fall from " + C.drop.toFixed(1) + " m. All of it has to go somewhere in the next tenth of a second.",
+      draw(g, p) { car(g, o, 0, 0); strip(g, C, 0); cap(g, "Orange: the crumple zone's rails. Blue: the safety cell."); } },
+    { how: 1, title: "Bumper and crash boxes, then the rails fold", dur: 4, text: "In the first 8 cm the bumper beam and crash boxes collapse and the force builds up to 300 kN (" + (ramp.t * 1000).toFixed(1) + " ms). Then the rails start folding crease after crease at that steady force.",
+      draw(g, p) { const x = g.lerp(0, 0.25, g.seg(p, 0, 1)), q = tAt(C, x); car(g, o, x, 1); strip(g, C, q.t); cap(g, "Each crease of a rail takes about the same force: the zone collapses progressively, like an accordion."); } },
+    { how: 2, title: "Force times distance = energy", dur: 4.5, text: "The zone keeps folding until all " + (C.E / 1000).toFixed(0) + " kJ are absorbed: after " + C.crush.toFixed(2) + " m of its 0.70 m. The car has stopped with " + Math.round((o.Lz - C.crush) * 100) + " cm of zone to spare.",
+      draw(g, p) { const x = g.lerp(0.25, C.crush, g.seg(p, 0, 0.9)), q = tAt(C, x); car(g, o, x, 2); strip(g, C, q.t); cap(g, "Energy absorbed = 300 kN × crush (minus a little for the ramp)."); } },
+    { how: 3, title: "A steady 20 g", dur: 3.5, text: "A steady force on a steady mass is a steady deceleration: 300 kN / 1,500 kg = 200 m/s², 20.4 g, for " + (C.dur * 1000).toFixed(0) + " ms. Twice the crush length would mean half the deceleration.",
+      draw(g, p) { car(g, o, C.crush, 3); strip(g, C, endP.t * g.seg(p, 0, 0.8)); cap(g, "Average deceleration = v² / (2 s) = 15.6² / (2 × 0.64 m) ≈ 19 g, plus the short ramp at the start."); } },
+    { how: 4, title: "Too short: the cell is hit", dur: 4.5, text: "The same car with only 0.4 m of zone: it absorbs " + (Cs.cap / 1000).toFixed(0) + " kJ and runs out; the remaining energy pushes the bulkhead " + Math.round(Cs.intr * 100) + " cm into the cabin and the deceleration spikes to " + (Cs.peak / G0).toFixed(0) + " g.",
+      draw(g, p) { const x = g.lerp(0, Cs.crush, g.seg(p, 0, 0.85)), q = tAt(Cs, x); car(g, sh, x, 4); strip(g, Cs, q.t, "s8"); cap(g, "The stiff cell is not meant to absorb energy: when it has to, the footwell and dashboard come towards the occupants.", "s8"); } },
+    { how: 5, title: "Belts tie you to the cell", dur: 3.5, text: "Back to the good design: a belted occupant rides down with the cell over its " + (C.crush).toFixed(2) + " m of crush. An unbelted one keeps flying at 56 km/h until hitting the inside of the car, which has already stopped.",
+      draw(g, p) { car(g, o, C.crush, 5); strip(g, C, endP.t); cap(g, "The crumple zone buys the distance; belts and airbags make sure the people use it."); } },
+  ];
+  L.flow({ title: "Watch the crumple zone absorb a crash", steps, height: (w) => Math.max(330, Math.min(420, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbags</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="airbags">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a qualified professional</b>An airbag module is an explosive device. Never probe its connectors with a meter or test lamp, never remove, fit or open a module or the steering-wheel cover, and never fit seat covers, stickers or accessories over an airbag. A lit airbag/SRS warning light means the system may not work in a crash: have it checked by a workshop. After a deployment, the bags, the pretensioners and often the control unit must be replaced by professionals with genuine parts. This page explains how the system works; it is not a guide to working on it.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>An airbag is a cushion that must appear from nowhere, in the gap between you and the steering wheel, in the short time between the start of a crash and the moment you would hit the wheel. That gives it only a few tens of milliseconds, less than the blink of an eye. So the system works in two quick stages: an electronic sensor decides from the first moments of the deceleration whether this is a serious crash, and if so a small gas generator fills the bag in about 30 ms. Then the bag does the opposite of a balloon: it has vent holes, and as your chest presses into it the gas escapes, so it gives way at a controlled force and you sink in instead of bouncing off. It works best together with the belt, which holds the body while the bag catches the head and chest.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>From the first millisecond of a crash, acceleration sensors in the control unit (and often in the front of the car) measure the deceleration, and the electronics add it up into the speed lost so far, $\Delta v$.</li>
+    <li>If the speed lost within the first 20 ms or so points to a crash worse than the firing threshold, the control unit fires; it has to, early enough for the bag to be full before the occupant has moved about 127 mm (5 inches) forward.</li>
+    <li>The igniter sets off a propellant that makes a burst of gas: the bag tears open its cover and is full in about 30 ms.</li>
+    <li>The occupant, held by the belt, moves into the full bag; the gas escapes through vent holes at a controlled pressure, so the bag gives way at a limited force and the head and chest are slowed gently.</li>
+    <li>If the occupant is too close or meets the bag while it is still bursting out, the bag itself hits hard; unbelted at high speed, the occupant can push right through it to the wheel.</li>
+    <li>Within a fraction of a second the bag has emptied, leaving a cloud of powder; the fired module cannot be reused and the warning light stays on until it is replaced.</li>
+  </ol>
+</div>
+<h2>From a patent in 1951 to every car</h2>
+<p>The idea is older than it looks: the German Walter Linderer and the American John Hetrick both patented inflatable cushions for cars in the early 1950s. They stayed on paper because nobody could fill a bag fast enough or decide reliably when to do it, until Allen Breed's mechanical "ball-in-tube" crash sensor of 1968 and fast pyrotechnic gas generators made it possible. General Motors offered airbags on a few large cars in the mid-1970s, and in 1981 Mercedes-Benz brought out the S-Class with a driver airbag and belt pretensioners as one system, the start of the modern airbag. In the United States front airbags have been required in all new passenger vehicles since the 1999 model year; after children and small adults sitting close to early, very powerful bags were killed, airbags were "depowered" from 1998 and replaced by advanced airbags that adapt to the occupant and the crash by 2007. Today cars also have side, curtain and knee airbags, and the inflator recall over Takata units, whose propellant degraded with age and could burst its housing, was the largest recall in automotive history.</p>
+$$ \Delta v(t) = \int_0^{t} a(\tau)\, d\tau $$
+<span class="fx"><b>In words:</b> the control unit cannot see the crash; it feels it, as a deceleration $a$ of its own housing, and adds it up from the start of the crash into the speed lost so far. A firm, steadily growing loss means a serious crash; a short sharp blip (a pothole, a kerb, a hammer blow on the bumper) adds up to almost nothing. Real algorithms look at the shape of the signal too, and use extra sensors in the front of the car to decide earlier.<span class="sym">$a(\tau)$ — deceleration measured at time $\tau$ (m/s²); $\Delta v(t)$ — speed lost by time $t$ (m/s; × 3.6 for km/h)</span></span>
+$$ t_\text{fire} \le t_{127\,\text{mm}} - 30\ \text{ms} $$
+<span class="fx"><b>In words:</b> the classic "5 inches minus 30 milliseconds" rule. Take the time an unrestrained occupant would need to drift 127 mm (5 inches) forward relative to the car; the bag needs about 30 ms to fill; so the decision must come at least 30 ms before that. In a 56 km/h crash into a wall that leaves about 12 ms: the decision has to be made on the first few kilometres per hour of lost speed, long before the crash has shown how bad it will be.<span class="sym">$t_\text{fire}$ — moment the igniter is fired (ms after first contact); $t_{127\,\text{mm}}$ — moment a free occupant has moved 127 mm forward relative to the car (ms)</span></span>
+$$ F_\text{bag} \approx p\,A_\text{contact} $$
+<span class="fx"><b>In words:</b> the bag pushes back with its gas pressure times the area of contact with your chest and head. Vent holes and porous fabric let gas escape as you press in, so the pressure, and with it the force, stays roughly constant instead of rising like a sealed balloon: in this lab it is capped at 8 kN. If the bag empties too fast or the occupant comes in too hard, the bag is squeezed flat and the occupant "bottoms out" on the wheel.<span class="sym">$F_\text{bag}$ — force of the bag on the occupant (N); $p$ — pressure in the bag above the outside air (Pa; a fraction of a bar); $A_\text{contact}$ — area of contact (m²)</span></span>
+<h2>Supplemental means: wear the belt</h2>
+<p>The letters SRS on the cover stand for "supplemental restraint system": the airbag adds to the belt, it does not replace it. A belted occupant meets the bag slowly, already riding down with the car, and is held at the hips; the bag only has to stop the head and chest. An unbelted occupant arrives at the full speed difference, the knees hit the knee bolster under the dashboard and the bag has to stop the whole upper body; in a severe crash it cannot. That is why airbags use a lower threshold when the belt is not buckled (deploying at about 16–19 km/h, 10–12 mph, rigid-wall equivalent, for unbelted occupants and about 26 km/h, 16 mph, for belted ones, according to the Insurance Institute for Highway Safety). The other rule is distance: the IIHS advises drivers to sit with the chest at least 25 cm (10 inches) from the centre of the steering wheel, so that they never meet a bag that is still bursting out of its cover. A rear-facing child seat must never be fitted in front of an active passenger airbag. How the belt holds you is explained on the page on <a href="../../10-safety-systems/seat-belts/index.html">seat belts</a>; the deceleration the whole system works against comes from the <a href="../../10-safety-systems/crumple-zones/index.html">crumple zone</a>.</p>
+<div class="callout"><b>Common misconception</b>"The airbag should have gone off; the car is badly damaged." Frontal airbags fire on the deceleration of the cabin, not on the look of the damage. A slow crash into something soft, a glancing blow, a rear impact or a rollover can crumple a lot of metal without the rapid, frontal speed loss that calls for a frontal bag; side and curtain bags have their own sensors and thresholds. And a bag that fired but was not strictly needed is the safe failure, not the dangerous one.</div>
+<p><b>About the model.</b> The driver of the car from the <a href="../../10-safety-systems/seat-belts/index.html">seat-belt</a> page: the same 80 ms half-sine crash pulse and the same two-mass occupant (pelvis 45 kg, upper body 30 kg) with, if belted, 5 cm of slack, a pretensioner and a 4 kN load limiter; unbelted, the knees reach a stiff knee bolster after 15 cm. The toy firing algorithm adds up the measured deceleration and fires if the speed lost within the first 19 ms reaches the level that a wall crash exactly at the threshold speed would reach at 19 ms; crashes milder than the threshold never fire. The bag fills to a depth of 27 cm in 30 ms, presses back with up to 8 kN (80 kN per metre of squeeze), and the wheel behind it is a stiff wall. Contact during the first 8 cm of the bag's travel counts as being hit by the bursting bag, contact before 90 % inflation as meeting a bag still filling. Real systems use more sensors, adapt the inflation to the occupant and the belt, and are tuned with crash tests, not with one formula.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (56 km/h, belted, 40 cm from the wheel, threshold 20 km/h): the bag fires at 11.2 ms, just inside the 5-inch-minus-30-ms limit of 11.7 ms, is full at 41.2 ms and the chest meets it at 45.6 ms: cushioned, with 47 g peak on the chest and 30 cm of forward travel.</li>
+  <li>Move the seat forward to 25 cm: the chest now meets the bag at 32.6 ms, when it is only 71 % inflated; at 15 cm, 45 %. Leaning over the wheel at 8 cm, the chest is hit by the bag bursting out of its cover.</li>
+  <li>Unbuckle at 56 km/h: the bag fires, but the chest goes through it and reaches the wheel at about 31 km/h. At 40 km/h unbelted, the bag alone just copes (36 g).</li>
+  <li>Belted at 18 km/h: no firing, and the belt alone holds the chest after 9 cm. Lower the threshold to 10 km/h and the bag fires but the chest never touches it: an unneeded deployment, and a repair bill. Raise it to 60 km/h and the 56 km/h crash does not fire at all: the belted chest hits the wheel at 20 km/h.</li>
+</ul></div>
+<div class="refs">References: Insurance Institute for Highway Safety, "Airbags" (deployment thresholds, 10-inch distance, history of US requirements); NHTSA, "Air Bags" and FMVSS 208, occupant crash protection; Mercedes-Benz Classic, "40 years of the airbag and belt tensioner in series production" (1981); Hella, "Car airbag system" (inflation in about 30 ms, bag volumes); C.-Y. Chan, "Fundamentals of Crash Sensing in Automotive Air Bag Systems" (SAE International, 2000), the 5-inch-minus-30-ms criterion; M. Huang, "Vehicle Crash Mechanics" (CRC Press, 2002); U. Seiffert and L. Wech, "Automotive Safety Handbook" (2nd ed., SAE International, 2007).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="cab"></canvas></div>
+  <div class="viz"><canvas id="dv"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="gap"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, TP = 0.08, MT = 30, MP = 45, KS = 35e3, KL = 100e3, KC = 25e3, CB = 300, LIM = 4000, SLACK = 0.05, KNEE = 0.15;
+const W_DEC = 0.019, T_INF = 0.030, DEPTH = 0.27, FBAG = 8000, KBAG = 80e3, KWHEEL = 300e3, BURST = 0.08, T_END = 0.14, DT = 2e-5;
+const pulse = (t, v) => t < TP ? Math.PI * v / (2 * TP) * Math.sin(Math.PI * t / TP) : 0;
+const trigLevel = (Sth) => (1 - Math.cos(Math.PI * W_DEC / TP)) / 2 * Sth / 3.6;    // m/s of speed lost by 20 ms in a crash at the threshold speed
+function freeTime(v) { let x = 0, vr = 0, t = 0; while (x < 0.127 && t < 0.3) { vr += pulse(t, v) * DT; x += vr * DT; t += DT; } return t; }   // 127 mm of free travel
+const inflAt = (t, tf) => tf === null || t < tf ? 0 : Math.min(1, (t - tf) / T_INF);
+let ck = "", cv = null;
+function bag(o) {   // o: { v (km/h), d (cm, chest to wheel), belt (bool), Sth (km/h) }
+  const key = [o.v, o.d, o.belt, o.Sth].join(","); if (key === ck) return cv;
+  const v = o.v / 3.6, d = o.d / 100, trig = trigLevel(o.Sth);
+  let yt = 0, yp = 0, vt = 0, vp = 0, t = 0, pay = 0, dv = 0, tf = null, tc = null, infC = null, bott = null, pk = 0, ymax = 0;
+  const tr = [];
+  for (let n = 0; t < T_END; n++) {
+    const ac = pulse(t, v); dv += ac * DT;
+    if (tf === null && t <= W_DEC && dv >= trig) tf = t;
+    let Fs = 0, Fl = 0;
+    if (o.belt) {
+      const s = t > 0.012 ? Math.max(0, SLACK - 0.10 * Math.min(1, (t - 0.012) / 0.008)) : SLACK;
+      const e = yt - s - pay; Fs = e > 0 ? Math.max(0, KS * e + CB * vt) : 0; if (Fs > LIM) { pay += (Fs - LIM) / KS; Fs = LIM; }
+      const el = yp - s; Fl = el > 0 ? Math.max(0, KL * el + CB * vp) : 0;
+    } else if (yp > KNEE) Fl = Math.max(0, 200e3 * (yp - KNEE) + CB * vp);
+    const hy = (w) => w >= 0 ? 1 : 0.3 + 0.7 * Math.max(0, 1 + w / 0.8);   // webbing and vent hysteresis: little spring-back when unloading
+    Fs *= hy(vt); Fl *= hy(vp);
+    const gap = d - yt, inf = inflAt(t, tf), b = DEPTH * inf;
+    let Fb = 0;
+    if (tf !== null && gap < b) { if (tc === null) { tc = t; infC = inf; } Fb = Math.min(FBAG, KBAG * (b - gap)) * hy(vt); }
+    if (gap < 0) { if (bott === null) bott = { t, vrel: vt }; Fb += KWHEEL * -gap; }
+    const Fc = KC * (yt - yp), at = (Fs + Fb + Fc - (yt < 0 ? Math.max(0, 150e3 * -yt - 2000 * vt) : 0)) / MT, ap = (Fl - Fc - (yp < 0 ? Math.max(0, 150e3 * -yp - 2000 * vp) : 0)) / MP;   // the seat stops the rebound
+    pk = Math.max(pk, at);
+    if (n % 25 === 0) tr.push({ t, ac, dv, gap, b, Fb, Fs, at, yt, yp });
+    vt += (ac - at) * DT; yt += vt * DT; vp += (ac - ap) * DT; yp += vp * DT; t += DT; ymax = Math.max(ymax, yt);
+  }
+  const tReq = freeTime(v) - T_INF;
+  let out, tone;
+  if (tf === null) { if (bott) { out = "no firing: chest hit the wheel at " + (bott.vrel * 3.6).toFixed(0) + " km/h"; tone = "s8"; } else { out = o.belt ? "no firing: the belt alone was enough" : "no firing: no wheel contact"; tone = "s3"; } }
+  else if (tc === null) { out = "fired, but never touched: an unneeded deployment"; tone = "s4"; }
+  else if (infC * DEPTH < BURST) { out = "hit by the bag bursting out of its cover: high injury risk"; tone = "s8"; }
+  else if (bott) { out = "bottomed out: chest reached the wheel at " + (bott.vrel * 3.6).toFixed(0) + " km/h"; tone = "s8"; }
+  else if (infC < 0.9) { out = "met a bag still filling (" + Math.round(infC * 100) + " %): higher loads"; tone = "s4"; }
+  else { out = "cushioned by a full bag"; tone = "s3"; }
+  cv = { tr, tf, tc, infC, bott, pk, ymax, tReq, trig, out, tone, tFull: tf === null ? null : tf + T_INF }; ck = key; return cv;
+}
+const sampleAt = (B, t) => B.tr[Math.min(B.tr.length - 1, Math.max(0, Math.round(t / (25 * DT))))];
+// driver's side view: wheel and bag on the left, the occupant on the seat
+function drawCab(cx, col, x0, y0, w, h, s, o, B, hl) {
+  const u = Math.min(w / 640, h / 230), ox = x0 + (w - 640 * u) / 2, oy = y0 + (h - 230 * u) / 2, X = (p) => ox + p * u, Y = (q) => oy + q * u, K = 400;   // 400 design px per metre
+  const lab = (t, px, py, c, al, sz, bold) => { cx.font = (bold ? "bold " : "") + Math.max(10.5, (sz || 12) * u) + "px sans-serif"; cx.fillStyle = c; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.fillText(t, px, py); };
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.lineCap = "round"; cx.stroke(); cx.setLineDash([]); };
+  cx.save();
+  line([[10, 218], [630, 218]], col("ink2"), 2);
+  // steering column and wheel (seen edge-on)
+  const hubX = 120, hubY = 96;
+  line([[40, 150], [hubX, hubY]], col("ink2"), 7); line([[hubX - 18, hubY - 48], [hubX + 18, hubY + 48]], col(hl === 2 ? "s4" : "ink"), 6);
+  cx.beginPath(); cx.arc(X(hubX), Y(hubY), 7 * u, 0, 7); cx.fillStyle = col(hl === 2 ? "s4" : "ink"); cx.fill();
+  // the bag: an ellipse growing out of the hub, squashed by the chest
+  const limp = B.tFull === null ? 1 : L.clamp(1 - (s.t - B.tFull - 0.045) / 0.06, 0.35, 1), inf = s.b / DEPTH * limp, front = Math.min(s.b * limp, Math.max(0, s.gap)) * K;   // drawn going limp after use
+  if (s.b > 0.002) { const rx = Math.max(4, front / 2), ry = Math.min(1, inf * 1.6) * 0.32 * K * Math.min(1, 0.55 + 0.45 * inf);
+    cx.beginPath(); cx.ellipse(X(hubX + rx), Y(hubY), rx * u, Math.min(ry, 95) * u, 0, 0, 7); cx.fillStyle = L.rgba(col("s3"), 0.25 + 0.2 * inf); cx.fill(); cx.strokeStyle = col(hl === 3 ? "s4" : "s3"); cx.lineWidth = 2; cx.stroke();
+    if (s.Fb > 0) lab("bag pushes " + (s.Fb / 1000).toFixed(1) + " kN", X(14), Y(196), col("s3"), "left", 11.5, true); }
+  // occupant: chest at the gap from the hub, hip behind it on the seat
+  const C0 = hubX + K * o.d / 100, hipR = C0 + 45, chX = hubX + K * Math.max(-0.01, s.gap), hipX = hipR - K * s.yp, hipY = 176, shY = 72;
+  const occ = col(hl === 4 ? "s8" : "ink");
+  cx.fillStyle = L.rgba(col("ink2"), 0.2); cx.beginPath(); cx.moveTo(X(hipR - 90), Y(186)); cx.lineTo(X(hipR + 36), Y(190)); cx.lineTo(X(hipR + 64), Y(58)); cx.lineTo(X(hipR + 80), Y(62)); cx.lineTo(X(hipR + 52), Y(204)); cx.lineTo(X(hipR - 90), Y(202)); cx.closePath(); cx.fill();
+  line([[hipX, hipY], [hipX - 85, hipY - 6], [hipX - 105, 214]], occ, 9);
+  line([[hipX, hipY], [chX + 8, shY]], occ, 12);
+  cx.beginPath(); cx.arc(X(chX + 6), Y(shY - 26), 14 * u, 0, 7); cx.fillStyle = occ; cx.fill();
+  line([[chX + 8, shY + 4], [chX - 18, shY + 44], [hubX + 12, hubY + 28]], occ, 5);
+  if (o.belt) line([[hipR + 66, 56], [chX + 4, shY + 34], [hipX - 4, hipY + 6]], col(s.Fs > 0 ? "s8" : "s1"), 4);
+  lab("chest " + Math.round(Math.max(0, s.gap) * 100) + " cm from the wheel", X(chX + 24), Y(38), col("ink"), "left", 12, true);
+  // status
+  const st = B.tf === null ? (s.t > W_DEC ? "no firing" : "sensing… Δv " + (s.dv * 3.6).toFixed(1) + " km/h") : s.t < B.tf ? "sensing… Δv " + (s.dv * 3.6).toFixed(1) + " km/h" : limp < 1 ? "bag emptying through its vents" : s.b < DEPTH - 1e-6 ? "FIRED at " + (B.tf * 1000).toFixed(1) + " ms, filling " + Math.round(s.b / DEPTH * 100) + " %" : "bag full";
+  lab(st, X(20), Y(18), col(B.tf !== null && s.t >= B.tf ? "s8" : hl === 0 || hl === 1 ? "s4" : "ink2"), "left", 12, true);
+  cx.restore();
+}
+const PC = new L.Plot("#cab", { height: 230, xlim: [0, 1], ylim: [0, 1] });
+const PV = new L.Plot("#dv", { height: 180, xlim: [0, 60], ylim: [0, 20], pad: { l: 48, b: 34 } });
+const PG = new L.Plot("#gap", { height: 210, xlim: [0, 120], ylim: [-2, 50], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  v: { label: "crash severity (rigid-wall speed)", min: 10, max: 64, step: 1, value: 56, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  d: { label: "chest to steering-wheel centre", min: 5, max: 50, step: 1, value: 40, fmt: (v) => v + " cm (" + Math.round(v / 2.54) + " in)" },
+  belt: { type: "check", label: "seat belt buckled", value: true },
+  Sth: { label: "firing threshold", min: 8, max: 60, step: 1, value: 20, fmt: (v) => v + " km/h" },
+  btns: { type: "buttons", items: [{ label: "▶ Crash (slow motion)", primary: true, id: "play" }] },
+}, () => { ta = null; draw(); });
+let ta = null;
+function draw() {
+  const o = ui.v, B = bag(o), tNow = ta === null ? T_END : ta;
+  const s = sampleAt(B, ta === null ? (B.tc !== null ? B.tc + 0.012 : B.tr.reduce((m, p) => (p.yt > m.yt ? p : m), B.tr[0]).t) : ta);
+  PC.clear(); drawCab(PC.ctx, L.col, 0, 0, PC.W, PC.H, s, o, B, null);
+  PC.ctx.save(); PC.ctx.font = "11px sans-serif"; PC.ctx.fillStyle = L.col("ink2"); PC.ctx.textAlign = "right"; PC.ctx.textBaseline = "top"; PC.ctx.fillText("t = " + Math.round(s.t * 1000) + " ms", PC.W - 8, 6); PC.ctx.restore();
+  const tr = B.tr.filter((p) => p.t <= tNow + 1e-9), ms = tr.map((p) => p.t * 1000);
+  const vmax = Math.max(12, B.trig * 3.6 * 2.2);
+  PV.setLimits([0, 60], [0, vmax]); PV.clear().axes({ xlabel: "time after contact (ms)", ylabel: "speed lost Δv (km/h)", grid: true });
+  PV.line([0, W_DEC * 1000], [B.trig * 3.6, B.trig * 3.6], { color: L.col("s4"), dash: [6, 4], width: 1.8 });
+  PV.vline(W_DEC * 1000, { color: L.col("ink2"), dash: [3, 3], width: 1 }); PV.text("decision window", W_DEC * 1000, vmax * 0.92, { dx: 4, align: "left", size: 10.5, color: L.col("ink2") });
+  PV.vline(B.tReq * 1000, { color: L.col("s7"), dash: [4, 3], width: 1.4 });
+  PV.clip(true); PV.line(ms, tr.map((p) => p.dv * 3.6), { color: L.col("s1"), width: 2.6 }); PV.clip(false);
+  if (B.tf !== null && tNow >= B.tf) PV.dot(B.tf * 1000, B.trig * 3.6, { r: 6, color: L.col("s8") });
+  PG.clear().axes({ xlabel: "time after contact (ms)", ylabel: "distance from wheel centre (cm)", grid: true });
+  PG.line(ms, tr.map((p) => Math.max(-2, p.gap * 100)), { color: L.col("s8"), width: 2.6 });
+  PG.line(ms, tr.map((p) => Math.min(p.b, Math.max(0, p.gap)) * 100), { color: L.col("s3"), width: 2.2 });
+  PG.line(ms, tr.map((p) => p.b * 100), { color: L.col("s3"), width: 1.2, dash: [4, 4] });
+  PG.hline(BURST * 100, { color: L.col("s8"), dash: [2, 4], width: 1 }); PG.text("bursting zone", 118, BURST * 100, { align: "right", dy: -8, size: 10.5, color: L.col("ink2") });
+  if (B.tc !== null && tNow >= B.tc) PG.dot(B.tc * 1000, sampleAt(B, B.tc).gap * 100, { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "fired at": B.tf === null ? "no firing" : (B.tf * 1000).toFixed(1) + " ms", "must fire by (5 in − 30 ms)": (B.tReq * 1000).toFixed(1) + " ms",
+    "bag full at": B.tFull === null ? "—" : (B.tFull * 1000).toFixed(1) + " ms", "chest meets the bag": B.tc === null ? "—" : (B.tc * 1000).toFixed(1) + " ms (" + Math.round(B.infC * 100) + " % full)",
+    "peak chest deceleration": (B.pk / G0).toFixed(0) + " g", "chest's furthest travel": (B.ymax * 100).toFixed(0) + " cm", "outcome": B.out,
+  });
+}
+PC.ondraw = draw; PV.ondraw = draw; PG.ondraw = draw;
+L.legend("#leg", [{ label: "speed lost, measured", color: L.col("s1"), kind: "line" }, { label: "trigger level", color: L.col("s4"), kind: "dash" }, { label: "latest useful firing (5 in − 30 ms)", color: L.col("s7"), kind: "dash" }, { label: "fire", color: L.col("s8"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "chest", color: L.col("s8"), kind: "line" }, { label: "bag front", color: L.col("s3"), kind: "line" }, { label: "unhindered bag depth", color: L.col("s3"), kind: "dash" }, { label: "contact", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { if (ta === null) ta = 0; ta = Math.min(T_END, ta + dt * 0.035); draw(); if (ta >= T_END) { ta = null; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Crash (slow motion)", "⏸ Pause"]);
+function init() { ta = null; }
+
+// mechanism flow: the default 56 km/h crash, then a driver sitting too close
+(() => {
+  const o = { v: 56, d: 40, belt: true, Sth: 20 }, B = Object.assign({}, bag(o)), oc = { v: 56, d: 8, belt: true, Sth: 20 }, Bc = Object.assign({}, bag(oc));
+  const S = (BB, t) => BB.tr[Math.min(BB.tr.length - 1, Math.round(t / (25 * DT)))];
+  const pic = (g, BB, oo, t, hl) => drawCab(g.ctx, (c) => g.c(c), 6, 4, g.W - 12, g.H * 0.62, S(BB, t), oo, BB, hl);
+  const strip = (g, BB, t) => {   // chest and bag front, 0-120 ms
+    const x0 = 56, x1 = g.W - 16, y0 = g.H * 0.66, y1 = g.H * 0.86, X = (tt) => x0 + (x1 - x0) * tt / 0.12, Yc = (c) => y1 - (y1 - y0) * c / 0.45;
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.line([[x0, y0], [x0, y1]], { color: "axis", lw: 1 });
+    g.text(x0 - 6, Yc(0.4), "40 cm", { size: 10.5, align: "right", color: "ink2" }); g.text(x0 - 6, y1, "0", { size: 10.5, align: "right", color: "ink2" }); g.text(x1, y1 + 10, "120 ms", { size: 10.5, align: "right", color: "ink2" });
+    const sel = BB.tr.filter((p) => p.t <= t && p.t <= 0.12);
+    if (sel.length > 1) { g.line(sel.map((p) => [X(p.t), Yc(Math.max(0, p.gap))]), { color: "s8", lw: 2.4 }); g.line(sel.map((p) => [X(p.t), Yc(Math.min(p.b, Math.max(0, p.gap)))]), { color: "s3", lw: 2.2 }); }
+    g.text(x1, y0 - 6, "red: chest, green: bag front (distance from the wheel)", { size: 10.5, align: "right", color: "ink2" });
+  };
+  const cap = (g, s, tone) => g.wrap(16, g.H * 0.9, s, g.W - 32, { size: 12, color: tone || "ink2" });
+  const f1 = (t) => (t * 1000).toFixed(1);
+  const steps = [
+    { how: 0, title: "Feeling the crash", dur: 3.5, text: "The car hits a wall at 56 km/h. The sensor in the control unit measures the deceleration and adds it up: after 8 ms the car has lost " + (S(B, 0.008).dv * 3.6).toFixed(1) + " km/h. Nothing about that is visible to the driver yet.",
+      draw(g, p) { const t = 0.008 * p; pic(g, B, o, t, 0); strip(g, B, t); cap(g, "A pothole or a kerb gives a sharp but brief signal; a crash keeps adding up."); } },
+    { how: 1, title: "The decision: fire", dur: 3.5, text: "At " + f1(B.tf) + " ms the speed lost reaches the trigger level of " + (B.trig * 3.6).toFixed(1) + " km/h, set for a 20 km/h threshold. The 5-inch-minus-30-ms rule asks for firing by " + f1(B.tReq) + " ms: half a millisecond to spare.",
+      draw(g, p) { const t = g.lerp(0.008, B.tf + 0.0005, p); pic(g, B, o, t, 1); strip(g, B, t); cap(g, "The decision has to be made on the first few km/h of a crash that will take 56."); } },
+    { how: 2, title: "Inflation: 30 ms", dur: 4, text: "The igniter sets off the propellant; the gas tears the cover open and fills the bag to its full depth of 27 cm by " + f1(B.tFull) + " ms. The belt's pretensioner has meanwhile pulled the driver back into the seat.",
+      draw(g, p) { const t = g.lerp(B.tf, B.tFull, p); pic(g, B, o, t, 2); strip(g, B, t); cap(g, "The bag front moves out at about 30 km/h on average, fastest in its first centimetres: nobody should be in its way."); } },
+    { how: 3, title: "Into a full bag", dur: 4.5, text: "At " + f1(B.tc) + " ms the chest meets the full bag. Gas escapes through the vents, the bag pushes back with up to 8 kN, and together with the belt it slows the chest at up to " + (B.pk / G0).toFixed(0) + " g; the chest stops " + Math.round((o.d / 100 - B.ymax) * 100) + " cm short of the wheel.",
+      draw(g, p) { const t = g.lerp(B.tc, 0.085, p); pic(g, B, o, t, 3); strip(g, B, t); cap(g, "Vented, the bag gives way at a steady force instead of bouncing the head back."); } },
+    { how: 4, title: "Sitting too close", dur: 4.5, text: "The same crash with the chest only 8 cm from the wheel, as when leaning over it: the chest meets the bag at " + f1(Bc.tc) + " ms, when it is only " + Math.round(Bc.infC * 100) + " % out and still racing towards the driver. " + Bc.out.charAt(0).toUpperCase() + Bc.out.slice(1) + ".",
+      draw(g, p) { const t = g.lerp(0, Bc.tc + 0.01, p); pic(g, Bc, oc, t, 4); strip(g, Bc, t); cap(g, "Keep at least 25 cm (10 inches) between the breastbone and the centre of the wheel.", "s8"); } },
+    { how: 5, title: "Empty and used", dur: 3, text: "After about a tenth of a second it is over: the bag has done its job and goes limp, leaving powder in the air. The module, the belt pretensioners and often the control unit must now be replaced by a workshop.",
+      draw(g, p) { const t = g.lerp(0.085, T_END, p); pic(g, B, o, t, 5); strip(g, B, t); cap(g, "The powder is mostly the lubricant packed with the folded bag; the gas is mainly nitrogen."); } },
+  ];
+  L.flow({ title: "Watch an airbag fire", steps, height: (w) => Math.max(340, Math.min(430, w * 0.64)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -108,18 +108,18 @@ Regenerative braking | an electric motor run as a generator slows the car by cha
 
 ## Electrical systems
 Wiring, fuses, relays & grounds | every circuit is a loop that returns through the car body; fuses protect the wires, relays let a small switch control a big current and a corroded ground causes strange faults
-The 12-volt battery | lead plates in acid store charge, the resting voltage shows the state of charge (about 12.6 V when full) and cold weather cuts the power just when the starter needs most
+The 12-volt battery | lead plates in acid store charge, the resting voltage shows the state of charge (about 12.6 V when full) and cold weather cuts the power just when the starter needs most | battery-12v
 Starter motor & solenoid | a powerful DC motor spins the engine through a small pinion meshing with the flywheel's ring gear, and the solenoid pushes the pinion in and switches the big current
-Alternator & charging | a spinning electromagnet induces three-phase AC in the stator, diodes turn it into DC and a regulator holds about 14 V to run the car and recharge the battery
+Alternator & charging | a spinning electromagnet induces three-phase AC in the stator, diodes turn it into DC and a regulator holds about 14 V to run the car and recharge the battery | alternator-charging
 Lighting: halogen, xenon & LED | headlights make light from a hot filament, an electric arc or LEDs, and beam shape and aim decide how far you see and whether you dazzle others
 CAN bus & vehicle networks | control units share data over two twisted wires; every node hears every message, and when two start at once the lower ID wins bit by bit without corrupting either
 Keys, immobilisers & keyless entry | a chip in the key answers the car's random challenge with a cryptographic reply, and keyless entry can be fooled by relaying the signal unless the car measures distance
 
 ## Safety systems
 Crash physics: why speed matters | a crash stops you over a short distance, so the average deceleration is speed squared over twice the crush distance, and the energy to absorb grows with speed squared
-Crumple zones & the safety cell | the front and rear are designed to fold progressively and absorb energy while a stiff cage around the occupants keeps its shape
-Seat belts, pretensioners & load limiters | the belt ties you to the slowing car early; a pretensioner reels in slack within milliseconds and a load limiter lets the belt give a little to cap the force on your chest
-Airbags | crash sensors decide in roughly 15–30 ms whether to fire, a gas generator fills the bag in about 30 ms and the bag then vents to cushion you
+Crumple zones & the safety cell | the front and rear are designed to fold progressively and absorb energy while a stiff cage around the occupants keeps its shape | crumple-zones
+Seat belts, pretensioners & load limiters | the belt ties you to the slowing car early; a pretensioner reels in slack within milliseconds and a load limiter lets the belt give a little to cap the force on your chest | seat-belts
+Airbags | crash sensors decide in roughly 15–30 ms whether to fire, a gas generator fills the bag in about 30 ms and the bag then vents to cushion you | airbags
 Traction control | the system watches wheel speeds and cuts engine torque or brakes a spinning wheel to hold slip near the tyre's peak grip
 Electronic stability control (ESC) | ESC compares the yaw the driver asks for (from steering angle and speed) with the yaw-rate sensor and brakes single wheels to stop a skid
 Rollover & vehicle stability | a vehicle tips when the cornering force times CG height beats its weight times half its track, so tall narrow vehicles have a lower threshold

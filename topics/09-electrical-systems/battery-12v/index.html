@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 12-volt battery</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="battery-12v">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A car battery holds sulfuric acid and, while charging, gives off hydrogen that can explode from a single spark. Wear eye protection, keep flames and cigarettes away, and never lay a metal tool across the terminals: a short circuit can pass hundreds of amperes and weld or burn. When you disconnect a battery, take the negative (−) lead off first and put it back last. A cracked, bulging or leaking case, or a battery that smells of rotten eggs, is a job for a garage. On hybrid and electric cars only the 12 V battery is owner territory: the high-voltage battery is a job for a trained professional.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A car battery is six small chemical cells in a row, each a stack of lead plates soaking in diluted sulfuric acid. When current flows out, the acid is used up and the plates turn into lead sulfate; when the alternator pushes current back in, the reaction runs backwards. Because the acid takes part in the reaction, its strength tells how full the battery is, and so does the resting voltage that follows from it. The hard moment is starting: the starter motor asks for a couple of hundred amperes for a second or two, and a few thousandths of an ohm inside the battery are enough to pull the voltage well down. Cold makes those few thousandths bigger and the engine's oil thicker at the same time.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>In each cell a lead (Pb) plate and a lead-dioxide (PbO₂) plate sit in sulfuric acid; the reaction between them gives about 2.1 V, and six cells in series give about 12.6 V.</li>
+    <li>Discharging turns both plates into lead sulfate and the acid into water, so the acid weakens and the resting voltage drops: about 12.6 V full, 12.2 V half, 11.8 V flat.</li>
+    <li>Turning the key, the starter draws 150–300 A; the battery's internal resistance, only a few milliohms, costs about 0.8 V at 200 A, so the voltage sags: $V = V_0 - I R_i$.</li>
+    <li>Cold slows the chemistry: at −18 °C the internal resistance is roughly twice the summer value, while thick oil makes the engine harder to turn, so the voltage under load can fall below what the starter needs.</li>
+    <li>A discharged battery has weak acid, close to water, which freezes at around −15 °C and can crack the case; a full one only freezes near −55 °C.</li>
+    <li>Once the engine runs, the alternator holds about 14 V, pushes current back in and turns the sulfate back into lead, lead dioxide and acid.</li>
+  </ol>
+</div>
+<h2>From Planté's spiral to the starter motor</h2>
+<p>In 1859 the French physicist Gaston Planté rolled two lead sheets into a spiral, separated them with cloth, soaked them in sulfuric acid and found he could charge and discharge the cell again and again: the first rechargeable battery. In 1881 Camille Faure coated the plates with a paste of lead oxide, which gave far more capacity for the weight, and pasted plates are still how car batteries are made. The car only came to need one after 1912, when Charles Kettering's electric self-starter on the Cadillac replaced the hand crank: a battery that could deliver hundreds of amperes for a few seconds became part of every car. Today's "SLI" battery (starting, lighting, ignition) also keeps the clock, the alarm and the control units alive while the car is parked; cars with start-stop use tougher enhanced flooded (EFB) or absorbent glass mat (AGM) versions of the same chemistry.</p>
+$$ \mathrm{Pb} + \mathrm{PbO_2} + 2\,\mathrm{H_2SO_4} \;\rightleftharpoons\; 2\,\mathrm{PbSO_4} + 2\,\mathrm{H_2O} $$
+<span class="fx"><b>In words:</b> reading left to right is discharging: the lead of the negative plate and the lead dioxide of the positive plate both become lead sulfate, and the sulfuric acid they take the sulfate from is left behind as water. Right to left is charging. Because the acid is consumed, the electrolyte gets lighter as the battery empties, which is what a hydrometer measures.<span class="sym">$\mathrm{Pb}$ — lead (negative plate); $\mathrm{PbO_2}$ — lead dioxide (positive plate); $\mathrm{H_2SO_4}$ — sulfuric acid; $\mathrm{PbSO_4}$ — lead sulfate; $\mathrm{H_2O}$ — water</span></span>
+$$ V_\text{cell} \approx \rho + 0.84\ \text{V} $$
+<span class="fx"><b>In words:</b> a rule of thumb used by battery makers: a cell at rest shows about 0.84 V more than the acid's relative density. Full acid of density 1.265 gives 2.105 V per cell, 12.63 V for the six cells; acid of 1.12, nearly used up, gives 1.96 V per cell, 11.76 V. The whole range from full to flat is under one volt, so a resting reading of 12.2 V already means "half empty", not "nearly full".<span class="sym">$\rho$ — relative density of the acid (water = 1.000; about 1.265 full, 1.12 flat); $V_\text{cell}$ — resting voltage of one cell (V)</span></span>
+<h2>Why a battery sags, and why cold hurts twice</h2>
+<p>A resting reading tells nothing about how much current the battery can push. That depends on its internal resistance: the plates, the acid between them and the lead connectors all resist the flow a little. For a typical 60 Ah car battery it is a few milliohms, tiny next to a light bulb, but the starter is a very low resistance too, and the current is hundreds of amperes. The battery's label gives two numbers: the capacity in ampere-hours (Ah, how long it can supply a small current) and the cold cranking current (CCA, how much current it can deliver in the cold). Under the European test (EN 50342-1) a battery rated 540 A must hold at least 7.5 V for 10 seconds while delivering 540 A at −18 °C; the American SAE J537 test asks for 7.2 V after 30 seconds, so the two ratings are not the same number.</p>
+$$ V = V_0 - I\,R_i, \qquad P_\text{max} = \frac{V_0^{\,2}}{4\,R_i} $$
+<span class="fx"><b>In words:</b> the voltage at the terminals is the resting voltage minus what the internal resistance swallows, current times resistance. At 200 A and 4 mΩ that is 0.8 V; at 300 A and 8 mΩ it is 2.4 V. The most power a battery can ever deliver is reached when the load's resistance equals its own, and it is inversely proportional to $R_i$: double the internal resistance and the available power halves.<span class="sym">$V$ — voltage at the terminals under load (V); $V_0$ — resting (open-circuit) voltage (V); $I$ — current drawn (A); $R_i$ — internal resistance (Ω; a few mΩ); $P_\text{max}$ — the largest power the battery could deliver (W)</span></span>
+<p>Cold works against starting from both sides. The chemistry slows and the acid thickens, so the internal resistance rises: in this lab it is 2.2 times larger at −18 °C than at 25 °C. At the same time the engine oil is many times thicker (see <a href="../../04-oil-cooling-engine-management/lubrication-oil/index.html">lubrication and oil</a>), so the starter needs more current to turn the engine fast enough for the first combustion, which the <a href="../../02-engine-basics/four-stroke-cycle/index.html">four-stroke cycle</a> needs. A battery that started the car without effort in October can fail on the first frosty morning, and a battery that is also half empty, with lower resting voltage and higher resistance, fails first. Once the engine runs, <a href="../../09-electrical-systems/alternator-charging/index.html">the alternator</a> takes over the car's supply and recharges the battery; short trips in winter often do not give it enough time.</p>
+<div class="callout"><b>Common misconception</b>"12 V on the meter means the battery is fine." A 12-volt battery at rest reading 12.0 V is only about a quarter full; 12.6 V is full. And right after driving or charging the reading is too high for an hour or more (surface charge): measure after the car has stood for several hours, or switch the headlights on for a minute first and then off. Only a load test shows whether the battery can still deliver current; garages do it with a tester in a minute.</div>
+<div class="callout safety"><b>Owner jobs: measuring and jump-starting</b>With a cheap multimeter set to DC volts you can read the resting voltage on the terminals with the engine off. To jump-start, follow the car's handbook; the usual order is red lead to the flat battery's + then to the donor's +, black lead to the donor's − and finally to bare metal on the dead car's engine, away from the battery, so the last spark is not next to escaping hydrogen. Remove them in the reverse order. Never jump-start a battery that is frozen, cracked or leaking.</div>
+<p><b>About the model.</b> A 60 Ah, 540 A (EN) flooded battery. The acid density rises linearly from 1.12 (empty) to 1.265 (full), and the resting voltage follows the 0.84 V rule. The internal resistance is 3.55 mΩ at 25 °C when full, grows by a factor of e for every 54.5 °C of cooling (2.2 times at −18 °C, where the battery then holds about 8.4 V at its rated 540 A, inside the EN limit of 7.5 V), and up to 2.5 times higher when empty. The freezing points come from the acid–water freezing curve (about −15 °C at density 1.15 and −55 °C at 1.265, the values the Battery Council International gives). The starter's verdict uses two thresholds: at 9.6 V or more under load (the classic load-test limit) the engine cranks well; between 8 and 9.6 V it turns slowly and may not start; below 8 V the starter solenoid only clicks. Real batteries also lose voltage gradually during a long crank and age with every deep discharge; neither is modelled.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (full, 20 °C, 200 A): the battery rests at 12.63 V and sags to 11.85 V while cranking: an easy start.</li>
+  <li>Drag the charge down to 50 %: the resting voltage falls to only 12.20 V, but the sag under 200 A is still small (11.12 V). The resting voltage is a fuel gauge, not a strength test.</li>
+  <li>Now make it a frosty morning: −18 °C and 300 A for the thick oil. A full battery still gives 10.29 V; at 50 % charge it drops to 8.97 V and the starter only turns slowly.</li>
+  <li>Drop the charge to 25 % and warm up to −15 °C: 7.89 V under load, and the solenoid just clicks. Go down to −17 °C and the readout shows the weak acid (density 1.156, freezing at about −16 °C) has frozen. A full battery is safe down to about −55 °C.</li>
+  <li>Full battery at −18 °C, 540 A, its rated cold cranking current: 8.41 V, above the 7.5 V the EN test demands (the cross in the chart).</li>
+</ul></div>
+<div class="refs">References: K. Reif (ed.), "Automotive Electrics and Automotive Electronics" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapter on starter batteries; D. Linden and T. B. Reddy (eds.), "Handbook of Batteries" (4th ed., McGraw-Hill, 2011), chapter on lead-acid batteries; EN 50342-1, lead-acid starter batteries, general requirements and methods of test (cold cranking test at −18 °C, 7.5 V after 10 s); SAE J537, storage batteries (CCA at −18 °C, 7.2 V after 30 s); Battery University, "BU-410: Charging at High and Low Temperatures" (freezing points from the Battery Council International); G. Planté, "Recherches sur l'électricité" (Paris, 1879).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="pic"></canvas></div>
+  <div class="viz"><canvas id="vi"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="vt"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const R25 = 0.00355, KT = 1 / 54.5, V_OK = 9.6, V_CLICK = 8.0, T_END = 5;
+const SGof = (s) => 1.12 + 0.145 * s;                 // acid relative density, s = state of charge 0..1
+const OCV = (s) => 6 * (SGof(s) + 0.84);             // resting voltage (V)
+const RI = (s, T) => R25 * Math.exp(KT * (25 - T)) * (1 + 1.5 * (1 - s) ** 2);   // internal resistance (ohm)
+const FP = [[1.10, -7], [1.12, -10], [1.15, -15], [1.19, -24], [1.225, -36], [1.265, -55], [1.28, -62]];
+function freezeAt(sg) { for (let k = 1; k < FP.length; k++) if (sg <= FP[k][0]) { const [a, fa] = FP[k - 1], [b, fb] = FP[k]; return fa + (fb - fa) * (sg - a) / (b - a); } return FP[FP.length - 1][1]; }
+function bat(o) {   // o: { soc (%), T (deg C), I (A) }
+  const s = o.soc / 100, sg = SGof(s), v0 = OCV(s), r = RI(s, o.T), fp = freezeAt(sg), frozen = o.T <= fp;
+  const vl = frozen ? 0 : v0 - o.I * r;
+  const verdict = frozen ? "frozen" : vl >= V_OK ? "cranks" : vl >= V_CLICK ? "slow" : "click";
+  return { s, sg, v0, r, vl, fp, frozen, verdict, pmax: v0 * v0 / (4 * r) };
+}
+const VERD = { cranks: "cranks well", slow: "turns slowly, may not start", click: "solenoid only clicks", frozen: "electrolyte frozen: no current" };
+// voltage at the terminals during a 5-second start attempt
+function trace(o, B) {
+  const ts = L.linspace(0, T_END, 501), I = o.I;
+  const vs = ts.map((t) => {
+    if (B.frozen) return 0;
+    if (t < 0.5) return B.v0;
+    if (B.verdict === "cranks") {
+      if (t < 0.6) return B.v0 - 2.2 * I * B.r;                                   // inrush while the starter is still
+      if (t < 2.0) return B.v0 - I * B.r * (1 + 0.12 * Math.sin(2 * Math.PI * 6.5 * (t - 0.6)));   // one bump per compression
+      if (t < 2.3) return B.v0 + (14.2 - B.v0) * (t - 2.0) / 0.3;                 // engine runs: the alternator takes over
+      return 14.2;
+    }
+    if (B.verdict === "slow") { if (t < 0.6) return B.v0 - 2.2 * I * B.r; return B.v0 - I * B.r * (1 + 0.12 * Math.sin(2 * Math.PI * 2.5 * (t - 0.6))); }
+    const ph = (t - 0.5) % 0.7; return ph < 0.06 ? Math.max(0, B.v0 - 2.2 * I * B.r) : B.v0 - 0.02;   // clicks
+  });
+  return { ts, vs };
+}
+// picture: six cells, voltmeter, starter motor
+function drawBat(cx, col, x0, y0, w, h, st, hl) {
+  const u = Math.min(w / 640, h / 270), ox = x0 + (w - 640 * u) / 2, oy = y0 + (h - 270 * u) / 2, X = (x) => ox + x * u, Y = (y) => oy + y * u;
+  const lab = (t, px, py, c, al, sz, bold) => { cx.font = (bold ? "bold " : "") + Math.max(10.5, (sz || 12) * u) + "px sans-serif"; cx.fillStyle = c; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.fillText(t, px, py); };
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  cx.save();
+  const sgT = L.clamp((st.sg - 1.10) / 0.18, 0, 1);
+  // battery case
+  cx.fillStyle = L.rgba(col("ink2"), 0.08); cx.fillRect(X(20), Y(52), 300 * u, 170 * u);
+  cx.strokeStyle = col(hl === 0 ? "s4" : "ink"); cx.lineWidth = hl === 0 ? 3 : 2; cx.strokeRect(X(20), Y(52), 300 * u, 170 * u);
+  for (let k = 0; k < 6; k++) {
+    const cx0 = 26 + k * 49, cw = 45;
+    cx.fillStyle = st.frozen ? L.rgba(col("s1"), 0.12) : L.rgba(col("s1"), 0.10 + 0.45 * sgT); cx.fillRect(X(cx0), Y(78), cw * u, 138 * u);
+    for (let j = 0; j < 4; j++) { const px = cx0 + 6 + j * 10; cx.fillStyle = j % 2 ? L.rgba(col("s2"), 0.85) : L.rgba(col("ink2"), 0.85); cx.fillRect(X(px), Y(88), 4 * u, 118 * u); }
+    if (st.frozen) for (let j = 0; j < 5; j++) { const fx = cx0 + 8 + ((j * 17 + k * 7) % 30), fy = 100 + j * 22; line([[fx - 5, fy], [fx + 5, fy]], col("s1"), 1.5); line([[fx, fy - 5], [fx, fy + 5]], col("s1"), 1.5); }
+    if (k < 5) line([[cx0 + cw + 2, 78], [cx0 + cw + 2, 216]], col("ink2"), 1);
+    lab((st.v0 / 6).toFixed(2) + " V", X(cx0 + cw / 2), Y(68), col(hl === 0 ? "s4" : "ink2"), "center", 11);
+  }
+  // terminals
+  cx.fillStyle = col("s8"); cx.fillRect(X(46), Y(38), 26 * u, 14 * u); cx.fillStyle = col("ink"); cx.fillRect(X(268), Y(38), 26 * u, 14 * u);
+  lab("+", X(36), Y(45), col("s8"), "center", 15, true); lab("−", X(306), Y(45), col("ink"), "center", 15, true);
+  lab("acid density " + st.sg.toFixed(3) + (st.frozen ? ": FROZEN" : ", freezes at " + Math.round(st.fp) + " °C"), X(20), Y(236), col(st.frozen ? "s8" : hl === 4 ? "s4" : "ink2"), "left", 11.5, st.frozen || hl === 4);
+  lab("battery at " + Math.round(st.T) + " °C, " + Math.round(st.s * 100) + " % charged", X(20), Y(256), col(hl === 1 ? "s4" : "ink2"), "left", 11.5, hl === 1);
+  // cables to the starter
+  const pos = [[59, 38], [59, 14], [565, 14], [565, 124]], neg = [[281, 38], [281, 30], [500, 30], [500, 172], [517, 172]];
+  const live = st.mode === "crank" || st.mode === "charge";
+  line(pos, col("s8"), 3); line(neg, col("ink"), 3);
+  if (live && st.flow > 0) {
+    const path = st.mode === "charge" ? pos.slice().reverse() : pos;
+    const segs = []; let tot = 0; for (let k = 1; k < path.length; k++) { const d = Math.hypot(path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1]); segs.push(d); tot += d; }
+    for (let n = 0; n < 12; n++) { let d = ((n / 12 + st.phase) % 1) * tot, k = 0; while (k < segs.length - 1 && d > segs[k]) { d -= segs[k]; k++; } const f = d / segs[k], px = path[k][0] + (path[k + 1][0] - path[k][0]) * f, py = path[k][1] + (path[k + 1][1] - path[k][1]) * f; cx.beginPath(); cx.arc(X(px), Y(py), 4 * u + 1, 0, 7); cx.fillStyle = col(st.mode === "charge" ? "s3" : "s4"); cx.fill(); }
+  }
+  // starter motor (or alternator when charging)
+  const sx = X(565), sy = Y(172), sr = 48 * u;
+  cx.beginPath(); cx.arc(sx, sy, sr, 0, 7); cx.fillStyle = L.rgba(col("ink2"), 0.1); cx.fill(); cx.strokeStyle = col(hl === 2 || hl === 3 ? "s4" : "ink"); cx.lineWidth = hl === 2 || hl === 3 ? 3 : 2; cx.stroke();
+  for (let k = 0; k < 3; k++) { const a = st.angle + k * Math.PI / 3; cx.beginPath(); cx.moveTo(sx - Math.cos(a) * sr * 0.75, sy - Math.sin(a) * sr * 0.75); cx.lineTo(sx + Math.cos(a) * sr * 0.75, sy + Math.sin(a) * sr * 0.75); cx.strokeStyle = col("s2"); cx.lineWidth = 3; cx.stroke(); }
+  lab(st.mode === "charge" ? "alternator" : "starter motor", sx, sy + sr + 12 * u, col("ink"), "center", 12, true);
+  if (st.mode === "crank") lab(Math.round(st.I) + " A", sx + 8 * u, Y(100), col("s4"), "left", 12, true);
+  if (st.mode === "charge") lab("charging", sx + 8 * u, Y(100), col("s3"), "left", 12, true);
+  if (st.mode === "crank" && st.verdict !== "cranks") lab(VERD[st.verdict], sx, Y(250), col("s8"), "center", 11.5, true);
+  // voltmeter
+  const vx = 340, vy = 64, vw = 140, vh = 60, vcol = st.vshow >= 13.5 ? "s3" : st.vshow >= V_OK ? "ink" : st.vshow >= V_CLICK ? "s4" : "s8";
+  cx.fillStyle = col("surface"); cx.fillRect(X(vx), Y(vy), vw * u, vh * u); cx.strokeStyle = col(hl === 1 || hl === 2 || hl === 3 ? "s4" : "ink2"); cx.lineWidth = 2; cx.strokeRect(X(vx), Y(vy), vw * u, vh * u);
+  lab(st.vshow.toFixed(2) + " V", X(vx + vw / 2), Y(vy + 26), col(vcol), "center", 22, true);
+  lab("voltmeter on the terminals", X(vx + vw / 2), Y(vy + vh + 12), col("ink2"), "center", 10.5);
+  cx.restore();
+}
+const PP = new L.Plot("#pic", { height: 270, xlim: [0, 1], ylim: [0, 1] });
+const PI = new L.Plot("#vi", { height: 230, xlim: [0, 600], ylim: [6, 13], pad: { l: 48, b: 34 } });
+const PT = new L.Plot("#vt", { height: 190, xlim: [0, T_END], ylim: [0, 15], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  soc: { label: "state of charge", min: 0, max: 100, step: 5, value: 100, fmt: (v) => v + " %" },
+  T: { label: "temperature", min: -30, max: 40, step: 1, value: 20, fmt: (v) => v + " °C (" + Math.round(v * 9 / 5 + 32) + " °F)" },
+  I: { label: "cranking current", min: 50, max: 600, step: 10, value: 200, fmt: (v) => v + " A" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn the key", primary: true, id: "play" }] },
+}, () => { tc = T_END; draw(); });
+let tc = T_END, ang = 0;
+function draw() {
+  const o = ui.v, B = bat(o), tr = trace(o, B);
+  const k = Math.min(tr.ts.length - 1, Math.round(tc / T_END * (tr.ts.length - 1))), vnow = tr.vs[k], t = tr.ts[k];
+  const playing = tc < T_END;
+  const mode = !playing || t < 0.5 || B.frozen ? "rest" : B.verdict === "cranks" && t >= 2.0 ? "charge" : B.verdict === "click" ? "rest" : "crank";
+  PP.clear(); drawBat(PP.ctx, L.col, 0, 0, PP.W, PP.H, { v0: B.v0, sg: B.sg, fp: B.fp, frozen: B.frozen, s: B.s, T: o.T, I: o.I, vshow: playing ? vnow : B.v0, mode, flow: 1, phase: (tc * 1.5) % 1, angle: ang, verdict: B.verdict }, null);
+  PP.ctx.save(); PP.ctx.font = "11px sans-serif"; PP.ctx.fillStyle = L.col("ink2"); PP.ctx.textAlign = "right"; PP.ctx.textBaseline = "top";
+  PP.ctx.fillText(playing ? "t = " + t.toFixed(1) + " s" : "resting", PP.W - 8, 6); PP.ctx.restore();
+  PI.clear().axes({ xlabel: "current drawn I (A)", ylabel: "terminal voltage (V)", grid: true });
+  const Is = L.linspace(0, 600, 61), s = B.s;
+  PI.hline(V_OK, { color: L.col("s4"), dash: [4, 4], width: 1.2 }); PI.text("9.6 V: cranks well above", 595, V_OK, { align: "right", dy: -9, size: 10.5, color: L.col("ink2") });
+  PI.hline(V_CLICK, { color: L.col("s8"), dash: [4, 4], width: 1.2 }); PI.text("8 V: below, only a click", 595, V_CLICK, { align: "right", dy: -9, size: 10.5, color: L.col("ink2") });
+  PI.line(Is, Is.map((i) => OCV(s) - i * RI(s, 25)), { color: L.col("s3"), width: 1.6, dash: [6, 4] });
+  PI.line(Is, Is.map((i) => OCV(s) - i * RI(s, -18)), { color: L.col("s7"), width: 1.6, dash: [6, 4] });
+  if (!B.frozen) PI.line(Is, Is.map((i) => B.v0 - i * B.r), { color: L.col("s1"), width: 3 });
+  PI.cross(540, 7.5, { size: 6, color: L.col("ink2") }); PI.text("EN test limit", 540, 7.5, { align: "center", dy: 14, size: 10.5, color: L.col("ink2") });
+  if (!B.frozen) PI.dot(o.I, B.vl, { r: 6, color: L.col("s2") });
+  PT.clear().axes({ xlabel: "time after turning the key (s)", ylabel: "terminal voltage (V)", grid: true });
+  PT.hline(V_OK, { color: L.col("s4"), dash: [4, 4], width: 1.2 });
+  const n = k + 1; PT.line(tr.ts.slice(0, n), tr.vs.slice(0, n), { color: L.col("s1"), width: 2.2 });
+  L.readout("#ro", {
+    "resting voltage": B.v0.toFixed(2) + " V", "acid density": B.sg.toFixed(3), "internal resistance": (B.r * 1000).toFixed(1) + " mΩ",
+    "voltage while cranking": B.frozen ? "—" : B.vl.toFixed(2) + " V", "lost inside the battery": B.frozen ? "—" : (o.I * B.r).toFixed(2) + " V (" + Math.round(o.I * o.I * B.r) + " W of heat)",
+    "most power it could give": (B.pmax / 1000).toFixed(1) + " kW", "acid freezes at": Math.round(B.fp) + " °C", "starter": VERD[B.verdict],
+  });
+}
+PP.ondraw = draw; PI.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "these settings", color: L.col("s1"), kind: "line" }, { label: "same charge at 25 °C", color: L.col("s3"), kind: "dash" }, { label: "same charge at −18 °C", color: L.col("s7"), kind: "dash" }, { label: "chosen current", color: L.col("s2"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "voltage during the start attempt", color: L.col("s1"), kind: "line" }, { label: "9.6 V", color: L.col("s4"), kind: "dash" }]);
+const loop = L.loop((dt) => {
+  if (tc >= T_END) tc = 0;
+  tc = Math.min(T_END, tc + dt * 0.8);
+  const B = bat(ui.v), sp = B.verdict === "cranks" ? 9 : B.verdict === "slow" ? 3 : 0; ang += dt * (tc > 0.5 ? sp : 0);
+  draw(); if (tc >= T_END) return false;
+});
+L.playButton(ui.els.play, loop, ["▶ Turn the key", "⏸ Pause"]);
+function init() { tc = T_END; ang = 0; }
+
+// mechanism flow: one battery from full to a cold start and back to charging
+(() => {
+  const base = (soc, T, I) => { const B = bat({ soc, T, I }); return { v0: B.v0, sg: B.sg, fp: B.fp, frozen: B.frozen, s: B.s, T, I, verdict: B.verdict, B }; };
+  const full = base(100, 20, 200), cold = base(50, -18, 300), flat = base(25, -20, 0);
+  const pic = (g, st, extra, hl) => { drawBat(g.ctx, (c) => g.c(c), 6, 4, g.W - 12, g.H * 0.74, Object.assign({ mode: "rest", flow: 1, phase: 0, angle: 0, vshow: st.v0 }, st, extra), hl); };
+  const cap = (g, s, tone) => g.wrap(16, g.H * 0.8, s, g.W - 32, { size: 12, color: tone || "ink2" });
+  const f2 = (v) => v.toFixed(2);
+  const steps = [
+    { how: 0, title: "Six cells in a row", dur: 3.5, text: "Each cell holds lead and lead-dioxide plates in sulfuric acid and makes about 2.1 V; six in series give " + f2(full.v0) + " V when the battery is full.",
+      draw(g, p) { pic(g, full, {}, 0); cap(g, "Grey: lead plates (−). Brown: lead dioxide (+). Blue: the acid, darker when stronger."); } },
+    { how: 1, title: "Discharging weakens the acid", dur: 4, text: "As charge is drawn the plates turn to lead sulfate and the acid to water: from 100 % to 50 % the acid density falls from 1.265 to about 1.19 and the resting voltage from " + f2(full.v0) + " to " + f2(OCV(0.5)) + " V.",
+      draw(g, p) { const s = 1 - 0.5 * g.seg(p, 0.1, 0.9), b = base(s * 100, 20, 200); pic(g, b, {}, 1); cap(g, "Less than half a volt separates a full battery from a half-empty one."); } },
+    { how: 2, title: "The key turns: 200 A", dur: 4, text: "On a mild day the starter draws 200 A. The full battery's " + (full.B.r * 1000).toFixed(1) + " mΩ swallow " + f2(200 * full.B.r) + " V, so the terminals show " + f2(full.B.vl) + " V: plenty.",
+      draw(g, p) { const v = full.v0 - g.seg(p, 0.05, 0.3) * 200 * full.B.r; pic(g, full, { mode: "crank", vshow: v, phase: p * 2, angle: p * 30 }, 2); cap(g, "Current flows from + through the starter and back through the car's body to −."); } },
+    { how: 3, title: "A frosty morning", dur: 4.5, text: "At −18 °C and 50 % charge the resistance has risen to " + (cold.B.r * 1000).toFixed(1) + " mΩ and the cold engine needs 300 A: the voltage falls to " + f2(cold.B.vl) + " V, under the 9.6 V line. The starter turns slowly.",
+      draw(g, p) { const v = cold.v0 - g.seg(p, 0.05, 0.3) * 300 * cold.B.r; pic(g, cold, { mode: "crank", vshow: v, phase: p * 0.8, angle: p * 8 }, 3); cap(g, "Same battery, same chemistry: the cold raises its resistance and the engine's needs together.", "s8"); } },
+    { how: 4, title: "Flat and frozen", dur: 4, text: "At 25 % charge the acid (density " + flat.sg.toFixed(3) + ") freezes at about " + Math.round(flat.fp) + " °C. At −20 °C it has frozen: no current flows, and ice can crack the plates and the case.",
+      draw(g, p) { pic(g, flat, { vshow: flat.v0 }, 4); cap(g, "A full battery's acid only freezes near −55 °C: keeping it charged protects it in winter.", "s8"); } },
+    { how: 5, title: "The alternator charges it back", dur: 4, text: "Once the engine runs, the alternator holds 14.2 V, more than the battery's resting voltage, so current flows back in and the reaction runs backwards: sulfate becomes lead, lead dioxide and acid again.",
+      draw(g, p) { const s = 0.5 + 0.2 * p, b = base(s * 100, 20, 0); pic(g, b, { mode: "charge", vshow: 14.2, phase: p * 1.5, angle: p * 40 }, 5); cap(g, "Charging is slow: short winter trips often put back less than the start took out."); } },
+  ];
+  L.flow({ title: "Watch the battery discharge, crank and recharge", steps, height: (w) => Math.max(330, Math.min(420, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

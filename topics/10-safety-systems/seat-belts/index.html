@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat belts, pretensioners &amp; load limiters</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="seat-belts">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a qualified professional</b>Belt pretensioners contain a small pyrotechnic charge, like an airbag, and fire only once. After a crash, or if the airbag/SRS warning light stays on, the belts, pretensioners and load limiters must be checked and replaced by a qualified workshop. Never open, unbolt or probe a retractor or buckle: a pretensioner can fire and injure. This page explains how they work; it is not a guide to working on them.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>In a crash the car stops in about a tenth of a second, but your body does not know that: it carries on at the old speed until something stops it. A belt that is snug ties you to the car early, so you slow down together with the car's crumple zone, over most of its crush distance. Every centimetre of slack is a centimetre in which you keep flying while the car has already slowed, so you then hit the belt harder and later. That is the pretensioner's job: in the first milliseconds it reels in the slack. Once the belt holds you, the forces on your chest are large, and a load limiter lets the belt pay out a little webbing at a set force, so the chest is not crushed by its own belt; the airbag catches the extra forward movement.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The car hits and starts slowing hard; the occupant keeps moving at the impact speed and, with slack in the belt, slides forward relative to the car.</li>
+    <li>A weighted pendulum or ball in the retractor senses the deceleration and locks the spool within milliseconds; a second catch locks it if the webbing is pulled out fast.</li>
+    <li>About 12 ms into the crash the control unit fires the pretensioner: gas from a small charge drives a piston or balls that spin the spool backwards and reel in up to 10 cm of slack within about 10 ms.</li>
+    <li>The belt stretches and holds the pelvis (lap part) and the chest (shoulder part): the occupant now slows down with the car, and the force on the chest builds to several kilonewtons.</li>
+    <li>When the shoulder belt's force reaches its limit, here 4 kN, a torsion bar inside the spool twists and pays out webbing: the force stays capped and the chest moves further forward, into the airbag.</li>
+    <li>The car comes to rest; the occupant rebounds into the seat. A fired pretensioner and a twisted torsion bar cannot be reset: the whole belt unit is replaced.</li>
+  </ol>
+</div>
+<h2>Bohlin's three points</h2>
+<p>Lap belts existed before, but in a crash a lap belt alone lets the upper body jack-knife over it, and early two-point diagonal belts let people slide out underneath. Nils Bohlin, a former aircraft-ejection-seat engineer hired by Volvo in 1958, combined both into one webbing anchored at three points, low beside the hip, at the buckle and high behind the shoulder, so that the loads went into the strong pelvis and rib cage. Volvo fitted it to the PV544 and the 120 (Amazon) in 1959 and made the patent free for every maker. The belt alone did not save many lives until people wore it: the state of Victoria in Australia made wearing belts compulsory in 1970, and the rest of the world followed. Mercedes-Benz added the pyrotechnic pretensioner together with the airbag in the S-Class of 1981, and combined it with a belt force limiter in 1995. According to the US National Highway Traffic Safety Administration, a lap-and-shoulder belt reduces the risk of death for a front-seat car occupant by 45 %.</p>
+$$ F = m\,a $$
+<span class="fx"><b>In words:</b> to slow your body at a given deceleration, something has to push on it with a force of your mass times that deceleration. Riding down a crash at an average of 20 g, a 75 kg person needs about 15 kN in total, spread over the lap belt, the shoulder belt, the seat and the floor; the belt's job is to spread it over the strongest bones.<span class="sym">$F$ — total restraining force on the body (N); $m$ — mass of the body (kg); $a$ — its deceleration (m/s²; 1 g = 9.81 m/s²)</span></span>
+$$ \Delta v_\text{slack} \approx \sqrt{2\,\bar a\, s} $$
+<span class="fx"><b>In words:</b> while the occupant crosses the slack $s$, the car decelerates and the body does not, so by the time the belt catches, the body is moving faster than the car by this much. With 10 cm of slack and the car slowing at about 15 g, that is roughly 5 m/s (about 19 km/h): the belt then has to stop that difference in a few centimetres of stretch, which is what makes the chest force jump.<span class="sym">$\Delta v_\text{slack}$ — speed of the body relative to the car when the belt starts to hold (m/s); $\bar a$ — car deceleration while the slack is crossed (m/s²); $s$ — slack (m)</span></span>
+$$ x_\text{rel}(t) = \iint \big( a_\text{car}(t) - a_\text{occ}(t) \big)\, dt\, dt $$
+<span class="fx"><b>In words:</b> how far you move forward inside the car is the double integral of the difference between the car's deceleration and your own. Before the belt holds, your own deceleration is zero and you drift forward fast; once the belt holds, the difference shrinks. A load limiter caps your deceleration, so the difference stays larger for longer and you move further: about 15 cm more in this lab at 4 kN, which in a real car the airbag has to absorb.<span class="sym">$x_\text{rel}$ — forward movement of the chest relative to the car (m); $a_\text{car}$, $a_\text{occ}$ — decelerations of the car and the occupant (m/s²)</span></span>
+<h2>Wearing it right</h2>
+<p>The belt can only use the strong parts of the body if it sits on them. The lap part belongs low across the hip bones, not on the soft belly, where it can injure the organs and let the pelvis slide under it ("submarining"). The shoulder part runs across the middle of the shoulder and the breastbone, never under the arm or behind the back, which removes the shoulder belt from the rib cage entirely. A thick winter coat adds slack exactly where it does most harm. Pregnant women wear the lap part below the bump, across the thighs, and the shoulder part between the breasts. Children need a child seat until they are tall enough for the adult belt to sit right. The belt works together with the <a href="../../10-safety-systems/crumple-zones/index.html">crumple zone</a>, which gives the distance to slow down over, and the <a href="../../10-safety-systems/airbags/index.html">airbag</a>, which catches the head and chest.</p>
+<div class="callout"><b>Common misconception</b>"In a low-speed crash I can brace myself." At 50 km/h a 75 kg body slowed at 20 g needs about 15 kN, the weight of 1.5 tonnes: no arm can hold that. Even at 15 km/h the body hits the wheel or the dashboard hard enough to injure, and rear-seat passengers without belts are thrown into the people in front of them.</div>
+<div class="callout safety"><b>What an owner can check</b>Look along the webbing for cuts, frays or stiff, glazed patches; pull it out quickly and the retractor should lock; check that the buckle latches with a click and releases cleanly, and that the belt retracts by itself. Any fault, any belt that was worn in a crash, or a lit airbag/SRS light: have the belts checked by a workshop. Never cut, knot or clip a belt, and never use clips that hold it slack.</div>
+<p><b>About the model.</b> The car's deceleration is a half-sine pulse lasting 80 ms, with the same duration and average as the default car on the <a href="../../10-safety-systems/crumple-zones/index.html">crumple-zone</a> page (20 g at 56 km/h) but building up and dying away like a real pulse. The occupant is two masses: the pelvis and legs (45 kg), held by the lap belt (100 kN/m), and the upper body (30 kg), held by the shoulder belt (35 kN/m of webbing and chest together) and linked to the pelvis by a spring of 25 kN/m that stands for the spine and hips. Both belt parts start with the chosen slack. The pretensioner fires at 12 ms and reels in up to 10 cm of slack by 20 ms. The load limiter acts only on the shoulder belt, as real torsion bars do. "Chest deceleration" is that of the upper body. Seat friction, the airbag and the head's own movement are left out; with them, real forward travel is shorter. The dashboard is drawn about 70 cm ahead of the chest, only to give a sense of the space.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (56 km/h, 5 cm slack, no pretensioner, no load limiter): the belt starts to hold after 30 ms, the shoulder belt peaks at 11.7 kN and the chest at 46 g; the chest moves 37 cm forward.</li>
+  <li>Add slack: at 15 cm the belt holds only after 44 ms and the shoulder force rises to 12.7 kN, the chest deceleration to 49 g, and the chest travels 50 cm. Tick the pretensioner: 10 of those 15 cm are gone by 20 ms, and the result is the same as with 5 cm of slack.</li>
+  <li>Back to 5 cm with the pretensioner on, choose a 4 kN load limiter: the shoulder belt force falls from 10.7 to 4.0 kN and the chest deceleration from 43 to 34 g; the belt pays out webbing, and the chest moves 45 cm forward instead of 29 cm (in a real car the airbag would take over part of that).</li>
+  <li>Halve the speed to 28 km/h (defaults otherwise): the energy is a quarter and the peak shoulder force drops to 6.2 kN and the chest to 24 g.</li>
+</ul></div>
+<div class="refs">References: N. I. Bohlin, "A statistical analysis of 28,000 accident cases with emphasis on occupant restraint value" (SAE 670925, 1967) and US patent 3,043,625 (1962); Volvo Cars, press material on the three-point safety belt (1959); Mercedes-Benz Classic, history of the airbag and belt tensioner (1981) and belt force limiter (1995); M. Huang, "Vehicle Crash Mechanics" (CRC Press, 2002), chapters on occupant restraint and ride-down; U. Seiffert and L. Wech, "Automotive Safety Handbook" (2nd ed., SAE International, 2007); NHTSA, "Seat Belts" (effectiveness of lap/shoulder belts: 45 % fewer deaths among front-seat car occupants).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="cab"></canvas></div>
+  <div class="viz"><canvas id="ft"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="dt"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, TP = 0.08, MT = 30, MP = 45, KS = 35e3, KL = 100e3, KC = 25e3, CB = 300, T_PRE = 0.012, T_PRE_END = 0.020, PRE_STROKE = 0.10, T_END = 0.16, DT = 2e-5;
+const pulse = (t, v) => t < TP ? Math.PI * v / (2 * TP) * Math.sin(Math.PI * t / TP) : 0;   // car deceleration (m/s^2), v in m/s
+let ck = "", cv = null;
+function belt(o) {   // o: { v (km/h), slack (cm), pre (bool), lim ("off" or kN) }
+  const key = [o.v, o.slack, o.pre, o.lim].join(","); if (key === ck) return cv;
+  const v = o.v / 3.6, s0 = o.slack / 100, lim = o.lim === "off" ? Infinity : +o.lim * 1000;
+  let yt = 0, yp = 0, vt = 0, vp = 0, t = 0, pay = 0, tHold = null;
+  const tr = []; let pk = { Fs: 0, at: 0, yt: 0, yp: 0, ac: 0 };
+  for (let n = 0; t < T_END; n++) {
+    const ac = pulse(t, v), s = o.pre && t > T_PRE ? Math.max(0, s0 - PRE_STROKE * Math.min(1, (t - T_PRE) / (T_PRE_END - T_PRE))) : s0;
+    const e = yt - s - pay; let Fs = e > 0 ? Math.max(0, KS * e + CB * vt) : 0;
+    if (Fs > lim) { pay += (Fs - lim) / KS; Fs = lim; }
+    const hy = (w) => w >= 0 ? 1 : 0.3 + 0.7 * Math.max(0, 1 + w / 0.8);   // webbing hysteresis: little spring-back when unloading
+    Fs *= hy(vt);
+    const el = yp - s, Fl = (el > 0 ? Math.max(0, KL * el + CB * vp) : 0) * hy(vp), Fc = KC * (yt - yp);
+    const at = (Fs + Fc - (yt < 0 ? Math.max(0, 150e3 * -yt - 2000 * vt) : 0)) / MT, ap = (Fl - Fc - (yp < 0 ? Math.max(0, 150e3 * -yp - 2000 * vp) : 0)) / MP;   // decelerations of chest and pelvis (m/s^2); the seat stops the rebound
+    if (tHold === null && (Fs > 0 || Fl > 0)) tHold = t;
+    if (n % 25 === 0) tr.push({ t, ac, at, Fs, Fl, yt, yp, pay, s });
+    pk = { Fs: Math.max(pk.Fs, Fs), at: Math.max(pk.at, at), yt: Math.max(pk.yt, yt), yp: Math.max(pk.yp, yp), ac: Math.max(pk.ac, ac) };
+    vt += (ac - at) * DT; yt += vt * DT; vp += (ac - ap) * DT; yp += vp * DT; t += DT;
+  }
+  cv = { tr, pk, tHold, pay, E: 0.5 * 75 * v * v }; ck = key; return cv;
+}
+const sampleAt = (B, t) => B.tr[Math.min(B.tr.length - 1, Math.max(0, Math.round(t / (25 * DT))))];
+// side view of the front passenger seat: dashboard on the left, seat, occupant, belt, retractor
+function drawCab(cx, col, x0, y0, w, h, s, o, hl) {
+  const u = Math.min(w / 640, h / 240), ox = x0 + (w - 640 * u) / 2, oy = y0 + (h - 240 * u) / 2, X = (p) => ox + p * u, Y = (q) => oy + q * u, K = 260;   // 260 design px per metre
+  const lab = (t, px, py, c, al, sz, bold) => { cx.font = (bold ? "bold " : "") + Math.max(10.5, (sz || 12) * u) + "px sans-serif"; cx.fillStyle = c; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.fillText(t, px, py); };
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.lineCap = "round"; cx.stroke(); cx.setLineDash([]); };
+  cx.save();
+  // car interior: floor, dashboard, windscreen
+  line([[20, 214], [620, 214]], col("ink2"), 2);
+  cx.fillStyle = L.rgba(col("ink2"), 0.18); cx.beginPath(); cx.moveTo(X(20), Y(96)); cx.lineTo(X(270), Y(96)); cx.lineTo(X(290), Y(126)); cx.lineTo(X(240), Y(160)); cx.lineTo(X(20), Y(160)); cx.closePath(); cx.fill();
+  line([[270, 96], [180, 20]], col("ink2"), 2); lab("dashboard", X(150), Y(128), col("ink2"), "center", 10.5);
+  // seat
+  const hipX0 = 440, hipY = 170;
+  cx.fillStyle = L.rgba(col("ink2"), 0.22); cx.beginPath(); cx.moveTo(X(380), Y(182)); cx.lineTo(X(470), Y(186)); cx.lineTo(X(476), Y(170)); cx.lineTo(X(510), Y(60)); cx.lineTo(X(528), Y(64)); cx.lineTo(X(500), Y(196)); cx.lineTo(X(380), Y(198)); cx.closePath(); cx.fill();
+  // occupant: pelvis and chest positions relative to the car
+  const hx = hipX0 - K * s.yp, cxp = hipX0 + 30 - K * s.yt, Lt = 100, dx = cxp - hx, shY = hipY - Math.sqrt(Math.max(0, Lt * Lt - dx * dx)), shX = hx + Math.sign(dx || 1) * Math.min(Math.abs(dx), Lt);
+  const ux = (shX - hx) / Lt, uy = (shY - hipY) / Lt, headX = shX + ux * 30, headY = shY + uy * 30;
+  const occ = col(hl === 3 ? "s3" : "ink");
+  line([[hx, hipY], [hx - 70, hipY + 2], [hx - 92, 212]], occ, 9);                  // thigh and shin
+  line([[hx, hipY], [shX, shY]], occ, 12);                                         // torso
+  line([[shX, shY], [shX - 28 + 14 * ux, shY + 40], [shX - 52, shY + 36]], occ, 6); // arm
+  cx.beginPath(); cx.arc(X(headX), Y(headY), 13 * u, 0, 7); cx.fillStyle = occ; cx.fill();
+  const hitDash = headX < 285 || shX < 290;
+  if (hitDash) lab("reaches the dashboard", X(30), Y(30), col("s8"), "left", 12, true);
+  // belt: retractor at the bottom of the B-pillar, D-ring high behind the shoulder, buckle at the hip
+  const ret = [560, 196], dring = [540, 64], buckle = [hx + 6, hipY + 14];
+  const ten = s.Fs > 0 ? L.clamp(s.Fs / 8000, 0, 1) : 0, bc = s.Fs > 0 ? (s.pay > 0.001 ? col("s7") : L.rgba(col("s8"), 0.5 + 0.5 * ten)) : col("s1");
+  line([ret, dring], bc, 4); line([dring, [shX + 4, shY + 6], buckle], bc, 5); line([[hx - 12, hipY - 4], buckle], s.Fl > 0 ? col("s8") : col("s1"), 5);
+  cx.beginPath(); cx.arc(X(ret[0]), Y(ret[1]), 14 * u, 0, 7); cx.fillStyle = col("surface"); cx.fill(); cx.strokeStyle = col(hl === 1 || hl === 2 || hl === 4 ? "s4" : "ink"); cx.lineWidth = 2.5; cx.stroke();
+  const spin = (s.pay * 60) - (o.pre && s.t > T_PRE ? (o.slack / 100 - s.s) * 60 : 0);
+  line([[ret[0], ret[1]], [ret[0] + 11 * Math.cos(spin), ret[1] + 11 * Math.sin(spin)]], col("ink"), 2);
+  if (o.pre && s.t > T_PRE && s.t < T_PRE_END + 0.004) { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; line([[ret[0] + 18 * Math.cos(a), ret[1] + 18 * Math.sin(a)], [ret[0] + 28 * Math.cos(a), ret[1] + 28 * Math.sin(a)]], col("s4"), 3); } lab("pretensioner fires", X(ret[0] - 20), Y(ret[1] - 34), col("s4"), "right", 12, true); }
+  if (s.pay > 0.001) lab("limiter paid out " + (s.pay * 100).toFixed(1) + " cm", X(ret[0] + 16), Y(228), col("s7"), "right", 11.5, true);
+  lab("chest " + Math.round(s.yt * 100) + " cm forward", X(shX), Y(Math.max(16, headY - 26)), col(hl === 4 ? "s7" : "ink"), "center", 12, true);
+  lab("belt " + (s.Fs / 1000).toFixed(1) + " kN", X(dring[0] + 4), Y(dring[1] - 16), col(s.Fs > 0 ? "s8" : "ink2"), "center", 11.5, true);
+  cx.restore();
+}
+const PC = new L.Plot("#cab", { height: 240, xlim: [0, 1], ylim: [0, 1] });
+const PF = new L.Plot("#ft", { height: 200, xlim: [0, 160], ylim: [0, 16], pad: { l: 48, b: 34 } });
+const PD = new L.Plot("#dt", { height: 200, xlim: [0, 160], ylim: [0, 60], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  slack: { label: "belt slack", min: 0, max: 15, step: 1, value: 5, fmt: (v) => v + " cm" },
+  pre: { type: "check", label: "pretensioner", value: false },
+  lim: { type: "select", label: "load limiter (shoulder belt)", options: { off: "off", 3: "3 kN", 4: "4 kN", 5: "5 kN", 6: "6 kN" }, value: "off" },
+  v: { label: "crash speed (rigid wall)", min: 15, max: 64, step: 1, value: 56, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  btns: { type: "buttons", items: [{ label: "▶ Crash (slow motion)", primary: true, id: "play" }] },
+}, () => { ta = null; draw(); });
+let ta = null;
+function draw() {
+  const o = ui.v, B = belt(o), tNow = ta === null ? T_END : ta, s = sampleAt(B, ta === null ? (B.tr.reduce((m, p) => (p.yt > m.yt ? p : m), B.tr[0]).t) : ta);
+  PC.clear(); drawCab(PC.ctx, L.col, 0, 0, PC.W, PC.H, s, o, null);
+  PC.ctx.save(); PC.ctx.font = "11px sans-serif"; PC.ctx.fillStyle = L.col("ink2"); PC.ctx.textAlign = "right"; PC.ctx.textBaseline = "top";
+  PC.ctx.fillText(ta === null ? "moment of furthest travel: t = " + Math.round(s.t * 1000) + " ms" : "t = " + Math.round(s.t * 1000) + " ms", PC.W - 8, 6); PC.ctx.restore();
+  const tr = B.tr.filter((p) => p.t <= tNow + 1e-9), ms = tr.map((p) => p.t * 1000);
+  const fm = Math.max(14, B.pk.Fs / 1000 * 1.15), am = Math.max(60, Math.max(B.pk.at, B.pk.ac) / G0 * 1.15);
+  PF.setLimits([0, 160], [0, fm]); PF.clear().axes({ xlabel: "time after contact (ms)", ylabel: "shoulder-belt force (kN)", grid: true });
+  if (o.lim !== "off") { PF.hline(+o.lim, { color: L.col("s7"), dash: [5, 4], width: 1.4 }); PF.text("load limit " + o.lim + " kN", 158, +o.lim, { align: "right", dy: -9, size: 10.5, color: L.col("s7") }); }
+  if (o.pre) { PF.vline(T_PRE * 1000, { color: L.col("s4"), dash: [3, 3], width: 1.2 }); PF.text("pretensioner fires", T_PRE * 1000, fm * 0.92, { dx: 4, align: "left", size: 10.5, color: L.col("s4") }); }
+  PF.line(ms, tr.map((p) => p.Fs / 1000), { color: L.col("s8"), width: 2.6 });
+  PD.setLimits([0, 160], [0, am]); PD.clear().axes({ xlabel: "time after contact (ms)", ylabel: "deceleration (g)", grid: true });
+  PD.line(ms, tr.map((p) => p.ac / G0), { color: L.col("s1"), width: 2.2 });
+  PD.line(ms, tr.map((p) => p.at / G0), { color: L.col("s8"), width: 2.6 });
+  if (B.tHold !== null) PD.vline(B.tHold * 1000, { color: L.col("ink2"), dash: [3, 3], width: 1 });
+  L.readout("#ro", {
+    "belt starts to hold": B.tHold === null ? "—" : (B.tHold * 1000).toFixed(0) + " ms", "peak shoulder-belt force": (B.pk.Fs / 1000).toFixed(1) + " kN",
+    "peak chest deceleration": (B.pk.at / G0).toFixed(0) + " g", "car's peak deceleration": (B.pk.ac / G0).toFixed(0) + " g",
+    "chest travel forward": (B.pk.yt * 100).toFixed(0) + " cm", "pelvis travel forward": (B.pk.yp * 100).toFixed(0) + " cm",
+    "webbing paid out by the limiter": B.pay > 0.0005 ? (B.pay * 100).toFixed(1) + " cm" : "none",
+  });
+}
+PC.ondraw = draw; PF.ondraw = draw; PD.ondraw = draw;
+L.legend("#leg", [{ label: "force on the chest (shoulder belt)", color: L.col("s8"), kind: "line" }, { label: "load limit", color: L.col("s7"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "car", color: L.col("s1"), kind: "line" }, { label: "occupant's chest", color: L.col("s8"), kind: "line" }, { label: "belt starts to hold", color: L.col("ink2"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (ta === null) ta = 0; ta = Math.min(T_END, ta + dt * 0.04); draw(); if (ta >= T_END) { ta = null; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Crash (slow motion)", "⏸ Pause"]);
+function init() { ta = null; }
+
+// mechanism flow: 56 km/h, 5 cm slack, pretensioner and a 4 kN load limiter
+(() => {
+  const o = { v: 56, slack: 5, pre: true, lim: "4" }, B = Object.assign({}, belt(o)), tr = B.tr;
+  const S = (t) => tr[Math.min(tr.length - 1, Math.round(t / (25 * DT)))];
+  const tLim = (tr.find((p) => p.pay > 0.0005) || tr[tr.length - 1]).t, tMax = tr.reduce((m, p) => (p.yt > m.yt ? p : m), tr[0]).t;
+  const pic = (g, t, hl) => drawCab(g.ctx, (c) => g.c(c), 6, 4, g.W - 12, g.H * 0.6, S(t), o, hl);
+  const strip = (g, t) => {   // force (red) and car deceleration (blue) up to time t
+    const x0 = 56, x1 = g.W - 16, y0 = g.H * 0.64, y1 = g.H * 0.85, X = (tt) => x0 + (x1 - x0) * tt / T_END, Yf = (f) => y1 - (y1 - y0) * f / 12000, Ya = (a) => y1 - (y1 - y0) * a / (40 * G0);
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.line([[x0, y0], [x0, y1]], { color: "axis", lw: 1 });
+    g.text(x0 - 6, Yf(4000), "4 kN", { size: 10.5, align: "right", color: "s7" }); g.text(x1, y1 + 10, "160 ms", { size: 10.5, align: "right", color: "ink2" });
+    const sel = tr.filter((p) => p.t <= t);
+    if (sel.length > 1) { g.line(sel.map((p) => [X(p.t), Ya(p.ac)]), { color: "s1", lw: 2 }); g.line(sel.map((p) => [X(p.t), Yf(p.Fs)]), { color: "s8", lw: 2.6 }); }
+    g.text(x1, y0 - 6, "blue: car deceleration (40 g full scale), red: belt force", { size: 10.5, align: "right", color: "ink2" });
+  };
+  const cap = (g, s, tone) => g.wrap(16, g.H * 0.9, s, g.W - 32, { size: 12, color: tone || "ink2" });
+  const steps = [
+    { how: 0, title: "Impact: the body keeps going", dur: 3.5, text: "The car meets the wall at 56 km/h and starts to slow; the occupant does not. In the first 12 ms the car has already lost " + (56 / 2 * (1 - Math.cos(Math.PI * 0.012 / TP))).toFixed(1) + " km/h and the occupant drifts into the 5 cm of slack.",
+      draw(g, p) { const t = 0.012 * p; pic(g, t, 0); strip(g, t); cap(g, "Inside the car it looks as if the occupant is thrown forward; really the car is stopping under them."); } },
+    { how: 1, title: "The retractor locks", dur: 3, text: "A small pendulum in the retractor swings forward as the car decelerates and catches the teeth of the spool: from now on no more webbing can come out, whatever happens.",
+      draw(g, p) { pic(g, 0.012, 1); strip(g, 0.012); cap(g, "The same catch locks the belt when the car brakes hard or tips over."); } },
+    { how: 2, title: "The pretensioner fires", dur: 3.5, text: "At 12 ms the control unit fires the pretensioner. Gas spins the spool backwards and the 5 cm of slack are gone by 16 ms, before the body has moved far.",
+      draw(g, p) { const t = g.lerp(0.012, 0.022, p); pic(g, t, 2); strip(g, t); cap(g, "It works like an airbag's gas generator, only smaller: it can fire once."); } },
+    { how: 3, title: "Riding down with the car", dur: 4, text: "The belt now holds pelvis and chest: the occupant slows down together with the car, and the force on the chest climbs steeply towards " + (o.lim) + " kN.",
+      draw(g, p) { const t = g.lerp(0.022, tLim, p); pic(g, t, 3); strip(g, t); cap(g, "Lap belt on the pelvis, shoulder belt on the rib cage: the strongest parts of the body."); } },
+    { how: 4, title: "The load limiter gives", dur: 4.5, text: "At " + Math.round(tLim * 1000) + " ms the shoulder belt reaches 4 kN and the torsion bar starts to twist: " + (B.pay * 100).toFixed(1) + " cm of webbing pay out, the force stays at 4 kN and the chest travels " + Math.round(B.pk.yt * 100) + " cm forward. In a real car the airbag would catch it sooner and less webbing would pay out.",
+      draw(g, p) { const t = g.lerp(tLim, tMax, p); pic(g, t, 4); strip(g, t); cap(g, "Without the limiter the chest force would peak near 11 kN; with it, the airbag must take up the extra forward travel.", "s7"); } },
+    { how: 5, title: "At rest: replace the unit", dur: 3.5, text: "By 80 ms the car has stopped; the occupant swings back towards the seat. The pretensioner has fired and the torsion bar is twisted: the belt has done its job once and must be replaced.",
+      draw(g, p) { const t = g.lerp(tMax, T_END, p); pic(g, t, 5); strip(g, t); cap(g, "A fired pretensioner also switches on the airbag warning light until the system is repaired."); } },
+  ];
+  L.flow({ title: "Watch the belt hold you in a crash", steps, height: (w) => Math.max(340, Math.min(430, w * 0.64)) });
+})();
+init(); draw();
+</script>
+</body></html>
