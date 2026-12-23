@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The four-stroke cycle</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="four-stroke-cycle">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A car engine breathes like you do, only with a bang in the middle. Each cylinder sucks in air and fuel, squeezes it, burns it so that the hot gas shoves the piston down, and then blows the burnt gas out. That is four movements of the piston, called strokes, and because each stroke is half a turn of the crankshaft, one full cycle takes two turns. Only the third stroke actually pushes; the crankshaft's momentum (and the other cylinders) carries the piston through the other three.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Intake (0–180°): the piston moves down with the intake valve open and draws in a fresh charge of air and fuel.</li>
+    <li>Compression (180–360°): both valves are shut; the rising piston squeezes the charge about ten times smaller, and its pressure climbs to about 20 bar.</li>
+    <li>Spark and power (360–540°): just before top dead centre the spark plug fires; the burning gas peaks near 80 bar and drives the piston down. This is the only stroke that delivers work.</li>
+    <li>Exhaust (540–720°): the exhaust valve opens and the rising piston pushes the burnt gas out into the exhaust.</li>
+    <li>Two crankshaft turns make one cycle; the area enclosed by the loop on the pressure–volume diagram is the work the cycle delivers.</li>
+  </ol>
+</div>
+<h2>Otto's "silent engine" (1876)</h2>
+<p>The French engineer Alphonse Beau de Rochas described the four-stroke principle in a patent in 1862, but did not build an engine. Nicolaus August Otto, working at the Deutz engine company near Cologne, built the first successful four-stroke engine in 1876 and patented it in 1877 (German patent 532). Its key trick was compressing the charge before igniting it, which made it far more efficient and quieter than the gas engines of its day; the patent was later overturned in Germany because of Beau de Rochas's earlier description. Carl Benz's Motorwagen of 1886 ran on a four-stroke engine, and nearly every petrol car engine built since works the same way, now with fuel injection and electronic ignition. The cycle is often called the Otto cycle.</p>
+$$ V_d = \frac{\pi}{4} B^2 S, \qquad r_c = \frac{V_d + V_c}{V_c} $$
+<span class="fx"><b>In words:</b> the displacement (swept volume) is the bore's circle area times the distance the piston travels. The compression ratio compares the space above the piston at the bottom of its travel with the space left at the top. The lab's cylinder has an 86 mm bore and an 86 mm stroke: 0.50 litres, one cylinder of a 2.0-litre four-cylinder engine, compressed 10.5 : 1.<span class="sym">$V_d$ — displacement of one cylinder (m³; 1 L = 0.001 m³); $B$ — bore, the cylinder diameter (m); $S$ — stroke, the piston's travel (m); $V_c$ — clearance volume left at top dead centre (m³); $r_c$ — compression ratio (no unit)</span></span>
+$$ p_2 = p_1 \, r_c^{\,n} $$
+<span class="fx"><b>In words:</b> squeezing a gas quickly, before it can lose its heat, raises its pressure faster than the volume shrinks. Ten times smaller gives about twenty times the pressure: 1 bar becomes about 21 bar at 10.5 : 1 with $n = 1.3$.<span class="sym">$p_1$ — pressure at the start of compression (bar); $p_2$ — pressure at the end of compression without combustion (bar); $n$ — polytropic exponent, about 1.3 for a real engine (1.4 for air with no heat loss)</span></span>
+$$ W = \oint p \, dV, \qquad \text{IMEP} = \frac{W}{V_d}, \qquad P = W \, \frac{n_{\text{rpm}}}{2 \times 60} $$
+<span class="fx"><b>In words:</b> the work of one cycle is the area inside the loop on the pressure–volume diagram (the gas pushes harder on the way down than the piston has to push on the way up). Divide it by the displacement and you get the indicated mean effective pressure: the steady pressure that would do the same work in one stroke. Each cylinder fires once every two turns, so the power is the work per cycle times half the revolutions per second.<span class="sym">$W$ — net indicated work per cycle (J); $p$ — cylinder pressure (Pa); $V$ — cylinder volume (m³); IMEP — indicated mean effective pressure (Pa; 1 bar = 10⁵ Pa); $P$ — indicated power of one cylinder (W); $n_{\text{rpm}}$ — engine speed (revolutions per minute)</span></span>
+<h2>Throttle and spark timing</h2>
+<p>A petrol engine controls its power by throttling: a valve in the intake lowers the pressure in the intake manifold, so each cylinder fills with less air (the engine management adds fuel to match, about 14.7 parts of air to one of fuel by mass). At idle the manifold pressure is only about 0.3 bar. The cost is pumping work: the piston has to pull against that low pressure on every intake stroke, which is why a petrol engine is least efficient at light load. On the diagram this shows up as a small loop traced the wrong way round at the bottom.</p>
+<p>The spark has to come early, because the flame needs about 40 to 60 degrees of crank rotation to burn through the charge. Fire too late and the gas burns while the piston is already running away, wasting pressure; fire too early and the pressure builds while the piston is still rising, working against it, and the peak pressure and temperature can make the end of the charge explode on its own (knock). Engine management systems advance or retard the spark to sit near the best point, called MBT (minimum advance for best torque), and back off when knock sensors hear knocking.</p>
+<div class="callout"><b>Common misconception</b>"The explosion pushes the piston." A healthy engine burns the charge with a flame front travelling at tens of metres per second, not an explosion; a true explosion of the unburnt gas is knock, and it damages pistons.</div>
+<p><b>About the model.</b> One cylinder of a 2.0-litre engine (86 × 86 mm, rod 143.5 mm, 10.5 : 1). Piston motion is the exact crank–slider geometry. The gas is one uniform zone with $n = \gamma = 1.3$; burning follows a Wiebe curve that takes 50° of crank angle; 75 per cent of the fuel's energy (44 MJ/kg, air–fuel ratio 14.7) reaches the gas, the rest is lumped as heat loss to the walls. The cylinder fills completely at the manifold pressure, set by the throttle from 0.3 bar (closed) to 1.0 bar (wide open); valves open and close exactly at the dead centres, the burnt gas drops to 1.05 bar the moment the exhaust valve opens, and knock is not modelled. Engine speed only scales time and power: the burn takes the same crank angle at every rpm, which is roughly true because the flame speeds up with the swirl.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶ Run (slowed down 100 times) and watch the loop draw itself. With the throttle wide open and the spark at 26° before top dead centre, the cylinder peaks at 77.6 bar about 10° after top dead centre and the cycle delivers 659 J net: an IMEP of 13.2 bar.</li>
+  <li>Move the spark to 0° (fire at top dead centre): the peak falls to 36 bar and the work to 570 J. Move it to 50° (far too early): the peak jumps to 108 bar but the work drops to 575 J, and a real engine would knock.</li>
+  <li>Close the throttle (manifold 0.3 bar) and tick "logarithmic pressure scale": the pumping loop at the bottom becomes visible, the work falls to 161 J and the efficiency from 36.6 % to 29.8 %.</li>
+  <li>Wide open throttle at 2,000 rpm gives 11.0 kW from this one cylinder; at 6,000 rpm the same cycle gives 33.0 kW, because it happens three times as often.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapters on engine cycles, combustion and the Wiebe burn function; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), reciprocating engines; C. F. Taylor, "The Internal-Combustion Engine in Theory and Practice", vol. 1 (MIT Press, 1985); N. A. Otto, German patent DRP 532 (1877); Deutsches Museum, Munich, Otto's four-stroke engine of 1876.</div>
+</article>
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="eng"></canvas></div><div class="viz"><canvas id="c"></canvas></div></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const BORE = 0.086, STK = 0.086, CR = STK / 2, ROD = 0.1435, RC = 10.5, AREA = Math.PI / 4 * BORE * BORE, VD = AREA * STK, VC = VD / (RC - 1);
+const GAM = 1.3, ETA = 0.75, LHV = 44e6, AFR = 14.7, TIN = 320, PEX = 1.05, BURN = 50, SLOW = 100;
+const STROKES = ["intake", "compression", "power", "exhaust"], STONE = ["s1", "s3", "s8", "s7"];
+const sOf = (th) => { const t = th * Math.PI / 180; return CR + ROD - (CR * Math.cos(t) + Math.sqrt(ROD * ROD - (CR * Math.sin(t)) ** 2)); };
+const vol = (th) => VC + AREA * sOf(th);
+function cycle(pm, adv) {   // pm: manifold pressure (bar); adv: spark advance (degrees before top dead centre)
+  const ts = 360 - adv, xb = (t) => (t <= ts ? 0 : 1 - Math.exp(-5 * ((t - ts) / BURN) ** 3));
+  const mair = pm * 1e5 * vol(180) / (287 * TIN), Qfuel = mair / AFR * LHV, Q = Qfuel * ETA;
+  const p = new Float64Array(721), V = new Float64Array(721), X = new Float64Array(721);
+  for (let th = 0; th <= 720; th++) { V[th] = vol(th); X[th] = xb(th); }
+  for (let th = 0; th <= 180; th++) p[th] = pm;
+  let pp = pm * 1e5, W = 0, pk = 0, thpk = 0; const d = 0.25;
+  for (let th = 180; th < 540 - 1e-9; th += d) {
+    const V0 = vol(th), V1 = vol(th + d), dQ = Q * (xb(th + d) - xb(th));
+    const dp = ((GAM - 1) * dQ - GAM * pp * (V1 - V0)) / ((V0 + V1) / 2);
+    W += (pp + dp / 2) * (V1 - V0); pp += dp;
+    if (pp > pk) { pk = pp; thpk = th + d; }
+    const k = Math.round(th + d); if (Math.abs(th + d - k) < 1e-9) p[k] = pp / 1e5;
+  }
+  for (let th = 541; th <= 720; th++) p[th] = PEX;
+  const pump = -(PEX - pm) * 1e5 * VD;
+  return { pm, adv, ts, p, V, X, Wgross: W, pump, W: W + pump, pk: pk / 1e5, thpk, mair, Qfuel, eff: (W + pump) / Qfuel };
+}
+const pAt = (cy, th) => { const i = Math.min(719, Math.floor(th)), f = th - i; return cy.p[i] + (cy.p[i + 1] - cy.p[i]) * f; };
+const strokeOf = (th) => Math.min(3, Math.floor(((th % 720) + 720) % 720 / 180));
+
+// one cylinder drawn in pixels: crank-slider kinematics, valves, spark plug, gas coloured by what it is doing
+function drawEngine(c, col, x0, y0, w, h, th, cy, o = {}) {
+  const k = Math.min(h / 0.34, w / 0.26), cx = x0 + w / 2, yc = y0 + h - 0.075 * k;   // crank centre
+  const t = th * Math.PI / 180, pinH = CR * Math.cos(t) + Math.sqrt(ROD * ROD - (CR * Math.sin(t)) ** 2);
+  const crownY = yc - (pinH + 0.03) * k, headY = yc - (CR + ROD + 0.03 + VC / AREA) * k, half = BORE / 2 * k;
+  const st = strokeOf(Math.max(0, th - 0.001)), xbv = cy.X[Math.min(720, Math.round(th))];
+  // gas
+  let gas = col("s1"), ga = 0.25;
+  if (st === 1) { gas = col("s3"); ga = 0.18 + 0.25 * (1 - sOf(th) / STK); }
+  if (xbv > 0.001 && th <= 540) { gas = col("s2"); ga = 0.2 + 0.55 * xbv * (th < 450 ? 1 : 1 - (th - 450) / 180); }
+  if (st === 3) { gas = col("ink2"); ga = 0.25; }
+  c.save(); c.globalAlpha = ga; c.fillStyle = gas; c.fillRect(cx - half, headY, 2 * half, crownY - headY); c.restore();
+  // cylinder walls and head
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 3;
+  c.beginPath(); c.moveTo(cx - half, headY); c.lineTo(cx - half, yc - (ROD - CR - 0.01) * k); c.moveTo(cx + half, headY); c.lineTo(cx + half, yc - (ROD - CR - 0.01) * k); c.stroke();
+  c.lineWidth = 2; c.beginPath(); c.moveTo(cx - half - 10, headY); c.lineTo(cx + half + 10, headY); c.stroke(); c.restore();
+  // valves: intake left, exhaust right; lift follows a half sine while open
+  const lift = (a, b) => (th > a && th < b ? Math.sin(Math.PI * (th - a) / (b - a)) : 0), Lmax = 0.009 * k;
+  [[-0.5, lift(0, 180), "s1", "intake"], [0.5, lift(540, 720), "s7", "exhaust"]].forEach(([sx, u, tone, nm]) => {
+    const vx = cx + sx * half, vy = headY + u * Lmax;
+    c.save(); c.strokeStyle = col(tone); c.lineWidth = 2.5; c.beginPath(); c.moveTo(vx, vy); c.lineTo(vx, headY - 0.04 * k); c.stroke();
+    c.lineWidth = 4; c.beginPath(); c.moveTo(vx - 0.014 * k, vy); c.lineTo(vx + 0.014 * k, vy); c.stroke(); c.restore();
+    if (o.labels !== false) { c.save(); c.font = "11px sans-serif"; c.fillStyle = col(u > 0 ? tone : "ink2"); c.textAlign = sx < 0 ? "right" : "left"; c.fillText(nm + (u > 0 ? " open" : ""), vx + sx * 0.04 * k, headY - 0.022 * k); c.restore(); }
+  });
+  // spark plug, with a flash for 10° after the spark
+  const fl = th >= cy.ts && th < cy.ts + 10;
+  c.save(); c.fillStyle = col("ink2"); c.fillRect(cx - 3, headY - 0.03 * k, 6, 0.03 * k); c.restore();
+  if (fl) { c.save(); c.fillStyle = col("s4"); c.beginPath(); for (let q = 0; q < 10; q++) { const a = q * Math.PI / 5, rr = q % 2 ? 5 : 13; c.lineTo(cx + rr * Math.cos(a), headY + 8 + rr * Math.sin(a)); } c.closePath(); c.fill(); c.restore(); }
+  // piston, connecting rod, crank
+  const pinX = cx + CR * Math.sin(t) * k, pinY = yc - CR * Math.cos(t) * k;
+  c.save(); c.fillStyle = col("ink2"); c.globalAlpha = 0.85; c.fillRect(cx - half + 2, crownY, 2 * half - 4, 0.045 * k); c.restore();
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(cx, crownY + 0.03 * k); c.lineTo(pinX, pinY); c.stroke();
+  c.lineWidth = 1.5; c.strokeStyle = col("ink2"); c.beginPath(); c.arc(cx, yc, CR * k, 0, 2 * Math.PI); c.stroke();
+  c.lineWidth = 7; c.strokeStyle = col("ink"); c.beginPath(); c.moveTo(cx - CR * Math.sin(t) * 0.6 * k, yc + CR * Math.cos(t) * 0.6 * k); c.lineTo(pinX, pinY); c.stroke();
+  c.fillStyle = col("s4"); c.beginPath(); c.arc(pinX, pinY, 4.5, 0, 2 * Math.PI); c.fill();
+  c.fillStyle = col("ink"); c.beginPath(); c.arc(cx, yc, 4, 0, 2 * Math.PI); c.fill(); c.restore();
+  return { cx, headY, crownY, yc, half, k };
+}
+
+const E = new L.Plot("#eng", { height: 330, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 330, xlim: [0, 600], ylim: [0, 90], pad: { l: 46, b: 36, r: 10 } });
+const ui = L.controls("#ctl", {
+  rpm: { label: "engine speed (rpm)", min: 800, max: 6500, step: 100, value: 2000, fmt: (v) => v + " rpm" },
+  thr: { label: "throttle opening", min: 0, max: 100, step: 5, value: 100, fmt: (v) => v + " % (manifold " + (0.3 + 0.007 * v).toFixed(2) + " bar)" },
+  adv: { label: "spark advance (degrees before TDC)", min: 0, max: 50, step: 1, value: 26, fmt: (v) => v + "°" },
+  logp: { type: "check", label: "logarithmic pressure scale", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Run (100× slow motion)", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, () => { cyc = null; draw(); });
+let cyc = null, th = 0, full = true;
+function current() { if (!cyc) cyc = cycle(0.3 + 0.007 * ui.v.thr, ui.v.adv); return cyc; }
+function draw() {
+  const cy = current(), logp = ui.v.logp, st = strokeOf(th);
+  // engine
+  E.clear(); const c = E.ctx;
+  drawEngine(c, L.col, 0, 34, E.W, E.H - 40, th, cy);
+  E.text(STROKES[st] + " stroke", 12, 16, { px: true, size: 15, weight: 700, color: L.col(STONE[st]) });
+  E.text("crank " + Math.round(th) + "° · turn " + (th < 360 ? 1 : 2) + " of 2", E.W - 10, 16, { px: true, size: 12, align: "right", color: L.col("ink2") });
+  // p-V diagram
+  const ymax = Math.max(10, Math.ceil(cy.pk * 1.1 / 10) * 10);
+  const fy = logp ? (p) => Math.log10(p) : (p) => p;
+  P.setLimits([0, 600], logp ? [Math.log10(0.2), Math.log10(200)] : [0, ymax]);
+  const yt = logp ? [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200].map(Math.log10) : null;
+  P.clear().axes({ xlabel: "cylinder volume (cm³)", ylabel: "pressure (bar)", grid: true, yticks: yt, yfmt: logp ? (v) => L.fmt(10 ** v, 1).replace(/\.0$/, "") : null });
+  const end = full ? 720 : th;
+  for (let s = 0; s < 4; s++) {
+    const a = s * 180, b = Math.min(end, a + 180); if (b <= a && !(s === 0)) continue;
+    const xs = [], ys = [];
+    for (let q = a; q <= b; q++) { xs.push(cy.V[q] * 1e6); ys.push(fy(cy.p[q])); }
+    if (!full && b < a + 180 && b > a) { xs.push(vol(th) * 1e6); ys.push(fy(pAt(cy, th))); }
+    P.line(xs, ys, { color: L.col(STONE[s]), width: s === st && !full ? 3 : 2, alpha: full || s <= st ? 1 : 0.3 });
+  }
+  if (full || th >= 720 - 1e-6) P.line([cy.V[720] * 1e6, cy.V[0] * 1e6], [fy(PEX), fy(cy.pm)], { color: L.col("s1"), width: 2 });
+  const sp = cy.ts; if (full || th >= sp) P.dot(cy.V[Math.round(sp)] * 1e6, fy(cy.p[Math.round(sp)]), { r: 5, color: L.col("s4") });
+  if (full || th >= cy.thpk) P.text("peak " + L.fmt(cy.pk, 1) + " bar", vol(cy.thpk) * 1e6 + 8, fy(cy.pk), { size: 11.5, align: "left" });
+  P.dot(vol(th) * 1e6, fy(pAt(cy, th)), { r: 6, color: L.col(STONE[st]) });
+  L.readout("#ro", {
+    "stroke now": STROKES[st] + " (" + Math.round(th) + "°)",
+    "cylinder pressure now": L.fmt(pAt(cy, th), 1) + " bar",
+    "peak pressure": L.fmt(cy.pk, 1) + " bar at " + L.fmt(cy.thpk - 360, 0) + "° after TDC",
+    "net work per cycle": L.fmt(cy.W, 0) + " J (IMEP " + L.fmt(cy.W / VD / 1e5, 1) + " bar)",
+    "efficiency (work ÷ fuel energy)": L.pct(cy.eff, 1),
+    "power of this cylinder": L.fmt(cy.W * ui.v.rpm / 120 / 1000, 1) + " kW (" + L.fmt(cy.W * ui.v.rpm / 120 / 745.7, 1) + " hp)",
+    "one cycle in real time": L.fmt(120000 / ui.v.rpm, 0) + " ms",
+  });
+}
+E.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "intake", color: L.col("s1"), kind: "line" }, { label: "compression", color: L.col("s3"), kind: "line" },
+  { label: "power", color: L.col("s8"), kind: "line" }, { label: "exhaust", color: L.col("s7"), kind: "line" }, { label: "spark", color: L.col("s4"), kind: "dot" }]);
+const loop = L.loop((dt) => {
+  th += dt * ui.v.rpm * 6 / SLOW;   // rpm × 360° / 60 s, slowed down
+  if (th >= 720) { th = 720; full = true; draw(); th = 0; return false; }
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Run (100× slow motion)", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && full) { th = 0; full = false; } play0(); };
+function init() { th = 0; full = false; cyc = null; }
+
+// mechanism flow: one cycle at wide-open throttle, spark 26° before top dead centre, 2,000 rpm
+(() => {
+  const cy = cycle(1.0, 26), col = (n) => L.col(n);
+  const pv = (g, th, x0, y0, w, h) => {
+    const X = (v) => x0 + (v * 1e6 / 600) * w, Y = (p) => y0 + h - (p / 90) * h;
+    g.line([[x0, y0], [x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1 });
+    g.text(x0 + w, y0 + h + 12, "volume", { align: "right", size: 11, color: "ink2" });
+    g.text(x0 + 4, y0 - 4, "pressure", { align: "left", size: 11, color: "ink2" });
+    for (let s = 0; s < 4; s++) {
+      const a = s * 180, b = Math.min(th, a + 180); if (b < a) continue;
+      const pts = []; for (let q = a; q <= b; q++) pts.push([X(cy.V[q]), Y(cy.p[q])]);
+      if (pts.length > 1) g.line(pts, { color: STONE[s], lw: 2.5 });
+    }
+    if (th >= 720) g.line([[X(cy.V[720]), Y(PEX)], [X(cy.V[0]), Y(cy.pm)]], { color: "s1", lw: 2.5 });
+    const i = Math.min(720, Math.round(th)); g.dot(X(cy.V[i]), Y(cy.p[i]), 5, { tone: STONE[strokeOf(Math.max(0, th - 0.001))] });
+    return { X, Y };
+  };
+  const frame = (g, th) => {
+    drawEngine(g.ctx, col, 4, 30, g.W * 0.4, g.H - 34, th, cy, { labels: g.W > 520 });
+    const r = pv(g, th, g.W * 0.5, 34, g.W * 0.46, g.H - 76);
+    const sk = strokeOf(Math.max(0, th - 0.001)); g.text(g.W * 0.2, 14, STROKES[sk] + " · " + Math.round(th) + "°", { size: 13, bold: true, color: STONE[sk] });
+    return r;
+  };
+  const pAtTDC = cy.p[360], pSpark = cy.p[334];
+  const steps = [
+    { how: 0, title: "Intake", dur: 3.5,
+      text: "The piston slides 86 mm down with the intake valve open. The cylinder fills to 0.55 litres at 1 bar: about 0.60 g of air, plus 0.041 g of fuel (14.7 : 1).",
+      draw(g, p) { frame(g, 180 * p); } },
+    { how: 1, title: "Compression", dur: 3.5,
+      text: "Both valves shut, the piston rises and squeezes the charge. By the time the spark fires, 26° before top dead centre, the pressure has reached " + pSpark.toFixed(1) + " bar.",
+      draw(g, p) { frame(g, 180 + 154 * p); } },
+    { how: 2, title: "Spark and burn", dur: 4,
+      text: "The flame takes about 50° to burn through the charge. The pressure peaks at " + cy.pk.toFixed(1) + " bar, " + Math.round(cy.thpk - 360) + "° after top dead centre, just as the piston starts down.",
+      draw(g, p) { const r = frame(g, 334 + 50 * p); if (p > 0.6) g.chip(r.X(vol(cy.thpk)) + 50, r.Y(cy.pk), "peak " + cy.pk.toFixed(0) + " bar", { tone: "s8", align: "left" }); } },
+    { how: 2, title: "Power stroke", dur: 3.5,
+      text: "The hot gas drives the piston down to bottom dead centre and pushes the crank round: this is the only stroke that delivers work. The pressure falls to " + cy.p[540].toFixed(1) + " bar.",
+      draw(g, p) { frame(g, 384 + 156 * p); } },
+    { how: 3, title: "Exhaust", dur: 3.5,
+      text: "The exhaust valve opens, the pressure drops to about 1 bar, and the rising piston pushes the burnt gas out.",
+      draw(g, p) { frame(g, 540 + 180 * p); } },
+    { how: 4, title: "Two turns, one push", dur: 4,
+      text: "Two crankshaft turns made one cycle. The loop's area is the net work: " + Math.round(cy.W) + " J, an IMEP of " + (cy.W / VD / 1e5).toFixed(1) + " bar. At 2,000 rpm that is " + (cy.W * 2000 / 120 / 1000).toFixed(1) + " kW from this cylinder.",
+      draw(g, p) { const r = frame(g, 720); g.chip(r.X(320e-6), r.Y(40), "net work " + Math.round(cy.W) + " J", { tone: "s2", alpha: g.seg(p, 0.2, 0.6) }); } },
+  ];
+  L.flow({ title: "Watch one cylinder run a cycle", steps, height: (w) => Math.max(320, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { th = 0; full = true; }, init);
+draw();
+</script>
+</body></html>

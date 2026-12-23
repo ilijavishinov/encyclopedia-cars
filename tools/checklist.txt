@@ -3,11 +3,11 @@
 
 ## Physics a driver needs
 Force, mass & acceleration | Newton's laws: a net force changes speed (a = F/m), so the same push accelerates a heavier car less
-Friction & grip | friction can hold up to μ times the load pressing two surfaces together, and static grip is higher than sliding friction, which is why a rolling tyre stops shorter than a locked one
-Torque & levers | torque is force times lever arm, and at the wheel the axle torque divided by the tyre radius is the push on the road
+Friction & grip | friction can hold up to μ times the load pressing two surfaces together, and static grip is higher than sliding friction, which is why a rolling tyre stops shorter than a locked one | friction-grip
+Torque & levers | torque is force times lever arm, and at the wheel the axle torque divided by the tyre radius is the push on the road | torque-levers
 Gears, pulleys & mechanical advantage | meshing gears trade speed for torque by their tooth ratio while the power stays the same apart from friction
 Work, energy & power | kinetic energy grows with speed squared, and power (force × speed, or torque × rotational speed) is how fast energy is delivered; 1 hp is about 0.746 kW
-Stopping distance | stopping distance is reaction distance (speed × reaction time) plus braking distance (speed squared over twice the deceleration), so doubling the speed doubles the first part and quadruples the second
+Stopping distance | stopping distance is reaction distance (speed × reaction time) plus braking distance (speed squared over twice the deceleration), so doubling the speed doubles the first part and quadruples the second | stopping-distance
 Cornering & circular motion | turning needs a sideways force m·v²/r that only the tyres can supply, so the top speed for a bend is about √(μ·g·r)
 Centre of gravity & weight transfer | braking, accelerating and cornering move load between the wheels by mass × acceleration × CG height ÷ wheelbase (or track), changing how much grip each tyre has
 Pressure & hydraulics | pressure in a trapped liquid acts equally everywhere, so a small piston can push a big one with multiplied force but proportionally less travel (Pascal's law)
@@ -16,7 +16,7 @@ Voltage, current & resistance | Ohm's law (V = I·R) and electrical power (P = V
 Magnetism & induction | a current makes a magnetic field and a changing field induces a voltage, the idea behind motors, alternators, ignition coils, solenoids and wheel-speed sensors
 
 ## How an engine makes power
-The four-stroke cycle | intake, compression, power and exhaust take two crankshaft turns, and only one stroke in four pushes on the crank
+The four-stroke cycle | intake, compression, power and exhaust take two crankshaft turns, and only one stroke in four pushes on the crank | four-stroke-cycle
 Pistons, connecting rods & crankshaft | the crank-slider turns the piston's back-and-forth motion into rotation; the piston moves fastest near mid-stroke and gas force becomes torque through the crank's changing lever arm
 Bore, stroke, displacement & compression ratio | displacement is the volume all pistons sweep, and the compression ratio, (swept + clearance volume) ÷ clearance volume, is how hard the mixture is squeezed
 The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at constant volume, and its efficiency 1 − 1/r^(γ−1) rises with compression ratio r until knock sets the limit
@@ -26,7 +26,7 @@ Combustion, knock & octane | the flame needs time to cross the chamber so the sp
 Camshafts & the valvetrain | cam lobes push the valves open at the right crank angles; lift, duration and overlap shape how the engine breathes, and the cam turns at half crank speed
 Timing belts, chains & valve timing | the belt or chain keeps the camshafts in step with the crankshaft; if it slips or snaps on an interference engine, valves hit pistons
 Variable valve timing & lift | cam phasers shift valve timing and switchable lobes change lift with rpm and load, widening the torque curve and cutting fuel use and emissions
-Torque & power curves | an engine's torque varies with rpm and power is torque × rpm (kW = N·m × rpm ÷ 9549), so peak power arrives above peak torque
+Torque & power curves | an engine's torque varies with rpm and power is torque × rpm (kW = N·m × rpm ÷ 9549), so peak power arrives above peak torque | torque-power-curves
 Engine layouts, firing order & balance | inline, V and flat engines differ in smoothness because their pistons' shaking forces cancel differently; firing order and balance shafts deal with the rest
 
 ## Air, fuel, spark & exhaust

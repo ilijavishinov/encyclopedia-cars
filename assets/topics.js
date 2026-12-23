@@ -37,6 +37,21 @@ window.CATS = /*CATS*/{
 // Area `dir` = its folder: topics/<dir>/<slug>/ holds the page (index.html) and, on sites with Python, its script.
 // `year` (or null) places the page on the timeline; `who` and `paper` are the historical anchors (may be empty).
 window.TOPICS = [
+  { slug: "friction-grip", cat: "phys", year: 1699, title: "Friction & grip",
+    who: "Guillaume Amontons (1699), Charles-Augustin de Coulomb (1785)", paper: "De la résistance causée dans les machines (1699)",
+    blurb: "Friction holds up to μ times the force pressing two surfaces together, and grip that has not yet slipped is stronger than sliding friction." },
+  { slug: "torque-levers", cat: "phys", year: null, title: "Torque & levers",
+    who: "Archimedes (c. 250 BCE)", paper: "On the Equilibrium of Planes (c. 250 BCE)",
+    blurb: "Torque is force times lever arm, and at a wheel the axle torque divided by the tyre radius is the push on the road." },
+  { slug: "stopping-distance", cat: "phys", year: null, title: "Stopping distance",
+    who: "", paper: "",
+    blurb: "Stopping distance is the distance covered while you react plus the braking distance, and the braking part grows with the square of the speed." },
+  { slug: "four-stroke-cycle", cat: "engine", year: 1876, title: "The four-stroke cycle",
+    who: "Nicolaus August Otto (1876)", paper: "German patent DRP 532 (1877)",
+    blurb: "Intake, compression, power and exhaust take two crankshaft turns, and only one stroke in four pushes on the crank." },
+  { slug: "torque-power-curves", cat: "engine", year: null, title: "Torque & power curves",
+    who: "James Watt (the horsepower, 1780s); Gaspard de Prony (brake dynamometer, 1821)", paper: "",
+    blurb: "An engine's torque changes with rpm, and power is torque times rpm, so peak power arrives above peak torque." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

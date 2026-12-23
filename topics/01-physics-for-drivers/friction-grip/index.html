@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friction &amp; grip</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="friction-grip">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push a heavy box across the floor. At first it does not move at all: the floor pushes back exactly as hard as you push. Then, all at once, it breaks loose, and keeping it sliding is easier than getting it started. Every bit of grip a car has, for accelerating, braking and cornering, is this friction between four palm-sized patches of rubber and the road.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The weight of the block presses it onto the floor; the floor pushes back up with the normal force $N = m g$.</li>
+    <li>Push gently, and the floor answers with a friction force exactly as large as your push: nothing moves.</li>
+    <li>That static friction can only grow up to $\mu_s N$. Push harder and the block breaks loose.</li>
+    <li>Once it slides, friction drops to the smaller $\mu_k N$, and the leftover force speeds the block up.</li>
+    <li>A rolling tyre's contact patch is momentarily at rest on the road, so it can use the higher static grip; a locked, skidding wheel only gets sliding friction and stops later.</li>
+  </ol>
+</div>
+<h2>From Leonardo's notebooks to the tyre</h2>
+<p>Leonardo da Vinci measured friction around 1500, but his notes stayed unpublished. In 1699 Guillaume Amontons told the French Academy of Sciences that friction grows in proportion to the load and does not depend on the apparent contact area, which surprised his audience. Charles-Augustin de Coulomb tested many materials and in 1785 separated the friction that holds a body at rest from the friction of a body already sliding, and found the sliding friction nearly independent of speed. These rules are still how engineers first estimate grip.</p>
+$$ F_{\text{static}} \le \mu_s N, \qquad N = m g $$
+<span class="fx"><b>In words:</b> while nothing slips, friction is whatever it needs to be to stop the motion, from zero up to a ceiling. The ceiling is the static coefficient times the force pressing the surfaces together: double the weight and the block can resist twice the push.<span class="sym">$F_{\text{static}}$ — friction force while nothing slides (N); $\mu_s$ — static coefficient of friction (no unit); $N$ — normal force pressing the surfaces together (N); $m$ — mass (kg); $g$ — gravitational acceleration, 9.81 m/s²</span></span>
+$$ F_{\text{kinetic}} = \mu_k N, \qquad \mu_k &lt; \mu_s $$
+<span class="fx"><b>In words:</b> once the surfaces slide, friction stops adjusting and takes one fixed value, set by the smaller sliding coefficient. This is why a stuck box suddenly "jumps" when it breaks loose: the resisting force drops while your push has not.<span class="sym">$F_{\text{kinetic}}$ — sliding friction force (N); $\mu_k$ — kinetic (sliding) coefficient of friction (no unit)</span></span>
+<h2>Why a rolling tyre stops shorter than a locked one</h2>
+<p>The patch of a rolling tyre that touches the road is not moving relative to the road at that instant: it is laid down, carries load, and is lifted off again. Its grip therefore works like static friction. Lock the wheels, and the same patch scrubs along the road with sliding friction. On a dry road a tyre's peak coefficient is roughly 0.8 to 1.0, wet about 0.5 to 0.7, packed snow 0.2 to 0.3 and ice 0.1 or less; locked-wheel values are lower, typically by 10 to 30 per cent on dry asphalt.</p>
+$$ d = \frac{v^2}{2 \mu g} $$
+<span class="fx"><b>In words:</b> with all of the grip used for braking, the car decelerates at $\mu g$ and the braking distance is the speed squared divided by twice that deceleration. A coefficient that is 22 per cent smaller gives a braking distance that is 29 per cent longer.<span class="sym">$d$ — braking distance (m); $v$ — speed at the start of braking (m/s; 100 km/h = 27.8 m/s); $\mu$ — the friction coefficient that is actually used</span></span>
+<p>Real tyres do not grip exactly like a wooden block. They creep a little against the road (a few per cent of "slip"), reach their highest grip at roughly 10 to 30 per cent slip depending on the surface, and lose some grip beyond. Anti-lock brakes (ABS) exist to hold every wheel near that peak instead of letting it lock. Rubber also bends Amontons' rule a little: its coefficient falls slightly as the load on it rises.</p>
+<div class="callout"><b>Common misconception</b>"Friction depends on speed" and "more contact area means more grip" are true only weakly, for rubber. For the block in the lab, the friction force depends only on the weight and the coefficient, never on the size of the face it sits on.</div>
+<p><b>About the model.</b> The lab uses the textbook (Coulomb) model: friction exactly $\mu_s N$ at the moment of breaking loose and a constant $\mu_k N$ after, independent of speed and contact area. Your push grows at 100 N each second until it reaches the largest push you set, then stays there. If you set $\mu_k$ above $\mu_s$, the lab uses $\mu_s$ for both. The two car distances in the readout use $d = v^2/(2\mu g)$ from 100 km/h with your two coefficients.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶ Push with the defaults (50 kg, μs 0.90, μk 0.70, largest push 500 N): the block holds until the push reaches 441 N at about 4.4 s, then friction drops to 343 N and the block slides off: after 6 s it has slid 3.5 m and moves at 4.6 m/s.</li>
+  <li>Double the mass to 100 kg: the static limit becomes 883 N, more than your 500 N push, so the block never moves.</li>
+  <li>Back at 50 kg, set the largest push to 400 N: it never reaches the 441 N limit, and friction just keeps matching the push.</li>
+  <li>Look at the car readout: with μ 0.90 a car stops from 100 km/h in 43.7 m, with the locked-wheel μ 0.70 it needs 56.2 m. Set μs to 0.30 (snow): 131 m.</li>
+</ul></div>
+<div class="refs">References: G. Amontons, "De la résistance causée dans les machines", Mémoires de l'Académie Royale des Sciences (1699); C.-A. de Coulomb, "Théorie des machines simples" (Mémoires de mathématique et de physique, 1785); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), tyre–road friction coefficients; H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012); D. Halliday, R. Resnick and J. Walker, "Fundamentals of Physics" (Wiley), chapter on friction.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="scene"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, TEND = 6, DT = 0.005, RATE = 100;   // push grows at 100 N per second
+const S = new L.Plot("#scene", { height: 170, xlim: [-4, 4], ylim: [-0.45, 2.25], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P = new L.Plot("#c", { height: 250, xlim: [0, TEND], ylim: [0, 600], pad: { l: 56, b: 38 } });
+const ui = L.controls("#ctl", {
+  push: { label: "largest push (newtons)", min: 0, max: 1000, step: 10, value: 500, fmt: (v) => v + " N" },
+  m: { label: "mass of the block (kg)", min: 10, max: 150, step: 5, value: 50, fmt: (v) => v + " kg" },
+  ms: { label: "static coefficient μs", min: 0.1, max: 1.2, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  mk: { label: "sliding coefficient μk", min: 0.05, max: 1.2, step: 0.05, value: 0.7, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Push", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, () => { sim(); draw(); });
+let run = null, tau = TEND;
+function sim() {
+  const m = ui.v.m, N = m * G0, mus = ui.v.ms, muk = Math.min(ui.v.mk, mus);
+  const T = [], Fp = [], Ff = [], X = [], V = [];
+  let x = 0, v = 0, sliding = false, tb = null;
+  const n = Math.round(TEND / DT);
+  for (let i = 0; i <= n; i++) {
+    const t = i * DT, p = Math.min(ui.v.push, RATE * t);
+    if (!sliding && p > mus * N) { sliding = true; tb = t; }
+    let f = p;
+    if (sliding) { f = muk * N; v += ((p - f) / m) * DT; x += v * DT; }
+    T.push(t); Fp.push(p); Ff.push(f); X.push(x); V.push(v);
+  }
+  run = { m, N, mus, muk, T, Fp, Ff, X, V, tb };
+}
+const idxAt = (t) => L.clamp(Math.round(t / DT), 0, run.T.length - 1);
+const carStop = (mu) => (100 / 3.6) ** 2 / (2 * mu * G0);
+function drawScene(i) {
+  const r = run, x = r.X[i], p = r.Fp[i], f = r.Ff[i], ymax = P.ylim[1];
+  S.clear();
+  const ink2 = L.col("ink2");
+  S.line([-4, 4], [0, 0], { color: L.col("ink"), width: 2 });
+  for (let k = -12; k <= 12; k++) { const u = k * 0.5 - (x % 0.5); S.line([u, u - 0.18], [0, -0.25], { color: ink2, width: 1 }); }
+  const sl = r.V[i] > 1e-9;
+  S.rect(-0.7, 0, 0.7, 1.1, { color: sl ? L.col("s2") : L.col("s1"), alpha: 0.28, stroke: sl ? L.col("s2") : L.col("s1"), width: 2 });
+  S.text(sl ? "sliding" : "stuck", 0, 0.55, { align: "center", size: 13, weight: 600 });
+  const k = 3.0 / ymax;  // arrow length per newton
+  if (p > 0) { S.arrow(-0.75 - p * k, 0.6, -0.75, 0.6, { color: L.col("s1"), width: 3, head: 12 }); S.text("push " + L.fmt(p, 0) + " N", -0.85, 0.95, { align: "right", color: L.col("s1"), size: 12 }); }
+  if (f > 0) { S.arrow(0.7, 0.12, 0.7 - f * k, 0.12, { color: L.col("s2"), width: 3, head: 12 }); S.text("friction " + L.fmt(f, 0) + " N", 0.8, 0.12, { align: "left", color: L.col("s2"), size: 12 }); }
+  S.arrow(0, 2.15, 0, 1.18, { color: L.col("s7"), width: 2.5, head: 10 });
+  S.text("weight m·g = " + L.fmt(r.N, 0) + " N", 0.12, 1.75, { align: "left", color: L.col("s7"), size: 12 });
+  S.text("slid " + L.fmt(x, 2) + " m", 3.9, 1.9, { align: "right", color: ink2, size: 12 });
+}
+function draw() {
+  if (!run) sim();
+  const r = run, i = idxAt(tau), ymax = Math.max(200, 1.15 * Math.max(ui.v.push, r.mus * r.N));
+  P.setLimits(null, [0, ymax]);
+  P.clear().axes({ xlabel: "time (s)", ylabel: "force (N)", grid: true });
+  P.hline(r.mus * r.N, { color: L.col("s3"), dash: [6, 4], width: 1.5 });
+  P.hline(r.muk * r.N, { color: L.col("s4"), dash: [6, 4], width: 1.5 });
+  P.line(r.T.slice(0, i + 1), r.Fp.slice(0, i + 1), { color: L.col("s1"), width: 5 });
+  P.line(r.T.slice(0, i + 1), r.Ff.slice(0, i + 1), { color: L.col("s2"), width: 2.5 });
+  if (r.tb !== null && r.tb <= tau) { P.marker(r.tb, r.mus * r.N, { r: 7, color: L.col("ink") }); P.text("breaks loose", r.tb, r.mus * r.N, { dy: -16, align: "center", size: 12 }); }
+  P.vline(tau, { color: L.col("ink2"), dash: [3, 3], width: 1 });
+  drawScene(i);
+  L.readout("#ro", {
+    "weight (normal force)": L.fmt(r.N, 0) + " N",
+    "static limit μs·N": L.fmt(r.mus * r.N, 0) + " N",
+    "sliding friction μk·N": L.fmt(r.muk * r.N, 0) + " N",
+    "breaks loose at": r.tb === null ? "never" : L.fmt(r.tb, 2) + " s",
+    "block speed now": L.fmt(r.V[i], 2) + " m/s",
+    "car from 100 km/h, rolling (μs)": L.fmt(carStop(r.mus), 1) + " m",
+    "car from 100 km/h, locked (μk)": L.fmt(carStop(r.muk), 1) + " m",
+  });
+}
+P.ondraw = draw; S.ondraw = draw;
+L.legend("#leg", [{ label: "your push", color: L.col("s1"), kind: "line" }, { label: "friction", color: L.col("s2"), kind: "line" },
+  { label: "static limit μs·N", color: L.col("s3"), kind: "dash" }, { label: "sliding μk·N", color: L.col("s4"), kind: "dash" }]);
+const loop = L.loop((dt) => { tau = Math.min(TEND, tau + dt); draw(); if (tau >= TEND) return false; });
+L.playButton(ui.els.play, loop, ["▶ Push", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && tau >= TEND) tau = 0; play0(); };
+function init() { tau = 0; }
+
+// mechanism flow: the block breaking loose, with the lab's default numbers
+(() => {
+  const m = 50, N = m * G0, mus = 0.9, muk = 0.7, lim = mus * N, kin = muk * N;
+  const scene = (g, o) => {
+    const fy = g.H * 0.66, bw = 112, bh = 82, bx = g.W * 0.5 - bw / 2 + (o.dx || 0), by = fy - bh, sc = (g.W * 0.3) / 500;
+    g.line([[16, fy], [g.W - 16, fy]], { color: "ink", lw: 2 });
+    for (let x = 24 - ((o.dx || 0) % 24 + 24) % 24; x < g.W - 16; x += 24) g.line([[x + 8, fy], [x, fy + 10]], { color: "ink2", lw: 1 });
+    g.box(bx, by, bw, bh, { tone: o.slide ? "s2" : "s1", text: o.slide ? "sliding" : "stuck", sub: m + " kg", glow: o.glow || 0 });
+    if (o.w) { g.arrow(bx + bw / 2, by - 64, bx + bw / 2, by - 4, { p: o.w, color: "s7", lw: 2.5, head: 9 }); g.text(bx + bw / 2 + 10, by - 42, "N = m·g = 491 N", { align: "left", color: "s7", size: 12, alpha: o.w }); }
+    if (o.push > 0) { const L0 = o.push * sc; g.arrow(bx - 6 - L0, by + bh * 0.4, bx - 6, by + bh * 0.4, { color: "s1", lw: 3, head: 10 }); g.text(bx - 6 - L0 / 2, by + bh * 0.4 - 16, "push " + Math.round(o.push) + " N", { color: "s1", size: 12, bold: true }); }
+    if (o.fric > 0) { const L1 = o.fric * sc; g.arrow(bx + bw / 2, fy - 8, bx + bw / 2 - L1, fy - 8, { color: "s2", lw: 3, head: 10 }); g.text(bx + bw / 2 - L1 / 2, fy + 22, "friction " + Math.round(o.fric) + " N", { color: "s2", size: 12, bold: true }); }
+  };
+  const steps = [
+    { how: 0, title: "The weight presses down", dur: 3,
+      text: "A 50 kg block weighs $N = m g = 50 \\times 9.81 = 491$ N. The floor pushes back up with the same normal force.",
+      draw(g, p) { scene(g, { w: p, push: 0, fric: 0 }); } },
+    { how: 1, title: "Push, and friction pushes back", dur: 3.5,
+      text: "Your push grows from 0 to 300 N. Static friction grows with it, exactly as large and opposite: the net force is zero, so the block stays put.",
+      draw(g, p) { const f = 300 * g.ease(p); scene(g, { w: 1, push: f, fric: f }); g.chip(g.W / 2, 26, "net force 0 N", { tone: "s3" }); } },
+    { how: 2, title: "The limit is reached", dur: 3.5,
+      text: "Static friction cannot exceed $\\mu_s N = 0.9 \\times 491 = 441$ N. When the push reaches 441 N, the grip lets go.",
+      draw(g, p) { const f = 300 + (lim - 300) * g.ease(p); scene(g, { w: 1, push: f, fric: f, glow: g.seg(p, 0.8, 1) }); g.chip(g.W / 2, 26, "limit μs·N = 441 N", { tone: "s3", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 3, title: "Sliding friction is lower", dur: 4,
+      text: "Sliding, friction falls to $\\mu_k N = 0.7 \\times 491 = 343$ N. The leftover 98 N speeds the block up at $98/50 = 2.0$ m/s².",
+      draw(g, p) { const f = lim - (lim - kin) * g.seg(p, 0, 0.3); scene(g, { w: 1, push: lim, fric: f, slide: true, dx: 110 * p * p }); g.chip(g.W / 2, 26, "net 441 − 343 = 98 N →", { tone: "s2", alpha: g.seg(p, 0.3, 0.6) }); } },
+    { how: 4, title: "The same in a tyre", dur: 4.5,
+      text: "From 100 km/h a rolling tyre with peak grip μ = 0.9 stops the car in 43.7 m; locked wheels sliding at μ = 0.7 need 56.2 m.",
+      draw(g, p) {
+        const x0 = 40, w = g.W - 120, dmax = 60, rows = [["rolling, μ 0.9", (100 / 3.6) ** 2 / (2 * 0.9 * G0), "s3"], ["locked, μ 0.7", (100 / 3.6) ** 2 / (2 * 0.7 * G0), "s8"]];
+        rows.forEach(([lab, d, tone], k) => {
+          const y = g.H * 0.3 + k * g.H * 0.3, u = Math.min(1, g.seg(p, 0, 0.85) * dmax / d) , len = (d / dmax) * w * u;
+          g.text(x0, y - 22, lab, { align: "left", size: 12.5, bold: true });
+          g.box(x0, y - 10, len, 20, { tone, r: 4 });
+          g.box(x0 + len - 4, y - 16, 34, 32, { fill: "surface", stroke: tone, r: 6, text: "car", size: 11 });
+          if (u >= 1) g.text(x0 + len + 38, y, d.toFixed(1) + " m", { align: "left", size: 12.5, bold: true, color: tone });
+        });
+        g.text(x0, g.H - 18, "braking distance d = v² / (2 μ g), from 100 km/h", { align: "left", size: 11.5, color: "ink2" });
+      } },
+  ];
+  L.flow({ title: "Watch a block break loose", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+sim();
+init(); draw();
+L.preview(ui.els.play, () => { tau = TEND; }, init);
+draw();
+</script>
+</body></html>

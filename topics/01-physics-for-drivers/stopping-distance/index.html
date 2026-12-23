@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopping distance</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="stopping-distance">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Keep at least a two-second gap to the vehicle in front on fast roads, at least double it in the wet, and up to ten times on ice (UK Highway Code, rule 126). Never drive faster than lets you stop within the distance you can see to be clear.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Stopping a car happens in two parts. First you have to notice the danger and move your foot to the brake, and during that "thinking" time the car keeps going at full speed. Then the brakes slow it down, as hard as the tyres' grip allows. The first part grows in proportion to the speed; the second grows with the speed squared, because the car carries four times the kinetic energy at twice the speed and the brakes can only remove it at a limited rate.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A hazard appears. You need a reaction time $t_r$, typically about 1 second, to see it, decide and press the brake.</li>
+    <li>During that time the car travels the thinking distance $v \, t_r$ without slowing down at all.</li>
+    <li>The brakes bite. The tyres can slow the car at most by $a = \mu g$, about 7.8 m/s² on a dry road and far less on ice.</li>
+    <li>The car covers the braking distance $v^2 / (2a)$ until it stops; stopping distance is thinking plus braking distance.</li>
+    <li>Double the speed: the thinking distance doubles, the braking distance quadruples.</li>
+  </ol>
+</div>
+<h2>The two parts of every stop</h2>
+<p>Driving manuals have taught stopping distances as two parts for decades. The UK Highway Code's table, for example, gives 9 m thinking plus 14 m braking at 30 mph (48 km/h), 23 m in all, and 21 m plus 75 m at 70 mph (113 km/h), 96 m in all. Those figures assume a thinking time of about 0.67 s and a deceleration of about 6.5 m/s². Research on drivers' reactions (M. Green, 2000) found brake reaction times of about 0.7 s when a driver expects to brake, about 1.25 s for an unexpected but ordinary event, and about 1.5 s for a real surprise. Tiredness, alcohol and a phone in the hand make them longer still.</p>
+$$ s_{\text{think}} = v \, t_r $$
+<span class="fx"><b>In words:</b> until your foot reaches the brake, the car does not slow down at all, so it covers speed times time. At 50 km/h (13.9 m/s) one second of reaction is 13.9 m.<span class="sym">$s_{\text{think}}$ — thinking (reaction) distance (m); $v$ — speed (m/s; divide km/h by 3.6); $t_r$ — reaction time (s)</span></span>
+$$ s_{\text{brake}} = \frac{v^2}{2a}, \qquad a = g\,(\mu \cos\alpha + \sin\alpha) $$
+<span class="fx"><b>In words:</b> at a steady deceleration the braking distance is the speed squared over twice the deceleration. The deceleration is set by the grip: $\mu g$ on a level road, a little more uphill (gravity helps), less downhill (gravity pushes you on).<span class="sym">$s_{\text{brake}}$ — braking distance (m); $a$ — deceleration (m/s²); $\mu$ — tyre–road friction coefficient actually used (about 0.8 dry, 0.5 wet, 0.25 packed snow, 0.1 ice); $g$ — 9.81 m/s²; $\alpha$ — slope angle, positive uphill</span></span>
+$$ s_{\text{stop}} = v \, t_r + \frac{v^2}{2a} $$
+<span class="fx"><b>In words:</b> the total is a part that grows in step with the speed plus a part that grows with its square. At town speeds both parts are similar; on the motorway the braking part dominates.<span class="sym">$s_{\text{stop}}$ — total stopping distance (m)</span></span>
+<p>The squared term has a brutal consequence. At the exact point where a car from 50 km/h (31 mph) has just stopped, a car that started from 100 km/h (62 mph) is still going at full speed: its driver has not even started braking. More on where the grip comes from on the <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a> page.</p>
+<div class="callout"><b>Common misconception</b>"With ABS I stop much shorter." ABS keeps the wheels turning so you can steer and keeps the tyres near their peak grip, but it cannot add grip, and on loose gravel or fresh snow a locked wheel can even stop shorter. The thinking distance is untouched by any brake system.</div>
+<p><b>About the model.</b> The lab assumes a constant reaction time, full braking at once (real brakes need about 0.2–0.3 s to build up pressure, added here to the reaction time) and a constant deceleration $g(\mu\cos\alpha + \sin\alpha)$ until the car stops, with no air drag. Real cars with good tyres on dry asphalt can brake a bit harder than μ = 0.8 suggests, about 9–10 m/s², and worn tyres, a heavy load or hot brakes make it worse. The slope is in per cent (10 % = 10 m of height per 100 m).</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (dry, 1.0 s, flat): car A at 50 km/h stops in 26.2 m (13.9 m thinking + 12.3 m braking); car B at 100 km/h needs 76.9 m (27.8 + 49.2). The speed doubled: thinking doubled, braking quadrupled.</li>
+  <li>Watch the readout "B's speed where A stopped": at 26.2 m car B is still at 100 km/h. Set B to 60 km/h: it passes that point at about 41 km/h.</li>
+  <li>Choose "wet" (μ 0.5): B at 100 km/h now needs 106.4 m. Choose "ice" (μ 0.1): A at 50 km/h needs 112.2 m, more than B on a dry road. Add a 10 % downhill slope on ice and the brakes cannot stop the car at all.</li>
+  <li>Back on dry, set the slope to −8 % (downhill): B's braking distance grows from 49.2 m to 54.8 m. Set the reaction time to 2.0 s (distracted): B's thinking distance alone is 55.6 m.</li>
+</ul></div>
+<div class="refs">References: Department for Transport, "The Highway Code", rule 126 and the typical stopping distances table (GOV.UK); M. Green, "How long does it take to stop? Methodological analysis of driver perception-brake times", Transportation Human Factors 2(3), 195–216 (2000); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), braking and tyre–road friction; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter on braking performance.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="scene"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81;
+const SURF = { dry: 0.8, wet: 0.5, snow: 0.25, ice: 0.1 };
+const S = new L.Plot("#scene", { height: 190, xlim: [-6, 100], ylim: [-0.2, 3.7], pad: { l: 14, r: 14, t: 8, b: 28 } });
+const P = new L.Plot("#c", { height: 240, xlim: [0, 150], ylim: [0, 200], pad: { l: 56, b: 38 } });
+const ui = L.controls("#ctl", {
+  vA: { label: "speed of car A (km/h)", min: 20, max: 150, step: 5, value: 50, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  vB: { label: "speed of car B (km/h)", min: 20, max: 150, step: 5, value: 100, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  tr: { label: "reaction time (s)", min: 0.5, max: 2.5, step: 0.1, value: 1.0, fmt: (v) => v.toFixed(1) + " s" },
+  surf: { type: "select", label: "road surface", options: { dry: "dry asphalt (μ 0.8)", wet: "wet asphalt (μ 0.5)", snow: "packed snow (μ 0.25)", ice: "ice (μ 0.1)" }, value: "dry" },
+  slope: { label: "slope (%; + uphill, − downhill)", min: -10, max: 10, step: 1, value: 0, fmt: (v) => (v > 0 ? "+" : "") + v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Hazard!", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, () => draw());
+let t = 0;
+function decel() { const al = Math.atan(ui.v.slope / 100); return G0 * (SURF[ui.v.surf] * Math.cos(al) + Math.sin(al)); }
+function stopOf(kmh) {
+  const v = kmh / 3.6, a = decel(), th = v * ui.v.tr;
+  if (a <= 0.05) return { v, a, th, br: Infinity, tot: Infinity, tStop: Infinity };
+  const br = v * v / (2 * a); return { v, a, th, br, tot: th + br, tStop: ui.v.tr + v / a };
+}
+function posAt(s, tt) {   // distance covered and speed at time tt after the hazard
+  if (tt <= ui.v.tr) return [s.v * tt, s.v];
+  const u = Math.min(tt - ui.v.tr, s.v / Math.max(s.a, 1e-9));
+  return [s.th + s.v * u - 0.5 * s.a * u * u, Math.max(0, s.v - s.a * u)];
+}
+function speedAtDist(s, d) {   // speed (m/s) of a car passing distance d
+  if (d <= s.th) return s.v;
+  const v2 = s.v * s.v - 2 * s.a * (d - s.th); return v2 > 0 ? Math.sqrt(v2) : 0;
+}
+const fmtD = (d) => (isFinite(d) ? L.fmt(d, 1) + " m" : "does not stop");
+function car(x, y, col) {
+  S.rect(x - 4.4, y - 0.06, x, y + 0.42, { color: col, alpha: 0.85, stroke: col, width: 1 });
+}
+function draw() {
+  const A = stopOf(ui.v.vA), B = stopOf(ui.v.vB);
+  const far = Math.max(isFinite(A.tot) ? A.tot : 0, isFinite(B.tot) ? B.tot : 0, 30);
+  const xmax = isFinite(A.tot) && isFinite(B.tot) ? Math.ceil(far * 1.12 / 10) * 10 : Math.ceil(far * 1.12 / 10) * 10 + 40;
+  S.setLimits([-6, xmax], null); S.clear().axes({ xlabel: "distance from where the hazard is seen (m)", grid: false, y: false });
+  [[A, 1.85, "A"], [B, 0.25, "B"]].forEach(([s, y, name]) => {
+    const end = isFinite(s.tot) ? s.tot : xmax;
+    S.line([-6, xmax], [y - 0.1, y - 0.1], { color: L.col("ink2"), width: 1 });
+    S.rect(0, y - 0.1, Math.min(s.th, xmax), y - 0.3, { color: L.col("s1"), alpha: 0.75 });
+    S.rect(s.th, y - 0.1, end, y - 0.3, { color: L.col("s2"), alpha: 0.75 });
+    const [x, vNow] = posAt(s, t);
+    car(Math.min(x, xmax), y, name === "A" ? L.col("s7") : L.col("s3"));
+    S.text(name + "  " + (name === "A" ? ui.v.vA : ui.v.vB) + " km/h → " + L.fmt(vNow * 3.6, 0) + " km/h", 1, y + 0.95, { size: 12, weight: 600 });
+    S.text(isFinite(s.tot) ? "stops after " + L.fmt(s.tot, 1) + " m" : "cannot stop: slides on", xmax, y + 0.95, { size: 12, color: isFinite(s.tot) ? L.col("ink2") : L.col("s8"), align: "right", weight: 600 });
+  });
+  S.vline(0, { color: L.col("s8"), width: 2 }); S.text("hazard seen", 0.5, 3.5, { size: 11.5, color: L.col("s8") });
+  if (isFinite(A.tot)) S.vline(A.tot, { color: L.col("s7"), dash: [4, 4], width: 1 });
+  // chart: stopping distance against speed
+  const vs = L.linspace(0, 150, 151), th = vs.map((k) => (k / 3.6) * ui.v.tr), a = decel();
+  const tot = vs.map((k, i) => (a > 0.05 ? th[i] + (k / 3.6) ** 2 / (2 * a) : NaN));
+  const ymax = a > 0.05 ? Math.min(600, Math.max(100, Math.ceil(Math.max(...tot.filter((q, i) => vs[i] <= Math.max(ui.v.vA, ui.v.vB) + 10)) * 1.25 / 50) * 50)) : 200;
+  P.setLimits([0, 150], [0, ymax]);
+  P.clear().axes({ xlabel: "speed (km/h)", ylabel: "distance to stop (m)", grid: true });
+  P.clip(true);
+  P.band(vs, vs.map(() => 0), th, { color: L.col("s1"), alpha: 0.35 });
+  if (a > 0.05) { P.band(vs, th, tot.map((q) => Math.min(q, ymax * 2)), { color: L.col("s2"), alpha: 0.35 }); P.line(vs, tot, { color: L.col("s2"), width: 2 }); }
+  P.line(vs, th, { color: L.col("s1"), width: 2 });
+  P.clip(false);
+  if (a <= 0.05) P.text("the brakes cannot stop the car on this slope", 75, ymax * 0.6, { align: "center", size: 13, color: L.col("s8") });
+  if (isFinite(A.tot)) P.dot(ui.v.vA, Math.min(A.tot, ymax), { r: 6, color: L.col("s7") });
+  if (isFinite(B.tot)) P.dot(ui.v.vB, Math.min(B.tot, ymax), { r: 6, color: L.col("s3") });
+  L.readout("#ro", {
+    "deceleration": a > 0.05 ? L.fmt(a, 2) + " m/s² (" + L.fmt(a / G0, 2) + " g)" : "≈ 0: the slope beats the grip",
+    "A: thinking + braking": L.fmt(A.th, 1) + " + " + (isFinite(A.br) ? L.fmt(A.br, 1) : "∞") + " m",
+    "A: stopping distance": fmtD(A.tot),
+    "B: thinking + braking": L.fmt(B.th, 1) + " + " + (isFinite(B.br) ? L.fmt(B.br, 1) : "∞") + " m",
+    "B: stopping distance": fmtD(B.tot),
+    "B's speed where A stopped": isFinite(A.tot) && isFinite(B.br) ? L.fmt(speedAtDist(B, A.tot) * 3.6, 0) + " km/h" : "–",
+  });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "thinking distance", color: L.col("s1"), kind: "box" }, { label: "braking distance", color: L.col("s2"), kind: "box" },
+  { label: "car A", color: L.col("s7"), kind: "dot" }, { label: "car B", color: L.col("s3"), kind: "dot" }]);
+const loop = L.loop((dt) => {
+  t += dt; draw();
+  const A = stopOf(ui.v.vA), B = stopOf(ui.v.vB), tEnd = Math.min(30, Math.max(A.tStop, B.tStop));
+  if (t >= tEnd) { t = tEnd; draw(); return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Hazard!", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { const A = stopOf(ui.v.vA), B = stopOf(ui.v.vB); if (!loop.running && t >= Math.min(30, Math.max(A.tStop, B.tStop)) - 1e-6) t = 0; play0(); };
+function init() { t = 0; }
+
+// mechanism flow: one stop from 50 km/h, then the same from 100 km/h
+(() => {
+  const tr = 1.0, a = 0.8 * G0, v1 = 50 / 3.6, v2 = 100 / 3.6;
+  const th1 = v1 * tr, br1 = v1 * v1 / (2 * a), th2 = v2 * tr, br2 = v2 * v2 / (2 * a);
+  const road = (g, y, dmax) => { const x0 = 64, w = g.W - 100; g.line([[x0 - 14, y + 16], [g.W - 20, y + 16]], { color: "ink2", lw: 1 }); return (d) => x0 + (d / dmax) * w; };
+  const carAt = (g, X, y, tone) => g.box(X - 34, y - 6, 34, 18, { tone, r: 4 });
+  const lane = (g, y, dmax, th, br, u1, u2, tone, label) => {
+    const X = road(g, y, dmax);
+    if (u1 > 0) g.box(X(0), y + 20, X(th * u1) - X(0), 10, { fill: "s1", stroke: "s1", r: 2 });
+    if (u2 > 0) g.box(X(th), y + 20, X(th + br * u2) - X(th), 10, { fill: "s2", stroke: "s2", r: 2 });
+    const d = th * u1 + br * u2; carAt(g, X(d), y, tone);
+    g.text(72, y - 26, label, { align: "left", size: 12, bold: true });
+    return X;
+  };
+  const hazard = (g, X, y0, y1) => { g.line([[X(0), y0], [X(0), y1]], { color: "s8", lw: 2 }); g.text(X(0) + 4, y0 - 6, "hazard seen", { align: "left", color: "s8", size: 11.5 }); };
+  // braking progress as a fraction of the braking distance, for a time fraction q of the braking time
+  const brk = (q) => 1 - (1 - q) * (1 - q);
+  const steps = [
+    { how: 0, title: "A hazard appears", dur: 3,
+      text: "A child steps out. The driver at 50 km/h (13.9 m/s) needs a reaction time of about 1 second to see it, decide and move the foot to the brake.",
+      draw(g, p) { const X = lane(g, g.H * 0.4, 30, th1, br1, 0, 0, "s7", "car A, 50 km/h"); hazard(g, X, g.H * 0.2, g.H * 0.62); g.chip(g.W / 2, g.H * 0.8, "reaction time ≈ 1.0 s", { tone: "s1", alpha: p }); } },
+    { how: 1, title: "Thinking distance", dur: 3.5,
+      text: "During that second the car does not slow down: it covers $13.9 \\times 1.0 = 13.9$ m at full speed.",
+      draw(g, p) { const X = lane(g, g.H * 0.4, 30, th1, br1, p, 0, "s7", "car A, 50 km/h"); hazard(g, X, g.H * 0.2, g.H * 0.62); g.chip(X(th1 * p), g.H * 0.8, "thinking " + (th1 * p).toFixed(1) + " m", { tone: "s1" }); } },
+    { how: 2, title: "The brakes bite", dur: 3,
+      text: "Now the tyres slow the car as hard as a dry road allows: $a = \\mu g = 0.8 \\times 9.81 = 7.8$ m/s², a loss of 28 km/h every second.",
+      draw(g, p) { const X = lane(g, g.H * 0.4, 30, th1, br1, 1, brk(0.25 * p), "s7", "car A, 50 km/h"); hazard(g, X, g.H * 0.2, g.H * 0.62); g.chip(g.W / 2, g.H * 0.8, "deceleration 7.8 m/s²", { tone: "s2", alpha: g.seg(p, 0, 0.4) }); } },
+    { how: 3, title: "Braking distance, then stop", dur: 3.5,
+      text: "Braking takes $13.9 / 7.8 = 1.8$ s and $13.9^2 / (2 \\times 7.8) = 12.3$ m. Stopping distance: 13.9 + 12.3 = 26.2 m.",
+      draw(g, p) { const X = lane(g, g.H * 0.4, 30, th1, br1, 1, brk(0.25 + 0.75 * p), "s7", "car A, 50 km/h"); hazard(g, X, g.H * 0.2, g.H * 0.62); g.chip(X(th1 + br1) - 20, g.H * 0.8, "stopped after 26.2 m", { tone: "s7", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 4, title: "Twice the speed", dur: 5,
+      text: "From 100 km/h: thinking 27.8 m (×2), braking 49.2 m (×4), 76.9 m in all. Where car A stopped, car B has not even started to brake.",
+      draw(g, p) {
+        const dmax = 82, X = lane(g, g.H * 0.3, dmax, th1, br1, 1, 1, "s7", "car A, 50 km/h: 26.2 m");
+        const q = p * 2.2;   // time in the flow, scaled: B needs about twice as long
+        const u1 = Math.min(1, q / 1.0), u2 = q > 1 ? brk(Math.min(1, (q - 1) / 1.2)) : 0;
+        lane(g, g.H * 0.62, dmax, th2, br2, u1, u2, "s3", "car B, 100 km/h: 76.9 m");
+        hazard(g, X, g.H * 0.12, g.H * 0.78);
+        g.line([[X(th1 + br1), g.H * 0.2], [X(th1 + br1), g.H * 0.78]], { color: "s7", lw: 1, dash: [4, 4] });
+        g.chip(g.W / 2, g.H * 0.9, "thinking ×2, braking ×4", { tone: "s2", alpha: g.seg(p, 0.7, 1) });
+      } },
+  ];
+  L.flow({ title: "Watch a car stop", steps, height: (w) => Math.max(260, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { const A = stopOf(ui.v.vA), B = stopOf(ui.v.vB); t = Math.min(30, Math.max(A.tStop, B.tStop)); }, init);
+draw();
+</script>
+</body></html>
