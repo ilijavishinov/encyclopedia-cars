@@ -86,7 +86,7 @@ window.TOPICS = [
     who: "Maurice Olley (General Motors, 1930s)", paper: "",
     blurb: "The spring carries the body and soaks up bumps, the damper stops the bouncing: one corner of a car, a heavy body and a light wheel, rides over a bump." },
   { slug: "rack-and-pinion", cat: "chassis", year: null, title: "Rack-and-pinion steering",
-    who: "BMW 303 (1933); Ackermann geometry (Lankensperger and Ackermann, 1817–1818)", paper: "",
+    who: "BMW 303 (1933); Ackermann geometry (Lankensperger and Ackermann, 1816–1818)", paper: "",
     blurb: "The steering wheel turns a small pinion that slides a toothed rack sideways; tie rods swing the front wheels, and the steering ratio sets how many turns it takes from lock to lock." },
   { slug: "understeer-oversteer", cat: "chassis", year: 1940, title: "Understeer & oversteer",
     who: "Maurice Olley (1930s); P. Riekert and T. E. Schunck (1940); L. Segel (1956)", paper: "Riekert and Schunck, \"Zur Fahrmechanik des gummibereiften Kraftfahrzeugs\" (1940)",
