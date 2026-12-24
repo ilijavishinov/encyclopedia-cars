@@ -500,9 +500,9 @@
   G("torque converter|hydrodynamic torque converter", "A pump wheel, a turbine wheel and a stator in an oil-filled housing that connect an engine to an automatic gearbox: it lets the car stand in gear and gives up to about 2.5 times the torque while pulling away.", "torque-converter");
   G("fluid coupling", "Two bladed wheels facing each other in oil, one driven by the engine, the other driving the gearbox; it passes torque without a solid link but cannot increase it.", "torque-converter");
   G("impeller|pump wheel", "The bladed wheel of a torque converter that the engine turns; it flings the oil outwards towards the turbine.", "torque-converter");
-  G("turbine wheel", "The bladed wheel of a torque converter on the gearbox's input shaft, pushed round by the oil coming from the pump wheel.", "torque-converter");
+  G("converter turbine", "The bladed wheel of a torque converter on the gearbox's input shaft, pushed round by the oil coming from the pump wheel.", "torque-converter");
   G("lock-up clutch|converter clutch", "A clutch inside a torque converter that joins engine and gearbox directly at cruise, so no power is lost to slip in the oil.", "torque-converter");
-  G("speed ratio", "In a torque converter, the turbine's speed divided by the engine's: 0 at standstill, 1 with no slip.", "torque-converter");
+  G("converter speed ratio", "In a torque converter, the turbine's speed divided by the engine's: 0 at standstill, 1 with no slip.", "torque-converter");
   G("stall speed", "The highest engine speed a torque converter allows at full throttle while the car is held still, roughly 1,500 to 2,300 rpm in ordinary cars.", "torque-converter");
   G("coupling point", "The speed ratio (about 0.85 to 0.9) from which a torque converter no longer multiplies torque and its stator starts to turn freely.", "torque-converter");
   G("one-way clutch|overrunning clutch|freewheel clutch", "A clutch that locks in one turning direction and turns freely in the other.", "torque-converter");
