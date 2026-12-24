@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shock absorbers (dampers)</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="shock-absorbers" data-noterms="piston, compression">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push a syringe full of water empty through its needle. Slowly it takes no effort. Fast, it feels almost solid, because the water has to squeeze through a tiny hole. A shock absorber is such a syringe filled with oil, bolted between the wheel and the body of the car. The springs carry the car and swallow the bumps, but left alone they would go on bouncing. The damper resists every movement, more strongly the faster it is, and the energy of the bounce ends up as warm oil.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The wheel moves up or down against the body and drives a piston through a tube full of oil.</li>
+    <li>Rebound: the damper is pulled long. The piston moves up, and the oil above it can only escape through small holes in the piston. The pressure rises and pulls against the movement.</li>
+    <li>Faster movement needs much more pressure for the same hole. At a set pressure a spring-loaded valve opens and lets more oil through, so the force keeps growing, but more gently.</li>
+    <li>Compression: the piston rod pushes into the tube and takes up space. The oil it displaces leaves through a valve at the foot into the outer tube. This side is tuned softer.</li>
+    <li>The energy goes into the oil as heat, which the outer tube gives off to the air. The bounce dies away in a swing or two.</li>
+    <li>Wear lets oil slip past the valves. The damper then resists slow movements hardly at all: the body floats and the wheel hops.</li>
+  </ol>
+</div>
+<h2>From leather straps to oil</h2>
+<p>Horse carriages had no dampers: the leaves of their springs rubbed on each other, and that was enough at walking speed. Early cars needed more. J. M. M. Truffault's friction discs came before 1900, and in the US a leather strap called the Gabriel Snubber held the axle back in rebound. Oil slowly took over. A telescopic oil damper was patented in 1901, Maurice Houdaille worked on a rotating vane in a housing of oil from 1906, and Monroe began to make telescopic ones in 1934. By the late 1950s they were standard on cars. In 1950 the Frenchman de Carbon added pressurised gas, which keeps the oil from foaming.</p>
+$$ F = A\,\Delta p, \qquad \Delta p = \frac{\rho}{2}\left(\frac{A\,v}{C_d\,a}\right)^{2} $$
+<span class="fx"><b>In words:</b> the force of the damper is the oil pressure times the area it acts on. To push oil through a fixed hole twice as fast takes four times the pressure. With holes alone a damper would be too soft in slow body movements and far too hard on sharp bumps, and this is why the valves are needed.<span class="sym">$F$ — damping force (N); $A$ — area that displaces the oil (m²; 6.7 cm² in rebound and 1.3 cm² in compression in the lab); $\Delta p$ — pressure difference across the valve (Pa); $\rho$ — density of the oil (870 kg/m³); $v$ — piston speed (m/s); $C_d$ — discharge coefficient of a sharp hole (about 0.7, no unit); $a$ — area of the holes (m²)</span></span>
+<h2>The curve that sets the character of a car</h2>
+<p>Engineers describe a damper by its force at each piston speed. Slow movements, below about 0.1 m/s, come mostly from the body: rolling into a bend, diving under the brakes. Fast ones come from the wheel hitting an edge. The small holes control the slow part and the spring-loaded valves the fast part. Most cars are damped more in rebound than in compression, often two to three times as much, because a hard push from below is what passengers feel, while holding the wheel back as it drops costs less comfort.</p>
+$$ P = F\, v $$
+<span class="fx"><b>In words:</b> the heat made at each moment is force times speed. A damper that holds back with 700 N at 0.3 m/s turns 210 W into heat for that moment. All the energy stored in the spring by a bump has to leave this way.<span class="sym">$P$ — power turned into heat (W); $F$ — damping force (N); $v$ — piston speed (m/s)</span></span>
+<p>How much damping a car needs follows from the <a href="../../07-suspension-steering/quarter-car-suspension/index.html">quarter-car model</a>, where one number, the damping ratio, stands for the whole curve. That page treats the damper as a simple straight line of 1,600 N·s/m. The lab here uses a curve closer to a real one; averaged over both directions at 0.3 m/s it gives 1,700 N·s/m, almost the same.</p>
+<h2>How a damper ages</h2>
+<p>A damper works at every ripple of the road. Its seals and valve edges wear, some oil may be lost, and air can mix with the rest. It happens so slowly that drivers get used to it. The signs are a car that floats after a dip, dives when braking or shakes on rough bends, an oily damper tube, and patches of uneven wear on the tyres. The German inspection body TÜV NORD advises a check every 20,000 km. In a test by TÜV for the damper maker Monroe, a car with dampers worn by half needed 6 m more (20 per cent) to stop from 80 km/h; other cars in the same tests needed only 1 to 2 m more. The electronics of <a href="../../08-brakes/abs/index.html">ABS</a> and stability control suffer too, because they can only use the grip of a tyre that is pressed on the road.</p>
+<div class="callout safety"><b>Safety first</b>Look and listen, but leave the repair to a workshop. The spring around a strut is squeezed with several kilonewtons and can kill when it is released without the proper tool, and gas-filled dampers are under pressure even when they are off the car: never open, drill or heat one. Dampers are normally replaced in pairs on the same axle, so that both sides hold the car equally.</div>
+<div class="callout"><b>Common misconception</b>"Shock absorbers carry the car and absorb the shocks." The springs do both. A damper pushes with almost no force when it stands still, so new ones do not raise a sagging car. J. C. Dixon, who wrote the handbook on the subject, calls the usual name misleading.</div>
+<p><b>About the model.</b> A twin-tube damper with a 32 mm piston and a 13 mm rod. The holes and the spring-loaded valves are sized so that the force curve looks like a typical family car: it reaches about 2,000 N in rebound and 1,000 N in compression at 1 m/s, in the range of a damper measured in a Chalmers master's thesis with Volvo. "Valve stiffness" makes holes smaller and valve springs stiffer together; "wear" adds a leak past the valves, and full wear is a damper that is really finished. The bounce uses the corner of the quarter-car page (350 kg body, 40 kg wheel, 22 kN/m spring, 200 kN/m tyre) with the damper moving as much as the wheel. Rubber mounts, gas pressure, foaming and the thinning of warm oil are left out.</p>
+<div class="callout try"><b>Try this</b><ul>
+<li>Defaults (new damper, rebound at 0.3 m/s): it holds back with 700 N at 10.4 bar and makes 210 W of heat. Drag the speed to −0.30: only 320 N, because compression is tuned softer.</li>
+  <li>Double the speed to 0.60 m/s: the force rises to 1,257 N, not to four times as much, because the spring-loaded valve is open. Find the bend in the curve where it opens.</li>
+  <li>Set the wear to 50 %: 396 N are left at 0.3 m/s. After the push the car now swings 29 instead of 11 mm past its rest height, and it is still moving by more than 5 mm after 4 seconds.</li>
+  <li>Switch the test to the ripples: with the new damper the tyre load swings between 47 and 153 per cent, at 50 % wear between 24 and 175. At full wear the tyre leaves the road for a moment. Stiffer valves (200 %) hold it between 66 and 136, but they pass more of each bump on to the passengers.</li>
+</ul></div>
+<div class="refs">References: J. C. Dixon, "The Shock Absorber Handbook" (2nd ed., Wiley, 2007), chapter 1 (history, twin-tube and gas dampers, the flow through the four valves); T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 5; Chalmers University of Technology, master's thesis 2015:01 on modelling a twin-tube shock absorber (measured force–velocity curves); TÜV NORD, "Shock absorber check"; Tenneco, "Car safety systems at risk from worn shock absorbers" (press release on the TÜV braking tests); ZF Aftermarket, "Inspecting shock absorbers".</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="b"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const RHO = 870, CD = 0.7, AR = 6.71e-4, AC = 1.33e-4;   // kg/m³; area of the ring above the piston and of the rod, m²
+const press = (Q, a, p0, kv) => { let lo = 0, hi = 500; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (CD * a * 1e-6 * Math.sqrt(2e5 * m / RHO) + kv * 1e-6 * Math.max(0, m - p0) < Q) lo = m; else hi = m; } return lo; };   // bar needed to push Q (m³/s) through holes a (mm²) and a valve opening at p0
+const opens = (v, s) => (v >= 0 ? 5.5 : 12) * s;
+const pres = (v, s, w) => (v >= 0 ? press(AR * v, 3 / Math.sqrt(s) + 9 * w, 5.5 * s, 20 / s) : press(-AC * v, 0.42 / Math.sqrt(s) + 1.26 * w, 12 * s, 1.5 / s));
+const force = (v, s, w) => pres(v, s, w) * 1e5 * (v >= 0 ? AR : -AC);   // N; v > 0 rebound (getting longer), v < 0 compression
+const KS = 22000, KT = 200000, MS = 350, MU = 40, FST = (MS + MU) * 9.81, cache = {};
+function run(s, w, mode) {   // quarter car with this damper: a push of 5 cm let go, or 5 mm ripples at 12 Hz
+  const key = [s, w, mode].join(); if (cache[key]) return cache[key];
+  const tab = L.range(601).map((i) => force((i - 300) / 100, s, w)), f = (v) => { const x = L.clamp(v * 100 + 300, 0, 599.99), i = Math.floor(x); return tab[i] + (tab[i + 1] - tab[i]) * (x - i); };
+  let zs = mode === "push" ? -0.05 : 0, zu = zs * KS / (KS + KT), vs = 0, vu = 0; const dt = 0.00025, o = { t: [], z: [], load: [], lo: 999, hi: 0, last: 0, peaks: [], air: 0 };
+  for (let i = 0; i < 4 / dt; i++) { const t = i * dt, zr = mode === "push" ? 0 : 0.005 * Math.sin(2 * Math.PI * 12 * t), Fs = KS * (zu - zs) - f(vs - vu), Ft = Math.max(-FST, KT * (zr - zu)), v0 = vs;
+    vs += Fs / MS * dt; vu += (Ft - Fs) / MU * dt; zs += vs * dt; zu += vu * dt; const ld = 100 * (FST + Ft) / FST;
+    if (i % 8 === 0) { o.t.push(t); o.z.push(zs * 1000); o.load.push(ld); } if (v0 * vs < 0) o.peaks.push(zs * 1000); if (Math.abs(zs) > 0.005) o.last = t; if (t > 2) { o.lo = Math.min(o.lo, ld); o.hi = Math.max(o.hi, ld); if (ld < 0.01) o.air += dt; } }
+  if (Object.keys(cache).length > 60) for (const k in cache) delete cache[k];
+  return (cache[key] = o);
+}
+const kit = (S) => { const g = S.g || (S.g = L.flow.kit(S.ctx)); g.colors = {}; g.W = S.W; g.H = S.H; return g; };
+// cut through a twin-tube damper; pos -1..1 piston position, v speed, ph 0..1 phase of the moving oil
+function damper(g, x, y, h, { v, pos = 0, s = 1, w = 0, ph = 0.4, z = 1 }) {
+  const wo = 92 * z, wi = 58 * z, top = y + 34 * z, bot = y + h, ft = bot - 26 * z, rod = 15 * z, py = top + (ft - top) * (0.5 - 0.27 * pos), p = pres(v, s, w), ct = g.ctx, k = Math.min(1, p / 40), reb = v > 0.004, com = v < -0.004, op = p > opens(v, s);
+  g.box(x - wo / 2, top - 6 * z, wo, bot - top + 6 * z, { fill: g.a("s4", 0.16), stroke: "ink2", lw: 2.5, r: 7 });
+  const lev = top + (ft - top) * (0.4 + 0.12 * pos), gw = (wo - wi) / 2 - 5; ct.fillStyle = g.c("surface"); ct.fillRect(x - wo / 2 + 3, top - 3 * z, gw, lev - top); ct.fillRect(x + wi / 2 + 2, top - 3 * z, gw, lev - top);   // gas above the spare oil
+  g.box(x - wi / 2, top, wi, ft - top, { fill: g.a("s4", 0.22), stroke: "ink2", lw: 2, r: 2 });
+  if (reb) g.box(x - wi / 2 + 1, top + 1, wi - 2, py - top, { fill: g.a("s8", 0.15 + 0.6 * k), stroke: "s8", lw: 0.5, r: 1 }); if (com) g.box(x - wi / 2 + 1, py, wi - 2, ft - py - 1, { fill: g.a("s8", 0.15 + 0.6 * k), stroke: "s8", lw: 0.5, r: 1 });
+  const rt = y - 8 * z - 14 * z * pos; g.box(x - rod / 2, rt, rod, py - rt, { fill: g.a("ink2", 0.55), stroke: "ink2", r: 3, lw: 1 }); g.box(x - wo / 2, top - 12 * z, wo, 12 * z, { fill: g.a("ink2", 0.45), stroke: "ink2", r: 3 });
+  const hole = (rx, ry, rw, rh, open) => { ct.fillStyle = g.c("surface"); ct.fillRect(rx - rw / 2, ry - rh / 2, rw, rh); if (open) { ct.strokeStyle = g.c("s3"); ct.lineWidth = 2; ct.strokeRect(rx - rw / 2, ry - rh / 2, rw, rh); } };
+  g.box(x - wi / 2 + 2 + 3 * w * z, py - 8 * z, wi - 4 - 6 * w * z, 16 * z, { fill: "ink2", stroke: "ink2", r: 2 }); [-1, 1].forEach((q) => { hole(x + q * 13 * z, py, 3.5 * z, 17 * z, false); hole(x + q * 21 * z, py, (reb && op ? 7 : 4) * z, 17 * z, reb && op); });
+  g.box(x - wi / 2, ft, wi, 10 * z, { fill: "ink2", stroke: "ink2", r: 1 }); [-1, 1].forEach((q) => hole(x + q * 14 * z, ft + 5 * z, (com && op ? 8 : 4) * z, 11 * z, com && op));
+  g.box(x - 13 * z, bot, 26 * z, 12 * z, { fill: g.a("ink2", 0.45), stroke: "ink2", r: 4 });
+  const mv = (px, a, b, n) => { for (let i = 0; i < n; i++) { const u = (ph + i / n) % 1; g.dot(px, a + (b - a) * u, 2.7 * z, { tone: "s1" }); } }, sp = 34 * z;   // oil drops through piston, foot valve and leaks
+  if (reb) { [-13, 13].forEach((q) => mv(x + q * z, py - sp, py + sp, 4)); if (op) [-21, 21].forEach((q) => mv(x + q * z, py - sp, py + sp, 4)); [-14, 14].forEach((q) => mv(x + q * z, ft + 18 * z, ft - 22 * z, 2)); }
+  if (com) { [-21, -13, 13, 21].forEach((q) => mv(x + q * z, py + sp, py - sp, 3)); [-14, 14].forEach((q) => mv(x + q * z, ft - 22 * z, ft + 18 * z, op ? 4 : 2)); }
+  if (w > 0.15 && (reb || com)) [-1, 1].forEach((q) => mv(x + q * (wi / 2 - 2.5 * z), py + (reb ? -sp : sp), py + (reb ? sp : -sp), 4));
+  return { py, ft, op, reb, com, p };
+}
+const S = new L.Plot("#s", { height: 262, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const C = new L.Plot("#c", { height: 225, xlim: [-1, 1], ylim: [-1500, 2500], pad: { l: 58, b: 38, t: 12 } }), B = new L.Plot("#b", { height: 190, xlim: [0, 3], ylim: [-55, 45], pad: { l: 52, b: 38, t: 12 } });
+let ph = 0.4, tm = 0, live = null;
+const ui = L.controls("#ctl", {
+  v: { label: "piston speed", min: -1, max: 1, step: 0.05, value: 0.3, fmt: (v) => (Math.abs(v) < 0.01 ? "0 m/s" : Math.abs(v).toFixed(2) + " m/s " + (v > 0 ? "rebound" : "compression")) },
+  s: { label: "valve stiffness", min: 0.5, max: 2, step: 0.1, value: 1, fmt: (v) => Math.round(v * 100) + " %" },
+  w: { label: "wear (oil leaking past the valves)", min: 0, max: 1, step: 0.05, value: 0, fmt: (v) => (v < 0.01 ? "none, as new" : Math.round(v * 100) + " %") },
+  mode: { type: "select", label: "test on the car", options: { push: "push the corner down 5 cm and let go", rip: "drive over 5 mm ripples, 12 a second" }, value: "push" },
+  btns: { type: "buttons", items: [{ label: "▶ Move the piston", primary: true, id: "play" }] },
+}, (key) => { if (key === "v") live = null; draw(); });
+function draw() {
+  const s = +ui.v.s, w = +ui.v.w, v = live ? live.v : +ui.v.v, pos = live ? live.pos : 0; S.clear(); const g = kit(S), W = S.W, d = damper(g, W * 0.24, 38, 196, { v, pos, s, w, ph }), F = force(v, s, w);
+  g.text(W * 0.24, 254, d.reb ? "getting longer (rebound)" : d.com ? "being squeezed (compression)" : "standing still", { size: 12, color: "ink2" });
+  if (d.reb || d.com) { const x = W * 0.24 - 66, len = 14 + 42 * Math.min(1, Math.abs(F) / 1500); g.arrow(x, 74 + (d.reb ? 0 : len), x, 74 + (d.reb ? len : 0), { color: "s2", lw: 5, head: 13 }); g.text(x, 60, "force", { size: 11.5, color: "s2", bold: true }); }
+  const X = W * 0.45, rows = [["oil under " + d.p.toFixed(0) + " bar of pressure", "s8"], ["drops show where the oil flows", "s1"], [d.op ? "the spring-loaded valve is open" : "the spring-loaded valve is shut", d.op ? "s3" : "ink2"]]; if (w > 0.15) rows.push(["worn: oil leaks past the piston edge", "s2"]);
+  rows.forEach(([b, t], i) => { const y = 50 + i * 26; g.dot(X, y, 6, { tone: t }); g.text(X + 13, y, b, { size: 13, align: "left", max: W - X - 16 }); });
+  g.text(X - 6, 178, "holds back with " + Math.abs(F).toFixed(0) + " N", { size: 16, bold: true, align: "left" }); g.text(X - 6, 201, "makes " + Math.abs(F * v).toFixed(0) + " W of heat", { size: 13, align: "left", color: "ink2" });
+  const vs = L.linspace(-1, 1, 81), cur = vs.map((q) => force(q, s, w)), top = Math.max(2500, Math.ceil(cur[80] / 500) * 500), bt = Math.min(-1500, Math.floor(cur[0] / 500) * 500); C.setLimits([-1, 1], [bt, top]); C.clear().axes({ xlabel: "piston speed (m/s)", ylabel: "force (N)", grid: true }); C.hline(0, { color: L.col("ink2"), width: 1 }); C.vline(0, { color: L.col("ink2"), width: 1 });
+  if (s !== 1 || w > 0) C.line(vs, vs.map((q) => force(q, 1, 0)), { color: L.col("ink2"), dash: [5, 4], width: 1.6 }); C.line(vs, cur, { color: L.col("s2"), width: 3 }); C.dot(v, F, { r: 7, color: L.col("s2") }); C.text("rebound", 0.97, bt, { align: "right", dy: -10, size: 12, color: L.col("ink2") }); C.text("compression", -0.97, top, { align: "left", dy: 12, size: 12, color: L.col("ink2") });
+  const m = ui.v.mode, o = run(s, w, m), n = run(1, 0, m);
+  if (m === "push") { B.setLimits([0, 3], [-55, 45]); B.clear().axes({ xlabel: "time (s)", ylabel: "body height (mm)", grid: true }); B.hline(0, { color: L.col("ink2"), width: 1 }); B.line(n.t.slice(0, 1501), n.z.slice(0, 1501), { color: L.col("ink2"), dash: [5, 4], width: 1.6 }); B.line(o.t.slice(0, 1501), o.z.slice(0, 1501), { color: L.col("s1"), width: 2.6 }); }
+  else { const a = 1000, b = 1251, tt = o.t.slice(a, b), yy = o.load.slice(a, b); B.setLimits([2, 2.5], [0, 260]); B.clear().axes({ xlabel: "time (s)", ylabel: "tyre load (%)", grid: true }); B.hline(100, { color: L.col("ink2"), width: 1 }); B.line(tt, n.load.slice(a, b), { color: L.col("ink2"), dash: [5, 4], width: 1.6 }); B.line(tt, yy, { color: L.col("s1"), width: 2.6 }); }
+  const base = { "damping force": Math.abs(F).toFixed(0) + " N", "oil pressure": d.p.toFixed(1) + " bar", "force at 0.3 m/s": force(0.3, s, w).toFixed(0) + " N rebound, " + Math.abs(force(-0.3, s, w)).toFixed(0) + " N compression" };
+  L.readout("#ro", m === "push" ? { ...base, "first swing past rest": Math.abs(o.peaks[0] || 0).toFixed(0) + " mm", "within 5 mm after": o.last > 3.8 ? "more than 4 s" : o.last.toFixed(1) + " s" } : { ...base, "tyre load swings between": o.lo.toFixed(0) + " and " + o.hi.toFixed(0) + " %", "wheel off the road": (o.air / 2 * 100).toFixed(0) + " % of the time" });
+}
+S.ondraw = draw; C.ondraw = draw; B.ondraw = draw;
+L.legend("#leg", [{ label: "this damper", color: L.col("s2"), kind: "line" }, { label: "new damper, 100 % stiffness", color: L.col("ink2"), kind: "dash" }]); L.legend("#leg2", [{ label: "the car with this damper", color: L.col("s1"), kind: "line" }, { label: "with the new damper", color: L.col("ink2"), kind: "dash" }]);
+const loop = L.loop((dt) => { tm += dt; const V = Math.max(0.15, Math.abs(+ui.v.v)), a = 2 * Math.PI * tm / 3.2; live = { v: V * Math.cos(a), pos: Math.sin(a) }; ph = (ph + dt * (0.25 + 1.1 * Math.abs(live.v))) % 1; draw(); });
+L.playButton(ui.els.play, loop, ["▶ Move the piston", "⏸ Pause"]);
+function init() { live = null; tm = 0; }
+
+// mechanism flow: one bounce of the lab's damper, valve by valve
+(() => {
+  const f = (x, d = 0) => Math.abs(x).toFixed(d), N = (v, w = 0) => f(force(v, 1, w)), D = (g, x, o) => damper(g, x, 40, g.H - 72, { z: Math.min(1.12, g.H / 270), ...o });
+  const say = (g, x, y, t, o = {}) => g.text(x, y, t, { size: 13.5, align: "left", ...o }), O = run(1, 0, "push"), U = run(1, 1, "push");
+  const steps = [
+    { how: 0, title: "The wheel drives a piston", dur: 5, text: "The lower end of the damper sits on the wheel, the rod on the body. When the wheel falls into a dip, the damper gets longer; on a bump it is squeezed. Either way the piston moves through oil.",
+      draw(g, p) { const pos = Math.sin(p * 4 * Math.PI) * 0.9, v = Math.cos(p * 4 * Math.PI) * 0.02, x = g.W * 0.34; D(g, x, { v: p >= 1 ? 0 : v, pos, ph: p * 3 % 1 }); g.chip(x + 76, 28, "to the body", { tone: "s1", align: "left" }); g.chip(x + 76, g.H - 24, "to the wheel", { tone: "s2", align: "left" }); say(g, g.W * 0.6, g.H * 0.42, "inner tube: the piston in oil"); say(g, g.W * 0.6, g.H * 0.42 + 22, "outer tube: spare oil and gas"); } },
+    { how: 1, title: "Rebound: oil through small holes", dur: 5, text: `The damper is pulled long at a gentle 0.05 m/s. The oil above the piston has to pass its small holes. That takes ${f(pres(0.05, 1, 0), 1)} bar and gives ${N(0.05)} N of resistance.`,
+      draw(g, p) { const x = g.W * 0.3; D(g, x, { v: 0.05, pos: -0.6 + 1.2 * p, ph: p * 2 % 1 }); g.arrow(x - 84, g.H * 0.62, x - 84, g.H * 0.38, { color: "ink2", lw: 4, head: 11, p: g.seg(p, 0, 0.4) }); say(g, g.W * 0.52, g.H * 0.3, "red: oil under pressure", { bold: true, color: "s8" }); say(g, g.W * 0.52, g.H * 0.3 + 26, "blue: oil passing the holes", { bold: true, color: "s1" }); say(g, g.W * 0.52, g.H * 0.3 + 62, N(0.05) + " N at 0.05 m/s", { size: 16, bold: true }); } },
+    { how: 2, title: "Faster: the valve opens", dur: 6, text: `At twice the speed the holes need four times the pressure. At ${f(opens(1, 1), 1)} bar a spring-loaded valve opens as well. At 0.3 m/s the damper holds back with ${N(0.3)} N; without the valve it would be ${f(press(AR * 0.3, 3, 1e9, 0) * 1e5 * AR)} N.`,
+      draw(g, p) { const v = g.lerp(0.02, 0.4, g.ease(p)), x = g.W * 0.24, d = D(g, x, { v, pos: -0.7 + 1.4 * p, ph: p * 5 % 1 }), x0 = g.W * 0.5, y0 = g.H - 44, w = g.W * 0.44, h = g.H - 92, X = (a) => x0 + a / 0.4 * w, Y = (F) => y0 - F / 1500 * h; g.line([[x0, y0 - h], [x0, y0], [x0 + w, y0]], { color: "ink2" }); const vv = L.range(41).map((i) => i / 100), fix = vv.map((q) => [X(q), Y(press(AR * q, 3, 1e9, 0) * 1e5 * AR)]).filter((q) => q[1] > y0 - h); g.line(fix, { color: "ink2", dash: [5, 4], lw: 2 }); g.line(vv.map((q) => [X(q), Y(force(q, 1, 0))]), { color: "s2", lw: 3 }); g.dot(X(v), Y(force(v, 1, 0)), 7, { tone: "s2" }); g.text(fix.at(-1)[0] - 8, y0 - h + 6, "holes only", { size: 12, align: "right", color: "ink2" }); g.text(X(0.4), Y(force(0.4, 1, 0)) + 62, "holes and valve", { size: 12, align: "right", bold: true, color: "s2" }); g.text(x0 + w / 2, y0 + 17, "speed " + f(v, 2) + " m/s, force " + f(force(v, 1, 0)) + " N", { size: 13, bold: true }); if (d.op) g.chip(x + 64, 30, "valve open", { tone: "s3", align: "left" }); } },
+    { how: 3, title: "Compression: the rod needs room", dur: 5, text: `On a bump the rod pushes into the tube. The oil passes the piston easily, but the space the rod takes up has to be made at the foot valve, which lets oil into the outer tube. At 0.3 m/s: ${N(-0.3)} N, less than half of the rebound force.`,
+      draw(g, p) { const x = g.W * 0.3, d = D(g, x, { v: -0.3, pos: 0.7 - 1.4 * p, ph: p * 4 % 1 }); g.arrow(x - 84, g.H * 0.36, x - 84, g.H * 0.6, { color: "ink2", lw: 4, head: 11, p: g.seg(p, 0, 0.4) }); g.arrow(g.W * 0.52, d.ft - 6, x + 32, d.ft + 4, { color: "s3", lw: 2.5, head: 9 }); say(g, g.W * 0.53, d.ft - 8, "foot valve, into the outer tube", { bold: true }); say(g, g.W * 0.53, g.H * 0.34, N(-0.3) + " N at 0.3 m/s", { size: 16, bold: true }); say(g, g.W * 0.53, g.H * 0.34 + 24, "rebound would be " + N(0.3) + " N", { color: "ink2" }); } },
+    { how: 4, title: "The bounce becomes heat", dur: 6, text: `The corner was pushed down 5 cm and let go. The spring held ${f(0.5 * KS * 0.0025, 1)} joules; the body rises only ${f(O.peaks[0])} mm past its rest height and is calm after ${f(O.last, 1)} s. The energy is now in the oil.`,
+      draw(g, p) { const x0 = 46, w = g.W - 70, y0 = g.H * 0.42, k = (g.H * 0.44) / 50, n = Math.max(2, Math.floor(p * 1000)); g.line([[x0, y0], [x0 + w, y0]], { color: "ink2", dash: [4, 4] }); g.line(L.range(n).filter((i) => i % 5 === 0).map((i) => [x0 + O.t[i] / 2 * w, y0 - O.z[i] * k]), { color: "s1", lw: 3 }); const i = n - 1; g.dot(x0 + O.t[i] / 2 * w, y0 - O.z[i] * k, 7, { tone: "s1" }); g.text(x0 + w, y0 + 16, "rest height", { size: 12, align: "right", color: "ink2" }); g.text(x0 + 24, y0 + 48 * k, "5 cm down", { size: 12.5, align: "left" }); g.text(x0 + w / 2, 18, "time " + O.t[i].toFixed(1) + " s", { size: 13, bold: true }); } },
+    { how: 5, title: "Worn: the oil slips past", dur: 6.5, text: `In a worn-out damper the oil leaks past the valves. At 0.3 m/s only ${N(0.3, 1)} of ${N(0.3)} N are left. The same push now makes the body swing ${f(U.peaks[0])} mm past its rest height, and it is still bouncing after 3 seconds.`,
+      draw(g, p) { const x = g.W * 0.2, i = Math.max(1, Math.floor(p * 1499)); D(g, x, { v: p >= 1 ? 0.3 : (U.z[Math.min(1499, i + 4)] - U.z[i]) / 8 || 0.01, pos: L.clamp(U.z[i] / 50, -1, 1), w: 1, ph: p * 6 % 1 }); const x0 = g.W * 0.42, w = g.W * 0.55, y0 = g.H * 0.5, k = g.H * 0.36 / 50, pl = (o, c, d, lw) => g.line(L.range(i + 1).filter((j) => j % 5 === 0 || j === i).map((j) => [x0 + o.t[j] / 3 * w, y0 - o.z[j] * k]), { color: c, lw, dash: d }); g.line([[x0, y0], [x0 + w, y0]], { color: "ink2", dash: [4, 4], lw: 1 }); if (i > 6) { pl(O, "s3", [6, 4], 2.4); pl(U, "s8", null, 3); } g.text(x0 + w / 2, g.H - 22, "3 seconds after the push", { size: 12, color: "ink2" }); g.chip(x0 + 8, 16, "worn out", { tone: "s8", align: "left" }); g.chip(x0 + 88, 16, "new (dashed)", { tone: "s3", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch oil stop a bounce", steps, height: (w) => Math.max(290, Math.min(320, w * 0.47)) });
+})();
+init(); draw();
+</script>
+</body></html>

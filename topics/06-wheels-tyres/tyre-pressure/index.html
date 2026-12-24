@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyre pressure, load and rolling resistance</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="tyre-pressure">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Check all four tyres and the spare at least once a month and before a long trip, when they are cold (parked for at least three hours). Use the pressure on the label at the driver's door or in the handbook, not the maximum pressure moulded into the sidewall. Never let air out of a warm tyre to reach the cold value. A tyre that is far too soft can overheat and fail at speed: if the warning light comes on, slow down gently, stop where it is safe and check.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Bend a paper clip back and forth quickly and it gets warm. A rolling tyre does the same with its rubber: at every turn, each part of it is pressed flat on the road and springs back. The air inside decides how far it bends. Well inflated, the tyre stays almost round. With too little air it sags, bends more at every turn, and turns more of your fuel into heat inside the rubber. You feel little of this at the wheel, which is why so many cars drive around on soft tyres.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The air carries the car. The tyre flattens until the patch on the road is large enough for its pressure: less air, more flattening and a longer patch.</li>
+    <li>As the wheel turns, every piece of tread and sidewall is bent at the front of the patch and straightened at the back, about 14 times a second at 100 km/h.</li>
+    <li>Rubber gives back less energy than it takes to bend it. The rest stays as heat, and the car feels it as a force that holds it back: rolling resistance.</li>
+    <li>Take out 1 bar and the tyre flexes more: by Michelin's measurements its rolling resistance rises by about 30 per cent.</li>
+    <li>A soft tyre stands on its shoulders, which wear first; a tyre with too much air stands on its middle.</li>
+    <li>A softer tyre also rolls on a slightly smaller radius, so it turns a little faster than the others. An indirect pressure monitor looks for this difference.</li>
+  </ol>
+</div>
+<h2>Where the fuel goes</h2>
+<p>A tyre's rolling resistance is almost entirely the heat made by bending, squeezing and shearing its rubber. Michelin describes how it depends on pressure and load with a short formula:</p>
+$$ F_{RR} = F_0 \left(\frac{p}{p_0}\right)^{-0.4} \left(\frac{F_z}{F_{z0}}\right)^{0.85} $$
+<span class="fx"><b>In words:</b> less pressure means more resistance, slowly at first and then faster. More load also means more resistance, almost in step. The exponents are Michelin's values for an average car tyre: 0.3 bar too little costs about 6 per cent, 1 bar too little about 30 per cent.<span class="sym">$F_{RR}$ — rolling resistance of one tyre (N); $F_0$ — its value at the reference pressure and load (N; 36 N in the lab); $p$ — inflation pressure (bar); $p_0$ — reference pressure (2.3 bar in the lab); $F_z$ — load on the tyre (kN); $F_{z0}$ — reference load (4 kN)</span></span>
+<p>Rolling resistance is only one part of the <a href="../../13-aero-fuel-economy/road-load/index.html">road load</a>, so the fuel bill rises much less than the resistance. Michelin reckons 3 to 5 per cent more fuel for 30 per cent more resistance. The US Department of Energy gives a similar rule: about 0.2 per cent for every psi (0.07 bar) that the four tyres lack on average.</p>
+$$ P_{\text{heat}} = F_{RR}\, v $$
+<span class="fx"><b>In words:</b> the power that turns into heat in the tyre is the resisting force times the speed. That is why a soft tyre is most dangerous on a motorway: it makes more heat in every metre and covers more metres each second. When the rubber gets too hot, it loses its hold on the cords, and the tyre can come apart.<span class="sym">$P_{\text{heat}}$ — heat made in one tyre (W); $v$ — speed (m/s; km/h divided by 3.6)</span></span>
+<h2>Pressure follows the weather</h2>
+$$ p + p_{\text{air}} = \left(p_{20} + p_{\text{air}}\right) \frac{T + 273}{293} $$
+<span class="fx"><b>In words:</b> the air in a tyre obeys the <a href="../../01-physics-for-drivers/heat-gas-laws/index.html">gas law</a>: its absolute pressure rises and falls with its absolute temperature. For a car tyre this makes about 0.11 bar (1.6 psi) for every 10 °C. A tyre set on a mild autumn day can be a quarter of a bar low on a frosty morning without any leak. For the same reason a tyre warm from driving reads too high, and the label gives cold pressures.<span class="sym">$p$ — pressure on the gauge (bar); $p_{\text{air}}$ — pressure of the outside air (1.013 bar at sea level); $p_{20}$ — gauge pressure at 20 °C (bar); $T$ — temperature of the air in the tyre (°C)</span></span>
+<h2>The warning light</h2>
+<p>A tyre pressure monitoring system (TPMS) comes in two kinds. A <b>direct</b> system has a small sensor with a radio in each wheel and measures the pressure itself. An <b>indirect</b> one has no pressure sensor. It uses the wheel-speed sensors of the <a href="../../08-brakes/abs/index.html">anti-lock brakes</a>: the tyre that turns a little faster than the others must be softer. If all four lose air together, this comparison shows nothing, so newer systems also listen to the vibration of the tyre, whose pitch drops with the pressure. After you correct the pressures, an indirect system has to be told to learn the new normal; the handbook says how.</p>
+<p>Every new car sold in the EU has had one of these since November 2014. The UN rule asks for a warning within 10 minutes of driving when one tyre has lost 20 per cent of its warm running pressure, and within an hour when up to four have. The American rule asks for a warning within 20 minutes at 25 per cent below the recommended cold pressure. Both limits are far below the point where fuel and tyre life start to suffer, so the light does not replace the gauge.</p>
+<div class="callout"><b>Common misconception</b>"I can see when a tyre is soft." A radial tyre always bulges a little at the bottom. In the lab, a tyre that has lost 0.5 bar sags only 3.6 mm more. Use a gauge.</div>
+<p>Pressure also changes how the car drives. Too little air makes the steering lazy (see <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a>) and lets the tyre float on water at a lower speed (see <a href="../../06-wheels-tyres/aquaplaning/index.html">aquaplaning</a>). Much too much makes the <a href="../../06-wheels-tyres/contact-patch-grip/index.html">contact patch</a> short and the ride hard. For a full car or a trailer, many makers give a second, higher pressure: use it, and go back afterwards.</p>
+<p><b>About the model.</b> One 205/55 R16 tyre with a recommended pressure of 2.3 bar. The patch is the same as on the contact-patch page. The tyre's spring stiffness is 200 kN/m at 2.3 bar, as on the <a href="../../07-suspension-steering/quarter-car-suspension/index.html">quarter-car</a> page; we let 70 per cent of it come from the air and 30 per cent from the carcass, and let the rolling radius shrink by 0.3 mm for each millimetre of sag. These two shares are our own round values, chosen to give the site's rolling radius of 0.31 m; real tyres differ. In the lab the direct system warns at 20 per cent below 2.3 bar and the indirect one at a difference of 0.3 per cent in wheel speed. The rolling-resistance coefficient is 0.009 at 2.3 bar and does not change with speed, which is close to true up to 100 to 120 km/h. Extra fuel is 0.13 per cent for each per cent of extra resistance. The lab does not calculate how hot the tyre gets or when it fails. The arrows for the contact pressure show the trend only.</p>
+<div class="callout try"><b>Try this</b><ul>
+<li>Defaults (2.3 bar, 4 kN, 100 km/h): the tyre sags 20.0 mm, the patch is 11.0 cm long, and the rolling resistance of 36 N makes 1,000 W of heat in this tyre alone.</li>
+  <li>Lower the pressure to 1.3 bar: the sag grows to 28.8 mm and the resistance by 26 per cent. Tick "all four tyres": now the car burns about 3.3 per cent more fuel, and at 130 km/h each tyre makes 1,633 W of heat.</li>
+  <li>Untick the box and compare the warnings. At 1.8 bar the soft tyre turns 0.35 per cent faster, and both systems warn. With all four at 1.8 bar only the direct one does: the indirect comparison has nothing to compare.</li>
+  <li>Leave the pressure at 2.3 bar and cool the tyre to −5 °C: the gauge falls to 2.02 bar (29 psi) without any leak. Pump the tyre to 3.0 bar instead: the resistance falls by only 10 per cent, while the tyre stands on its middle.</li>
+</ul></div>
+<div class="refs">References: Société de Technologie Michelin, "The Tyre: Rolling Resistance and Fuel Savings" (2003), pages 83 to 87 (effect of pressure, load, speed and temperature); US Department of Energy and EPA, "Keeping Your Vehicle in Shape" (fueleconomy.gov); US Code of Federal Regulations, 49 CFR 571.138, "Tire pressure monitoring systems"; UN Regulation No. 141, "Tyre Pressure Monitoring Systems" (EU text 2018/1593), paragraphs 5.2 and 5.3; Regulation (EC) No 661/2009, articles 9 and 13; US National Transportation Safety Board, Safety Alert SA-044, "Drivers: Manage Tire Risks for a Safer Ride" (2016); UK Department for Transport, "The Highway Code", annex 6; Volvo Cars, owner support, "Checking tyre pressure"; P. Gurin and S. Varga, "Wheel Vibration Analysis for indirect TPMS Systems" (University of Miskolc, 2023).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="car"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const P0 = 2.3, ATM = 1.013;
+const pAt = (p20, T) => (p20 + ATM) * (T + 273.15) / 293.15 - ATM;             // gauge pressure at temperature T
+const sag = (F, p) => F / (200 * (0.3 + 0.7 * p / P0)) * 1000;                  // mm; F in kN
+const reff = (F, p) => 316 - 0.3 * sag(F, p);                                   // rolling radius, mm
+const rr = (F, p) => 36 * (p / P0) ** -0.4 * (F / 4) ** 0.85;                   // N, one tyre
+const plen = (F, p) => 110 * (F / 4) ** 0.6 * (P0 / p) ** 0.6, pwid = (F, p) => 205 * Math.min(0.86, 0.8 * (F / 4) ** 0.15 * (P0 / p) ** 0.15);   // mm, as on the contact-patch page
+const turns = (F, p) => 1e6 / (2 * Math.PI * reff(F, p));                       // per km
+const share = (x, p) => { const s = L.clamp((P0 / p - 1) * 1.1, -0.75, 1.1); return Math.max(0.12, 1 + s * (1.5 * Math.abs(x) ** 2.2 - 0.47)); };   // contact pressure over the tread, trend only
+const kit = (S) => { const g = S.g || (S.g = L.flow.kit(S.ctx)); g.colors = {}; g.W = S.W; g.H = S.H; return g; };
+const toneP = (p) => (p <= 0.8 * P0 ? "s8" : p > 1.15 * P0 ? "s7" : p < 0.93 * P0 ? "s2" : "s3");
+// tyre from the side, to scale; a = turning angle, heat = 0..1 tints the bending zones
+function side(g, x, gy, k, F, p, a, tone, heat = 0) {
+  const c = g.ctx, R = 316 * k, h = (316 - sag(F, p)) * k, half = Math.min(plen(F, p) / 2 * k, R * 0.6), y = gy - h, a0 = Math.asin(half / R), pts = [];
+  for (let i = 0; i <= 90; i++) { const th = Math.PI / 2 + a0 + (2 * Math.PI - 2 * a0) * i / 90; pts.push([x + R * Math.cos(th), Math.min(gy, y + R * Math.sin(th))]); }
+  g.line(pts, { close: true, fill: g.a("ink2", 0.32), color: "ink2", lw: 2 });
+  if (heat > 0) { c.save(); c.beginPath(); pts.forEach(([u, v], i) => i ? c.lineTo(u, v) : c.moveTo(u, v)); c.closePath(); c.clip(); g.dot(x - half * 1.15, gy - 18 * k * 2, 60 * k, { tone: "s8", alpha: 0.75 * heat }); g.dot(x + half * 1.15, gy - 18 * k * 2, 60 * k, { tone: "s8", alpha: 0.75 * heat }); c.restore(); }
+  for (let i = 0; i < 16; i++) { const th = a + i * Math.PI / 8, q = [x + R * Math.cos(th), Math.min(gy, y + R * Math.sin(th))], b = [x + 210 * k * Math.cos(th), y + 210 * k * Math.sin(th)]; g.line([b, q], { color: i ? "ink2" : tone, lw: i ? 1 : 3, alpha: i ? 0.55 : 1 }); }
+  g.dot(x, y, 203 * k, { fill: "surface", stroke: "ink2" }); for (let i = 0; i < 5; i++) { const th = a + i * 2 * Math.PI / 5; g.line([[x, y], [x + 190 * k * Math.cos(th), y + 190 * k * Math.sin(th)]], { color: "ink2", lw: 3 }); } g.dot(x, y, 26 * k, { tone: "ink2" });
+  g.line([[x - half, gy], [x + half, gy]], { color: tone, lw: 5 });
+}
+// lower part of the tyre cut through, seen along the road: bulge and pressure on the road
+function section(g, x, gy, k, F, p, tone) {
+  const d = sag(F, p), H = (113 - d) * k, wt = pwid(F, p) * k / 2, rim = 78 * k, bul = (16 + 1.25 * d) * k, yT = gy - H;
+  const side1 = (s) => { const q = []; for (let i = 0; i <= 20; i++) { const u = i / 20, b = [x + s * rim, yT], m = [x + s * (wt + bul * 1.35 + 8 * k), yT + H * 0.55], e = [x + s * wt, gy]; q.push([0, 1].map((j) => (1 - u) ** 2 * b[j] + 2 * u * (1 - u) * m[j] + u * u * e[j])); } return q; };
+  const r = side1(1), l = side1(-1); g.line([...l, ...r.slice().reverse()], { close: true, fill: g.a("s1", 0.13), color: "ink2", lw: 1 }); [l, r].forEach((q) => g.line(q, { color: "ink2", lw: 6 }));
+  g.line([[x - wt, gy - 4], [x + wt, gy - 4]], { color: "ink2", lw: 9 }); g.box(x - rim - 6, yT - 16, 2 * rim + 12, 16, { fill: g.a("ink2", 0.35), stroke: "ink2", r: 3 }); g.text(x, yT + H * 0.45, "air", { size: 12, color: "s1", bold: true });
+  for (let i = -4; i <= 4; i++) { const u = i / 4, h = 24 * share(u, p); g.arrow(x + u * (wt - 5), gy + 8 + h, x + u * (wt - 5), gy + 7, { color: tone, lw: 2.4, head: 6 }); }
+}
+function foot(g, x, y, k, F, p, tone) {
+  const l = plen(F, p) * k, w = pwid(F, p) * k, c = g.ctx; c.save(); c.beginPath(); c.roundRect(x - w / 2, y - l / 2, w, l, Math.min(l, w) * 0.25); c.clip();
+  for (let i = 0; i < 40; i++) { const u = (i + 0.5) / 20 - 1; c.fillStyle = g.a(tone, L.clamp(0.16 + 0.45 * share(u, p), 0.1, 0.95)); c.fillRect(x - w / 2 + i * w / 40, y - l / 2, w / 40 + 0.6, l); }
+  c.fillStyle = g.c("surface"); for (let j = -1.5; j <= 1.5; j++) c.fillRect(x + j * w * 0.23 - 2.5, y - l, 5, 2 * l); c.restore(); g.box(x - w / 2, y - l / 2, w, l, { fill: "rgba(0,0,0,0)", stroke: tone, r: Math.min(l, w) * 0.25 }); return l;
+}
+const S = new L.Plot("#s", { height: 268, pad: { l: 0, r: 0, t: 0, b: 0 } }), K = new L.Plot("#car", { height: 150, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const C = new L.Plot("#c", { height: 235, xlim: [-1.35, 1], ylim: [80, 150], pad: { l: 52, b: 38, t: 12 } });
+const ui = L.controls("#ctl", {
+  p: { label: "pressure (set at 20 °C)", min: 1, max: 3.2, step: 0.05, value: 2.3, fmt: (v) => (+v).toFixed(2) + " bar (" + (v * 14.504).toFixed(0) + " psi)" },
+  T: { label: "temperature of the tyre", min: -20, max: 40, step: 5, value: 20, fmt: (v) => v + " °C (" + Math.round(v * 1.8 + 32) + " °F)" },
+  F: { label: "load on each tyre", min: 2.5, max: 6, step: 0.1, value: 4, fmt: (v) => (+v).toFixed(1) + " kN" },
+  v: { label: "speed", min: 0, max: 130, step: 5, value: 100, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  all: { type: "check", label: "all four tyres have this pressure (otherwise only the front left)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Slow leak", primary: true, id: "play" }] },
+}, () => draw());
+let ang = 0;
+function draw() {
+  const F = +ui.v.F, T = +ui.v.T, v = +ui.v.v, p = pAt(+ui.v.p, T), pO = ui.v.all ? p : pAt(P0, T), tone = toneP(p);
+  S.clear(); let g = kit(S); const W = S.W, gy = 196, k = Math.min(0.5, W / 1150), ks = Math.min(0.27, W / 2000);
+  side(g, W * 0.19, gy, ks, F, p, ang, tone); g.line([[4, gy + 3], [W * 0.37, gy + 3]], { color: "ink", lw: 1.5 });
+  g.text(W * 0.19, 14, "from the side", { size: 12, color: "ink2" }); g.text(W * 0.19, gy + 24, "sags " + sag(F, p).toFixed(1) + " mm", { size: 12.5, bold: true }); g.text(W * 0.19, gy + 42, "flat over " + (plen(F, p) / 10).toFixed(1) + " cm", { size: 12 });
+  section(g, W * 0.53, gy, k * 1.35, F, p, tone); g.line([[W * 0.39, gy + 3], [W * 0.67, gy + 3]], { color: "ink", lw: 1.5 }); g.text(W * 0.53, 14, "cut through", { size: 12, color: "ink2" });
+  g.text(W * 0.53, gy + 62, p < 0.93 * P0 ? "stands on its shoulders" : p > 1.1 * P0 ? "stands on its middle" : "even pressure on the road", { size: 12, bold: true, color: tone });
+  foot(g, W * 0.84, gy - 84, k * 1.35, F, p, tone); g.text(W * 0.84, 14, "patch on the road", { size: 12, color: "ink2" }); g.text(W * 0.84, gy + 24, p.toFixed(2) + " bar (" + (p * 14.504).toFixed(0) + " psi)", { size: 12.5, bold: true }); g.text(W * 0.84, gy + 42, "recommended " + P0 + " bar", { size: 12, color: "ink2" });
+  // the car from above
+  K.clear(); g = kit(K); const x0 = W * 0.5, y0 = 78, n = [[-1, 1, p], [-1, -1, pO], [1, 1, pO], [1, -1, pO]], base = turns(F, pO), dif = 100 * (turns(F, p) / base - 1);
+  g.box(x0 - 105, y0 - 40, 210, 80, { fill: g.a("ink2", 0.12), stroke: "ink2", r: 26 }); g.box(x0 - 40, y0 - 31, 85, 62, { fill: g.a("ink2", 0.16), stroke: "ink2", r: 14, lw: 1 }); g.text(x0 + 2, y0 - 8, "◀ front", { size: 11.5, color: "ink2" });
+  const warnD = p <= 0.8 * P0, warnI = !ui.v.all && dif >= 0.3;
+  n.forEach(([a, b, q]) => { const x = x0 + a * 66, y = y0 + b * 44, t = toneP(q); g.box(x - 21, y - 8, 42, 16, { fill: t, stroke: t, r: 4 }); g.text(x + a * 34, y, turns(F, q).toFixed(1) + " turns/km", { size: 12, align: a < 0 ? "right" : "left", bold: true, color: "ink" }); });
+  g.text(x0 + 2, y0 + 10, "TPMS", { size: 11, color: "ink2" }); g.chip(x0 - 122, y0, warnD ? "direct: warning" : "direct: quiet", { tone: warnD ? "s8" : "s3", align: "right" }); g.chip(x0 + 122, y0, warnI ? "indirect: warning" : "indirect: quiet", { tone: warnI ? "s8" : "s3", align: "left" });
+  // rolling resistance against pressure
+  C.clear().axes({ xlabel: "pressure compared with the recommended value (bar)", ylabel: "rolling resistance (%)", grid: true });
+  C.hline(100, { color: L.col("ink2"), dash: [4, 4], width: 1 }); C.fn((d) => 100 * (1 + d / P0) ** -0.4, { from: -1.35, to: 1, color: L.col("s1"), width: 3 });
+  [[0, 100], [-0.3, 106], [-1, 130]].forEach(([a, b]) => C.marker(a, b, { r: 6 })); C.dot(L.clamp(p - P0, -1.35, 1), L.clamp(100 * (p / P0) ** -0.4, 80, 150), { r: 7, color: L.col(tone) });
+  const one = rr(F, p), ex = one / rr(F, P0) - 1, nT = ui.v.all ? 1 : 0.25;
+  L.readout("#ro", { "pressure now": p.toFixed(2) + " bar (" + (p * 14.504).toFixed(0) + " psi)", "rolling resistance of this tyre": one.toFixed(0) + " N (" + (ex >= 0 ? "+" : "−") + Math.abs(100 * ex).toFixed(0) + " %)", "heat made in this tyre": (one * v / 3.6).toFixed(0) + " W", "extra fuel for the car": (13 * ex * nT).toFixed(1) + " %", "turns faster than the others": ui.v.all ? "0.00 % (nothing to compare)" : dif.toFixed(2) + " %" });
+}
+S.ondraw = draw; K.ondraw = draw; C.ondraw = draw;
+L.legend("#leg", [{ label: "Michelin's formula, for 2.3 bar", color: L.col("s1"), kind: "line" }, { label: "Michelin's measured values (rings)", color: L.col("ink"), kind: "dot" }, { label: "this tyre: green good, orange low, red 20 % low or worse, purple high", color: L.col("s3"), kind: "dot" }]);
+let leak = 0;
+const loop = L.loop((dt) => { leak += dt; ang += 2.2 * dt; ui.set("p", Math.round((2.5 - 1.3 * Math.min(1, leak / 9)) * 20) / 20, false); draw(); if (leak >= 9) { leak = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Slow leak", "⏸ Pause"]);
+function init() { leak = 0; }
+
+// mechanism flow: one tyre, from the load on the axle to the warning light
+(() => {
+  const road = (g, gy, x0 = 0, x1 = g.W) => g.line([[x0, gy + 3], [x1, gy + 3]], { color: "ink", lw: 1.5 });
+  const f = (x, d = 0) => x.toFixed(d);
+  const steps = [
+    { how: 0, title: "The air carries the load", dur: 4.5, text: `Each tyre carries 4 kN. At 2.3 bar it sags ${f(sag(4, 2.3), 0)} mm; with 1.3 bar it has to sag ${f(sag(4, 1.3), 0)} mm, and its patch grows from ${f(plen(4, 2.3) / 10, 1)} to ${f(plen(4, 1.3) / 10, 1)} cm.`,
+      draw(g, p) { const u = g.ease(p), k = Math.min((g.H - 90) / 640, g.W / 1450), gy = g.H - 58; [[0.27, 2.3, "s3"], [0.73, 1.3, "s8"]].forEach(([x, q, t]) => { const F = 0.3 + 3.7 * u; side(g, g.W * x, gy, k, F, q, 0.2, t); road(g, gy, g.W * (x - 0.22), g.W * (x + 0.22)); g.text(g.W * x, 16, q + " bar", { bold: true, size: 14, color: t }); g.text(g.W * x, gy + 22, "sags " + f(sag(F, q), 1) + " mm, patch " + f(plen(F, q) / 10, 1) + " cm", { size: 12 }); g.text(g.W * x, gy + 41, "load " + f(F, 1) + " kN", { size: 12, color: "ink2" }); }); } },
+    { how: 1, title: "Every turn bends the rubber", dur: 6, text: `At 100 km/h the wheel makes ${f(100 / 3.6 / (2 * Math.PI * 0.31), 0)} turns a second. Follow the blue piece: it is bent at the front of the patch, pressed flat, and bent back behind it.`,
+      draw(g, p) { const k = Math.min(0.75, g.H / 760 * 1.65), gy = g.H - 40, x = g.W * 0.36; side(g, x, gy, k, 5, 1.3, -Math.PI / 2 + p * 3 * Math.PI, "s1", 0.001 + 0.9 * g.seg(p, 0.2, 0.7)); road(g, gy); g.arrow(g.W * 0.7, 40, g.W * 0.9, 40, { color: "ink2", lw: 3, head: 10 }); g.text(g.W * 0.8, 58, "the car drives this way", { size: 12 }); g.text(g.W * 0.66, gy - 52, "red: here the rubber bends", { size: 13, bold: true, color: "s8", align: "left" }); g.text(g.W * 0.66, gy - 32, "(sag drawn for a soft tyre)", { size: 11.5, color: "ink2", align: "left" }); } },
+    { how: 2, title: "Rubber keeps part of the energy", dur: 5.5, text: `Bending takes energy; springing back returns only part of it. The missing part is heat. At 100 km/h a good tyre makes about 1,000 W of heat, and the car has to push with ${f(rr(4, 2.3))} N to supply it.`,
+      draw(g, p) { const y = g.H * 0.44, bw = g.W * 0.2, h = g.H * 0.5, xs = [0.06, 0.4, 0.74].map((u) => u * g.W), a = g.seg(p, 0, 0.35), b = g.seg(p, 0.35, 0.65), c = g.seg(p, 0.6, 0.95), base = g.H - 46; g.box(xs[0], base - h * a, bw, h * a, { tone: "s1", r: 3 }); g.text(xs[0] + bw / 2, base + 18, "energy to bend it", { size: 12.5, bold: true }); g.arrow(xs[0] + bw + 8, y, xs[1] - 8, y, { p: b, color: "ink2", lw: 2.5 }); g.box(xs[1], base - h * 0.8 * b, bw, h * 0.8 * b, { tone: "s3", r: 3, alpha: b }); g.text(xs[1] + bw / 2, base + 18, "given back", { size: 12.5, bold: true, alpha: b }); g.arrow(xs[1] + bw + 8, y, xs[2] - 8, y, { p: c, color: "ink2", lw: 2.5 }); g.box(xs[2], base - h * 0.2 * c, bw, h * 0.2 * c, { tone: "s8", r: 3, alpha: c }); g.text(xs[2] + bw / 2, base + 18, "stays as heat", { size: 12.5, bold: true, alpha: c, color: "s8" }); for (let i = 0; i < 3; i++) { const x = xs[2] + bw * (0.25 + 0.25 * i), yy = base - h * 0.2 - 10; g.line(L.range(13).map((j) => [x + 5 * Math.sin(j * 0.9 + p * 14), yy - j * 4]), { color: "s8", lw: 2.2, alpha: c }); } g.text(g.W / 2, 18, "sizes for illustration", { size: 11.5, color: "ink2" }); } },
+    { how: 3, title: "One bar less: about 30 per cent more", dur: 5, text: `Michelin measured 6 per cent more rolling resistance at 0.3 bar below the recommended pressure, and 30 per cent at 1 bar below. That costs 3 to 5 per cent more fuel.`,
+      draw(g, p) { const base = g.H - 48, h = g.H * 0.5, w = g.W * 0.17; [["recommended", 100, "s3"], ["0.3 bar low", 106, "s2"], ["1 bar low", 130, "s8"]].forEach(([n, v, t], i) => { const u = g.seg(p, i * 0.25, i * 0.25 + 0.4), x = g.W * (0.12 + 0.3 * i), H1 = h * v / 100 * u; g.box(x, base - H1, w, H1, { tone: t, r: 3 }); g.text(x + w / 2, base + 18, n, { size: 13, bold: true }); if (u > 0.95) g.text(x + w / 2, base - H1 - 14, i ? "+" + (v - 100) + " %" : "100 %", { size: 14, bold: true, color: t }); }); g.line([[g.W * 0.08, base - h], [g.W * 0.94, base - h]], { color: "ink2", dash: [5, 4] }); g.text(g.W / 2, 16, "rolling resistance", { size: 12.5, color: "ink2" }); } },
+    { how: 4, title: "Shoulders or middle", dur: 5, text: "Too little air: the middle of the tread carries less, and the shoulders are pressed and heated most. Too much: the tyre rides on its middle. Either way part of the tread wears out early.",
+      draw(g, p) { const k = Math.min(1, g.W / 720), gy = g.H - 88, u = g.ease(p); [[0.18, L.lerp(2.3, 1.3, u), "s8", "too little"], [0.5, 2.3, "s3", "right"], [0.82, L.lerp(2.3, 3.2, u), "s7", "too much"]].forEach(([x, q, t, n]) => { section(g, g.W * x, gy, k * 0.82, 4, q, t); g.line([[g.W * (x - 0.15), gy + 3], [g.W * (x + 0.15), gy + 3]], { color: "ink", lw: 1.5 }); g.text(g.W * x, 20, n + ", " + f(q, 1) + " bar", { bold: true, size: 13.5, color: t }); }); g.text(g.W / 2, g.H - 14, "arrows: how hard the road presses on the tread", { size: 12, color: "ink2" }); } },
+    { how: 5, title: "The soft tyre turns faster", dur: 6, text: `The front-left tyre has lost 1 bar. It rolls on ${f(reff(4, 1.3), 1)} instead of ${f(reff(4, 2.3), 1)} mm, so in one kilometre it makes ${f(turns(4, 1.3) - turns(4, 2.3), 1)} turns more than the other three. The wheel-speed sensors count this, and the warning light comes on.`,
+      draw(g, p) { const x = g.W * 0.5, y = g.H * 0.5, u = g.seg(p, 0.05, 0.75), n1 = turns(4, 1.3) * u, n0 = turns(4, 2.3) * u; g.box(x - 130, y - 46, 260, 92, { fill: g.a("ink2", 0.12), stroke: "ink2", r: 28 }); g.text(x + 60, y, "◀ front", { size: 12, color: "ink2" }); [[-1, 1, n1, "s8"], [-1, -1, n0, "s3"], [1, 1, n0, "s3"], [1, -1, n0, "s3"]].forEach(([a, b, n, t]) => { const xx = x + a * 82, yy = y + b * 52; g.box(xx - 25, yy - 10, 50, 20, { fill: t, stroke: t, r: 4 }); g.text(xx + a * 36, yy, f(n, 1) + " turns", { align: a < 0 ? "right" : "left", bold: true, size: 13.5 }); }); g.text(x, 18, "distance: " + f(1000 * u) + " m", { size: 13, bold: true }); const w = g.seg(p, 0.78, 0.9); g.chip(x - 40, y, "tyre pressure!", { tone: "s8", size: 13, alpha: w }); g.text(x - 118, y + 88, w > 0.5 ? "1.3 bar: " + f(100 * (turns(4, 1.3) / turns(4, 2.3) - 1), 2) + " % faster" : "1.3 bar", { size: 12.5, color: "s8", bold: true }); } },
+  ];
+  L.flow({ title: "Watch a tyre lose its air", steps, height: (w) => Math.max(280, Math.min(320, w * 0.46)) });
+})();
+init(); draw();
+</script>
+</body></html>

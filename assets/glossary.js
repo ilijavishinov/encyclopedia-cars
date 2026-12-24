@@ -149,7 +149,7 @@
   G("quarter-car model|quarter-car", "A model of one corner of a car: the body's share of the mass on the suspension spring and damper, above the wheel's mass standing on the springy tyre; the standard first tool for ride comfort and road holding.", "quarter-car-suspension");
   G("sprung mass", "The part of a car carried by the springs: body, engine, passengers and luggage; about 250–450 kg per corner in a family car.", "quarter-car-suspension");
   G("unsprung mass", "The parts below the springs that move with the wheel: wheel, tyre, brake, hub and part of the suspension arms, about 35–50 kg per corner; the lighter they are, the better the wheel follows the road.", "quarter-car-suspension");
-  G("damper|shock absorber", "A sealed tube of oil with a piston and small valves that resists being moved quickly, turning the energy of the bouncing into heat so that body and wheel stop oscillating.", "quarter-car-suspension");
+  G("damper|shock absorber", "A sealed tube of oil with a piston and small valves that resists being moved quickly, turning the energy of the bouncing into heat so that body and wheel stop oscillating.", "shock-absorbers");
   G("spring rate|spring stiffness", "How many newtons it takes to compress a spring by one metre (N/m); a car's suspension springs give about 15–40 kN/m at the wheel.", "quarter-car-suspension");
   G("ride rate", "The combined stiffness of the suspension spring and the tyre acting in series; with the body's mass it sets how fast the body bounces.", "quarter-car-suspension");
   G("wheel hop", "The fast up-and-down shaking of a wheel between the stiff tyre and the suspension spring, at about 10–15 Hz; it makes the tyre's load on the road swing.", "quarter-car-suspension");
@@ -163,7 +163,7 @@
   G("Ackermann geometry|Ackermann steering", "Steering-linkage geometry that turns the inner front wheel further than the outer one, so both roll around the same centre in a slow turn without scrubbing.", "rack-and-pinion");
   G("turning circle|turning diameter", "The diameter of the smallest circle a car can drive, measured kerb to kerb at the outer front tyre: about 10–12 m for a family car.", "rack-and-pinion");
   G("full lock|lock to lock", "Full lock is as far as the front wheels can be turned, set by end stops in the steering rack; lock to lock is the number of steering-wheel turns from full left to full right, typically 2.5 to 3.5.", "rack-and-pinion");
-  G("power steering|electric power steering|hydraulic power steering", "Assistance that adds to the driver's steering force, from a hydraulic pump or, in most modern cars, an electric motor on the column or the rack.", "rack-and-pinion");
+  G("power steering|electric power steering|hydraulic power steering", "Assistance that adds to the driver's steering force, from a hydraulic pump or, in most modern cars, an electric motor on the column or the rack.", "power-steering");
   G("wheelbase", "The distance between the centres of the front and rear wheels; a longer wheelbase gives a larger turning circle and a calmer ride.", "rack-and-pinion");
   G("understeer|understeering", "When the front tyres need more slip angle than the rears, so the car turns less than the steering asks for and runs wide; road cars are tuned to understeer gently.", "understeer-oversteer");
   G("oversteer|oversteering", "When the rear tyres need more slip angle than the fronts, so the car turns more than the steering asks for and the tail swings out; near the limit it can end in a spin.", "understeer-oversteer");
@@ -541,8 +541,27 @@
   G("tyre bead|bead wire|bead wires", "The edge of a tyre, stiffened by steel wire, that sits on the rim and holds the tyre there.", "tyre-sizes-markings");
   G("tread-wear indicator|tread-wear bars|TWI", "Small bridges in the main grooves of a tyre that become level with the tread when only 1.6 mm is left.", "tyre-sizes-markings");
   G("load sensitivity", "The tendency of a tyre's friction coefficient to fall as the load on it rises, so that twice the load gives less than twice the grip.", "contact-patch-grip");
-  G("aquaplaning|hydroplaning", "Floating of a tyre on a layer of water it can no longer push aside; steering and brakes then have almost no effect.", "contact-patch-grip");
+  G("aquaplaning|hydroplaning", "Floating of a tyre on a layer of water it can no longer push aside; steering and brakes then have almost no effect.", "aquaplaning");
   G("friction circle|Kamm circle|traction circle", "A picture of a tyre's grip limit: braking, driving and cornering forces together can reach the edge of the circle, but not beyond.", "friction-circle");
+
+  G("tyre pressure monitoring system|TPMS|tire pressure monitoring system", "A system that warns the driver when a tyre has lost air, either with a pressure sensor in each wheel (direct) or by noticing that a soft tyre turns slightly faster (indirect).", "tyre-pressure");
+  G("cold tyre pressure|cold inflation pressure|recommended tyre pressure", "The pressure of a tyre that has stood for about three hours; the figures on the sticker in the door frame or fuel flap are meant for this state, because driving warms the air and raises the pressure.", "tyre-pressure");
+  G("under-inflation|under-inflated|underinflated", "Too little air in a tyre: it bends more with every turn, gets hot, wears at its shoulders and uses more fuel.", "tyre-pressure");
+  G("tread depth", "The depth of the main grooves of a tyre: about 8 mm when new and at least 1.6 mm by law in the EU, the UK and most US states. The grooves carry water away.", "aquaplaning");
+  G("MacPherson strut|MacPherson struts", "A suspension in which one lower arm guides the bottom of the wheel carrier and the spring-and-damper leg itself guides the top; cheap and compact, so most cars have it at the front.", "suspension-types");
+  G("double wishbone|double wishbones|double-wishbone suspension", "A suspension with two arms above each other for each wheel; making the upper arm shorter leans the wheel inwards as it moves up and keeps the outer tyre more upright in a bend.", "suspension-types");
+  G("multi-link suspension|multi-link axle|multi-link", "An independent suspension that holds each wheel with several separate rods, up to five, so that its path and its softness in each direction can be chosen almost separately.", "suspension-types");
+  G("twist beam|twist-beam axle|torsion-beam axle|torsion beam", "A rear suspension of two trailing arms joined by a beam that can twist: cheap and flat, with the two wheels only partly independent.", "suspension-types");
+  G("solid axle|live axle|rigid axle|beam axle", "A stiff beam joining the left and right wheels, so that they always stand at the same angle; strong, but a bump under one wheel also tilts the other.", "suspension-types");
+  G("independent suspension", "A suspension in which each wheel of an axle can move up and down without moving the other one.", "suspension-types");
+  G("camber|camber angle", "The lean of a wheel seen from the front or rear: negative when its top leans towards the car, positive when it leans outwards.", "suspension-types");
+  G("rebound damping|compression damping", "The resistance of a damper while it gets longer (rebound) or shorter (compression); most car dampers resist more in rebound.", "shock-absorbers");
+  G("twin-tube damper|twin-tube shock absorber", "A damper with an inner tube in which the piston works and an outer tube that holds spare oil and some gas, joined by a foot valve at the bottom.", "shock-absorbers");
+  G("monotube damper|gas-pressure damper|monotube shock absorber", "A damper with a single tube in which a floating piston separates the oil from gas under high pressure, so that the oil does not foam.", "shock-absorbers");
+  G("foot valve", "The valve at the bottom of a twin-tube damper; it lets the oil pushed aside by the rod flow into the outer tube and back.", "shock-absorbers");
+  G("torsion bar", "A steel bar used as a spring for twisting. A thin one in the steering column twists by a degree or two and shows the power steering how hard the driver is turning.", "power-steering");
+  G("assist curve|boost curve", "The rule that says how much help the power steering gives for each torque of the driver's hands; in electric steering there is a different curve for each road speed.", "power-steering");
+  G("rack force", "The sideways force needed on the steering rack to turn the front wheels, largest when the car is standing still.", "power-steering");
 
   window.GLOSSARY = out;
 })();

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power steering: hydraulic and electric</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="power-steering" data-noterms="piston">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Two people carry a heavy table through a door. One leads with a light hand; the other is strong and feels at once which way the first one wants to go, and pushes the same way. The leader decides, the helper does the work. Power steering is such a helper. It never decides where to go. It feels how hard you twist the steering column and pushes the steering in the same direction: strongly when you park, gently when you drive fast.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>You turn the wheel, and the tyres resist. Standing still is the hardest case, because the rubber has to scrub round on the spot.</li>
+    <li>In the column sits a thin steel bar, the torsion bar. It twists by a degree or two, and the twist shows how hard you are turning.</li>
+    <li>Hydraulic: the twist opens a valve. Oil from a pump driven by the engine flows to one side of a piston on the steering rack and pushes it along.</li>
+    <li>Electric: a sensor measures the twist, a small computer sets the current, and an electric motor pushes the rack.</li>
+    <li>The faster the car drives, the less the electric motor helps. The wheel stays light for parking and firm on the motorway.</li>
+    <li>If the help fails, the steel shafts and gears still join your hands to the wheels. You can steer, but it takes far more force.</li>
+  </ol>
+</div>
+<h2>Why help is needed</h2>
+<p>The <a href="../../07-suspension-steering/rack-and-pinion/index.html">rack and pinion</a> turns the rotation of the steering wheel into a sideways push on the front wheels. With a ratio of about 15:1 it is a strong lever, but a standing tyre is stubborn. Its <a href="../../06-wheels-tyres/contact-patch-grip/index.html">contact patch</a>, as big as a hand and loaded with hundreds of kilograms, has to twist against dry asphalt. Even in a tiny car of the 1990s without help, engineers measured 25 to 38 N·m at the pinion when parking. For the heavier car in this lab we assume 55 N·m.</p>
+$$ F_{\text{rim}} = \frac{T_{\text{driver}}}{r_w}, \qquad T_{\text{driver}} + T_{\text{assist}} = T_{\text{needed}} $$
+<span class="fx"><b>In words:</b> your hands and the helper share the work. 55 N·m at a steering wheel of 18.5 cm radius is a pull of 297 N, like lifting 30 kg with your arms. If the helper supplies 51 N·m of it, 4 N·m are left for you: 22 N, or about 2 kg.<span class="sym">$F_{\text{rim}}$ — force of your hands on the rim (N); $T_{\text{driver}}$ — torque from the driver (N·m); $r_w$ — radius of the steering wheel (m); $T_{\text{assist}}$ — help, counted at the pinion (N·m); $T_{\text{needed}}$ — torque the steering needs at the pinion (N·m)</span></span>
+<p>Once the car rolls, the tyres no longer scrub on the spot, and the effort drops at once. What remains in a bend is the <b>self-aligning torque</b>: the side force of the tyre acts a little behind the steering axis and tries to straighten the wheel (see <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a>). That is the good part, the feel of the road, and too much help would drown it.</p>
+<h2>A spring that measures your hands</h2>
+$$ \theta = \frac{T_{\text{driver}}}{k_{\text{bar}}} $$
+<span class="fx"><b>In words:</b> the torsion bar is a spring for twisting: double torque, double twist. With 2.3 N·m per degree, a hand torque of 4 N·m twists it by less than two degrees. You do not notice it, but the valve or the sensor does.<span class="sym">$\theta$ — twist of the bar (degrees); $T_{\text{driver}}$ — torque from the driver (N·m); $k_{\text{bar}}$ — stiffness of the bar (N·m per degree)</span></span>
+<p>The rule that turns twist into help is the <b>assist curve</b>. Around the centre it is zero, so that the wheel has a clear middle. Then it rises more and more steeply: the harder you pull, the larger the share of the helper. In a hydraulic system the shape of the valve's edges makes the curve, and in the basic design it is the same at every speed. In an electric system it is a table in the computer's memory, with one curve for each road speed.</p>
+<h2>Oil or electricity</h2>
+$$ T_{\text{assist}} = p\,A\,r_p $$
+<span class="fx"><b>In words:</b> oil pressure on a piston gives a force on the rack, and the pinion's radius turns this into an equal torque at the pinion. 68 bar on 8 cm² push with about 5,400 N.<span class="sym">$p$ — pressure difference across the piston (Pa; 1 bar = 100,000 Pa); $A$ — area of the piston (m²); $r_p$ — radius of the pinion (m), here 9.3 mm</span></span>
+<p>Francis W. Davis showed a working hydraulic system in a Pierce-Arrow in 1926, but makers found it too expensive. Only in 1951 did Chrysler offer it in a series car, the Imperial, under the name Hydraguide. The weak point of oil is the pump: it turns with the engine all the time, even on a straight motorway where nobody needs help. An electric motor draws real current only when you steer. Bosch states 90 % less energy than a hydraulic system in city traffic. Small Japanese cars started in 1988 with the Suzuki Cervo. Today most new cars steer electrically, and because a computer can now turn the steering, lane keeping and automatic parking became possible.</p>
+<div class="callout"><b>Common misconception</b>"If the power steering fails, the car can no longer be steered." In normal cars the steering column is still joined to the wheels by steel. UN rules for steering limit the effort for a passenger car at 10 km/h to 150 N at the rim with everything working, and to 300 N after a failure. The nasty part is the surprise: a wheel that suddenly feels stuck. (A few new models steer by wire and carry double systems instead.)</div>
+<div class="callout safety"><b>Safety first</b>If the steering suddenly turns heavy or a steering warning light comes on, hold the wheel firmly with both hands, slow down and stop at a safe place; it gets heavier the slower you go. Have it repaired before you drive on. Never switch the engine or ignition off while the car is rolling: the help disappears and the steering lock may engage. With hydraulic steering, do not hold the wheel at full lock for more than about ten seconds, because the oil overheats. Repairs to the steering are a job for a workshop.</div>
+<p><b>About the model.</b> A calm, steady turn: friction in the gear, damping and the car's motion are left out. The torque needed when standing is 55 N·m for 900 kg on the front axle and grows with the load to the power 1.5. It fades quickly once the car rolls; the fading is our own simple curve. In bends 29 N·m per g are added, from a side force acting 50 mm behind the steering axis, steering arms of 140 mm and a pinion radius of 9.3 mm, as on the rack-and-pinion page. The assist curves are typical in shape but invented. Motor power is for one turn of the wheel per second at 60 % efficiency.</p>
+<div class="callout try"><b>Try this</b><ul>
+<li>The defaults show parking with electric help. The steering needs 55 N·m; you give 4.1 and the motor adds 50.9. Now choose "help has failed": your pull at the rim jumps from 22 N to 297 N, about 30 kg.</li>
+<li>Leave the help failed and raise the speed. At 5 km/h the pull has already fallen to 115 N, at 100 km/h in a bend of 0.3 g it is 47 N. That is why a failure can go almost unnoticed at speed and be a shock at the next junction.</li>
+<li>Compare electric and hydraulic at 100 km/h. The electric system leaves you 3.1 N·m, the hydraulic one only 2.0. When parking they feel almost the same: 4.1 and 4.5 N·m. Press ▶ and watch the green curve in the middle chart sink as the car gets faster.</li>
+<li>Go back to standing still and put 1,300 kg on the front axle. The hydraulic system reaches its highest pressure, 110 bar, and you have to add 74 N yourself. The electric motor of this lab manages it with 29 N, but draws 79 A from a 12-volt battery.</li>
+</ul></div>
+<div class="refs">References: Bosch Mobility, product data for the Servolectric electric power steering (torsion bar, sensor range, energy saving); UN Regulation No. 79 on steering equipment (OJ L 318, 2018), steering effort limits; N. Marinescu et al., measurements of steering torque without assistance, Annals of the Faculty of Engineering Hunedoara (2013); F. W. Davis, hydraulic power steering patents (1920s and 1930s); J. Reimpell, H. Stoll and J. Betzler, "The Automotive Chassis" (Butterworth-Heinemann, 2nd ed. 2001), chapter 4 on steering; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 8 on the steering system.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="d"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const RP = 0.0093, RW = 0.185, AP = 8e-4, KB = 2.3, G0 = 9.81, RMIN = 6, CAP = { eps: 110, hyd: 110e5 * AP * RP };   // pinion radius, wheel radius, piston area, torsion bar N·m/deg, tightest bend, largest help N·m
+const latAt = (v, a) => Math.min(a, (v / 3.6) ** 2 / RMIN / G0);   // cornering in g that the speed allows
+const need = (v, m, a) => 55 * (m / 900) ** 1.5 * Math.exp(-v / 5) + 29 * latAt(v, a) * m / 900;   // N·m at the pinion
+const fade = (sys, v) => (sys === "eps" ? 1 / (1 + (v / 35) ** 1.2) : 0.8);
+const assist = (sys, T, v, gain) => { if (sys === "off" || T <= 1) return 0; const x = T - 1; return Math.min(CAP[sys], gain * fade(sys, v) * (4 * x + 4 * x * x)); };
+// share the load: find the driver torque T with T + assist(T) = needed
+function solve(sys, v, m, a, gain) { const N = need(v, m, a); let lo = 0, hi = N; for (let i = 0; i < 50; i++) { const t = (lo + hi) / 2; if (t + assist(sys, t, v, gain) < N) lo = t; else hi = t; } const T = hi, A = N - T; return { N, T, A, F: T / RW, twist: T / KB, p: A / RP / AP / 1e5, P: A * 2 * Math.PI / 0.6 }; }
+const kit = (S) => { const g = S.g || (S.g = L.flow.kit(S.ctx)); g.colors = {}; g.W = S.W; g.H = S.H; return g; };
+// steering seen from the front: cx pinion, y rack, k scale; turn = steering wheel angle in turns
+function mech(g, cx, y, k, { sys, T = 0, A = 0, turn = 0, need: N = 0, lab = true, cut = 1 }) {
+  const sh = Math.max(-26, Math.min(26, turn * 40)) * k, ln = (p, c, lw, d) => g.line(p.map(([a, b]) => [cx + a * k, y + b * k]), { color: c, lw: lw * k, dash: d }), X = (a) => cx + a * k, Y = (b) => y + b * k, tw = Math.min(1, T / 8);
+  // road wheels, seen from above, and tie rods
+  [-1, 1].forEach((s) => { const c = s < 0 ? -128 : 248, r = turn * 0.55, u = [Math.sin(r), -Math.cos(r)], w = [Math.cos(r), Math.sin(r)], q = (a, b) => [X(c) + (a * w[0] + b * u[0]) * k, Y(0) + (a * w[1] + b * u[1]) * k]; g.line([[X(s < 0 ? -84 : 204) + sh, Y(0)], q(0, 0)], { color: "ink2", lw: 4 * k }); g.line([q(-9, -27), q(9, -27), q(9, 27), q(-9, 27)], { close: true, fill: g.a("ink2", 0.55), color: "ink", lw: 1.5 }); });
+  // rack with teeth
+  g.box(X(-84) + sh, Y(-5), 288 * k, 10 * k, { fill: "ink2", stroke: "ink", r: 3 }); for (let i = 0; i < 13; i++) g.line([[X(-36 + i * 6) + sh, Y(-5)], [X(-36 + i * 6) + sh, Y(1)]], { color: "surface", lw: 1.2 });
+  if (sys === "hyd") {   // cylinder with piston, valve lines, pump
+    const L0 = 62, W0 = 112, pis = L0 + W0 / 2 + sh / k, hot = Math.min(1, A / 50), hi = turn >= 0 ? 0 : 1, hc = (h) => (h ? g.a("s8", 0.2 + 0.55 * hot) : g.a("s1", 0.25)); g.box(X(L0), Y(-15), (pis - L0) * k, 30 * k, { fill: hc(hi === 0), stroke: "ink2", r: 2 }); g.box(X(pis), Y(-15), (L0 + W0 - pis) * k, 30 * k, { fill: hc(hi === 1), stroke: "ink2", r: 2 }); g.box(X(pis) - 4 * k, Y(-15), 8 * k, 30 * k, { fill: "ink", stroke: "ink", r: 1 }); g.line([[X(L0), Y(0)], [X(L0 + W0), Y(0)]], { color: g.a("ink2", 0.8), lw: 5 * k });
+    const a = hi === 0 ? "s8" : "s1", b = hi === 0 ? "s1" : "s8"; ln([[13, -46], [70, -46], [70, -15]], a, 3); ln([[13, -54], [166, -54], [166, -15]], b, 3); ln([[13, -66], [94, -66]], "s8", 3); ln([[13, -74], [94, -74]], "s1", 3); g.dot(X(110), Y(-70), 16 * k, { fill: "surface", stroke: "ink2", lw: 2 }); const ph = (turn * 9) % 6.28; g.line([[X(110) + 11 * k * Math.cos(ph), Y(-70) + 11 * k * Math.sin(ph)], [X(110) - 11 * k * Math.cos(ph), Y(-70) - 11 * k * Math.sin(ph)]], { color: "s8", lw: 3 * k }); if (lab) g.text(X(131), Y(-70), "pump", { size: 11.5, align: "left", color: "ink2" });
+  }
+  if (sys === "eps" || sys === "off") {   // motor with its own pinion
+    const on = sys === "eps"; g.box(X(110), Y(-26), 16 * k, 32 * k, { fill: on ? g.a("s3", 0.55) : g.a("ink2", 0.3), stroke: "ink2", r: 2 }); g.box(X(88), Y(-62), 60 * k, 36 * k, { fill: on ? g.a("s3", 0.2 + 0.6 * Math.min(1, A / 50)) : g.a("ink2", 0.12), stroke: on ? "s3" : "ink2", r: 5 }); g.text(X(118), Y(-44), "motor", { size: 11.5, bold: true }); ln([[13, -66], [72, -66], [72, -44], [88, -44]], on ? "s7" : "ink2", 2, on ? undefined : [3, 4]); if (!on) { ln([[92, -58], [144, -30]], "s8", 3.5); ln([[144, -58], [92, -30]], "s8", 3.5); }
+  }
+  // pinion, column, torsion bar, steering wheel
+  g.box(X(-10), Y(-14), 20 * k, 26 * k, { fill: "s4", stroke: "ink2", r: 2 }); for (let i = 0; i < 5; i++) { const f = ((i / 5 - turn * 3) % 1 + 1) % 1; g.line([[X(-10 + 20 * f), Y(-13)], [X(-10 + 20 * f), Y(11)]], { color: "surface", lw: 1.2 }); }
+  ln([[0, -14], [0, -48]], "ink2", 9); g.box(X(-13), Y(-80), 26 * k, 40 * k, { fill: g.a("s7", 0.18), stroke: "s7", r: 4 }); ln([[0, -44], [0, -76]], "s7", 3); ln([[0, -78], [0, -118]], "ink2", 9);
+  const ctx = g.ctx; ctx.save(); ctx.translate(X(0), Y(-124)); ctx.scale(1, 0.34); ctx.beginPath(); ctx.arc(0, 0, 58 * k, 0, 7); ctx.lineWidth = 8 * k; ctx.strokeStyle = g.c("ink"); ctx.stroke(); ctx.lineWidth = 6 * k; [0, 2.1, 4.2].forEach((o) => { const q = Math.PI / 2 + turn * 2 * Math.PI + o; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(56 * k * Math.cos(q), 56 * k * Math.sin(q)); ctx.stroke(); }); ctx.restore();
+  // twist dial, 10 times enlarged
+  const dx = X(-78), dy = Y(-62), r = 21 * k, tilt = T / KB * 10 / 57.3 * (turn < 0 ? -1 : 1); g.dot(dx, dy, r, { fill: "surface", stroke: "s7", lw: 1.5 }); g.line([[dx, dy], [dx, dy - r]], { color: "ink2", lw: 2.5 }); g.line([[dx, dy], [dx + r * Math.sin(tilt), dy - r * Math.cos(tilt)]], { color: "s7", lw: 3 }); ln([[-57, -62], [-13, -62]], "s7", 1.2, [2, 3]);
+  if (lab) g.text(dx, dy + r + 11, "twist × 10", { size: 11, color: "ink2" });
+}
+// who carries how much: one bar, blue you, green the helper
+function share(g, x, y, w, T, A, max, sys) { const N = T + A, q = w / max; g.box(x, y, Math.max(2, T * q), 18, { fill: "s1", stroke: "s1", r: 2 }); if (A > 0.05) g.box(x + T * q, y, A * q, 18, { fill: "s3", stroke: "s3", r: 2 }); g.text(x, y - 10, "you: " + T.toFixed(1) + " N·m", { size: 13, bold: true, color: "s1", align: "left" }); g.text(x, y + 31, (sys === "hyd" ? "oil: " : "motor: ") + A.toFixed(1) + " N·m", { size: 13, bold: true, color: "s3", align: "left" }); }
+const S = new L.Plot("#s", { height: 230, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const C = new L.Plot("#c", { height: 215, xlim: [0, 8], ylim: [0, 110], pad: { l: 50, b: 38, t: 12 } }), D = new L.Plot("#d", { height: 185, xlim: [0, 130], ylim: [0, 300], pad: { l: 50, b: 38, t: 12 } });
+const ui = L.controls("#ctl", {
+  sys: { type: "select", label: "helper", options: { eps: "electric motor", hyd: "hydraulic: pump and oil", off: "help has failed" }, value: "eps" },
+  v: { label: "road speed", min: 0, max: 130, step: 1, value: 0, fmt: (v) => (v > 0 ? Math.round(v) + " km/h" : "standing still") },
+  a: { label: "cornering, once the speed allows it", min: 0, max: 0.6, step: 0.05, value: 0.3, fmt: (v) => (+v).toFixed(2) + " g" },
+  m: { label: "weight on the front axle", min: 500, max: 1300, step: 50, value: 900, fmt: (v) => v + " kg" },
+  gain: { label: "strength of the help", min: 0.2, max: 2, step: 0.1, value: 1, fmt: (v) => Math.round(v * 100) + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive off: 0 to 130 km/h", primary: true, id: "play" }] },
+}, () => draw());
+let tm = 0;
+function draw() {
+  const { sys } = ui.v, v = +ui.v.v, a = +ui.v.a, m = +ui.v.m, gain = +ui.v.gain, r = solve(sys, v, m, a, gain); ui.els.gain.closest(".ctl").style.display = sys === "off" ? "none" : "";
+  S.clear(); const g = kit(S), W = S.W, k = Math.min(1.18, W * 0.7 / 400); mech(g, 150 * k, 182, k, { sys, T: r.T, A: r.A, turn: 0.32 }); const x = Math.min(W * 0.71, 410 * k), w = W - x - 10; share(g, x, 40, w, r.T, r.A, Math.max(60, r.N), sys); g.wrap(x, 100, "together " + r.N.toFixed(1) + " N·m, the torque that the steering needs", w, { size: 12, color: "ink2" }); g.wrap(x + 22, 158, "road wheels drawn as seen from above", w - 22, { size: 11, color: "ink2" });
+  const XM = r.T <= 7.6 ? 8 : Math.ceil(r.T * 1.1 / 10) * 10, Ts = L.range(161).map((i) => i / 160 * XM), id = sys === "off" ? "eps" : sys; C.setLimits([0, XM], [0, 110]); C.clear().axes({ xlabel: "your torque on the wheel (N·m)", ylabel: "help (N·m)", grid: true });
+  if (sys !== "off") { if (sys === "eps") [0, 30, 60, 120].forEach((q) => { const ys = Ts.map((t) => assist(id, t, q, gain)); C.line(Ts, ys, { color: L.col("ink2"), width: 1.2, alpha: 0.7 }); const i = ys.findIndex((y) => y > 88); const j = i < 0 ? 150 : i; C.text(q + " km/h", Ts[j] - 0.015 * XM, Math.min(ys[j], 92), { size: 11, align: "right", color: L.col("ink2") }); }); C.line(Ts, Ts.map((t) => assist(id, t, v, gain)), { color: L.col("s3"), width: 3.4 }); }
+  else { C.line([0, XM], [0, 0], { color: L.col("s8"), width: 3.4 }); C.text("no help, whatever you do: you carry all of it", XM * 0.97, 60, { size: 12.5, align: "right", color: L.col("s8") }); }
+  { C.line([0, Math.min(XM, r.N)], [r.N, Math.max(0, r.N - XM)], { color: L.col("s8"), width: 1.6, dash: [6, 4] }); C.dot(r.T, r.A, { r: 7, color: L.col("s1") }); }
+  const vs = L.range(131), F = (q) => vs.map((u) => solve(q, u, m, a, gain).F), off = F("off"); D.setLimits([0, 130], [0, 100]); D.clear().axes({ xlabel: "road speed (km/h)", ylabel: "pull at the rim (N)", grid: true }); const cutF = (q, w, c) => { const i = Math.max(0, q.findIndex((f) => f <= 100)), e = i > 0 ? i - 1 + (q[i - 1] - 100) / (q[i - 1] - q[i]) : 0; D.line(i > 0 ? [e, ...vs.slice(i)] : vs, i > 0 ? [100, ...q.slice(i)] : q, { color: L.col(c), width: w }); }; cutF(off, sys === "off" ? 3.4 : 2, "s8"); if (off[0] > 100) D.text("without help " + Math.round(off[0]) + " N when standing", 36, 90, { size: 12, color: L.col("s8"), align: "left" }); D.line(vs, F("hyd"), { color: L.col("s2"), width: sys === "hyd" ? 3.4 : 2 }); D.line(vs, F("eps"), { color: L.col("s3"), width: sys === "eps" ? 3.4 : 2 }); D.dot(v, Math.min(r.F, 98), { r: 7, color: L.col("s1") });
+  const o = { "you pull at the rim with": Math.round(r.F) + " N", "you / needed": r.T.toFixed(1) + " / " + r.N.toFixed(1) + " N·m", "torsion bar twists": sys === "off" && r.twist > 5 ? "to its stop" : r.twist.toFixed(1) + "°", "cornering now": latAt(v, a).toFixed(2) + " g" }; if (sys === "hyd") o["oil pressure"] = Math.round(r.p) + " bar"; if (sys === "eps") o["motor draws"] = Math.round(r.P) + " W, " + Math.round(r.P / 12) + " A"; L.readout("#ro", o);
+}
+S.ondraw = draw; C.ondraw = draw; D.ondraw = draw;
+L.legend("#leg", [{ label: "electric", color: L.col("s3"), kind: "line" }, { label: "hydraulic", color: L.col("s2"), kind: "line" }, { label: "help has failed", color: L.col("s8"), kind: "line" }, { label: "now", color: L.col("s1"), kind: "dot" }]);
+const loop = L.loop((dt) => { tm += dt; ui.set("v", Math.min(130, Math.round(tm * 16)), false); draw(); if (tm > 130 / 16) { tm = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Drive off: 0 to 130 km/h", "⏸ Pause"]);
+function init() { tm = 0; }
+
+// mechanism flow: parking a car with 900 kg on the front axle, then 100 km/h at 0.3 g
+(() => {
+  const at = (sys, v) => solve(sys, v, 900, 0.3, 1), P = at("eps", 0), H = at("hyd", 0), Q = at("eps", 100), HQ = at("hyd", 100), O = at("off", 0), O1 = at("off", 100);
+  const put = (g, o, kk = 1) => { const k = Math.min((g.W * 0.7) / 400, (g.H - 24) / 185, 1.25) * kk; mech(g, 150 * k, g.H - 36 * k, k, o); return Math.min(g.W * 0.72, 412 * k); };
+  const steps = [
+    { how: 0, title: "The tyres resist", dur: 5, text: `Parking: you turn, but the standing tyres have to scrub on the road. The steering needs ${O.N.toFixed(0)} N·m. Without help your hands would pull with ${Math.round(O.F)} N, about 30 kg.`,
+      draw(g, p) { const u = g.ease(p), x = put(g, { sys: "none", T: 0, turn: 0.3 * u, lab: false }); g.wrap(x, 50, "needed: " + Math.round(O.N * u) + " N·m", g.W - x - 8, { size: 15, bold: true }); g.wrap(x, 92, Math.round(O.F * u) + " N at the rim", g.W - x - 8, { size: 13, color: "s8" }); } },
+    { how: 1, title: "A bar twists", dur: 5, text: `Between wheel and pinion sits the torsion bar (purple). At ${P.T.toFixed(1)} N·m it twists by ${P.twist.toFixed(1)}°. The dial shows it ten times larger. This small angle is the whole message to the helper.`,
+      draw(g, p) { const u = g.ease(p), x = put(g, { sys: "none", T: P.T * u, turn: 0.08 * u }); g.wrap(x, 50, "you: " + (P.T * u).toFixed(1) + " N·m", g.W - x - 8, { size: 15, bold: true, color: "s1" }); g.wrap(x, 92, "twist: " + (P.twist * u).toFixed(1) + "°", g.W - x - 8, { size: 15, bold: true, color: "s7" }); } },
+    { how: 2, title: "Hydraulic: a valve and oil", dur: 6, text: `The twist opens a valve. Oil under ${Math.round(H.p)} bar (red) flows to one side of the piston on the rack, and the other side drains (blue). You give ${H.T.toFixed(1)} N·m, the oil adds ${H.A.toFixed(1)}.`,
+      draw(g, p) { const u = g.ease(p), x = put(g, { sys: "hyd", T: H.T * u, A: H.A * u, turn: 0.45 * u }); share(g, x, 50, g.W - x - 10, H.T * u, H.A * u, 60, "hyd"); } },
+    { how: 3, title: "Electric: a sensor and a motor", dur: 6, text: `A sensor reads the twist, a computer sets the current, and a motor drives the rack through its own small gear. At one turn per second it draws about ${Math.round(P.P / 10) * 10} W. On a straight road it draws almost nothing.`,
+      draw(g, p) { const u = g.ease(p), x = put(g, { sys: "eps", T: P.T * u, A: P.A * u, turn: 0.45 * u }); share(g, x, 50, g.W - x - 10, P.T * u, P.A * u, 60, "eps"); } },
+    { how: 4, title: "Fast: less help, more feel", dur: 6, text: `At 100 km/h in a bend of 0.3 g the steering needs only ${Q.N.toFixed(1)} N·m. The computer cuts the help, and ${Q.T.toFixed(1)} N·m stay for you. A simple hydraulic system would leave only ${HQ.T.toFixed(1)}: too light.`,
+      draw(g, p) { const x0 = 60, w = g.W - 110, y0 = g.H - 40, h = g.H - 80, v = 130 * g.ease(p), X = (q) => x0 + w * q / 130, Y = (f) => y0 - h * f / 7; g.line([[x0, y0 - h], [x0, y0], [x0 + w, y0]], { color: "ink2", lw: 1.5 }); const vs = L.range(131).filter((q) => q <= v); [["eps", "s3"], ["hyd", "s2"]].forEach(([s, c]) => { g.line(vs.map((q) => [X(q), Y(at(s, q).T)]), { color: c, lw: 3.2 }); const e = at(s, v).T; g.dot(X(v), Y(e), 5, { fill: c }); }); g.text(X(65), Y(at("eps", 65).T) - 16, "electric", { size: 13, bold: true, color: "s3" }); g.text(X(65), Y(at("hyd", 65).T) + 18, "hydraulic", { size: 13, bold: true, color: "s2" }); g.text(x0, y0 - h - 14, "your torque (N·m)", { size: 12, color: "ink2", align: "left" }); [0, 2, 4, 6].forEach((t) => g.text(x0 - 8, Y(t), "" + t, { size: 11.5, color: "ink2", align: "right" })); [0, 50, 100].forEach((t) => g.text(X(t), y0 + 14, t + (t === 100 ? " km/h" : ""), { size: 11.5, color: "ink2" })); } },
+    { how: 5, title: "If the help fails", dur: 5.5, text: `The column still moves the rack. At 100 km/h you would feel ${Math.round(O1.F)} N at the rim instead of ${Math.round(Q.F)} N, when parking ${Math.round(O.F)} N instead of ${Math.round(P.F)} N. So the slower you go, the heavier it feels. Stop safely.`,
+      draw(g, p) { const u = g.ease(p), x = put(g, { sys: "off", T: 11.5 * u, turn: 0.3 * u }), w = g.W - x - 10; g.wrap(x, 44, "at the rim, 100 km/h", w, { size: 12, color: "ink2" }); g.text(x, 78, Math.round(O1.F * u) + " N", { size: 16, bold: true, align: "left", color: "s8" }); g.wrap(x, 104, "parking", w, { size: 12, color: "ink2" }); g.text(x, 132, Math.round(O.F * u) + " N", { size: 16, bold: true, align: "left", color: "s8" }); } },
+  ];
+  L.flow({ title: "Watch the helper feel your hands", steps, height: (w) => Math.max(240, Math.min(300, w * 0.42)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquaplaning and tread depth</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="aquaplaning">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Slow down before standing water, and leave at least twice the dry distance to the car in front. If the steering suddenly feels light, take your foot off the accelerator and let the car slow down gradually: no hard braking, no sharp steering. Check the tread once a month; small <a href="../../06-wheels-tyres/tyre-sizes-markings/index.html">wear bars in the grooves</a> show the limit. The legal minimum is 1.6 mm in the EU and the UK and usually 2/32 inch (also 1.6 mm) in the US, but wet grip is much worse long before that; the British safety charity RoSPA advises new tyres at 3 mm.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Pull a flat board slowly through a pond and it sinks. Pull it fast and it rises and skims over the surface, like a water ski. A tyre on a flooded road can do the same. Water is heavy and cannot jump aside in no time, so the faster the tyre arrives, the harder the water pushes back. The grooves in the tread are escape routes for it. When the water pushes as hard as the tyre presses, the tyre climbs onto it, and the steering wheel and the brakes have almost nothing left to work on.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The rolling tyre pushes a small bank of water in front of it. With 3 mm of water at 80 km/h, a normal car tyre has to clear about 11 litres every second.</li>
+    <li>Part of the water is pushed aside by the rounded front of the patch, and part goes into the grooves, which store it or lead it out at the back and sides.</li>
+    <li>The blocks squeeze out the last thin film and touch the road again. Only this rear part of the patch grips.</li>
+    <li>The pressure of the oncoming water grows with the square of the speed: twice as fast, four times the push. A wedge of water creeps in under the front of the patch.</li>
+    <li>When the wedge reaches the back of the patch, the whole tyre floats. That is aquaplaning (hydroplaning): the car slides on, whatever you do with the wheel or the brakes.</li>
+    <li>Worn grooves carry less water, so the wedge reaches the back at a lower speed. Slowing down brings the tyre back onto the road.</li>
+  </ol>
+</div>
+<h2>From runways to roads</h2>
+<p>In 1957 engineers at the US research agency NACA, soon to become NASA, saw a small tyre on a test machine lose touch with a wet belt and almost stop turning. Pilots knew the effect from flooded runways. Walter Horne and Robert Dreher collected the tests in 1963 and found that one number mattered most: the tyre pressure. For smooth tyres, or water deeper than the grooves, their data gave a speed of 10.35 times the square root of the pressure (in mph and psi). The size of the load made little difference, because a heavier load also makes the patch larger.</p>
+$$ \tfrac12\,\rho\, v^2 = p \quad\Rightarrow\quad v_{\text{aqua}} = \sqrt{\frac{p}{K}} $$
+<span class="fx"><b>In words:</b> water that is stopped by the tyre pushes with a pressure of half its density times the speed squared. The tyre presses on the road with about its inflation pressure. When the two are equal, the tyre lifts. For a smooth tyre $K$ is half the density of water, 500. Michelin gives about 250 for a good new tyre, because its grooves and rounded front let the water escape. At 2 bar this makes 72 km/h for a smooth tyre and 102 km/h for a new one, which Michelin rounds to 70 and 100. It is the same formula as on the <a href="../../06-wheels-tyres/contact-patch-grip/index.html">contact patch</a> page.<span class="sym">$v_{\text{aqua}}$ — speed at which the tyre floats (m/s; times 3.6 for km/h); $p$ — inflation pressure (Pa; 1 bar = 100,000 Pa); $\rho$ — density of water (1,000 kg/m³); $K$ — constant of the tyre (kg/m³)</span></span>
+<p>In the same units NASA's formula corresponds to $K \approx 320$, so at 2 bar it gives 90 km/h, between Michelin's two values. Different tyres, roads and ways of deciding "now it floats" explain the spread. None of these speeds is a limit you can rely on: grip is lost bit by bit long before.</p>
+<h2>What the grooves have to carry</h2>
+$$ Q = v\, h\, w $$
+<span class="fx"><b>In words:</b> the water to be cleared each second is a slab as deep as the water, as wide as the patch and as long as the car travels in a second. Michelin's example: 3 mm of water at 80 km/h is 9.2 litres per second for a patch 140 mm wide and 14.5 for one 220 mm wide. That is why wide tyres need especially good grooves.<span class="sym">$Q$ — water flow (m³/s; 1 m³ = 1,000 litres); $v$ — speed (m/s); $h$ — depth of the water (m); $w$ — width of the patch (m)</span></span>
+<p>A new car tyre has grooves about 8 mm deep. At the legal minimum only a fifth of that depth is left. The American Automobile Association (AAA) tested what this means in 2018: from 60 mph (97 km/h) on 1 mm of water, a saloon (sedan) needed 64 m to stop on new tyres and 90 m on tyres worn to 4/32 inch (3.2 mm), 42 per cent more. Those tyres were still at twice the legal minimum. A British test by MIRA found that the stopping distance starts to rise clearly below about 3.5 mm.</p>
+<p>Grip falls as the water gets deeper, too. Michelin gives examples for a wet road, compared with 1 when dry: under 1.5 mm of water 0.6 at 60 km/h and 0.4 at 100 km/h; under 5 mm 0.5 and only 0.1. This is why you should slow down for ruts and puddles even with good tyres.</p>
+<div class="callout"><b>Common misconception</b>"My car is heavy, or has four-wheel drive, so it will not aquaplane." Weight hardly changes the speed at which the tyre floats, and a floating tyre has nothing to push against, however many wheels are driven. The same goes for <a href="../../08-brakes/abs/index.html">ABS</a> and stability control: they can only share out grip that exists.</div>
+<p><b>About the model.</b> A 205/55 R16 tyre with 4 kN of load. The aquaplaning speed follows the formula above, with $K$ falling from 500 without tread to 250 at 8 mm; the shape in between is our own fit. Water shallower than 5 mm raises the speed, more so for deep tread. The share of the patch that floats grows with the square of the speed, and the rest grips like a damp road. These choices reproduce Michelin's four grip examples to within about 0.06 and the 42 per cent of the AAA test (the lab gives 41), but they do not describe one particular tyre. While the tyre floats, the lab keeps a grip of 0.05. It ignores tyre width, tread pattern and road texture, and a rough road drains much better than a smooth one. Water depths in the picture are drawn five times too deep.</p>
+<div class="callout try"><b>Try this</b><ul>
+<li>Defaults (new tyre, 3 mm of water, 80 km/h, 2.3 bar): 40 per cent of the patch rides on water, the grip is 0.45 of dry grip, and the tyre would float from 127 km/h.</li>
+  <li>Wear the tread down to 1.6 mm: at the same speed 79 per cent rides on water and the grip drops to 0.16. The aquaplaning speed falls to 90 km/h, and the stopping distance grows from 40 to 63 m.</li>
+  <li>Keep the worn tyre and slow down to 60 km/h: the grip nearly triples, to 0.44. Slowing down helps more than anything else in this lab.</li>
+  <li>New tyre again, 80 km/h: raise the water to 5 mm and the aquaplaning speed drops to 109 km/h, the same value as on the contact-patch page. Back at 3 mm, let the pressure fall to 1.6 bar: it drops to 106 km/h.</li>
+</ul></div>
+<div class="refs">References: W. B. Horne and R. C. Dreher, "Phenomena of Pneumatic Tire Hydroplaning", NASA Technical Note D-2056 (1963); Société de Technologie Michelin, "The Tyre: Grip" (2001), pages 59 to 66; American Automobile Association, "All-Season Tire Testing" (2018), section 7; UK Department for Transport, "The Highway Code", rule 227 and annex 6; European Rubber Journal, "MIRA reports on wet braking and tread depth" (21 October 2005); RoSPA, "Tyre Safety" factsheet; US National Highway Traffic Safety Administration, "Tires" (nhtsa.gov).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const Kof = (t) => 500 - 250 * (Math.min(t, 8) / 8) ** 0.7;                                                      // kg/m³
+const vaq = (t, h, p) => Math.sqrt(p * 1e5 / Kof(t)) * 3.6 * Math.max(1, (5 / h) ** (0.29 * (0.3 + 0.7 * t / 8)));   // km/h; h water depth in mm, p in bar
+const lift = (v, t, h, p) => Math.min(1, (v / vaq(t, h, p)) ** 2);                                                // share of the patch on water
+const damp = (v) => Math.min(0.85, 0.8 - 0.0025 * (v - 60));                                                     // damp road, dry = 1
+const grip = (v, t, h, p) => Math.max(0.05, damp(v) * (1 - lift(v, t, h, p)));
+const stop = (v0, t, h, p) => { let v = v0 / 3.6, x = 0; const dt = 0.004; while (v > 0.03) { x += v * dt; v -= grip(v * 3.6, t, h, p) * 9.81 * dt; } return x; };
+const WID = 0.164, LEN = 110, flow = (v, h) => v / 3.6 * h * WID;                                                    // L/s (h in mm)
+const kit = (S) => { const g = S.g || (S.g = L.flow.kit(S.ctx)); g.colors = {}; g.W = S.W; g.H = S.H; return g; };
+// tyre from the side, driving to the right; water depth drawn 5 times too deep
+function side(g, x, gy, k, q, a) {
+  const c = g.ctx, R = 316 * k, u = lift(q.v, q.t, q.h, q.p), half = LEN / 2 * k * 1.7, hw = Math.min(5 * q.h * k, 26), y = gy - Math.sqrt(R * R - half * half) - (u >= 1 ? 0.35 * hw + 3 : 0), front = x + half, lev = u >= 1 ? gy - 0.35 * hw - 3 : gy, xw = front - 2 * half * u, bank = hw * (1 + 0.9 * Math.min(1.2, u)) ;
+  const pts = L.range(121).map((i) => { const th = Math.PI / 2 + i * 2 * Math.PI / 120, px = x + R * Math.cos(th); return [px, Math.min(lev, y + R * Math.sin(th))]; });
+  const w = [[xw, gy], [front, gy - Math.min(0.34 * hw, 7) - (u >= 1 ? 1 : 0)]]; for (let i = 0; i <= 30; i++) { const s = i / 30, px = front + s * 75 * k * 2, ty = y + Math.sqrt(Math.max(0, R * R - Math.min(R, px - x) ** 2)); w.push([px, Math.min(gy - hw, Math.max(gy - hw - bank * Math.exp(-(((s - 0.12) / 0.28) ** 2)), px - x < R ? Math.min(ty, gy) - 400 : 0))]); } w.push([g.W * q.x1, gy - hw], [g.W * q.x1, gy]);
+  g.line(w, { close: true, fill: g.a("s1", 0.55), color: "s1", lw: 1 });
+  g.line([[g.W * q.x0, gy - hw * 0.35], [x - half, gy - hw * (u >= 1 ? 0.35 : 0.05)], [x - half, gy], [g.W * q.x0, gy]], { close: true, fill: g.a("s1", 0.4), color: "s1", lw: 0.5 });
+  if (u >= 1) g.line([[x - half, gy - 0.35 * hw - 2], [front, gy - 0.35 * hw - 2], [front, gy], [x - half, gy]], { close: true, fill: g.a("s1", 0.55), color: "s1", lw: 0.5 });
+  g.line(pts, { close: true, fill: g.a("ink2", 0.32), color: "ink2", lw: 2 });
+  c.save(); c.beginPath(); pts.forEach(([m, n], i) => i ? c.lineTo(m, n) : c.moveTo(m, n)); c.closePath(); c.clip(); const dT = Math.max(1, q.t * k * 2.2); for (let i = 0; i < 26; i++) { const th = a + i * Math.PI / 13; g.line([[x + (R + 1) * Math.cos(th), y + (R + 1) * Math.sin(th)], [x + (R - dT) * Math.cos(th), y + (R - dT) * Math.sin(th)]], { color: "surface", lw: 3 }); } c.restore();
+  g.dot(x, y, 203 * k, { fill: "surface", stroke: "ink2" }); for (let i = 0; i < 5; i++) { const th = a + i * 2 * Math.PI / 5; g.line([[x, y], [x + 190 * k * Math.cos(th), y + 190 * k * Math.sin(th)]], { color: "ink2", lw: 3 }); } g.dot(x, y, 26 * k, { tone: "ink2" });
+  if (u < 1) g.line([[x - half, gy], [xw, gy]], { color: "s3", lw: 5 }); g.line([[g.W * q.x0, gy + 3], [g.W * q.x1, gy + 3]], { color: "ink", lw: 1.5 });
+}
+// the patch seen from below, travel upwards: water at the front, then a thin film, then the road
+function foot(g, x, y, k, q) {
+  const l = LEN * k, w = WID * 1000 * k, u = lift(q.v, q.t, q.h, q.p), c = g.ctx, r = Math.min(l, w) * 0.28, edge = (s) => L.range(21).map((i) => { const m = i / 10 - 1; return [x + m * w / 2, y - l / 2 + s * l + (1 - m * m) * 0.13 * l * (s < 1 && s > 0 ? 1 : 0) - 0.06 * l]; });
+  c.save(); c.beginPath(); c.roundRect(x - w / 2, y - l / 2, w, l, r); c.clip(); c.fillStyle = g.a("s3", 0.75); c.fillRect(x - w / 2, y - l / 2, w, l);
+  const film = Math.min(1, u + 0.14 * (1 - u)), pf = edge(film), pw = edge(u); [[pf, g.a("s4", 0.85)], [pw, g.a("s1", 0.85)]].forEach(([e, col], i) => { if (u >= 1) { c.fillStyle = g.a("s1", 0.85); c.fillRect(x - w / 2, y - l / 2, w, l); return; } g.line([[x - w / 2, y - l], ...e, [x + w / 2, y - l]], { close: true, fill: col, color: col, lw: 1 }); });
+  const gw = 7 * k * (0.35 + 0.65 * q.t / 8); c.fillStyle = g.c("surface"); if (q.t > 0.1) for (let j = -1.5; j <= 1.5; j++) c.fillRect(x + j * w * 0.23 - gw / 2, y - l, gw, 2 * l); c.restore(); g.box(x - w / 2, y - l / 2, w, l, { fill: "rgba(0,0,0,0)", stroke: "ink2", r });
+}
+const S = new L.Plot("#s", { height: 250, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 260, xlim: [20, 140], ylim: [0, 0.9], pad: { l: 52, b: 38, t: 12 } });
+const ui = L.controls("#ctl", {
+  v: { label: "speed", min: 20, max: 140, step: 1, value: 80, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  h: { label: "depth of the water", min: 0.5, max: 10, step: 0.5, value: 3, fmt: (v) => (+v).toFixed(1) + " mm" },
+  t: { label: "tread depth", min: 0, max: 8, step: 0.2, value: 8, fmt: (v) => (+v).toFixed(1) + " mm (" + (v / 25.4 * 32).toFixed(0) + "/32 in)" },
+  p: { label: "tyre pressure", min: 1.4, max: 3.2, step: 0.1, value: 2.3, fmt: (v) => (+v).toFixed(1) + " bar (" + (v * 14.504).toFixed(0) + " psi)" },
+  btns: { type: "buttons", items: [{ label: "▶ Speed up", primary: true, id: "play" }] },
+}, () => draw());
+let ang = 0;
+function draw() {
+  const q = { v: +ui.v.v, h: +ui.v.h, t: +ui.v.t, p: +ui.v.p, x0: 0.01, x1: 0.62 }, u = lift(q.v, q.t, q.h, q.p), va = vaq(q.t, q.h, q.p); S.clear(); const g = kit(S), W = S.W;
+  side(g, W * 0.29, 196, Math.min(0.42, W / 1330), q, ang); g.arrow(W * 0.51, 26, W * 0.61, 26, { color: "ink2", lw: 3, head: 10 }); g.text(W * 0.56, 44, q.v + " km/h", { size: 12.5, bold: true });
+  g.text(W * 0.29, 222, u >= 1 ? "the tyre floats" : Math.round(100 * u) + " % of the patch rides on water", { size: 13, bold: true, color: u > 0.6 ? "s8" : "ink" });
+  g.text(W * 0.81, 14, "the patch from below, driving up", { size: 11.5, color: "ink2" }); foot(g, W * 0.81, 104, Math.min(1.12, W / 520), q); [["water", "s1"], ["thin film", "s4"], ["touches the road", "s3"]].forEach(([n, t], i) => { const y = 188 + i * 18; g.dot(W * 0.71, y, 5.5, { tone: t }); g.text(W * 0.71 + 12, y, n, { size: 12, align: "left" }); });
+  P.clear().axes({ xlabel: "speed (km/h)", ylabel: "grip (dry road = 1)", grid: true });
+  P.fn((v) => grip(v, 8, q.h, 2.3), { from: 20, to: 140, color: L.col("s3"), width: 2, dash: [6, 4] }); P.fn((v) => grip(v, 1.6, q.h, 2.3), { from: 20, to: 140, color: L.col("s8"), width: 2, dash: [6, 4] }); P.fn((v) => grip(v, q.t, q.h, q.p), { from: 20, to: 140, color: L.col("s1"), width: 3 });
+  if (va < 140) { P.vline(va, { color: L.col("ink2"), dash: [3, 4], width: 1.4 }); P.text("floats at " + va.toFixed(0), va, 0.84, { size: 12, align: va > 115 ? "right" : "left", dx: va > 115 ? -6 : 6, color: L.col("ink") }); }
+  P.dot(q.v, grip(q.v, q.t, q.h, q.p), { r: 7, color: L.col("s1") });
+  L.readout("#ro", { "aquaplaning from": va.toFixed(0) + " km/h (" + (va / 1.609).toFixed(0) + " mph)", "patch riding on water": (100 * u).toFixed(0) + " %", "grip left (dry = 1)": grip(q.v, q.t, q.h, q.p).toFixed(2), "water to clear": flow(q.v, q.h).toFixed(1) + " litres/s", "stopping distance, brakes only": stop(q.v, q.t, q.h, q.p).toFixed(0) + " m" });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "your tyre", color: L.col("s1"), kind: "line" }, { label: "new, 8 mm, 2.3 bar", color: L.col("s3"), kind: "dash" }, { label: "worn to 1.6 mm, 2.3 bar", color: L.col("s8"), kind: "dash" }]);
+let sp = 0;
+const loop = L.loop((dt) => { sp += dt; ang += dt * 5; ui.set("v", Math.round(L.lerp(40, 135, Math.min(1, sp / 9))), false); draw(); if (sp >= 9) { sp = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Speed up", "⏸ Pause"]);
+function init() { sp = 0; }
+
+// mechanism flow: 3 mm of water, tyre at 2.3 bar, from 80 km/h until it floats
+(() => {
+  const q0 = { v: 80, h: 3, t: 8, p: 2.3, x0: 0, x1: 0.66 }, bern = (v) => 0.5e-2 * (v / 3.6) ** 2, V8 = vaq(8, 3, 2.3), V1 = vaq(1.6, 3, 2.3), f = (x, d = 0) => x.toFixed(d);
+  const sd = (g, q, p, x = 0.33, z = 1) => side(g, g.W * x, g.H - 44, z * (g.H - 76) / 660, q, p * 5);
+  const steps = [
+    { how: 0, title: "A bank of water in front", dur: 5, text: `At 80 km/h the tyre runs into 3 mm of water. Over a patch 16.4 cm wide that is ${f(flow(80, 3), 1)} litres every second, about a bucketful.`,
+      draw(g, p) { sd(g, q0, p); const u = g.ease(p), x = g.W * 0.8, n = flow(80, 3) * u; g.line([[x - 42, g.H * 0.3], [x - 32, g.H * 0.78], [x + 32, g.H * 0.78], [x + 42, g.H * 0.3]], { color: "ink2", lw: 2.5 }); const h = g.H * 0.46 * u, y = g.H * 0.78, w = (d) => 32 + 10 * d / (g.H * 0.48); g.line([[x - w(h), y - h], [x - 32, y - 1], [x + 32, y - 1], [x + w(h), y - h]], { close: true, fill: g.a("s1", 0.55), color: "s1", lw: 1 }); g.text(x, g.H * 0.2, f(n, 1) + " litres", { size: 14, bold: true, color: "s1" }); g.text(x, g.H * 0.86, "in one second", { size: 12.5 }); } },
+    { how: 1, title: "Aside and into the grooves", dur: 5, text: "Seen from below: the rounded front of the patch pushes part of the water to the sides. The rest is squeezed into the grooves, which are 8 mm deep on a new tyre, and leaves at the back.",
+      draw(g, p) { const x = g.W * 0.5, y = g.H * 0.5, k = Math.min(1.5, g.H / 200); foot(g, x, y, k, q0); const w = WID * 1000 * k, l = LEN * k; for (let j = -1.5; j <= 1.5; j++) for (let i = 0; i < 5; i++) { const s = (p * 1.6 + i / 5) % 1; g.dot(x + j * w * 0.23, y - l * 0.62 + s * l * 1.24, 3.4, { tone: "s1" }); } [-1, 1].forEach((s) => { for (let i = 0; i < 3; i++) { const m = (p * 1.4 + i / 3) % 1; g.arrow(x + s * w * (0.3 + 0.25 * m), y - l * 0.52 - i * 9, x + s * w * (0.42 + 0.3 * m), y - l * 0.42 - i * 9, { color: "s1", lw: 2.5, head: 8 }); } }); g.text(x - w / 2 - 16, y + l * 0.2, "grooves carry", { align: "right", size: 13, bold: true, color: "s1" }); g.text(x - w / 2 - 16, y + l * 0.2 + 17, "water to the back", { align: "right", size: 13, bold: true, color: "s1" }); g.arrow(g.W * 0.92, y + 30, g.W * 0.92, y - 30, { color: "ink2", lw: 3, head: 10 }); g.text(g.W * 0.92, y + 46, "driving", { size: 12 }); } },
+    { how: 2, title: "The last film is squeezed out", dur: 5, text: `The blocks press the remaining film into the grooves, a fraction of a millimetre thick, and then the rubber touches stone. At 80 km/h only the rear ${f(100 * (1 - lift(80, 8, 3, 2.3)))} per cent of this new tyre's patch is free of deep water, and that part does all the gripping.`,
+      draw(g, p) { const x = g.W * 0.3, y = g.H * 0.5, k = Math.min(1.35, g.H / 220); foot(g, x, y, k, q0); const l = LEN * k, w = WID * 1000 * k, u = lift(80, 8, 3, 2.3), rows = [[u / 2, "s1", "deep water: no grip"], [u + 0.07 * (1 - u), "s4", "thin film: almost no grip"], [(1 + u) / 2 + 0.05, "s3", "rubber on stone: all the grip"]]; rows.forEach(([s, t, n], i) => { const a = g.seg(p, i * 0.28, i * 0.28 + 0.3), yy = y - l / 2 + s * l, yt = g.H * (0.22 + 0.27 * i); g.line([[x + w / 2 + 4, yy], [g.W * 0.56, yt]], { color: t, lw: 2.5, alpha: a }); g.text(g.W * 0.57, yt, n, { align: "left", size: 13.5, bold: true, alpha: a }); }); } },
+    { how: 3, title: "The push grows with speed squared", dur: 6, text: `Water that is stopped dead at 40 km/h pushes with ${f(bern(40), 1)} bar, at 77 km/h with ${f(bern(77.2), 1)} bar: as much as this tyre presses down. Without grooves it would float there. Good grooves relieve the pressure, so the wedge gets only part of the way.`,
+      draw(g, p) { const v = g.lerp(30, 90, g.ease(p)), q = { ...q0, v, x1: 0.6 }; sd(g, q, p, 0.3); const x0 = g.W * 0.69, y0 = g.H - 48, w = g.W * 0.26, h = g.H - 110, X = (a) => x0 + (a - 20) / 80 * w, Y = (b) => y0 - b / 3.6 * h; g.line([[x0, y0 - h], [x0, y0], [x0 + w, y0]], { color: "ink2" }); g.line(L.range(41).map((i) => [X(20 + 2 * i), Y(bern(20 + 2 * i))]), { color: "s1", lw: 3 }); g.line([[x0, Y(2.3)], [x0 + w, Y(2.3)]], { color: "s2", dash: [5, 4], lw: 2 }); g.text(x0 + 4, Y(2.3) - 11, "tyre: 2.3 bar", { size: 12, align: "left", color: "s2", bold: true }); g.dot(X(v), Y(bern(v)), 6.5, { tone: "s1" }); g.text(x0 + w / 2, y0 + 16, "speed: " + f(v) + " km/h", { size: 12.5, bold: true }); g.text(x0 + w / 2, 18, "water pushes: " + f(bern(v), 1) + " bar", { size: 12.5, bold: true, color: "s1" }); } },
+    { how: 4, title: "The wedge reaches the back", dur: 6, text: `Faster still, the wedge creeps backwards. At ${f(V8)} km/h it reaches the end of the patch and the new tyre floats, here in 3 mm of water. The steering feels light, and neither steering nor brakes do much.`,
+      draw(g, p) { const v = g.lerp(80, Math.ceil(V8) + 1, g.ease(Math.min(1, p * 1.15))), q = { ...q0, v }; sd(g, q, p, 0.33, 1.85); const u = lift(v, 8, 3, 2.3); foot(g, g.W * 0.82, g.H * 0.42, Math.min(1, g.H / 290), q); g.text(g.W * 0.82, g.H * 0.42 + 78, f(v) + " km/h", { size: 14, bold: true }); g.text(g.W * 0.82, g.H * 0.42 + 98, u >= 1 ? "floating" : f(100 * u) + " % on water", { size: 13, bold: true, color: u > 0.6 ? "s8" : "ink" }); } },
+    { how: 5, title: "Worn tyre: earlier. Slower: safe again", dur: 6.5, text: `With 1.6 mm of tread, the legal minimum, the same water lifts the tyre at ${f(V1)} instead of ${f(V8)} km/h. Ease off the accelerator: at 60 km/h ${f(100 * (1 - lift(60, 1.6, 3, 2.3)))} per cent of the worn patch and ${f(100 * (1 - lift(60, 8, 3, 2.3)))} per cent of the new one are back on the road.`,
+      draw(g, p) { const v = p < 0.55 ? g.lerp(80, 100, g.seg(p, 0, 0.35)) : g.lerp(100, 60, g.seg(p, 0.6, 0.95)); [[0.27, 8, "new: 8 mm"], [0.73, 1.6, "worn: 1.6 mm"]].forEach(([x, t, n]) => { const q = { ...q0, v, t }, u = lift(v, t, 3, 2.3); foot(g, g.W * x, g.H * 0.48, Math.min(1.25, g.H / 235), q); g.text(g.W * x, 24, n, { bold: true, size: 14 }); g.text(g.W * x, g.H - 26, u >= 1 ? "floats" : f(100 * (1 - u)) + " % on the road", { bold: true, size: 14, color: u >= 1 ? "s8" : "s3" }); }); g.text(g.W / 2, g.H * 0.45, f(v) + " km/h", { bold: true, size: 14 }); g.text(g.W / 2, g.H * 0.45 + 18, p < 0.55 ? "faster" : "slowing down", { size: 12, color: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch water lift a tyre", steps, height: (w) => Math.max(280, Math.min(310, w * 0.46)) });
+})();
+init(); draw();
+</script>
+</body></html>

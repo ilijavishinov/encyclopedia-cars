@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suspension types: axles, struts, wishbones and links</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+<style>table.cmp{border-collapse:collapse;width:100%;font-size:.93em} table.cmp th,table.cmp td{border-bottom:1px solid var(--grid);padding:6px 8px;text-align:left;vertical-align:top}</style>
+</head>
+<body data-topic="suspension-types">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Open a door and its handle moves on a circle, because the hinge leaves it no other path. A car's wheel is held in the same way: rods and joints allow it to go up and down and stop it from going anywhere else. The path is never perfectly straight, so on the way up the wheel also leans a little and shifts sideways. A wide tyre wants to stand flat on the road like the sole of a shoe. The different kinds of suspension are different answers to one question: how flat can we keep it, for how much money and space?</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A suspension has to guide the wheel up and down, and keep the tyre as upright as it can: over a bump, and when the body leans in a bend. The lean of the wheel is called camber.</li>
+    <li>Solid axle: one stiff beam joins both wheels. They always stand at the same angle, so a bump on one side tilts the other wheel too.</li>
+    <li>Twist beam: two arms swing up and down, joined by a beam that can twist. Both wheels up: no lean at all. One wheel up: it leans about half as much as on a solid axle.</li>
+    <li>MacPherson strut: one arm guides the bottom, and the long spring-and-damper leg itself guides the top. Few parts and little space, but it leans the wheel only slightly against the roll of the body.</li>
+    <li>Double wishbone: two arms, the upper one shorter. Going up, the short arm pulls the top of the wheel inwards, which makes up for part of the body's lean in a bend.</li>
+    <li>Multi-link: the arms are split into up to five separate rods, so the engineers can choose the path of the wheel and its softness in each direction almost separately.</li>
+  </ol>
+</div>
+<h2>Why the lean matters</h2>
+<p>A tyre grips best when its <a href="../../06-wheels-tyres/contact-patch-grip/index.html">contact patch</a> is pressed evenly on the road. If the wheel leans, one shoulder carries more, wears faster and gets hotter. Engineers call the lean <b>camber</b>: negative when the top leans towards the car, positive when it leans out. In a bend the body rolls outwards on its springs and tries to take the wheels with it into positive camber, just when the outer tyre has to do most of the work (see <a href="../../01-physics-for-drivers/weight-transfer/index.html">weight transfer</a>). A good suspension turns the wheel back the other way as it moves up.</p>
+$$ \gamma_{\text{road}} = \gamma_{\text{body}} + \varphi, \qquad \varphi \approx \frac{2z}{t} $$
+<span class="fx"><b>In words:</b> the lean of the outer wheel against the road is its lean against the body plus the roll of the body. If the outer wheel moves 50 mm up and the inner one 50 mm down on a car 1.55 m wide between the wheels, the body rolls 3.7°. If the suspension turns the outer wheel back by 1.25°, it still leans out by 2.4°.<span class="sym">$\gamma_{\text{road}}$ — camber against the road (degrees); $\gamma_{\text{body}}$ — camber against the body, set by the suspension (degrees); $\varphi$ — roll angle of the body (radians; × 57.3 for degrees); $z$ — travel of each wheel (mm); $t$ — track width (mm)</span></span>
+$$ \Delta x \approx \frac{z^2}{2L} $$
+<span class="fx"><b>In words:</b> the outer end of an arm moves on a circle, so as it swings away from level it also moves inwards. The shift grows with the square of the travel and is smaller for long arms: 50 mm of travel pulls the end of a 380 mm arm in by 3.3 mm. That is the reason for long lower arms. An upper arm of the same height but shorter length is pulled in more, and this difference makes the wheel lean in.<span class="sym">$\Delta x$ — inward shift of the arm's outer end (mm); $z$ — travel from the level position (mm); $L$ — length of the arm (mm)</span></span>
+<h2>A short family history</h2>
+<p>Early cars inherited the solid axle from the horse carriage, and heavy trucks and many off-road vehicles still use it: it is strong and simple, and the tyres stay square to the road when the body rolls. Its weakness is its weight, all of it carried by the wheels, and the way each wheel disturbs the other. In the 1930s, independent front suspension with two arms per wheel spread, together with the softer springs described on the <a href="../../07-suspension-steering/quarter-car-suspension/index.html">quarter-car</a> page.</p>
+<p>Earle S. MacPherson, then at General Motors, filed his patent in March 1947; it was granted in 1953. Its stated aim was to save weight and material with easily formed parts. He moved to Ford, and the British Ford Consul of 1950 is usually named as the first large-series car on struts. Today most cars have them at the front, because they leave room for an engine mounted across the car. The Volkswagen Golf of 1974 made the twist beam popular at the back of small <a href="../../05-drivetrain/drive-layouts/index.html">front-wheel-drive</a> cars, and the Mercedes-Benz 190 of 1982 held each rear wheel with five separate links.</p>
+<table class="cmp"><tr><th>Type</th><th>Typical place</th><th>Good at</th><th>Pays with</th></tr>
+<tr><td>Solid axle</td><td>rear of trucks and off-roaders</td><td>strength; tyres upright in roll</td><td>heavy; one wheel's bump tilts the other</td></tr>
+<tr><td>Twist beam</td><td>rear of small front-wheel-drive cars</td><td>cheap, low, leaves room for the boot (trunk)</td><td>the wheels still influence each other; hard to tune</td></tr>
+<tr><td>MacPherson strut</td><td>front of most cars</td><td>few parts, narrow, room for the engine</td><td>tall; little camber gain in roll</td></tr>
+<tr><td>Double wishbone</td><td>sporty and heavy cars, racing cars</td><td>camber can be designed; low</td><td>more parts, more width</td></tr>
+<tr><td>Multi-link</td><td>rear of medium and large cars</td><td>good grip and comfort together</td><td>most parts and joints, highest cost</td></tr></table>
+<div class="callout"><b>Common misconception</b>"Independent suspension keeps the wheels straight, and a solid axle does not." In a bend it is the other way round: the solid axle keeps its wheels square to the road while the body rolls above it. The independent wheels lean with the body, and clever arms can only win part of it back.</div>
+<p>Driven wheels that move independently also need shafts that can bend: see <a href="../../05-drivetrain/driveshaft-cv-joint/index.html">driveshafts and CV joints</a>. What the picture cannot show is just as important. Suspension arms also steer the wheel a little as it moves (toe), let it give way backwards over sharp edges, and resist the dive of the car's nose under braking. This is where multi-link axles earn their cost. The springs and dampers do the same job in every type: see <a href="../../07-suspension-steering/shock-absorbers/index.html">shock absorbers</a>. The balance between front and rear axle is told in <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer and oversteer</a>.</p>
+<div class="callout safety"><b>Safety first</b>Clunks over bumps, a car that wanders or pulls to one side, and tyres worn on one edge can mean worn joints, bent arms or a wrong alignment. Have them checked: a ball joint that comes apart lets the wheel fold away. Joints, springs and arms are a job for a workshop, with the car on a lift and the wheels aligned afterwards.</div>
+<p><b>About the model.</b> A flat view along the car: track width 1,550 mm, wheel radius 310 mm. The strut and the two arms are solved as exact linkages of stiff rods, with the lower arm level at rest; the multi-link axle is drawn the same way with a longer lower and a more steeply sloping upper link, because its extra links work out of this plane. The twist beam is treated as two halves that turn about a line from each arm's pivot to the middle of the beam, a common textbook approximation. Rubber bushes, steering and all toe changes are left out, and tyres are taken as rigid. The dimensions are typical but invented, not those of a real car.</p>
+<div class="callout try"><b>Try this</b><ul>
+<li>The defaults show double wishbones in a bend, with the outer wheel 50 mm up. The body rolls 3.7°. The arms turn the outer wheel back by about 1.2°, so it still leans out by 2.4°. Choose the MacPherson strut: 3.2° remain. Choose the solid axle: 0.0°, both tyres stand upright.</li>
+<li>Now choose "a bump under the right wheel only". The solid axle tilts both wheels by 1.9°, the twist beam by 0.9°. With wishbones the left wheel does not notice the bump at all; the right one leans in by 1.2°.</li>
+<li>Stay with the twist beam and move its cross-beam to 0: the bump tilts nothing, but in a bend the wheels lean with the body by the full 3.7°. Move it to 1 and you have the solid axle: 1.9° over the bump, 0.0° in the bend. The beam's place is the compromise.</li>
+<li>Go back to the double wishbone and the bend, and change the upper arm. At 50 % of the lower one 2.2° remain, at 100 % 2.7°. Then choose the bump under both wheels at 50 %: the shorter arm also leans the wheels in more when the car only bounces. That is its price.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 7 on suspensions; W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE, 1995), chapter 17 on suspension geometry; J. C. Dixon, "Suspension Geometry and Computation" (Wiley, 2009); E. S. MacPherson, "Vehicle wheel suspension system", US patent 2,624,592 (filed 1947, granted 1953); M. von der Ohe, "Front and Rear Suspension of the New Mercedes Model W201", SAE paper 831045 (1983); Kfz-Tech, "Twist-beam rear axle" (kfz-tech.de).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="d"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const T = 775, R = 310, DEG = 180 / Math.PI;   // half track and wheel radius, mm; right wheel in the +x direction, y up, body frame
+const NAMES = { strut: "MacPherson strut", dw: "double wishbone", ml: "multi-link", tb: "twist beam", solid: "solid axle" }, TONE = { strut: "s1", dw: "s2", ml: "s7", tb: "s3", solid: "s8" };
+const G0 = { strut: { B: [720, 190], U: [600, 850] }, dw: { B: [700, 190], U: [670, 500], su: 6 }, ml: { B: [700, 200], U: [660, 520], su: 10 } };
+const meet = (p, r, q, s) => { const dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy), a = (r * r - s * s + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r * r - a * a)), m = [p[0] + a * dx / d, p[1] + a * dy / d], A = [m[0] + h * dy / d, m[1] - h * dx / d], B = [m[0] - h * dy / d, m[1] + h * dx / d]; return A[0] > B[0] ? A : B; };
+// one independent wheel, exact linkage: wheel centre raised by z mm; returns joints, wheel centre W and camber (deg, negative = top leans in)
+function link(type, z, o) {
+  const k = G0[type], Ll = o.Ll + (type === "ml" ? 100 : 0), A1 = [k.B[0] - Ll, k.B[1]], a0 = Math.atan2(k.U[1] - k.B[1], k.U[0] - k.B[0]), K = Math.hypot(k.U[0] - k.B[0], k.U[1] - k.B[1]), Lu = Ll * o.ru, A2 = type === "strut" ? k.U : [k.U[0] - Lu * Math.cos(k.su / DEG), k.U[1] - Lu * Math.sin(k.su / DEG)];
+  const at = (th) => { const B = [A1[0] + Ll * Math.cos(th), A1[1] + Ll * Math.sin(th)], U = type === "strut" ? k.U : meet(A2, Lu, B, K), a = Math.atan2(U[1] - B[1], U[0] - B[0]) - a0, dx = T - k.B[0], dy = R - k.B[1]; return { A1, A2, B, U, a, W: [B[0] + dx * Math.cos(a) - dy * Math.sin(a), B[1] + dx * Math.sin(a) + dy * Math.cos(a)] }; };
+  let lo = -0.6, hi = 0.6; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (at(m).W[1] - R < z) lo = m; else hi = m; } const s = at(lo); s.cam = -s.a * DEG; s.x = s.W[0] + R * Math.sin(s.a); return s;
+}
+const PIV = 600, twist = (e) => e / (PIV + e * (T - PIV));   // twist beam: radians of camber per mm of opposite travel; e = 1 is a solid axle
+// both wheels: zr, zl travel against the body (mm); camber against the body, sideways shift of the contact point
+function pose(type, zr, zl, o) {
+  if (type === "tb" || type === "solid") { const q = (zr - zl) / 2 * twist(type === "solid" ? 1 : o.e) * DEG; return { r: { cam: -q, W: [T, R + zr], a: q / DEG, x: T }, l: { cam: q, W: [T, R + zl], a: -q / DEG, x: T } }; }
+  return { r: link(type, zr, o), l: link(type, zl, o) };
+}
+const travel = (mode, z) => (mode === "both" ? [z, z] : mode === "one" ? [z, 0] : [z, -z]), roll = (mode, z) => (mode === "roll" ? Math.atan2(2 * z, 2 * T) * DEG : 0);
+const camber = (type, mode, z, o) => { const [a, b] = travel(mode, z), p = pose(type, a, b, o), f = roll(mode, z); return [p.r.cam + f, p.l.cam - f, p.r.x - T]; };
+const kit = (S) => { const g = S.g || (S.g = L.flow.kit(S.ctx)); g.colors = {}; g.W = S.W; g.H = S.H; return g; };
+// the axle seen along the car; cx centre line, gy road level, k px per mm
+function axle(g, cx, gy, k, type, mode, z, o, q = {}) {
+  const [zr, zl] = travel(mode, z), p = pose(type, zr, zl, o), f = -roll(mode, z) / DEG, tone = TONE[type], M = (x, y) => [cx + k * (x * Math.cos(f) - y * Math.sin(f)), gy - k * (x * Math.sin(f) + y * Math.cos(f))], ln = (pts, c, lw, d) => g.line(pts.map(([x, y]) => M(x, y)), { color: c, lw, dash: d }), dot = (x, y, r = 4) => { const [a, b] = M(x, y); g.dot(a, b, r, { fill: "surface", stroke: "ink", lw: 2 }); };
+  // road
+  const step = (h, s) => { if (Math.abs(h) < 0.5) return; const a = cx + (s * T - 170) * k, b = cx + (s * T + 170) * k; if (h > 0) g.line([[a - 14, gy], [a, gy - h * k], [b, gy - h * k], [b + 14, gy]], { close: true, fill: g.a("ink2", 0.35), color: "ink2", lw: 1.5 }); else g.line([[a - 14, gy], [a, gy - h * k], [b, gy - h * k], [b + 14, gy]], { color: "ink2", lw: 2 }); };
+  const X0 = cx - 1010 * k, X1 = cx + 1010 * k; if (mode === "roll" || z >= 0) g.line([[X0, gy + 1], [X1, gy + 1]], { color: "ink", lw: 1.6 }); else { const e = (s) => [cx + (s * T - 170) * k - 14, cx + (s * T + 170) * k + 14]; let x = X0; (mode === "both" ? [-1, 1] : [1]).forEach((s) => { const [a, b] = e(s); g.line([[x, gy + 1], [a, gy + 1]], { color: "ink", lw: 1.6 }); x = b; }); g.line([[x, gy + 1], [X1, gy + 1]], { color: "ink", lw: 1.6 }); }
+  if (mode !== "roll") { step(zr, 1); step(zl, -1); }
+  // body
+  const bod = type === "strut" ? [[-640, 880], [-520, 880], [-440, 420], [-300, 330], [300, 330], [440, 420], [520, 880], [640, 880], [600, 980], [-600, 980]] : [[-560, 660], [-470, 380], [-300, 300], [300, 300], [470, 380], [560, 660], [600, 960], [-600, 960]];
+  const bd = type === "tb" || type === "solid" ? [[-520, 640], [520, 640], [600, 960], [-600, 960]] : bod; g.line(bd.map(([x, y]) => M(x, y)), { close: true, fill: g.a("ink2", 0.13), color: "ink2", lw: 1.5 });
+  if (type !== "tb" && type !== "solid") [[p.r, 1], [p.l, -1]].forEach(([s, m]) => ln([[m * s.A1[0], s.A1[1]], [m * Math.min(s.A1[0], 285), 345]], "ink2", 7));
+  const spr = (a, b, w = 34) => { const n = 9, pts = [], ux = b[0] - a[0], uy = b[1] - a[1], l = Math.hypot(ux, uy); for (let i = 0; i <= n; i++) { const s = i === 0 || i === n ? 0 : i % 2 ? w : -w; pts.push([a[0] + ux * i / n - uy / l * s, a[1] + uy * i / n + ux / l * s]); } ln(pts, "s4", 2.4); };
+  [[p.r, 1], [p.l, -1]].forEach(([s, m]) => {
+    const Q = (pt) => [m * pt[0], pt[1]], c = Math.cos(s.a), sn = Math.sin(s.a), at = (u, v) => Q([s.W[0] + u * c - v * sn, s.W[1] + u * sn + v * c]);   // point fixed to the wheel
+    if (type === "solid") spr([m * 440, s.W[1] + 20 - (T - 440) * Math.tan(s.a)], [m * 440, 640]); if (type === "tb") { const y = 300 + (s.W[1] - 300) * 0.75; spr([m * 560, y + 20], [m * 500, 640], 30); }
+    if (type === "strut") { const e = [s.B[0] + (s.U[0] - s.B[0]) * 0.36, s.B[1] + (s.U[1] - s.B[1]) * 0.36]; ln([Q(e), Q(s.U)], "ink2", 4); ln([Q(s.B), Q(e)], tone, 9); spr(Q([s.B[0] + (s.U[0] - s.B[0]) * 0.42, s.B[1] + (s.U[1] - s.B[1]) * 0.42]), Q(s.U), 46); ln([Q(e), at(-30, 0)], tone, 5); ln([Q(s.B), at(-30, -40)], tone, 5); }
+    if (type === "dw" || type === "ml") { ln([Q(s.B), Q(s.U)], tone, 7); ln([Q([(s.B[0] + s.U[0]) / 2, (s.B[1] + s.U[1]) / 2]), at(-20, 0)], tone, 7); const f1 = [s.A1[0] + (s.B[0] - s.A1[0]) * 0.55, s.A1[1] + (s.B[1] - s.A1[1]) * 0.55]; spr(Q(f1), m > 0 ? [505, 560] : [-505, 560], 30); ln([Q(s.A2), Q(s.U)], tone, 6); dot(...Q(s.A2)); dot(...Q(s.U)); if (type === "ml") { ln([Q([s.A1[0] + 40, s.A1[1] + 105]), Q([s.B[0] - 6, s.B[1] + 95])], tone, 3.5); ln([Q([s.A2[0] + 60, s.A2[1] + 55]), Q([s.U[0] - 4, s.U[1] + 32])], tone, 3.5); } }
+    if (type === "strut" || type === "dw" || type === "ml") { ln([Q(s.A1), Q(s.B)], tone, 7); dot(...Q(s.A1)); dot(...Q(s.B)); } if (type === "strut") dot(...Q(s.U));
+    const w = 102, cor = [[-w, -R], [w, -R], [w, R], [-w, R]].map(([u, v]) => M(...at(u, v))); g.line(cor, { close: true, fill: g.a("ink2", 0.5), color: "ink", lw: 2 }); [-0.5, 0, 0.5].forEach((u) => ln([at(u * w, -R), at(u * w, R)], "surface", 1)); g.box(M(...at(0, 0))[0] - 7, M(...at(0, 0))[1] - 7, 14, 14, { fill: "ink2", stroke: "ink", r: 7 });
+    if (q.axis !== false) { const [a, b] = M(...at(0, 0)); g.line([[a, b], [a, b - R * k * 1.25]], { color: "ink2", dash: [3, 4], lw: 1.2 }); const t = M(...at(0, R * 1.25)); g.line([[a, b], t], { color: Math.abs(s.cam + (m > 0 ? 1 : -1) * roll(mode, z)) < 0.05 ? "s3" : "s8", lw: 2 }); }
+  });
+  if (type === "solid") { ln([[-T + 100, p.l.W[1]], [T - 100, p.r.W[1]]], tone, 11); const mid = (p.l.W[1] + p.r.W[1]) / 2, [a, b] = M(0, mid); g.dot(a, b, 95 * k, { tone }); }
+  if (type === "tb") { const y0 = 300, e = o.e, ya = y0 + (p.r.W[1] - y0) * e, yb = y0 + (p.l.W[1] - y0) * e; [[p.r, 1], [p.l, -1]].forEach(([s, m]) => { ln([[m * PIV, y0], [m * (PIV + 30), s.W[1]], [m * (T - 100), s.W[1]]], tone, 8); }); ln([[-PIV, yb], [PIV, ya]], tone, 13); [1, -1].forEach((m) => dot(m * PIV, y0, 5)); }
+}
+const S = new L.Plot("#s", { height: 262, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const C = new L.Plot("#c", { height: 225, xlim: [-80, 80], ylim: [-3, 6], pad: { l: 50, b: 38, t: 12 } }), D = new L.Plot("#d", { height: 160, xlim: [-80, 80], ylim: [-15, 5], pad: { l: 50, b: 38, t: 12 } });
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "suspension", options: NAMES, value: "dw" },
+  mode: { type: "select", label: "what happens", options: { roll: "a bend: the body rolls to the right", one: "a bump under the right wheel only", both: "a bump under both wheels" }, value: "roll" },
+  z: { label: "travel of the right wheel", min: -80, max: 80, step: 5, value: 50, fmt: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + " mm" + (v > 0 ? " (up)" : v < 0 ? " (down)" : "") },
+  Ll: { label: "lower arm", min: 250, max: 500, step: 10, value: 380, fmt: (v) => v + " mm" },
+  ru: { label: "upper arm, share of the lower", min: 0.5, max: 1, step: 0.05, value: 0.65, fmt: (v) => Math.round(v * 100) + " %" },
+  e: { label: "cross-beam: 0 at the pivots, 1 at the wheels", min: 0, max: 1, step: 0.05, value: 0.4, fmt: (v) => (+v).toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Move the wheel", primary: true, id: "play" }] },
+}, () => draw());
+const sg = (x, d = 1) => (Math.abs(x) < 0.5 * 10 ** -d ? (0).toFixed(d) : (x > 0 ? "+" : "−") + Math.abs(x).toFixed(d));
+function draw() {
+  const type = ui.v.type, mode = ui.v.mode, z = +ui.v.z, o = { Ll: +ui.v.Ll, ru: +ui.v.ru, e: +ui.v.e }, show = { Ll: ["strut", "dw", "ml"], ru: ["dw", "ml"], e: ["tb"] }; for (const k in show) ui.els[k].closest(".ctl").style.display = show[k].includes(type) ? "" : "none";
+  S.clear(); const g = kit(S), W = S.W, k = Math.min(W / 2120, 0.222); axle(g, W / 2, 246, k, type, mode, z, o);
+  const [cr, cl, dx] = camber(type, mode, z, o); g.text(W / 2, 12, mode === "roll" ? "seen from behind, in a left-hand bend" : "seen along the car", { size: 11.5, color: "ink2" }); g.text(W - 4, 12, sg(cr) + "°", { size: 15, bold: true, align: "right" }); g.text(4, 12, sg(cl) + "°", { size: 15, bold: true, align: "left" });
+  const zs = L.range(33).map((i) => -80 + 5 * i), all = Object.keys(NAMES).map((t) => [t, zs.map((q) => camber(t, mode, q, o))]), lim = (j, a, b) => { const v = all.flatMap(([, y]) => y.map((q) => q[j])); return [Math.min(a, Math.floor(Math.min(...v))), Math.max(b, Math.ceil(Math.max(...v)))]; };
+  C.setLimits([-80, 80], lim(0, -2, 2)); C.clear().axes({ xlabel: "travel of the right wheel (mm)", ylabel: "camber to the road (°)", grid: true }); C.hline(0, { color: L.col("ink"), width: 1.2 }); all.forEach(([t, y]) => C.line(zs, y.map((q) => q[0]), { color: L.col(TONE[t]), width: t === type ? 3.6 : 1.5, alpha: t === type ? 1 : 0.75 })); C.dot(z, cr, { r: 7, color: L.col(TONE[type]) });
+  D.setLimits([-80, 80], lim(2, -5, 3)); D.clear().axes({ xlabel: "travel of the right wheel (mm)", ylabel: "sideways shift (mm)", grid: true }); D.hline(0, { color: L.col("ink"), width: 1.2 }); all.forEach(([t, y]) => D.line(zs, y.map((q) => q[2]), { color: L.col(TONE[t]), width: t === type ? 3.6 : 1.5, alpha: t === type ? 1 : 0.75 })); D.dot(z, dx, { r: 7, color: L.col(TONE[type]) });
+  L.readout("#ro", { "right wheel leans": sg(cr) + "°" + (cr < -0.05 ? " (top in)" : cr > 0.05 ? " (top out)" : ""), "left wheel leans": sg(cl) + "°" + (cl < -0.05 ? " (top in)" : cl > 0.05 ? " (top out)" : ""), "body rolls": roll(mode, z).toFixed(1) + "°", "suspension turns the right wheel by": sg(cr - roll(mode, z)) + "°", "right tyre shifts sideways": sg(dx) + " mm" });
+}
+S.ondraw = draw; C.ondraw = draw; D.ondraw = draw;
+L.legend("#leg", Object.keys(NAMES).map((t) => ({ label: NAMES[t], color: L.col(TONE[t]), kind: "line" })));
+let tm = 0;
+const loop = L.loop((dt) => { tm += dt; ui.set("z", Math.round(80 * Math.sin(2 * Math.PI * tm / 5)), false); draw(); if (tm >= 10) { tm = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Move the wheel", "⏸ Pause"]);
+function init() { tm = 0; }
+
+// mechanism flow: the same 60 mm bump and the same bend for each type
+(() => {
+  const o = { Ll: 380, ru: 0.65, e: 0.4 }, f = (x, d = 1) => sg(x, d), put = (g, type, mode, z, x = 0.5, s = 1) => axle(g, g.W * x, g.H - 28, Math.min(g.W * s / 2120, (g.H - 60) / 1050), type, mode, z, o), num = (g, type, mode, z, x = 0.5, s = 1) => { const [r, l] = camber(type, mode, z, o), k = Math.min(g.W * s / 2120, (g.H - 60) / 1050), y = g.H - 28 - 860 * k; g.text(g.W * x + 1000 * k, y, f(r) + "°", { size: 15, bold: true, align: "right", color: Math.abs(r) < 0.05 ? "s3" : "s8" }); g.text(g.W * x - 1000 * k, y, f(l) + "°", { size: 15, bold: true, align: "left", color: Math.abs(l) < 0.05 ? "s3" : "s8" }); };
+  const c = (t, m, z) => camber(t, m, z, o), osc = (p) => Math.sin(Math.min(1, p) * 2.5 * Math.PI);
+  const steps = [
+    { how: 0, title: "What a suspension has to do", dur: 5, text: "In a bend the body rolls and tries to take the wheels with it. Here the wheels are simply held square to the body: when it rolls 3.7°, both tyres stand on their edges. A good suspension avoids this.",
+      draw(g, p) { const z = 50 * g.ease(p), q = { ...o, e: 0 }; axle(g, g.W / 2, g.H - 28, Math.min(g.W / 2120, (g.H - 60) / 1050), "tb", "roll", z, q); const a = roll("roll", z); g.text(g.W * 0.5, 14, "the body rolls " + a.toFixed(1) + "°, and the wheels lean just as much", { size: 13, bold: true }); } },
+    { how: 1, title: "Solid axle: one beam", dur: 5, text: `The right wheel climbs a 60 mm bump. The stiff beam tilts, and both wheels lean by ${Math.abs(c("solid", "one", 60)[0]).toFixed(1)}°. In a bend, though, the beam stays level and keeps both tyres upright.`,
+      draw(g, p) { const z = 60 * Math.abs(osc(p)); put(g, "solid", "one", z); num(g, "solid", "one", z); } },
+    { how: 2, title: "Twist beam: arms and a springy beam", dur: 6, text: `First both wheels rise: they stay upright, since the arms only swing. Then the right wheel alone rises 60 mm: the beam twists, and the wheels lean ${Math.abs(c("tb", "one", 60)[0]).toFixed(1)}°, less than half as much as on the solid axle.`,
+      draw(g, p) { const first = p < 0.45, z = first ? 60 * Math.sin(Math.PI * p / 0.45) : 60 * g.seg(p, 0.5, 0.85), m = first ? "both" : "one"; put(g, "tb", m, z); num(g, "tb", m, z); g.text(g.W / 2, 14, first ? "both wheels: no lean" : "one wheel: the beam twists", { size: 13, bold: true }); } },
+    { how: 3, title: "MacPherson strut: the leg is the guide", dur: 5.5, text: `The spring-and-damper leg is fixed to the wheel carrier and slides in and out below its top mount. One arm holds the bottom. With 50 mm of travel in a bend it turns the wheel back only ${Math.abs(c("strut", "both", 50)[0]).toFixed(1)}° of the 3.7° the body rolls.`,
+      draw(g, p) { const z = 50 * (p < 0.6 ? osc(p / 0.6) : 1); put(g, "strut", "roll", z); num(g, "strut", "roll", z); } },
+    { how: 4, title: "Double wishbone: a shorter upper arm", dur: 6, text: `Both arms swing, and the shorter upper one pulls the top of the wheel inwards faster. At 50 mm the right wheel turns ${Math.abs(c("dw", "both", 50)[0]).toFixed(1)}° back against the roll, so ${c("dw", "roll", 50)[0].toFixed(1)}° remain, against ${c("strut", "roll", 50)[0].toFixed(1)}° with the strut.`,
+      draw(g, p) { const z = 50 * (p < 0.6 ? osc(p / 0.6) : 1); put(g, "dw", "roll", z); num(g, "dw", "roll", z); } },
+    { how: 5, title: "Multi-link: one rod for each job", dur: 6, text: "The two arms are split into separate rods. Each blocks one movement of the wheel, so the designers can let it give way softly backwards over an edge and still hold its direction firmly. The view from behind hardly differs from two arms.",
+      draw(g, p) { const z = 50 * osc(p); put(g, "ml", "roll", z); num(g, "ml", "roll", z); g.text(g.W / 2, 14, "thin lines: extra links, some in front of the wheel, some behind", { size: 12.5, color: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch five ways to hold a wheel", steps, height: (w) => Math.max(270, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -76,18 +76,18 @@ The contact patch & rubber grip | all the grip comes from a patch about the size
 Slip ratio & the slip curve | a braking or driving tyre turns slightly slower or faster than the road passes; grip peaks at around 10–15 % slip and falls when the wheel locks or spins | tyre-slip-curve
 Slip angle & cornering force | a cornering tyre points slightly away from where it travels, and that slip angle twists the contact patch to make the sideways force until it saturates | slip-angle
 The friction circle | a tyre has one budget of grip for braking, accelerating and turning together, so braking hard in a bend leaves less for steering | friction-circle
-Tyre pressure, load & rolling resistance | an under-inflated tyre flexes more, runs hotter, wears its shoulders and costs fuel; TPMS warns when the pressure drops
-Aquaplaning & tread depth | at speed a wedge of water can lift the tyre off the road; tread grooves pump the water away, so worn tyres aquaplane (hydroplane) at lower speeds
+Tyre pressure, load & rolling resistance | an under-inflated tyre flexes more, runs hotter, wears its shoulders and costs fuel; TPMS warns when the pressure drops | tyre-pressure
+Aquaplaning & tread depth | at speed a wedge of water can lift the tyre off the road; tread grooves pump the water away, so worn tyres aquaplane (hydroplane) at lower speeds | aquaplaning
 Wheels, balancing & unsprung mass | a few grams of imbalance on a wheel makes a force that grows with speed squared and shakes the steering, worst near the wheel-hop resonance
 Summer, winter & all-season tyres | compound and tread pattern are tuned for temperature: summer rubber hardens in the cold, while winter tyres use soft compounds and sipes that bite into snow
 
 ## Suspension & steering
 Springs & dampers: the quarter-car | springs carry the body and soak up bumps while dampers stop the bouncing; the body bounces about once a second and the wheel about 12 times | quarter-car-suspension
 Springs: coil, leaf, torsion bar & air | every spring stores energy as it deflects; coil stiffness depends on wire and coil size, and an air spring stiffens as it compresses and can level the car
-Shock absorbers (dampers) | a damper forces oil through valves to turn motion into heat; its force grows with speed, and a worn one lets the body float and the wheel hop
-Suspension types | solid axles, MacPherson struts, double wishbones, multi-links and twist beams trade cost, space and how well they keep the tyre upright as the wheel moves
+Shock absorbers (dampers) | a damper forces oil through valves to turn motion into heat; its force grows with speed, and a worn one lets the body float and the wheel hop | shock-absorbers
+Suspension types | solid axles, MacPherson struts, double wishbones, multi-links and twist beams trade cost, space and how well they keep the tyre upright as the wheel moves | suspension-types
 Rack-and-pinion steering | the steering wheel turns a pinion that slides a toothed rack and tie rods to swing the wheels, and the steering ratio sets the turns from lock to lock | rack-and-pinion
-Power steering: hydraulic & electric | a torsion bar senses how hard you twist and a hydraulic valve or electric motor adds assist, more when parking and less at speed
+Power steering: hydraulic & electric | a torsion bar senses how hard you twist and a hydraulic valve or electric motor adds assist, more when parking and less at speed | power-steering
 Ackermann steering geometry | in a turn the inside wheel must steer more than the outside one so both roll around the same centre, and angled steering arms do this approximately
 Camber | tilting the wheel in at the top changes how the contact patch is loaded; a little negative camber helps cornering, too much wears the inner edge
 Caster & trail | tilting the steering axis back puts the contact patch behind it, like a shopping-trolley wheel, so the wheels self-centre and the car runs straight
