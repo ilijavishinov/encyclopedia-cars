@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetary gearsets</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="planetary-gearsets" data-noterms="ring gear">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a merry-go-round turning inside a round fence, with children holding hands between the central post and the fence. If the fence stays still and the post turns, the children have to walk around, and they drag the merry-go-round along slowly. If instead the post stays still and you push the merry-go-round, the children roll around the post and push the fence round faster. Nothing else changed: you only chose which part to hold. A planetary gearset is exactly this: a sun gear in the middle, a ring gear with its teeth inside, and planet gears between them on a carrier. Three parts on one axis, and each choice of "hold one, drive one, take power off the third" gives a different gear.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Three members share one axis: the sun in the middle, the ring outside, and three or four planets between them on a carrier. The ring has as many teeth as the sun plus two planets.</li>
+    <li>One member is held still by a brake, one is driven, and the third is the output.</li>
+    <li>The planets mesh with both: with the ring held, a turning sun makes them roll around inside the ring, and they carry the carrier with them, slowly. With 30 and 78 teeth that is a reduction of 3.6 to 1.</li>
+    <li>The three speeds always lie on a straight line (Willis's equation), so with one speed fixed at zero, the other two are tied by a fixed ratio.</li>
+    <li>Hold a different member and the ratio changes: holding the sun gives a milder reduction or an overdrive, holding the carrier gives reverse, and locking any two members together turns the whole set as one block, 1 to 1.</li>
+    <li>Hold nothing and drive two members: the third then takes a mix of both. A hybrid uses this to run the engine at any speed it likes, whatever the road speed.</li>
+  </ol>
+</div>
+<h2>From the Model T to the hybrid</h2>
+<p>Ford's Model T of 1908 had a planetary gearbox: the driver pressed pedals that tightened bands around drums, each band holding one member, for low gear, reverse or, with a clutch locking the set, direct drive. No gears ever had to be slid into mesh (compare the <a href="../../05-drivetrain/manual-gearbox-synchro/index.html">manual gearbox</a>). Because a band or a clutch can be applied by oil pressure, planetary sets became the heart of the automatic gearbox: General Motors' Hydra-Matic of 1940, the first automatic built in large numbers, used them, and so do today's automatics with eight, nine and ten speeds, which chain three or four sets and switch between them with clutches and brakes. In 1997 Toyota's Prius used one single set the other way round, with nothing held, to split the engine's power between the wheels and a generator. The rule that governs all of them was written down by the English engineer Robert Willis in his "Principles of Mechanism" (1841).</p>
+<h2>Willis's equation</h2>
+<p>Look at the set from the carrier, as if you rode on it. Then the carrier stands still, and sun, planets and ring form an ordinary gear train: the sun drives the planets, the planets drive the ring backwards, with a ratio of the ring's teeth to the sun's. Turning back to the ground only adds the carrier's speed to every member.</p>
+$$ z_s\,\omega_s + z_r\,\omega_r = (z_s + z_r)\,\omega_c $$
+<span class="fx"><b>In words:</b> the carrier's speed is a weighted average of the sun's and the ring's, with the teeth as weights. So it always lies between them, closer to the ring's, because the ring has more teeth. Hold one member (its speed is zero) and the other two are tied by a fixed ratio; turn all three at the same speed and the equation holds too, which is why locking two members gives direct drive. In a speed diagram with the sun, the carrier and the ring as vertical lines spaced $z_r$ and $z_s$ apart, the three speeds always lie on one straight line.<span class="sym">$\omega_s$, $\omega_c$, $\omega_r$ — speeds of the sun, the carrier and the ring (rpm or rad/s, with a sign for the direction); $z_s$, $z_r$ — teeth of the sun and the ring</span></span>
+$$ z_r = z_s + 2\,z_p $$
+<span class="fx"><b>In words:</b> the ring's pitch circle must reach exactly across the sun and two planets, and with teeth of the same size every diameter is proportional to its number of teeth. For the planets to be spaced evenly, $z_s + z_r$ must also be divisible by the number of planets. Real sets bend this rule a little with corrected tooth shapes: the Prius set is usually quoted with 30, 23 and 78 teeth.<span class="sym">$z_p$ — teeth of one planet</span></span>
+<h2>Six ways to connect three members</h2>
+<p>With 30 sun teeth and 78 ring teeth, Willis's equation gives every combination. Ring held: sun in, carrier out is 3.6 to 1, a strong reduction, the usual first gear of a set; carrier in, sun out is an overdrive of 0.28. Sun held: ring in, carrier out is 1.38; carrier in, ring out is an overdrive of 0.72. Carrier held: sun in, ring out is −2.6, the ring turns backwards, and that is reverse. Torque goes the other way round from speed: the member that turns slowest carries the most torque, and the held member pushes against its brake with the difference. An automatic gearbox's computer only decides which clutches and brakes to apply, and that is a gear change, done while the power keeps flowing.</p>
+<div class="callout"><b>Common misconception</b>"In the Prius the planetary set is a gearbox with one ratio." Nothing is held in it. The engine drives the carrier, a motor-generator sits on the sun and the ring goes to the wheels (with the second motor). Willis's line can tilt freely: for any road speed, the generator's speed chooses the engine speed. That is why the Prius has no gears to shift and no clutch, and why its engine can stop at the lights while the car keeps rolling (see <a href="../../13-aero-fuel-economy/energy-flow-sankey/index.html">where the fuel energy goes</a>).</div>
+<p><b>About the model.</b> Ideal gears: no friction losses, so power in equals power out, and the torque scales with the inverse of the speed ratio. Teeth of standard size, so the planets get (ring − sun) ÷ 2 teeth; the lab picks 3, 4, 5 or 2 planets, whichever spaces them evenly. The picture is drawn to scale and the teeth mesh as they would, but the rotation is slowed down a lot. The torque readout assumes 100 N·m on the input. In the power-split setting the carrier is the engine and the sun the generator, as in Toyota's hybrids, without the motor on the ring.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Default: ring held, sun driven at 3,000 rpm. The carrier turns 833 rpm in the same direction: 3.6 to 1, and the 100 N·m on the sun becomes 360 N·m on the carrier. Each planet spins backwards at 1,875 rpm.</li>
+  <li>Hold the sun and drive the carrier: the ring runs at 4,154 rpm, an overdrive of 0.72. Hold the carrier and drive the sun: the ring turns backwards at 1,154 rpm (−2.6), reverse gear.</li>
+  <li>Make the sun bigger (40 teeth) with the ring held: the reduction drops to 2.95 to 1. A small sun gives a large reduction; 20 teeth give 4.9 to 1.</li>
+  <li>Choose "lock two together": all three turn at 3,000 rpm and the planets stop spinning on their pins.</li>
+  <li>Choose "nothing held: power split" and set the input speed (the engine, on the carrier) to 2,000 rpm and the generator on the sun to 700 rpm: the ring turns 2,500 rpm. Now set the engine to 1,000 rpm and the generator to 3,600 rpm: the ring stops, as when a hybrid stands still with its engine charging the battery. Of the engine's torque, 72 per cent always goes to the ring.</li>
+</ul></div>
+<div class="refs">References: R. Willis, "Principles of Mechanism" (Cambridge, 1841), epicyclic trains; H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), planetary gear sets and automatic transmissions; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), automatic transmissions; L. Guzzella and A. Sciarretta, "Vehicle Propulsion Systems: Introduction to Modeling and Optimization" (3rd ed., Springer, 2013), planetary gear sets and power-split hybrids; G. Davies, "Prius technical information: the power split device" (prius.ecrostech.com); Ford Motor Company, Model T owner's manual (planetary transmission); Oldsmobile Hydra-Matic (1940), cited from secondary sources.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="s"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const MEM = { s: "sun", c: "carrier", r: "ring" }, TONE = { s: "s1", c: "s7", r: "s2", p: "s3" };
+function geo(zs, zr) {   // tooth counts, planet count, and the phases at which every mesh fits
+  zr = Math.max(zr, zs + 18); const zp = (zr - zs) / 2, N = [3, 4, 5, 2].find((n) => (zs + zr) % n === 0);
+  const s0 = 0, betas = L.range(N).map((k) => (2 * Math.PI * k) / N);
+  const p0 = betas.map((b) => b + Math.PI - (Math.PI - zs * (b - s0)) / zp);
+  const r0 = betas[0] - (zp * (betas[0] - p0[0]) + Math.PI) / zr;
+  return { zs, zr, zp, N, s0, betas, p0, r0 };
+}
+// speeds from Willis: zs ws + zr wr = (zs + zr) wc
+function speeds(G, mode, inp, w, wSun) {
+  const { zs, zr } = G, out = { s: 0, c: 0, r: 0 };
+  if (mode === "lock") { out.s = out.c = out.r = w; return out; }
+  if (mode === "split") { out.c = w; out.s = wSun; out.r = ((zs + zr) * w - zs * wSun) / zr; return out; }
+  out[inp] = w; out[mode] = 0; const o = ["s", "c", "r"].find((k) => k !== inp && k !== mode);
+  if (o === "c") out.c = (zs * out.s + zr * out.r) / (zs + zr); else if (o === "s") out.s = ((zs + zr) * out.c - zr * out.r) / zs; else out.r = ((zs + zr) * out.c - zs * out.s) / zr;
+  return out;
+}
+const planetW = (G, v) => v.c - (G.zs / G.zp) * (v.s - v.c);   // absolute speed of a planet
+function gearPath(c, cx, cy, r0, z, phi, h, internal) {
+  const n = z * 8; c.beginPath();
+  for (let i = 0; i <= n; i++) { const th = (2 * Math.PI * i) / n, u = z * (th - phi), k = L.clamp(1.6 * Math.cos(u), -1, 1), r = r0 + (internal ? -h : h) * k; const x = cx + r * Math.cos(th), y = cy + r * Math.sin(th); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.closePath();
+}
+// draw the set (front view) at turn angles a = { s, c, r } measured from the start
+function drawSet(c, cx, cy, Rmax, G, a, roles, col, font) {
+  const m = (2 * Rmax) / (G.zr + 5), h = 0.5 * m, rs = (m * G.zs) / 2, rp = (m * G.zp) / 2, rr = (m * G.zr) / 2, arm = rs + rp;
+  const fill = (k, al) => L.rgba(col(TONE[k]), al);
+  // ring: annulus with inner teeth
+  c.beginPath(); c.arc(cx, cy, rr + 2.2 * m, 0, 2 * Math.PI); c.fillStyle = fill("r", roles.r === "held" ? 0.25 : 0.4); c.fill();
+  gearPath(c, cx, cy, rr, G.zr, G.r0 + a.r, h, true); c.fillStyle = col("surface"); c.fill(); c.strokeStyle = col(TONE.r); c.lineWidth = 1.5; c.stroke();
+  c.beginPath(); c.arc(cx, cy, rr + 2.2 * m, 0, 2 * Math.PI); c.stroke();
+  // planets
+  G.betas.forEach((b, k) => { const bb = b + a.c, px = cx + arm * Math.cos(bb), py = cy + arm * Math.sin(bb), phi = G.p0[k] + a.c - (G.zs / G.zp) * (a.s - a.c);
+    gearPath(c, px, py, rp, G.zp, phi, h, false); c.fillStyle = col("surface"); c.fill(); c.fillStyle = fill("p", 0.45); c.fill(); c.strokeStyle = col(TONE.p); c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = col("ink"); c.beginPath(); c.arc(px + rp * 0.55 * Math.cos(phi), py + rp * 0.55 * Math.sin(phi), 2.6, 0, 7); c.fill();
+    c.fillStyle = fill("c", 1); c.beginPath(); c.arc(px, py, Math.max(3, rp * 0.18), 0, 7); c.fill(); });
+  // sun
+  gearPath(c, cx, cy, rs, G.zs, G.s0 + a.s, h, false); c.fillStyle = col("surface"); c.fill(); c.fillStyle = fill("s", 0.45); c.fill(); c.strokeStyle = col(TONE.s); c.lineWidth = 1.2; c.stroke();
+  c.fillStyle = col("ink"); c.beginPath(); c.arc(cx + rs * 0.6 * Math.cos(a.s), cy + rs * 0.6 * Math.sin(a.s), 3, 0, 7); c.fill(); c.beginPath(); c.arc(cx + (rr + 1.1 * m) * Math.cos(G.r0 + a.r), cy + (rr + 1.1 * m) * Math.sin(G.r0 + a.r), 3, 0, 7); c.fill();
+  // the carrier: a plate in front, joining the planet pins to the output shaft
+  c.strokeStyle = fill("c", 0.6); c.lineWidth = Math.max(5, rp * 0.32); c.lineCap = "round";
+  G.betas.forEach((b) => { const bb = b + a.c; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + arm * Math.cos(bb), cy + arm * Math.sin(bb)); c.stroke(); }); c.lineCap = "butt";
+  c.fillStyle = fill("c", 1); c.beginPath(); c.arc(cx, cy, Math.max(4, rs * 0.2), 0, 7); c.fill();
+  return { m, rs, rp, rr, arm };
+}
+const SC = new L.Plot("#s", { height: 300, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 230, pad: { l: 60, r: 14, t: 16, b: 30 } });
+const ui = L.controls("#ctl", {
+  mode: { type: "select", label: "held still", options: { r: "the ring", s: "the sun", c: "the carrier", lock: "nothing: two members locked together", split: "nothing held: power split (hybrid)" }, value: "r" },
+  inp: { type: "select", label: "driven member (input)", options: { s: "the sun", c: "the carrier", r: "the ring" }, value: "s" },
+  zs: { label: "sun teeth", min: 16, max: 48, step: 2, value: 30 },
+  zr: { label: "ring teeth", min: 50, max: 100, step: 2, value: 78 },
+  w: { label: "input speed", min: 0, max: 6000, step: 100, value: 3000, fmt: (v) => v + " rpm" },
+  ws: { label: "generator on the sun", min: -6000, max: 6000, step: 100, value: 700, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn (slowed down)", primary: true, id: "play" }, { label: "Back to the start", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, (k) => { if (k === "mode" || k === "inp") fix(); if (k === "zs" || k === "zr") { G = geo(+ui.v.zs, +ui.v.zr); } draw(); });
+const row = (k) => ui.els[k].closest(".ctl");
+function fix() {   // the input cannot be the held member; in the power split the carrier is the engine
+  const m = ui.v.mode; if (m === ui.v.inp) ui.set("inp", m === "s" ? "c" : "s", false);
+  row("inp").style.display = m === "split" ? "none" : ""; row("ws").style.display = m === "split" ? "" : "none";
+}
+let G = null, ang = { s: 0, c: 0, r: 0 }, clock = 0;
+function init() { G = geo(+ui.v.zs, +ui.v.zr); ang = { s: 0, c: 0, r: 0 }; clock = 0; fix(); }
+function now() { const m = ui.v.mode, inp = m === "split" ? "c" : m === "lock" ? ui.v.inp : ui.v.inp; return { m, inp, v: speeds(G, m, inp, +ui.v.w, +ui.v.ws) }; }
+function outOf(m, inp) { return m === "split" ? "r" : m === "lock" ? (inp === "r" ? "s" : "r") : ["s", "c", "r"].find((k) => k !== inp && k !== m); }
+function draw() {
+  const { m, inp, v } = now(), out = outOf(m, inp), c = SC.ctx, W = SC.W, H = SC.H, ff = getComputedStyle(document.body).fontFamily, col = L.col;
+  SC.clear();
+  const roles = { s: "", c: "", r: "" }; if (m === "s" || m === "c" || m === "r") roles[m] = "held"; roles[inp] = "input"; roles[out] = "output"; if (m === "split") { roles.c = "engine"; roles.s = "generator"; roles.r = "to the wheels"; }
+  const cx = Math.min(W * 0.32, H * 0.55), cy = H / 2, geom = drawSet(c, cx, cy, H * 0.46, G, ang, roles, col, ff);
+  // labels beside the set
+  const txt = (s, x, y, o = {}) => { c.font = (o.bold ? "600 " : "") + (o.size || 12) + "px " + ff; c.fillStyle = col(o.color || "ink"); c.textAlign = o.align || "left"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+  const x0 = cx + H * 0.5 + 14, rpm = (x) => Math.round(x).toLocaleString("en-US");
+  [["s", "sun", G.zs], ["c", "carrier", null], ["r", "ring", G.zr]].forEach(([k, name, z], i) => {
+    const y = 40 + i * 62; c.fillStyle = L.rgba(col(TONE[k]), 0.45); c.fillRect(x0, y - 14, 14, 28);
+    txt(name + (z ? " (" + z + " teeth)" : " (" + G.N + " planets of " + G.zp + ")"), x0 + 22, y - 7, { bold: true, size: 12 });
+    const role = roles[k] ? roles[k].toUpperCase() : ""; txt((role ? role + ": " : "") + rpm(v[k]) + " rpm", x0 + 22, y + 10, { size: 12, color: roles[k] === "held" ? "ink2" : roles[k] === "output" || roles[k] === "to the wheels" ? "s3" : "ink" });
+  });
+  txt("each planet spins " + rpm(planetW(G, v)) + " rpm", x0 + 22, 40 + 3 * 62 - 6, { size: 11.5, color: "ink2" });
+  // the speed diagram: Willis's straight line
+  const top = Math.max(1000, Math.abs(v.s), Math.abs(v.c), Math.abs(v.r)) * 1.15, xs = { s: 0, c: G.zr, r: G.zr + G.zs };
+  P.setLimits([-0.08 * (G.zr + G.zs), 1.08 * (G.zr + G.zs)], [-top, top]); P.clear().axes({ ylabel: "speed (rpm)", xticks: [], xlabel: "" });
+  P.hline(0, { color: L.col("ink2"), width: 1 });
+  ["s", "c", "r"].forEach((k) => { P.vline(xs[k], { color: L.col(TONE[k]), width: 2 }); P.text(MEM[k], xs[k], -top, { dy: 14, size: 11.5, weight: "600", color: L.col(TONE[k]), align: "center" }); });
+  P.line([xs.s, xs.r], [v.s, v.r], { color: L.col("ink"), width: 1.8 });
+  ["s", "c", "r"].forEach((k) => { P.dot(xs[k], v[k], { r: 6, color: L.col(TONE[k]) }); P.text(rpm(v[k]) + (roles[k] ? "  " + roles[k] : ""), xs[k], v[k], { dx: k === "r" ? -8 : 8, dy: k !== "c" && v.c > v[k] ? 14 : -12, size: 11, color: L.col("ink"), align: k === "r" ? "right" : "left" }); });
+  L.legend("#leg", [{ label: "sun", color: L.col(TONE.s), kind: "box" }, { label: "carrier", color: L.col(TONE.c), kind: "box" }, { label: "ring", color: L.col(TONE.r), kind: "box" }, { label: "planets", color: L.col(TONE.p), kind: "box" }, { label: "Willis's line through the three speeds", color: L.col("ink"), kind: "line" }]);
+  const o = {};
+  if (m === "split") {
+    o["engine (carrier)"] = rpm(v.c) + " rpm"; o["generator (sun)"] = rpm(v.s) + " rpm"; o["ring, to the wheels"] = rpm(v.r) + " rpm";
+    o["engine torque to the ring"] = Math.round(100 * G.zr / (G.zs + G.zr)) + " %"; o["engine torque to the sun"] = Math.round(100 * G.zs / (G.zs + G.zr)) + " %";
+  } else {
+    const ratio = v[inp] / v[out]; o["ratio in : out"] = m === "lock" ? "1.00 : 1 (direct)" : Math.abs(v[out]) < 1e-9 ? "–" : ratio.toFixed(2) + " : 1";
+    o["output"] = MEM[out] + ", " + rpm(v[out]) + " rpm"; o["direction"] = m === "lock" ? "same" : ratio < 0 ? "reversed" : "same";
+    o["kind"] = m === "lock" ? "direct drive" : ratio < 0 ? "reverse" : Math.abs(ratio) > 1 ? "reduction" : "overdrive";
+    o["torque out for 100 N·m in"] = m === "lock" ? "100 N·m" : Math.round(100 * ratio) + " N·m";
+  }
+  o["planets"] = G.N + " × " + G.zp + " teeth";
+  L.readout("#ro", o);
+}
+SC.ondraw = draw; P.ondraw = draw;
+const loop = L.loop((dt) => { const { v } = now(), k = (2 * Math.PI) / 60 * 0.03; ang.s += v.s * k * dt; ang.c += v.c * k * dt; ang.r += v.r * k * dt; clock += dt; draw(); if (clock > 40) { clock = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Turn (slowed down)", "⏸ Pause"]);
+
+// mechanism flow: sun 30, ring 78; ring held, then sun held, then carrier held, then the power split
+(() => {
+  const F = geo(30, 78), ff = getComputedStyle(document.body).fontFamily, rpm = (x) => Math.round(x).toLocaleString("en-US"), K = (2 * Math.PI) / 60 * 0.0006;
+  const view = (g, p, v, roles, title) => {   // the set on the left, Willis's line on the right
+    const W = g.W, H = g.H, R = Math.min(H * 0.42, W * 0.24), cx = R + 14, cy = H / 2 + 4, t = p * 4000;
+    drawSet(g.ctx, cx, cy, R, F, { s: v.s * K * t, c: v.c * K * t, r: v.r * K * t }, roles, L.col, ff);
+    const x0 = cx + R + 30, x1 = W - 20, y0 = 34, y1 = H - 30, top = Math.max(1000, Math.abs(v.s), Math.abs(v.c), Math.abs(v.r)) * 1.15, X = { s: x0, c: x0 + (x1 - x0) * 78 / 108, r: x1 }, Y = (w) => (y0 + y1) / 2 - w / top * (y1 - y0) / 2;
+    g.line([[x0, Y(0)], [x1, Y(0)]], { color: "ink2", lw: 1 }); if (title) g.text((x0 + x1) / 2, 14, title, { size: 12, bold: true });
+    ["s", "c", "r"].forEach((k) => { g.line([[X[k], y0], [X[k], y1]], { color: TONE[k], lw: 2 }); g.text(X[k], y1 + 13, MEM[k], { size: 11.5, bold: true, color: TONE[k] }); });
+    const u = g.seg(p, 0.2, 0.6); g.line([[X.s, Y(v.s * u)], [X.r, Y(v.r * u)]], { color: "ink", lw: 2 });
+    ["s", "c", "r"].forEach((k) => { g.dot(X[k], Y(v[k] * u), 5.5, { tone: TONE[k] }); g.text(X[k] + (k === "r" ? -8 : 8), Y(v[k] * u) + (k !== "c" && v.c > v[k] ? 14 : -12), rpm(v[k] * u) + (roles[k] ? " " + roles[k] : ""), { size: 11, align: k === "r" ? "right" : "left", alpha: u }); });
+  };
+  const A = speeds(F, "r", "s", 3000), B = speeds(F, "s", "c", 3000), C = speeds(F, "c", "s", 3000), D = speeds(F, "split", "c", 2000, 700), E = speeds(F, "split", "c", 1000, 3600);
+  const steps = [
+    { how: 0, title: "Three members on one axis", dur: 3.5, text: `A sun with 30 teeth, a ring with 78 and between them ${F.N} planets with ${F.zp} teeth each, whose pins sit on the carrier: 30 + 2 × 24 = 78.`,
+      draw(g, p) { const W = g.W, H = g.H, R = Math.min(H * 0.42, W * 0.3), cx = W * 0.36, cy = H / 2 + 4; drawSet(g.ctx, cx, cy, R, F, { s: 0, c: 0, r: 0 }, {}, L.col, ff);
+        [["sun, 30 teeth", "s", 0.15], ["planet, 24", "p", 0.35], ["carrier", "c", 0.55], ["ring, 78 teeth", "r", 0.75]].forEach(([s, k, a]) => g.chip(W * 0.78, H * a, s, { tone: TONE[k], alpha: g.seg(p, a - 0.1, a + 0.1) })); } },
+    { how: 1, title: "Hold the ring, drive the sun", dur: 3.5, text: "A brake holds the ring still. The engine side drives the sun at 3,000 rpm; the carrier is the output.",
+      draw(g, p) { const W = g.W, H = g.H, R = Math.min(H * 0.42, W * 0.3), cx = W * 0.36, cy = H / 2 + 4, t = p * 1500; drawSet(g.ctx, cx, cy, R, F, { s: A.s * K * t, c: A.c * K * t, r: 0 }, {}, L.col, ff);
+        [["ring: held by a brake", "r", 0.2], ["sun: input, 3,000 rpm", "s", 0.45], ["carrier: output", "c", 0.7]].forEach(([s, k, a]) => g.chip(W * 0.8, H * a, s, { tone: TONE[k], alpha: g.seg(p, a - 0.15, a + 0.05) })); } },
+    { how: 2, title: "The planets roll around inside the ring", dur: 5, text: `The sun pushes the planets, which roll along the still ring and carry the carrier with them: ${rpm(A.c)} rpm, 3.6 times slower than the sun, in the same direction. Each planet spins backwards on its pin at ${rpm(-planetW(F, A))} rpm.`,
+      draw(g, p) { view(g, p, A, { r: "held", s: "input", c: "output" }, "ring held: 3.6 : 1"); } },
+    { how: 3, title: "The speeds lie on a straight line", dur: 4.5, text: "Put the three speeds on lines spaced 78 and 30 apart: they always line up. The held ring pins the line at zero, so the sun's 3,000 rpm fixes the carrier's 833 rpm.",
+      draw(g, p) { view(g, 1, A, { r: "held", s: "input", c: "output" }, "zs·ωs + zr·ωr = (zs + zr)·ωc"); const W = g.W; g.chip(W * 0.62, g.H - 52, "30 × 3,000 + 78 × 0 = 108 × 833", { tone: "s7", alpha: g.seg(p, 0.3, 0.6) }); } },
+    { how: 4, title: "Hold the sun: overdrive. Hold the carrier: reverse.", dur: 5, text: `Sun held, carrier driven at 3,000 rpm: the ring runs at ${rpm(B.r)} rpm, an overdrive of 0.72. Carrier held, sun at 3,000 rpm: the ring turns backwards at ${rpm(-C.r)} rpm. Lock two members and everything turns together, 1 : 1.`,
+      draw(g, p) { const first = p < 0.5, q = first ? p * 2 : (p - 0.5) * 2; view(g, q, first ? B : C, first ? { s: "held", c: "input", r: "output" } : { c: "held", s: "input", r: "output" }, first ? "sun held: 0.72 : 1" : "carrier held: −2.6 : 1"); } },
+    { how: 5, title: "Hold nothing: the power split", dur: 5.5, text: `In a hybrid the engine drives the carrier at 2,000 rpm and a generator sits on the sun. With the sun at 700 rpm the ring, and so the car, turns ${rpm(D.r)} rpm. With the engine at 1,000 rpm and the generator at 3,600 rpm the ring stops: the car stands while the engine charges the battery.`,
+      draw(g, p) { const first = p < 0.5, q = first ? p * 2 : (p - 0.5) * 2; view(g, q, first ? D : E, { c: "engine", s: "generator", r: "wheels" }, first ? "engine 2,000, sun 700 rpm: wheels turn" : "engine 1,000, sun 3,600 rpm: wheels still"); } },
+  ];
+  L.flow({ title: "Watch one gearset make four gears", steps, height: (w) => Math.max(290, Math.min(340, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

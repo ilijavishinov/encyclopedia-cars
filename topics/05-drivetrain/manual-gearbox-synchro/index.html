@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual gearbox &amp; synchromesh</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="manual-gearbox-synchro">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Picture stepping from a platform onto a moving merry-go-round. If you jump straight on, you stumble; if you first run alongside until you move at its speed, you step on smoothly. Inside a manual gearbox the gears never move in and out of mesh: they all turn all the time, each at its own speed. To choose one, a sleeve on the output shaft has to "step onto" that gear and lock it, and its teeth can only slide in if both turn at the same speed. The synchromesh is the running alongside: a small cone, pressed by your hand on the lever, rubs the gear up or down to the shaft's speed first.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The input shaft drives the layshaft through a pair of gears that is always in mesh. The layshaft's gears mesh with gears on the output shaft, which spin freely on bearings, each at its own speed.</li>
+    <li>A sleeve that turns with the output shaft slides sideways over the dog teeth of one of those gears and locks it to the shaft. Now power flows through that pair only.</li>
+    <li>To change gear you press the clutch, which frees the input side from the engine, and the lever slides the sleeve back to neutral.</li>
+    <li>Pushing on, the sleeve presses a brass ring's cone onto a cone on the new gear. Friction slows the gear down (or speeds it up), and with it the whole input side, until it turns with the shaft. While they still slip, the ring's angled teeth block the sleeve.</li>
+    <li>Once the speeds match, the friction stops, the sleeve turns the ring aside and slides over the gear's dog teeth: the new gear is locked.</li>
+    <li>Releasing the clutch joins the engine to the input side again, and power flows through the new pair, with a new ratio.</li>
+  </ol>
+</div>
+<h2>From the crash box to Synchro-Mesh</h2>
+<p>The first gearboxes slid whole gears in and out of mesh with the lever (see <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gear ratios and road speed</a>). If the two gears turned at different speeds, their teeth crashed into each other, so drivers learned to double-declutch: into neutral, clutch up, a blip of the throttle or a pause to bring the input shaft to the right speed, clutch down again, into gear. The next step kept every pair permanently in mesh and locked the chosen gear with a dog clutch, a ring of square teeth. That allowed quiet helical gears and saved the gear teeth, but the dogs still crunched if the speeds did not match. In 1928 Cadillac put a solution into production, on its 1929 Cadillac and LaSalle models: Synchro-Mesh, which matched the speeds with a small friction clutch before the dogs met. At first it worked only between second and third gear. Today every forward gear has a synchromesh, and the most common kind is the blocker ring described here. On many cars reverse still has none, which is why it can grate if the car is still rolling.</p>
+<h2>The power path and the ratios</h2>
+<p>In this classic layout the input shaft and the output shaft are in line, with the layshaft below them. Power goes down through the constant-mesh pair, along the layshaft and back up through the pair whose gear is locked. Fourth gear is "direct": its sleeve locks the input shaft straight to the output shaft, and the layshaft just spins along. Front-wheel-drive cars mostly use a two-shaft gearbox with one pair per gear; the synchromesh works the same.</p>
+$$ i_n = \frac{z_{L0}}{z_{I}} \cdot \frac{z_{Mn}}{z_{Ln}} $$
+<span class="fx"><b>In words:</b> the ratio of a gear is the product of two stages. The constant-mesh pair slows the layshaft down by its teeth ratio, and the pair of gear $n$ slows the output shaft down again. In the lab the constant-mesh pair has 20 and 35 teeth (1.75), and second gear 25 and 30 teeth (1.20), so second is 1.75 × 1.20 = 2.10. Because every pair has the same distance between the shafts, the teeth of each pair add up to the same number, here 55.<span class="sym">$i_n$ — ratio of gear $n$: input turns per output turn; $z_I$, $z_{L0}$ — teeth of the input gear and of the layshaft's constant-mesh gear; $z_{Ln}$, $z_{Mn}$ — teeth of the layshaft gear and of the output-shaft gear of gear $n$</span></span>
+<h2>The synchro: a cone that wedges</h2>
+<p>The sleeve cannot grab the gear directly, so it pushes a brass blocker ring, whose inner cone sits on a matching cone on the side of the gear. A cone wedges: a modest push along the shaft gives a large pressing force on the conical surface, and therefore a large friction torque.</p>
+$$ T_s = \frac{\mu\, F_a\, R_m}{\sin\alpha} $$
+<span class="fx"><b>In words:</b> the friction torque is the friction coefficient times the push times the cone's radius, multiplied by the wedge factor 1/sin α, which is about 8 for a 7° cone. A steeper wedge would give more, but if the cone angle's tangent falls below the friction coefficient the cone sticks and will not let go. Lower gears, which need the most work, often get double or triple cones; each extra cone adds its own torque.<span class="sym">$T_s$ — synchronising torque (N·m); $\mu$ — friction coefficient of the cone in oil, about 0.1 for brass; $F_a$ — axial force on the sleeve (N), the force at the knob times the lever ratio; $R_m$ — mean radius of the cone (m); $\alpha$ — half angle of the cone, about 6° to 7°</span></span>
+$$ t_s = \frac{J\, i_n\, \Delta\omega}{T_s} $$
+<span class="fx"><b>In words:</b> the synchro must speed up or slow down everything on the input side of the gearbox: the clutch disc, the input shaft, the layshaft and all the free gears. Seen from the new gear, this inertia counts $i_n^2$ times, while the speed difference at the gear is $1/i_n$ of the one at the input; together that gives a factor $i_n$. That is why the low gears are the hardest to synchronise, and why pushing harder makes the shift quicker.<span class="sym">$t_s$ — synchronising time (s); $J$ — moment of inertia of the input side, about the input shaft (kg·m²); $\Delta\omega$ — change of input-shaft speed between the old and the new gear (rad/s; 1 rpm = 0.105 rad/s); $T_s$ — synchronising torque (N·m)</span></span>
+<p>How does the ring stop the sleeve from going through too early? Its outer teeth have pointed ends, like the sleeve's. While the cone slips, the friction torque turns the ring a little ahead of the sleeve, so the points face each other, and the friction torque is larger than the turning force that the pointed ends could produce: the sleeve is blocked. The moment the speeds are equal, the friction torque vanishes, the sleeve's points turn the ring back by half a tooth, and the sleeve slides through onto the gear's dog teeth. This is why you feel a short resistance in the lever, then a click.</p>
+<div class="callout"><b>Pitfall: when the gears grate</b>A grating shift has two usual causes. If the clutch does not free the input side completely, it keeps being driven, and the synchro fights against the engine. If the rings are worn, they slip instead of gripping, or no longer block, and the dogs meet at different speeds. Shifting fast with force, or with the wrong gearbox oil, wears the rings. Resting your hand on the lever holds the selector fork against the spinning sleeve and wears it too. Ask the mechanic whether the clutch release has been checked before the gearbox is opened, and which gear (or gears) it is: each has its own synchro.</div>
+<p><b>About the model.</b> A rear-wheel-drive five-speed gearbox with a layshaft and direct fourth gear, teeth chosen to give the typical ratios 3.60, 2.10, 1.35, 1.00 and 0.78; final drive 3.94 and a tyre rolling radius of 0.31 m. Cones with μ = 0.10 (halved when worn), mean radius 36 mm and a 7° half angle; lever ratio 7 from knob to sleeve; the inertia of the input side is 0.010 kg·m², a typical value assumed for a small car. The road speed does not change during the shift, the oil drag on the gears and the force needed to unlock the old gear are ignored, the sleeve takes 0.12 s to reach neutral and 0.06 s to reach the cone, and 0.05 s to slide in. Without a synchro the sleeve meets the dogs at whatever speed difference there is; more than 30 rpm at the gear crunches. The rotation in the picture is slowed down, with the true ratios between the shafts.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults: second to third at 50 km/h, 60 N at the knob. The sleeve presses with 420 N, the cone gives 12.4 N·m, and the synchro needs 144 ms to slow the input side from 3,540 to 2,284 rpm. About 87 J of heat goes into the cone.</li>
+  <li>Push twice as hard (120 N): the synchronising time halves to 72 ms. Set the synchro to "worn": at 60 N it takes 287 ms, twice as long.</li>
+  <li>First to second at 30 km/h: the speed difference is smaller in rpm, but the ratio counts, and it takes 268 ms. Third to fourth at 80 km/h takes only 81 ms.</li>
+  <li>Choose "no synchro (crash box)": the sleeve meets the dog teeth 927 rpm apart and crunches. Now drop from fifth to second at 110 km/h with a good synchro: the cone works for 866 ms and turns 1.3 kJ into heat, and the engine would then have to turn 7,788 rpm, beyond the redline.</li>
+</ul></div>
+<div class="refs">References: H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), manual gearboxes and synchronisers; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), manual transmissions; M. Irfan, V. Berbyuk and H. Johansson, "Modelling of heavy vehicle transmission synchronizer using constrained Lagrangian formalism" (Chalmers University of Technology), cone angle 7° and synchronisation phases; Cadillac and LaSalle sales literature on "Silent Synchro-Mesh" (1929 models), cited from secondary sources; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), drivetrain inertia.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="s"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// gearbox: input gear 20 teeth drives the layshaft's 35; pairs [layshaft, output] for gears 1, 2, 3, 5; 4th is direct
+const ZI = 20, ZL0 = 35, PAIRS = { 1: [18, 37], 2: [25, 30], 3: [31, 24], 5: [38, 17] };
+const RATIO = (n) => (n === 4 ? 1 : (ZL0 / ZI) * (PAIRS[n][1] / PAIRS[n][0]));
+const FD = 3.94, RW = 0.31, MU = 0.1, RM = 0.036, ALPHA = 7 * Math.PI / 180, LEV = 7, J = 0.01, RED = 7000, RPM = 60 / (2 * Math.PI);
+const T_OUT = 0.12, T_GAP = 0.06, T_IN = 0.05, CRUNCH = 30;
+const HUB = { 4: ["h34", -1], 3: ["h34", 1], 2: ["h12", -1], 1: ["h12", 1], 5: ["h5", -1] };
+function plan(c) {   // c: { from, to, v (km/h), F (N at the knob), syn: "new" | "worn" | "none" }
+  const wo = c.v / 3.6 / RW * FD, i0 = RATIO(c.from), i1 = RATIO(c.to), w0 = wo * i0, w1 = wo * i1;
+  const mu = c.syn === "worn" ? MU / 2 : MU, Fa = c.F * LEV, Ts = c.syn === "none" ? 0 : mu * Fa * RM / Math.sin(ALPHA);
+  const same = c.from === c.to, tc = T_OUT + T_GAP, ts = same || c.syn === "none" ? 0 : J * i1 * Math.abs(w1 - w0) / Ts, tm = tc + ts, te = tm + T_IN;
+  const gap = Math.abs(w1 - w0) / i1 * RPM, crunch = !same && c.syn === "none" && gap > CRUNCH;
+  const win = (t) => (t < tc || c.syn === "none" ? w0 : t < tm ? w0 + (w1 - w0) * (t - tc) / ts : w1);
+  const sleeves = (t) => {   // position of each sleeve: −1 / +1 engaged on one side, 0 neutral, ±0.6 pressing the cone
+    const s = { h34: 0, h12: 0, h5: 0 }; if (same) { s[HUB[c.from][0]] = HUB[c.from][1]; return s; }
+    const [ho, so] = HUB[c.from], [hn, sn] = HUB[c.to];
+    if (t < 0) s[ho] = so; else if (t < T_OUT) s[ho] = so * (1 - t / T_OUT);
+    else if (t < tc) s[hn] = sn * 0.6 * (t - T_OUT) / T_GAP; else if (t < tm || crunch) s[hn] = sn * 0.6; else if (t < te) s[hn] = sn * (0.6 + 0.4 * (t - tm) / T_IN); else s[hn] = sn;
+    return s;
+  };
+  const gear = (t) => (same ? c.from : t < T_OUT ? c.from : t >= te && !crunch ? c.to : 0);
+  return { c, wo, i0, i1, w0, w1, Fa, Ts, tc, ts, tm, te, gap, crunch, same, win, sleeves, gear, heat: 0.5 * J * (w1 - w0) ** 2, rpm0: w0 * RPM, rpm1: w1 * RPM };
+}
+// drawing the gearbox (side view, cut through the shafts); used by the lab and by the flow
+function gearbox(c, W, H, st, col, font) {
+  const ym = 12 + 0.672 * (H - 52) / 2.36, d = (H - 52) / 2.36, yl = ym + d, R = (z) => z * d / 55, wg = Math.min(30, W * 0.045), ws = wg * 0.85;
+  const cols = [["in", wg], ["h34", ws], [3, wg], [2, wg], ["h12", ws], [1, wg], [5, wg], ["h5", ws]], gapX = (W - 70 - cols.reduce((a, [, w]) => a + w, 0)) / (cols.length - 1);
+  const X = {}; let x = 26; cols.forEach(([k, w]) => { X[k] = x + w / 2; x += w + gapX; });
+  const line = (pts, color, lw, a) => { c.globalAlpha = a == null ? 1 : a; c.strokeStyle = color; c.lineWidth = lw; c.beginPath(); pts.forEach(([px, py], i) => (i ? c.lineTo(px, py) : c.moveTo(px, py))); c.stroke(); c.globalAlpha = 1; };
+  const txt = (s, px, py, o = {}) => { c.font = (o.bold ? "600 " : "") + (o.size || 11) + "px " + font; c.fillStyle = col(o.color || "ink"); c.textAlign = o.align || "center"; c.textBaseline = "middle"; c.fillText(s, px, py); };
+  const cyl = (xc, yc, r, w, phi, n, fill, hl) => {   // a turning gear seen from the side: marks at angle phi + 2πk/n, visible on the front half
+    c.fillStyle = fill; c.fillRect(xc - w / 2, yc - r, w, 2 * r); c.strokeStyle = hl ? col("s2") : col("ink2"); c.lineWidth = hl ? 2.5 : 1; c.strokeRect(xc - w / 2, yc - r, w, 2 * r);
+    c.strokeStyle = L.rgba(col("ink"), 0.45); c.lineWidth = 1.2; c.beginPath();
+    for (let k = 0; k < n; k++) { const th = phi + 2 * Math.PI * k / n; if (Math.cos(th) > 0) { const y = yc - r * Math.sin(th); c.moveTo(xc - w / 2 + 1, y); c.lineTo(xc + w / 2 - 1, y); } } c.stroke();
+  };
+  const xEnd = X[5] + wg / 2 + 6;
+  // shafts
+  line([[4, ym], [X.in, ym]], col("ink2"), 5); line([[X.in, ym], [W - 4, ym]], col("ink2"), 5); line([[X.in - wg / 2, yl], [xEnd, yl]], col("ink2"), 5);
+  // power path
+  const g = st.gear;
+  if (g) { const p = g === 4 ? [[4, ym], [W - 4, ym]] : [[4, ym], [X.in, ym], [X.in, yl], [X[g], yl], [X[g], ym], [W - 4, ym]]; line(p, col("s2"), 9, 0.35); }
+  // gears: input + layshaft constant-mesh, then each pair
+  const fillG = L.rgba(col("ink2"), 0.18), fillH = L.rgba(col("s2"), 0.3), phiL = -st.phiIn * ZI / ZL0;
+  cyl(X.in, ym, R(ZI), wg, st.phiIn, 8, g ? fillH : fillG, st.hl === "in"); cyl(X.in, yl, R(ZL0), wg, phiL, 12, g && g !== 4 ? fillH : fillG, false);
+  [1, 2, 3, 5].forEach((n) => { const [zl, zm] = PAIRS[n], on = g === n; cyl(X[n], ym, R(zm), wg, -phiL * zl / zm, Math.max(6, Math.round(zm / 3)), on ? fillH : fillG, st.hl === n); cyl(X[n], yl, R(zl), wg, phiL, Math.max(6, Math.round(zl / 3)), on ? fillH : fillG, false);
+    txt(n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : "5th", X[n], ym - R(zm) - 8, { size: 11, bold: true, color: on ? "s2" : "ink" }); });
+  txt("input", X.in, ym - R(ZI) - 8, { size: 11, bold: true }); txt("layshaft", X.in - wg / 2 - 4, yl + R(ZL0) + 9, { size: 11, color: "ink2", align: "left" });
+  // sleeves on their hubs (turn with the output shaft)
+  const rs = 0.27 * d, travel = gapX - 2;
+  [["h34", "3–4"], ["h12", "1–2"], ["h5", "5"]].forEach(([h, lab]) => { const pos = st.sleeves[h], xs = X[h] + pos * travel * 0.9, active = st.active === h;
+    line([[X[h] - ws / 2, ym - rs * 0.55], [X[h] - ws / 2, ym + rs * 0.55]], col("ink2"), 1);
+    cyl(xs, ym, rs, ws, st.phiOut, 6, active ? L.rgba(col("s1"), 0.55) : L.rgba(col("s1"), 0.25), active);
+    txt(lab, X[h], ym + rs + 12, { size: 10.5, color: "s1" }); });
+  if (st.crunch) txt("✱ crunch ✱", X[HUB[st.c.to][0]], ym - rs - 12, { size: 12, bold: true, color: "s8" });
+  // labels: speeds
+  const rpmOf = (n) => (n === 4 ? st.wIn : st.wIn / RATIO(n)) * RPM;
+  [1, 2, 3, 5].forEach((n) => txt(Math.round(rpmOf(n)).toLocaleString("en-US"), X[n], H - 12, { size: 10.5, color: g === n ? "s2" : "ink2", bold: g === n }));
+  txt(Math.round(st.wIn * RPM).toLocaleString("en-US") + " rpm", Math.max(X.in, 30), H - 12, { size: 10.5, color: "ink2" });
+  txt("output shaft " + Math.round(st.wOut * RPM).toLocaleString("en-US") + " rpm →", W - 6, 12, { size: 11, bold: true, align: "right", color: "s1" });
+  txt(st.clutch ? "clutch pressed: engine free" : "clutch engaged", 6, 12, { size: 11, align: "left", color: st.clutch ? "s4" : "ink2", bold: st.clutch });
+  return { X, ym, yl, d, R, wg, ws, rs };
+}
+const S = new L.Plot("#s", { height: 300, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 230, pad: { l: 56, r: 14, t: 14, b: 36 } });
+const GO = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th" };
+const ui = L.controls("#ctl", {
+  from: { type: "select", label: "shift from", options: GO, value: "2" },
+  to: { type: "select", label: "into", options: GO, value: "3" },
+  v: { label: "road speed", min: 5, max: 180, step: 5, value: 50, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  F: { label: "push on the gear knob", min: 20, max: 150, step: 5, value: 60, fmt: (v) => v + " N" },
+  syn: { type: "select", label: "synchro", options: { new: "good", worn: "worn (half the friction)", none: "no synchro (crash box)" }, value: "new" },
+  btns: { type: "buttons", items: [{ label: "▶ Shift (slow motion)", primary: true, id: "play" }] },
+}, () => { loop.stop(); init(); tau = TEND(); draw(); });
+const cfg = () => ({ from: +ui.v.from, to: +ui.v.to, v: +ui.v.v, F: +ui.v.F, syn: ui.v.syn });
+const SLOW = 12, PRE = 0.05;
+let K = null, tau = 0, phiIn = 0, phiOut = 0;
+const TEND = () => K.te + 0.12;
+function init() { K = plan(cfg()); tau = -PRE; phiIn = 0; phiOut = 0; }
+function state(t) { return { c: K.c, gear: K.gear(t), sleeves: K.sleeves(t), wIn: K.win(t), wOut: K.wo, phiIn, phiOut, clutch: !K.same && t >= 0 && t < K.te + 0.03, active: K.same ? null : t < T_OUT ? HUB[K.c.from][0] : HUB[K.c.to][0], crunch: K.crunch && t >= K.tc, hl: K.c.to }; }
+function draw() {
+  const t = Math.min(tau, TEND()), ff = getComputedStyle(document.body).fontFamily;
+  S.clear(); gearbox(S.ctx, S.W, S.H, state(t), L.col, ff);
+  // speeds during the shift
+  const tmax = TEND() * 1000, gr = (tt) => K.win(tt) / K.i1 * RPM, top = Math.max(K.wo, K.w0 / K.i1, K.w0, K.w1) * RPM * 1.12;
+  P.setLimits([-PRE * 1000, tmax], [0, top]); P.clear().axes({ xlabel: "time since the clutch went down (ms)", ylabel: "speed (rpm)" });
+  if (!K.same) {
+    [[0, "clutch down"], [K.tc, "cone touches"], [K.tm, K.c.syn === "none" ? "" : "speeds match"], [K.te, K.crunch ? "" : "in gear"]].forEach(([x, s], i) => { if (!s) return; P.vline(x * 1000, { color: L.col("ink2"), dash: [3, 4] }); P.text(s, x * 1000, top, { dx: 4, dy: 10 + (i % 2) * 14, size: 11, color: L.col("ink2"), align: "left" }); });
+    if (K.ts > 0) P.rect(K.tc * 1000, 0, K.tm * 1000, top, { color: L.col("s4"), alpha: 0.12 });
+  }
+  const ts = L.linspace(-PRE, t, 240);
+  P.line(ts.map((x) => x * 1000), ts.map(() => K.wo * RPM), { color: L.col("s1"), width: 2.5 });
+  P.line(ts.map((x) => x * 1000), ts.map(gr), { color: L.col("s2"), width: 2.5 });
+  P.line(ts.map((x) => x * 1000), ts.map((x) => K.win(x) * RPM), { color: L.col("s3"), width: 1.8, dash: [6, 4] });
+  if (tau < TEND()) P.vline(t * 1000, { color: L.col("ink"), width: 1 });
+  L.legend("#leg", [{ label: "output shaft and sleeve", color: L.col("s1"), kind: "line" }, { label: "the new gear (" + GO[K.c.to] + ")", color: L.col("s2"), kind: "line" }, { label: "input shaft", color: L.col("s3"), kind: "dash" }, { label: "cone slipping", color: L.rgba(L.col("s4"), 0.4), kind: "box" }]);
+  const f0 = (x) => Math.round(x).toLocaleString("en-US");
+  L.readout("#ro", K.same ? { "note": "choose two different gears" } : {
+    "sleeve force": f0(K.Fa) + " N", "synchronising torque": K.c.syn === "none" ? "none" : K.Ts.toFixed(1) + " N·m",
+    "speed gap at the gear": f0(K.gap) + " rpm", "synchronising time": K.c.syn === "none" ? "–" : f0(K.ts * 1000) + " ms",
+    "engine / input speed": f0(K.rpm0) + " → " + f0(K.rpm1) + " rpm", "heat in the cone": K.c.syn === "none" ? "–" : f0(K.heat) + " J",
+    "result": K.crunch ? "crunch: dogs meet " + f0(K.gap) + " rpm apart" : K.rpm1 > RED ? "in gear, but the engine would turn " + f0(K.rpm1) + " rpm: over the redline" : K.rpm1 < 800 ? "in gear, but the engine would turn only " + f0(K.rpm1) + " rpm" : "in gear, smoothly",
+  });
+}
+S.ondraw = draw; P.ondraw = draw;
+const loop = L.loop((dt) => {
+  if (tau >= TEND()) init();
+  const h = dt / SLOW; tau += h; const t = Math.min(tau, TEND());
+  phiIn += K.win(t) * dt * 0.035; phiOut += K.wo * dt * 0.035;   // slowed rotation, true ratio between the shafts
+  draw(); if (tau >= TEND()) return false;
+});
+L.playButton(ui.els.play, loop, ["▶ Shift (slow motion)", "⏸ Pause"]);
+
+// mechanism flow: second to third at 50 km/h, 60 N at the knob
+(() => {
+  const F = plan({ from: 2, to: 3, v: 50, F: 60, syn: "new" }), ff = getComputedStyle(document.body).fontFamily, f0 = (x) => Math.round(x).toLocaleString("en-US");
+  const lay0 = F.w0 * ZI / ZL0 * RPM, g3 = F.w0 / F.i1 * RPM, out = F.wo * RPM;
+  const box = (g, t, extra, p) => { const st = { c: F.c, gear: F.gear(t), sleeves: F.sleeves(t), wIn: F.win(t), wOut: F.wo, phiIn: p * 2 * (F.win(t) / F.wo), phiOut: p * 2, clutch: t >= 0 && t < F.te + 0.03, active: t < T_OUT ? "h12" : "h34", crunch: false, hl: extra }; return gearbox(g.ctx, g.W, g.H, st, L.col, ff); };
+  const close = (g, p, phase) => {   // close-up of the synchro: sleeve, blocker ring, gear cone and dog teeth (upper half, cut open)
+    const W = g.W, H = g.H, x0 = W * 0.08, yb = H * 0.72, s = Math.min(W / 640, H / 300);
+    const pos = phase === 0 ? 0 : phase === 1 ? 0.6 * g.seg(p, 0, 0.3) : phase === 2 ? 0.6 : 0.6 + 0.4 * g.seg(p, 0.15, 0.7), ringBack = phase >= 3 ? 1 : 0;
+    g.line([[x0 - 10, yb + 6], [W * 0.92, yb + 6]], { color: "ink2", lw: 6 }); g.text(x0, yb + 22, "output shaft", { size: 11.5, color: "ink2", align: "left" });
+    const hx = x0 + 30 * s, sx = hx + pos * 165 * s; g.box(hx, yb - 70 * s, 70 * s, 70 * s, { fill: "s1", stroke: "ink2", alpha: 0.25 }); g.text(hx + 35 * s, yb - 20 * s, "hub", { size: 11.5 });
+    const sl = [[sx, yb - 118 * s], [sx + 66 * s, yb - 118 * s], [sx + 80 * s, yb - 102 * s], [sx + 66 * s, yb - 86 * s], [sx, yb - 86 * s]]; g.line(sl, { color: "s1", lw: 2, fill: g.a("s1", 0.55), close: true }); g.text(sx + 33 * s, yb - 136 * s, "sleeve", { size: 11.5, bold: true, color: "s1" });
+    const rx = hx + 150 * s, ring = [[rx, yb - 74 * s], [rx + 20 * s, yb - 74 * s], [rx + 26 * s, yb - 98 * s], [rx + 34 * s, yb - 86 * s], [rx + 42 * s, yb - 98 * s], [rx + 48 * s, yb - 74 * s], [rx + 58 * s, yb - 40 * s], [rx + 4 * s, yb - 40 * s]];
+    const rdx = (phase === 1 || phase === 2 ? 8 * s * (phase === 1 ? g.seg(p, 0.2, 0.4) : 1) : 0); g.line(ring.map(([a, b]) => [a + rdx, b]), { color: "s4", lw: 2, fill: g.a("s4", 0.6), close: true }); g.text(rx + 30 * s, yb - 22 * s, "brass ring", { size: 11.5, bold: true, color: "s4" });
+    const gx = rx + 66 * s, gear = [[gx, yb - 40 * s], [gx + 4 * s, yb - 74 * s], [gx + 16 * s, yb - 74 * s], [gx + 16 * s, yb - 98 * s], [gx + 40 * s, yb - 98 * s], [gx + 40 * s, yb - 150 * s], [gx + 110 * s, yb - 150 * s], [gx + 110 * s, yb], [gx, yb]];
+    g.line(gear, { color: "s2", lw: 2, fill: g.a("s2", 0.35), close: true }); g.text(gx + 75 * s, yb - 80 * s, "3rd gear", { size: 12, bold: true }); g.text(gx + 28 * s, yb - 108 * s, "dogs", { size: 11, color: "s2" }); g.text(gx - 2 * s, yb - 30 * s, "cone", { size: 11, color: "s2", align: "right" });
+    if (phase === 2) { for (let k = 0; k < 5; k++) { const u = (k / 5 + p * 3) % 1; g.dot(rx + 52 * s + u * 10 * s, yb - 44 * s - u * 26 * s, 2.5, { tone: "s8", alpha: 1 - u }); } }
+    return { W, H };
+  };
+  const meter = (g, x, y, w, label, val, max, tone) => { g.text(x, y - 10, label, { size: 11.5, align: "left" }); g.box(x, y, w, 14, { fill: "surface", stroke: "axis" }); g.box(x, y, Math.max(2, w * val / max), 14, { fill: tone, stroke: tone, alpha: 0.8 }); g.text(x + w + 6, y + 7, f0(val) + " rpm", { size: 11.5, bold: true, align: "left" }); };
+  const steps = [
+    { how: 0, title: "Every gear is always in mesh", dur: 4, text: `In second at 50 km/h the input shaft turns ${f0(F.rpm0)} rpm and drives the layshaft at ${f0(lay0)} rpm. Each free gear on the output shaft turns at its own speed: first ${f0(F.w0 / RATIO(1) * RPM)}, third ${f0(g3)}, fifth ${f0(F.w0 / RATIO(5) * RPM)} rpm.`,
+      draw(g, p) { box(g, -1, "in", p); } },
+    { how: 1, title: "A sleeve locks second gear", dur: 4, text: `The 1–2 sleeve sits over the dog teeth of second gear and turns with the output shaft, ${f0(out)} rpm. Power goes down to the layshaft, along it and up through second: ${RATIO(2).toFixed(2)} turns in for one turn out.`,
+      draw(g, p) { box(g, -1, 2, p); } },
+    { how: 2, title: "Clutch down, sleeve to neutral", dur: 3.5, text: "The clutch frees the input side from the engine. The lever pulls the 1–2 sleeve back to the middle: no gear is locked, nothing drives the car.",
+      draw(g, p) { box(g, T_OUT * 0.999 * g.seg(p, 0.1, 0.8), 0, p); } },
+    { how: 3, title: "The cone rubs third gear down to speed", dur: 5, text: `The 3–4 sleeve presses the ring onto third gear's cone with ${f0(F.Fa)} N. The friction, ${F.Ts.toFixed(1)} N·m, slows third gear from ${f0(g3)} to ${f0(out)} rpm in ${f0(F.ts * 1000)} ms, and the whole input side with it. The ring blocks the sleeve meanwhile.`,
+      draw(g, p) { close(g, p, p < 0.3 ? 1 : 2); const u = g.seg(p, 0.3, 0.9), W = g.W; meter(g, W * 0.6, 30, W * 0.22, "3rd gear", g3 + (out - g3) * u, g3 * 1.05, "s2"); meter(g, W * 0.6, 74, W * 0.22, "sleeve (output shaft)", out, g3 * 1.05, "s1"); } },
+    { how: 4, title: "Speeds equal: the sleeve slides in", dur: 4, text: "With no speed difference left, the friction torque is gone. The sleeve's pointed teeth turn the ring aside and it slides over the gear's dog teeth: third gear is locked to the output shaft. You feel a click.",
+      draw(g, p) { close(g, p, 3); const W = g.W; meter(g, W * 0.6, 30, W * 0.22, "3rd gear", out, g3 * 1.05, "s2"); meter(g, W * 0.6, 74, W * 0.22, "sleeve (output shaft)", out, g3 * 1.05, "s1"); g.chip(W * 0.72, 118, "locked", { tone: "s3", alpha: g.seg(p, 0.6, 0.8) }); } },
+    { how: 5, title: "Clutch up: third gear drives", dur: 4, text: `The engine falls from ${f0(F.rpm0)} to ${f0(F.rpm1)} rpm as the clutch bites. Power now flows through third, ${RATIO(3).toFixed(2)} turns in for one out: less push at the wheels, more speed in reserve. The whole shift took the lever ${f0(F.te * 1000)} ms.`,
+      draw(g, p) { box(g, F.te + 0.1, 3, p); } },
+  ];
+  L.flow({ title: "Watch a shift from second to third", steps, height: (w) => Math.max(290, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { tau = TEND(); }, init);
+draw();
+</script>
+</body></html>

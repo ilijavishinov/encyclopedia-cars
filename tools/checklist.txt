@@ -49,17 +49,17 @@ Oil grades & viscosity (5W-30) | in a grade like 5W-30 the first number rates co
 Cooling system & thermostat | coolant carries heat from the engine to the radiator, the thermostat keeps the engine at working temperature and the fan helps when the car is slow | cooling-system
 Coolant, pressure cap & boiling point | the antifreeze mix and the pressure cap raise the boiling point and lower the freezing point, so a weak cap or the wrong mix boils over or freezes
 Heating & air conditioning | the heater borrows engine heat from the coolant, while air conditioning pumps heat out of the cabin with a compressor, condenser, expansion valve and evaporator
-Engine sensors | the ECU senses the engine through temperature, pressure, airflow, position and knock sensors that each turn a physical quantity into a voltage or a pulse train
-The ECU & engine maps | the engine computer reads its sensors, looks up fuel and spark in maps by rpm and load, adds corrections and fires the injectors and coils every cycle
-Oxygen sensors & fuel trims | the oxygen sensor tells the ECU rich or lean, and short- and long-term fuel trims correct the fuelling, so a vacuum leak shows up as a large positive trim
+Engine sensors | the ECU senses the engine through temperature, pressure, airflow, position and knock sensors that each turn a physical quantity into a voltage or a pulse train | engine-sensors
+The ECU & engine maps | the engine computer reads its sensors, looks up fuel and spark in maps by rpm and load, adds corrections and fires the injectors and coils every cycle | ecu-engine-maps
+Oxygen sensors & fuel trims | the oxygen sensor tells the ECU rich or lean, and short- and long-term fuel trims correct the fuelling, so a vacuum leak shows up as a large positive trim | oxygen-sensor-fuel-trim
 Electronic throttle & idle control | in drive-by-wire cars the pedal is a sensor and the ECU moves the throttle, and a feedback loop holds idle speed when loads like the A/C switch on
 
 ## Drivetrain: clutches, gearboxes & differentials
 Gearing a car: ratios & road speed | each gear times the final drive sets how engine rpm becomes road speed and how engine torque becomes push at the wheels | gear-ratios-road-speed
 Flywheels & dual-mass flywheels | a heavy spinning disc stores energy to smooth the engine's power pulses, and a dual-mass flywheel adds springs so fewer pulses reach the gearbox | flywheel-dual-mass
 The clutch | a spring-loaded friction plate locks engine to gearbox, and slipping it lets the car start from rest; its torque capacity is friction × clamp force × mean radius × number of faces | clutch
-Manual gearbox & synchromesh | the gears are always in mesh; a sliding collar locks the chosen one to its shaft after a synchro cone has matched their speeds, so shifts don't crunch
-Planetary gearsets | a sun, planets and a ring give different ratios depending on which part is held, driven or used as the output; automatics and hybrids are built from them
+Manual gearbox & synchromesh | the gears are always in mesh; a sliding collar locks the chosen one to its shaft after a synchro cone has matched their speeds, so shifts don't crunch | manual-gearbox-synchro
+Planetary gearsets | a sun, planets and a ring give different ratios depending on which part is held, driven or used as the output; automatics and hybrids are built from them | planetary-gearsets
 Torque converter | a fluid coupling with a stator lets the engine idle in gear and multiplies torque as the car pulls away, and a lock-up clutch removes the slip at cruise
 Automatic transmission & shift logic | clutches and brakes lock parts of planetary sets to make each gear, and the controller picks gears from speed and throttle with gaps that stop it hunting
 CVT: belt & pulleys | two variable-width pulleys change the belt's working diameters smoothly, so the engine can stay at its most efficient or most powerful rpm

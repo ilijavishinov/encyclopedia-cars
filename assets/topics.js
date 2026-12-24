@@ -217,6 +217,21 @@ window.TOPICS = [
   { slug: "catalytic-converter", cat: "airfuel", year: 1976, title: "Catalytic converter",
     who: "Eugene Houdry (first car converters, 1950s); Volvo, Bosch and Engelhard (three-way catalyst with lambda sensor, 1976)", paper: "G. T. Engh and S. Wallman, \"Development of the Volvo Lambda-Sond System\", SAE paper 770295 (1977)",
     blurb: "A hot ceramic honeycomb with a few grams of precious metal turns three poisonous gases into harmless ones, but only when it is warm and only when the mixture is almost exactly right." },
+  { slug: "engine-sensors", cat: "ems", year: null, title: "Engine sensors",
+    who: "", paper: "",
+    blurb: "Each sensor turns a physical quantity (heat, pressure, airflow, rotation, vibration) into a voltage or a train of pulses that the engine computer can read." },
+  { slug: "ecu-engine-maps", cat: "ems", year: 1979, title: "The ECU & engine maps",
+    who: "Bosch and BMW (1979)", paper: "Bosch Motronic, first in the BMW 732i (1979)",
+    blurb: "For every cycle the engine computer reads its sensors, looks up fuel and spark in tables by rpm and load, corrects them and fires the injectors and coils." },
+  { slug: "oxygen-sensor-fuel-trim", cat: "ems", year: 1976, title: "Oxygen sensors & fuel trims",
+    who: "Bosch and Volvo (1976)", paper: "G. T. Engh and S. Wallman, \"Development of the Volvo Lambda-Sond System\", SAE paper 770295 (1977)",
+    blurb: "The oxygen sensor only says rich or lean; the short- and long-term fuel trims turn that into a correction, and their size tells a mechanic where air or fuel goes missing." },
+  { slug: "manual-gearbox-synchro", cat: "drive", year: 1928, title: "Manual gearbox & synchromesh",
+    who: "Cadillac (1928)", paper: "Cadillac and LaSalle \"Synchro-Mesh\" transmission (1928, for the 1929 models)",
+    blurb: "In a manual gearbox every gear is always in mesh; a sliding sleeve locks the chosen one to its shaft, after a small cone clutch has matched their speeds so the teeth slide in without a crunch." },
+  { slug: "planetary-gearsets", cat: "drive", year: null, title: "Planetary gearsets",
+    who: "", paper: "",
+    blurb: "A sun gear, planets on a carrier and a ring gear on one axis give a reduction, an overdrive, reverse or direct drive depending on which part is held: automatic gearboxes and hybrid drives are built from them." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine sensors</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="engine-sensors">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>The engine computer sits in a sealed box. It cannot feel heat or hear a rattle; the only thing it can do is measure voltages and time pulses. So every sensor is a translator. One contains a material whose resistance falls as it warms up, another a thin skin that bends under pressure, another a hot film that the passing air cools, another a coil that notices each steel tooth going by. Each turns its own kind of quantity into the one language the computer understands, and the computer holds a dictionary, a calibration curve, to translate it back.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A physical quantity changes something electrical in the sensor: a resistance, a bridge of strain gauges, a heating current, a magnetic flux or a charge on a crystal.</li>
+    <li>A simple circuit, usually fed with a steady 5 V, turns that change into a voltage.</li>
+    <li>The computer samples the voltage and stores it as a whole number, for example 0 to 1,023 for 0 to 5 V.</li>
+    <li>It looks that number up on the sensor's calibration curve and gets back degrees, kilopascals or kilograms per hour.</li>
+    <li>For the crankshaft it counts and times pulses instead: 58 teeth and a gap of two per turn give both the speed and the exact position.</li>
+    <li>It checks that each signal makes sense. A voltage stuck near 0 or 5 V means a broken wire or a short: it stores a fault code and carries on with a substitute value.</li>
+  </ol>
+</div>
+<h2>From two inputs to dozens</h2>
+<p>A carburettor needs no sensors: the airflow itself pulls in the fuel. Electronic injection does, because the computer has to be told how much air there is. Bosch's D-Jetronic of 1967 worked mainly from a manifold-pressure sensor and the engine speed (see <a href="../../03-air-fuel-spark-exhaust/fuel-injection/index.html">fuel injection</a>). As exhaust limits tightened and computers took over the spark as well, more senses were added: an <a href="../../04-oil-cooling-engine-management/oxygen-sensor-fuel-trim/index.html">oxygen sensor</a> in the exhaust from 1976, a vibration sensor that listens for knock on Buick's turbocharged V6 of 1978, and air meters that weigh the air directly. A modern engine has a dozen or more. Here are the five kinds that do most of the work.</p>
+<h2>Temperature: a resistor that falls as it warms</h2>
+<p>The coolant sensor is a small bead of metal-oxide ceramic, an NTC thermistor (negative temperature coefficient). Warming it frees more charge carriers, so its resistance drops steeply: in a widely used Bosch type from 45,313 Ω at −40 °C to 2,500 Ω at 20 °C and 187 Ω at 100 °C. Inside the computer a fixed resistor connects it to 5 V, and the computer measures the voltage between the two.</p>
+$$ V = 5\ \text{V} \cdot \frac{R_T}{R_T + R_p} $$
+<span class="fx"><b>In words:</b> the two resistors share the 5 V in proportion to their resistances. Cold, the thermistor has the larger share and the voltage is high; hot, its share is small and the voltage is low. If the wire breaks, no current flows and the computer sees the full 5 V, which looks like extreme cold.<span class="sym">$V$ — voltage the computer measures (V); $R_T$ — thermistor resistance at its present temperature (Ω); $R_p$ — fixed pull-up resistor in the computer (Ω), 3,000 Ω in the lab</span></span>
+<h2>Pressure and airflow: how much air is there?</h2>
+<p>The fuel has to match the air, so this is the most important question. There are two ways to answer it, and some engines use both. A <b>MAP sensor</b> (manifold absolute pressure) has a chip with a thin silicon membrane over a sealed vacuum. The manifold pressure bends it, strain gauges in a bridge pick up the bending, and a small amplifier makes the voltage a straight line: for one Bosch sensor, 0.096 V plus 1.518 V for each bar. With the pressure, the rpm and the air's temperature the computer works out how much air each cylinder gets. A <b>MAF sensor</b> (mass airflow) sits in the intake duct and measures the flow itself: a tiny film is kept a fixed amount hotter than the air, and the more air streams past, the more heat it takes to keep it there.</p>
+$$ V^2 = A + B\, \dot m^{\,n}, \qquad n \approx 0.5 $$
+<span class="fx"><b>In words:</b> this is King's law of the hot wire (1914). The heating power, which goes with the voltage squared, has a fixed part lost even in still air and a part that grows with about the square root of the flow. The curve is therefore steep at small flows and flat at large ones, which suits an engine: at idle, where a small error matters most, the meter is at its most sensitive.<span class="sym">$V$ — output voltage (V); $\dot m$ — mass flow of the air (kg/h); $A$, $B$ — constants of the sensor; $n$ — exponent, close to one half</span></span>
+<h2>Position: counting teeth and finding the gap</h2>
+<p>The computer must know where the pistons are to within a fraction of a degree, or it cannot time the spark. A steel wheel on the crankshaft has room for 60 teeth, one every 6°, but two are left out. A sensor beside it makes a pulse per tooth. The long gap, once per turn, is the reference mark: from there the computer counts teeth, and between teeth it interpolates in time.</p>
+$$ f = \frac{60\, n}{60} = n \quad (f \text{ in Hz}, \; n \text{ in rpm}) $$
+<span class="fx"><b>In words:</b> 60 tooth places pass per turn, and there are 60 seconds in a minute, so the two cancel: the tooth frequency in hertz is simply the engine speed in rpm. At 3,000 rpm three thousand tooth places pass each second, one every third of a millisecond.<span class="sym">$f$ — tooth frequency (Hz); $n$ — crankshaft speed (rpm)</span></span>
+<p>The older <b>inductive</b> sensor is a coil around a magnet. It makes its own voltage, which grows with speed (see <a href="../../01-physics-for-drivers/magnetism-induction/index.html">magnetism and induction</a>), only a volt or two while the starter is cranking. A <b>Hall</b> sensor is a powered chip that switches cleanly between two levels at any speed. A second sensor on the <a href="../../02-engine-basics/camshaft-valvetrain/index.html">camshaft</a> tells the computer which half of the <a href="../../02-engine-basics/four-stroke-cycle/index.html">four-stroke cycle</a> a cylinder is in, because the crankshaft turns twice per cycle.</p>
+<h2>Vibration: an ear on the block</h2>
+<p>The knock sensor is bolted to the engine block. Inside, a small mass presses on a ring of piezoelectric ceramic. When the block shakes, the mass squeezes the ceramic, which produces a voltage: about 26 millivolts for each g of vibration. <a href="../../02-engine-basics/combustion-knock-octane/index.html">Knock</a> rings the gas in the cylinder like a bell, at about 6.5 kHz for an 86 mm bore. The computer listens only during the few milliseconds after each combustion, filters out that pitch and compares it with the engine's usual background noise. If it is clearly louder, it retards the <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">spark</a> of that cylinder.</p>
+<div class="callout"><b>Pitfall: the code names the signal, not the broken part</b>"Coolant sensor voltage high" (P0118) means the computer saw about 5 V. The sensor may have failed, but a corroded plug or a broken wire gives exactly the same reading. The opposite trap is a sensor that lies believably: a thermistor stuck at "cold" gives a plausible voltage, no circuit code, and an engine that drinks fuel. Ask the mechanic whether the wiring and the live values were checked before the part was replaced. See <a href="../../14-maintenance-diagnostics/obd2-trouble-codes/index.html">trouble codes</a>.</div>
+<p><b>About the model.</b> The thermistor follows Bosch's published table (type NTC M12), with a 3,000 Ω pull-up, and the pressure sensor follows Bosch's published line (type PS-AS). The airflow curve is King's law with constants chosen to run from 1.0 V in still air to 4.5 V at 480 kg/h; real meters have a similar but not identical curve. The inductive voltage grows by 4 V (peak) per 1,000 rpm, about 1 V while cranking; the real figure depends on the coil and its air gap. The knock sensor uses 26 mV per g; the engine noise and the "2.5 times louder than usual" rule are illustrative. Broken-wire voltages are those of this model's inputs; some computers pull a dead signal the other way.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Coolant sensor at 20 °C: the thermistor has 2,500 Ω and the computer reads 2.27 V. Warm it to 90 °C: 243 Ω and only 0.37 V. One step of the computer's 10-bit converter is worth 0.1 °C at 20 °C but 0.5 °C at 90 °C, because the curve flattens.</li>
+  <li>Tick "signal wire broken": the voltage jumps to 5.00 V, which would mean colder than −40 °C. No engine is that cold, so the computer stores P0118 instead of believing it.</li>
+  <li>Airflow meter: 10 kg/h, about what a 2.0-litre engine breathes at idle, already gives 1.94 V. From 200 to 400 kg/h the voltage rises only from 3.66 to 4.31 V.</li>
+  <li>Crankshaft, inductive, 250 rpm (cranking): peaks of 1.0 V. At 6,000 rpm they are 24.0 V, and the teeth pass at 6,000 Hz. Switch to the Hall sensor: 5 V pulses at any speed. The double-length gap stays at every speed.</li>
+  <li>Knock sensor at 2,000 rpm: 3 g of ringing stands out clearly. At 6,500 rpm the same 3 g drowns in the engine's own noise and is missed.</li>
+</ul></div>
+<div class="refs">References: Bosch Motorsport data sheets "Temperature Sensor NTC M12-L" (resistance table), "Pressure Sensor Air PS-AS" (sensitivity and offset) and "Knock Sensor KS4-P" (sensitivity 26 ± 8 mV/g at 5 kHz); Bosch, "Crankshaft speed sensor" product data sheet (60-2 target wheel); K. Reif (ed.), "Sensors in the Automotive Environment" and "Gasoline Engine Management" (Bosch Professional Automotive Information, Springer Vieweg); L. V. King, "On the convection of heat from small cylinders in a stream of fluid", Philosophical Transactions of the Royal Society A 214 (1914); "Buick's Turbocharged V-6 Powertrain for 1978", SAE paper 780413 (1978); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), sensors; SAE J2012 (trouble code definitions), cited from secondary sources.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="s"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const RP = 3000, VS = 5;
+const NTC = [[-40, 45313], [-30, 26114], [-20, 15462], [-10, 9397], [0, 5896], [10, 3792], [20, 2500], [30, 1707], [40, 1175], [50, 834], [60, 596], [70, 436], [80, 323], [90, 243], [100, 187], [110, 144], [120, 113], [130, 89], [140, 71]];
+function rT(T) {   // ln R is close to linear in 1/T between table points
+  let k = 0; while (k < NTC.length - 2 && T > NTC[k + 1][0]) k++;
+  const [a, ra] = NTC[k], [b, rb] = NTC[k + 1], u = (1 / (T + 273.15) - 1 / (a + 273.15)) / (1 / (b + 273.15) - 1 / (a + 273.15));
+  return Math.exp(Math.log(ra) + u * (Math.log(rb) - Math.log(ra)));
+}
+const vT = (T) => VS * rT(T) / (rT(T) + RP);
+const vP = (p) => 0.096 + 1.518 * p / 100;                       // p in kPa
+const KA = 1, KB = (4.5 * 4.5 - 1) / Math.sqrt(480), vM = (m) => Math.sqrt(KA + KB * Math.sqrt(m));
+const ampInd = (rpm) => 0.004 * rpm;                             // inductive sensor, volts peak
+const FK = 6.5, KS = 26;                                         // knock tone (kHz), mV per g
+// one tooth wave of a 60-2 wheel: flux = sum of bumps at the teeth, voltage = its slope; th in tooth pitches
+const isTooth = (k) => { const j = ((k % 60) + 60) % 60; return j < 58; };
+function toothWave(th) { let s = 0; const k0 = Math.round(th); for (let k = k0 - 2; k <= k0 + 2; k++) if (isTooth(k)) { const d = (th - k) / 0.27; s += -d * Math.exp(-d * d / 2); } return s; }
+let WMAX = 0; for (let x = 20; x < 21; x += 0.005) WMAX = Math.max(WMAX, Math.abs(toothWave(x)));
+const hall = (th) => { const k = Math.round(th); return isTooth(k) && Math.abs(th - k) < 0.25 ? 5 : 0; };
+// knock sensor: engine noise = fixed mix of tones (g), louder at high rpm; ringing starts 1 ms after top dead centre
+const noiseAmp = (rpm) => 0.15 + 1.15 * Math.pow(rpm / 6500, 1.5);
+function makeNoise(seed) { const R = L.Random(seed), c = []; for (let i = 0; i < 16; i++) c.push([2 + 14 * (i + R.u()) / 16, 6.283 * R.u(), 0.6 + 0.8 * R.u()]); return (t) => { let s = 0; for (const [f, ph, a] of c) s += a * Math.sin(6.2832 * f * t + ph); return s; }; }
+const ringing = (t, A) => (t < 1 ? 0 : A * Math.exp(-(t - 1) / 1.2) * Math.sin(6.2832 * FK * (t - 1)));
+function tone(fn) { let a = 0, b = 0, n = 0; for (let t = 1; t < 4; t += 0.01) { const w = Math.sin(Math.PI * (t - 1) / 3), v = fn(t) * w; a += v * Math.cos(6.2832 * FK * t); b += v * Math.sin(6.2832 * FK * t); n += w * 0.5; } return Math.hypot(a, b) / n; }
+const usual = Math.sqrt(L.mean(L.range(40).map((s) => Math.pow(tone(makeNoise(100 + s)), 2)))), noise0 = makeNoise(7);
+function knock(A, rpm) { const na = noiseAmp(rpm), sig = (t) => na * noise0(t) + ringing(t, A); const ratio = tone(sig) / (usual * na); return { sig, ratio, hit: ratio > 2.5, na }; }
+
+const SENS = {
+  ect: { name: "coolant temperature (thermistor)", key: "T", code: "P0118", bad: 5 },
+  map: { name: "manifold pressure (MAP)", key: "p", code: "P0107", bad: 0 },
+  maf: { name: "mass airflow (MAF, hot film)", key: "m", code: "P0102", bad: 0 },
+  crank: { name: "crankshaft, inductive (60−2 wheel)", key: "rpm", code: "P0335", bad: 0 },
+  hall: { name: "crankshaft, Hall (60−2 wheel)", key: "rpm", code: "P0335", bad: 0 },
+  knock: { name: "knock (piezo)", key: "ring", code: "P0325", bad: 0 },
+};
+const RANGE = { T: [-40, 130], p: [20, 250], m: [0, 480], rpm: [250, 6500], ring: [0, 15] };
+const S = new L.Plot("#s", { height: 180, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 260, pad: { l: 50, r: 14, b: 36, t: 14 } });
+const ui = L.controls("#ctl", {
+  kind: { type: "select", label: "sensor", options: Object.fromEntries(Object.entries(SENS).map(([k, s]) => [k, s.name])), value: "ect" },
+  T: { label: "coolant temperature", min: -40, max: 130, step: 1, value: 20, fmt: (v) => v + " °C" },
+  p: { label: "manifold pressure (absolute)", min: 20, max: 250, step: 1, value: 35, fmt: (v) => v + " kPa" },
+  m: { label: "air mass flow", min: 0, max: 480, step: 1, value: 10, fmt: (v) => v + " kg/h" },
+  ring: { label: "ringing from knock", min: 0, max: 15, step: 0.5, value: 3, fmt: (v) => (+v).toFixed(1) + " g" },
+  rpm: { label: "engine speed", min: 250, max: 6500, step: 50, value: 2000, fmt: (v) => v + " rpm" },
+  broken: { type: "check", label: "signal wire broken", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Sweep the quantity", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); reset(); init(); draw(); } }] },
+}, (k) => { if (k === "kind") { loop.stop(); sweep = null; show(); } draw(); });
+function reset() { ui.set("T", 20); ui.set("p", 35); ui.set("m", 10); ui.set("ring", 3); ui.set("rpm", 2000); ui.set("broken", false); }
+const row = (k) => ui.els[k].closest(".ctl");
+function show() {
+  const s = ui.v.kind, on = { T: s === "ect", p: s === "map", m: s === "maf", ring: s === "knock", rpm: s === "crank" || s === "hall" || s === "knock" };
+  Object.entries(on).forEach(([k, v]) => { row(k).style.display = v ? "" : "none"; });
+}
+let ang = 0, clock = 0, sweep = null;
+function reading() {   // what the sensor gives and what the computer makes of it
+  const v = ui.v, s = SENS[v.kind];
+  if (v.kind === "ect") { const V = v.broken ? 5 : vT(v.T); return { V, analog: true, says: v.broken ? "below −40 °C?" : v.T + " °C" }; }
+  if (v.kind === "map") { const V = v.broken ? 0 : vP(v.p); return { V, analog: true, says: v.broken ? "no pressure?" : v.p + " kPa" }; }
+  if (v.kind === "maf") { const V = v.broken ? 0 : vM(v.m); return { V, analog: true, says: v.broken ? "no air?" : v.m + " kg/h" }; }
+  if (v.kind === "knock") { const k = knock(v.ring, v.rpm); return { k, says: v.broken ? "silence?" : k.hit ? "knock!" : "no knock" }; }
+  return { amp: v.kind === "crank" ? ampInd(v.rpm) : 5, says: v.broken ? "no pulses" : v.rpm + " rpm" };
+}
+function drawScene(r) {
+  const c = S.ctx, W = S.W, H = S.H, v = ui.v, col = L.col; S.clear();
+  const font = (px, b) => { c.font = (b ? "600 " : "") + px + "px " + getComputedStyle(document.body).fontFamily; };
+  const txt = (s, x, y, o = {}) => { font(o.size || 11.5, o.bold); c.fillStyle = col(o.color || "ink"); c.textAlign = o.align || "center"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+  const line = (pts, color, lw, dash) => { c.strokeStyle = color; c.lineWidth = lw || 2; c.setLineDash(dash || []); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.setLineDash([]); };
+  const box = (x, y, w, h, fill, stroke) => { c.fillStyle = fill; c.fillRect(x, y, w, h); c.strokeStyle = stroke || col("ink2"); c.lineWidth = 1.5; c.strokeRect(x, y, w, h); };
+  const L0 = 14, LW = W * 0.46, mid = H * 0.52, ex = W - 142, ew = 128;
+  // the computer
+  box(ex, 34, ew, H - 62, L.rgba(col("s1"), 0.12), col("s1"));
+  txt("engine computer", ex + ew / 2, 48, { bold: true });
+  const V = r.V != null ? r.V.toFixed(2) + " V" : v.broken ? "0.00 V" : v.kind === "knock" ? "tone × " + r.k.ratio.toFixed(1) : "± " + r.amp.toFixed(1) + " V";
+  txt(v.kind === "hall" && !v.broken ? "0 / 5 V pulses" : V, ex + ew / 2, 76, { size: 14, bold: true });
+  txt("reads as", ex + ew / 2, 100, { color: "ink2" });
+  txt(r.says, ex + ew / 2, 120, { size: 14, bold: true, color: v.broken || (r.k && r.k.hit) ? "s8" : "s3" });
+  if (v.broken) txt("stores " + SENS[v.kind].code, ex + ew / 2, 141, { size: 11.5, color: "s8" });
+  // signal wire
+  const sx = L0 + LW + 4;
+  line([[sx, mid], [ex, mid]], col("s2"), 2.5);
+  if (v.broken) { const bx = (sx + ex) / 2; c.fillStyle = col("surface"); c.fillRect(bx - 8, mid - 6, 16, 12); line([[bx - 9, mid - 8], [bx - 3, mid + 8]], col("s8"), 2.5); line([[bx + 3, mid - 8], [bx + 9, mid + 8]], col("s8"), 2.5); }
+  c.save(); c.beginPath(); c.rect(0, 0, L0 + LW + 6, H); c.clip();
+  if (v.kind === "ect") {
+    const u = (v.T + 40) / 170;
+    box(L0, 58, LW * 0.5, 92, L.rgbStr(L.div(L.clamp(2 * u - 1, -1, 1)), 0.45)); txt("coolant " + v.T + " °C", L0 + LW * 0.25, 164);
+    const tx = L0 + LW * 0.25; box(tx - 9, 40, 18, 74, col("surface")); c.fillStyle = col("s8"); c.beginPath(); c.arc(tx, 104, 7, 0, 7); c.fill();
+    const nx = L0 + LW * 0.82; line([[nx, 30], [nx, 42]], col("ink2")); box(nx - 9, 42, 18, 34, col("surface")); line([[nx, 76], [nx, 108]], col("ink2")); box(nx - 9, 108, 18, 34, L.rgba(col("s8"), 0.35)); line([[nx, 142], [nx, 154]], col("ink2")); line([[nx - 10, 154], [nx + 10, 154]], col("ink2"), 2.5);
+    line([[nx, mid], [sx, mid]], col("s2"), 2.5); txt("5 V", nx, 20, { bold: true }); txt("3,000 Ω", nx - 14, 59, { align: "right", size: 11 }); txt(Math.round(rT(v.T)).toLocaleString("en-US") + " Ω", nx - 14, 126, { align: "right", size: 11, color: "s8", bold: true });
+  } else if (v.kind === "map") {
+    const x0 = L0 + 20, x1 = L0 + LW - 14, bend = (v.p - 0) / 250 * 24;
+    box(x0, 40, x1 - x0, 104, col("surface")); const xm = (x0 + x1) / 2;
+    c.fillStyle = L.rgba(col("s1"), 0.1 + 0.5 * v.p / 250); c.beginPath(); c.moveTo(x0, 144); c.lineTo(x0, 92); c.quadraticCurveTo(xm, 92 - 2 * bend, x1, 92); c.lineTo(x1, 144); c.fill();
+    line([[x0, 92], [x0, 92]], col("ink")); c.strokeStyle = col("s2"); c.lineWidth = 4; c.beginPath(); c.moveTo(x0, 92); c.quadraticCurveTo(xm, 92 - 2 * bend, x1, 92); c.stroke();
+    txt("sealed vacuum", xm, 52, { size: 11, color: "ink2" }); txt("silicon membrane", xm, 110, { size: 11 }); txt("manifold air: " + v.p + " kPa", xm, 130, { bold: true }); txt("bridge of strain gauges on the membrane", xm, 160, { size: 10.5, color: "ink2" });
+    line([[x1, mid], [sx, mid]], col("s2"), 2.5);
+  } else if (v.kind === "maf") {
+    const x0 = L0, x1 = L0 + LW - 4; line([[x0, 52], [x1, 52]], col("ink2"), 3); line([[x0, 138], [x1, 138]], col("ink2"), 3);
+    const n = 5, len = 8 + 40 * v.m / 480;
+    if (v.m > 0) for (let i = 0; i < n; i++) for (const y of [68, 122]) { const x = x0 + 8 + (((i + clock * (0.3 + v.m / 200)) % n) / n) * (LW - 60); c.strokeStyle = col("s1"); c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + len, y); c.moveTo(x + len - 5, y - 4); c.lineTo(x + len, y); c.lineTo(x + len - 5, y + 4); c.stroke(); }
+    const fx = L0 + LW * 0.6; box(fx - 5, 78, 10, 34, L.rgba(col("s8"), 0.85)); line([[fx + 5, mid], [sx, mid]], col("s2"), 2.5);
+    txt("hot film", fx - 12, 88, { align: "right", size: 11, color: "s8", bold: true }); txt("air " + v.m + " kg/h", L0 + LW / 2, 156, { bold: true });
+  } else if (v.kind === "crank" || v.kind === "hall") {
+    const cx = L0 + LW * 0.42, cy = 92, R0 = 60, R1 = 70; c.fillStyle = L.rgba(col("ink2"), 0.35); c.strokeStyle = col("ink2"); c.lineWidth = 1; c.beginPath();
+    for (let k = 0; k < 60; k++) { const a = ang + k * Math.PI / 30, w = Math.PI / 120, ro = isTooth(k) ? R1 : R0; for (const [d, r] of [[-w, R0], [-w, ro], [w, ro], [w, R0]]) c.lineTo(cx + r * Math.cos(a + d), cy + r * Math.sin(a + d)); }
+    c.closePath(); c.fill(); c.stroke(); const ga = ang + 58.5 * Math.PI / 30; line([[cx + 30 * Math.cos(ga), cy + 30 * Math.sin(ga)], [cx + 56 * Math.cos(ga), cy + 56 * Math.sin(ga)]], col("s8"), 3);
+    txt("58 teeth", cx, cy - 7, { size: 11 }); txt("+ gap", cx, cy + 8, { size: 11, color: "s8" });
+    box(cx + R1 + 5, mid - 10, 26, 20, L.rgba(col(v.kind === "hall" ? "s7" : "s4"), 0.8)); line([[cx + R1 + 31, mid], [sx, mid]], col("s2"), 2.5); txt(v.kind === "hall" ? "Hall chip" : "coil + magnet", cx + R1 + 7, mid + 24, { size: 11, align: "left" });
+  } else {
+    const sh = v.ring > 0 ? Math.sin(clock * 60) * Math.min(4, v.ring / 2) : 0, x0 = L0 + 10 + sh;
+    box(x0, 122, LW - 30, 34, L.rgba(col("ink2"), 0.35)); txt("engine block", x0 + LW / 2 - 15, 139); const mx = L0 + LW * 0.45;
+    box(mx - 34 + sh, 104, 68, 16, L.rgba(col("s4"), 0.8)); box(mx - 28, 62, 56, 40, L.rgba(col("ink2"), 0.2)); txt("mass", mx, 82, { size: 11 }); txt("piezo", mx - 42, 112, { align: "right", size: 11 });
+    line([[mx + 34, 112], [mx + 50, 112], [mx + 50, mid], [sx, mid]], col("s2"), 2.5); txt("the mass squeezes the ceramic", L0 + LW / 2, 40, { size: 11, color: "ink2" });
+  }
+  c.restore(); txt("signal", (sx + ex) / 2, mid - 14, { size: 11, color: "s2" });
+}
+function drawChart(r) {
+  const v = ui.v, k = v.kind, ink2 = L.col("ink2"), s1 = L.col("s1"), s2 = L.col("s2");
+  if (r.analog) {
+    const [f, a, b, xl, x] = k === "ect" ? [vT, -40, 130, "coolant temperature (°C)", v.T] : k === "map" ? [vP, 0, 250, "manifold pressure (kPa, absolute)", v.p] : [vM, 0, 480, "air mass flow (kg/h)", v.m];
+    P.setLimits([a, b], [0, 5.2]); P.clear().axes({ xlabel: xl, ylabel: "signal voltage (V)" });
+    P.fn(f, { from: a, to: b, n: 300, color: s1, width: 2.5 });
+    if (k === "map") { P.vline(101.3, { color: ink2, dash: [4, 4] }); P.text("outside air", 101.3, 0.35, { dx: 6, size: 11, color: ink2 }); }
+    P.line([x, x], [0, r.V], { color: s2, dash: [4, 4], width: 1.5 }); P.line([a, x], [r.V, r.V], { color: s2, dash: [4, 4], width: 1.5 });
+    P.dot(x, r.V, { r: 6, color: v.broken ? L.col("s8") : s2 });
+    L.legend("#leg", [{ label: "calibration curve", color: s1, kind: "line" }, { label: "signal now", color: v.broken ? L.col("s8") : s2, kind: "dot" }]);
+  } else if (k === "knock") {
+    const yk = Math.max(60, Math.ceil((v.ring + r.k.na * 6) * KS / 50) * 50 * 1.05); P.setLimits([0, 5], [-yk, yk]);
+    P.clear().axes({ xlabel: "time after top dead centre (ms)", ylabel: "signal (mV)", xAxisAt0: true });
+    P.rect(1, -yk, 4, yk, { color: L.col("s4"), alpha: 0.12 }); P.text("listening window", 2.5, yk * 0.9, { size: 11, align: "center", color: ink2 });
+    const ts = L.linspace(0, 5, 700); P.line(ts, ts.map((t) => (v.broken ? 0 : KS * r.k.sig(t))), { color: s1, width: 1.6 });
+    L.legend("#leg", [{ label: "knock sensor voltage", color: s1, kind: "line" }, { label: "window in which the computer listens", color: L.rgba(L.col("s4"), 0.4), kind: "box" }]);
+  } else {
+    const T = v.rpm < 1000 ? 60 : 12, y = k === "hall" ? [-0.6, 6] : [-1.3 * Math.max(1, r.amp), 1.6 * Math.max(1, r.amp)]; P.setLimits([0, T], y);
+    P.clear().axes({ xlabel: "time (ms)", ylabel: "signal (V)", xAxisAt0: true });
+    const pitch = 1000 / v.rpm, g0 = T / 2, th = (t) => 58.5 + (t - g0) / pitch, n = Math.max(900, Math.min(4000, Math.ceil(T / pitch * 40))), ts = L.linspace(0, T, n);
+    P.rect(Math.max(0, g0 - 1.5 * pitch), y[0], Math.min(T, g0 + 1.5 * pitch), y[1], { color: L.col("s8"), alpha: 0.12 });
+    P.text("gap: reference mark", g0, y[1], { size: 11, align: "center", dy: 12, color: L.col("s8") });
+    P.line(ts, ts.map((t) => (v.broken ? 0 : k === "hall" ? hall(th(t)) : -r.amp * toothWave(th(t)) / WMAX)), { color: s1, width: 1.6 });
+    L.legend("#leg", [{ label: "sensor signal", color: s1, kind: "line" }, { label: "two missing teeth", color: L.rgba(L.col("s8"), 0.35), kind: "box" }]);
+  }
+}
+function readouts(r) {
+  const v = ui.v, k = v.kind, o = {};
+  if (r.analog) {
+    const V = r.V, dn = 5 / 1023; o["signal voltage"] = V.toFixed(2) + " V"; o["stored number (10 bits)"] = String(Math.round(V / dn));
+    if (k === "ect") { o["thermistor"] = Math.round(rT(v.T)).toLocaleString("en-US") + " Ω"; o["one step is worth"] = (dn / Math.abs((vT(v.T + 0.5) - vT(v.T - 0.5)))).toFixed(1) + " °C"; }
+    if (k === "map") o["one step is worth"] = (dn / 0.01518).toFixed(2) + " kPa";
+    if (k === "maf") { const d = v.m < 1 ? NaN : (vM(v.m + 0.5) - vM(v.m - 0.5)); o["one step is worth"] = d ? (dn / d).toFixed(2) + " kg/h" : "–"; o["flow per second"] = (v.m / 3.6).toFixed(1) + " g/s"; }
+  } else if (k === "knock") { o["ringing gives"] = Math.round(KS * v.ring) + " mV peak"; o["6.5 kHz tone, compared with usual"] = v.broken ? "–" : r.k.ratio.toFixed(1) + " ×"; o["verdict"] = v.broken ? "no signal" : r.k.hit ? "knock: retard the spark" : "normal"; }
+  else { o["tooth frequency"] = v.broken ? "0 Hz" : v.rpm.toLocaleString("en-US") + " Hz"; o["peak voltage"] = v.broken ? "0 V" : r.amp.toFixed(1) + " V"; o["one turn takes"] = (60000 / v.rpm).toFixed(1) + " ms"; o["one tooth place (6°)"] = (1000 / v.rpm).toFixed(2) + " ms"; }
+  o["computer reads"] = r.says; if (v.broken) o["fault code"] = SENS[k].code;
+  L.readout("#ro", o);
+}
+function draw() { const r = reading(); drawScene(r); drawChart(r); readouts(r); }
+P.ondraw = draw; S.ondraw = draw;
+const loop = L.loop((dt) => {
+  const k = SENS[ui.v.kind].key, [a, b] = RANGE[k];
+  if (sweep == null) sweep = 0;
+  sweep = Math.min(1, sweep + dt / 7); clock += dt; ang += dt * (0.4 + ui.v.rpm / 3000);
+  const st = k === "ring" ? 0.5 : k === "rpm" ? 50 : 1; ui.set(k, Math.round((a + (b - a) * sweep) / st) * st, false); draw();
+  if (sweep >= 1) { sweep = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Sweep the quantity", "⏸ Pause"]);
+function init() { ang = 0; clock = 0; sweep = null; show(); }
+
+// mechanism flow: the coolant sensor's reading at a cold start, then the crank sensor, then a broken wire
+(() => {
+  const T0 = 20, R0 = rT(T0), V0 = vT(T0), N0 = Math.round(V0 / 5 * 1023);
+  const chain = (g, on) => {   // sensor -> circuit -> number -> curve, along the top
+    const names = ["thermistor", "voltage", "number", "temperature"], w = Math.min(120, g.W * 0.2), gap = (g.W - 40 - 4 * w) / 3;
+    names.forEach((s, i) => { const x = 20 + i * (w + gap); g.box(x, 14, w, 30, { tone: i === on ? "s1" : null, text: s, size: 11.5, alpha: i <= on ? 1 : 0.4, glow: i === on ? 1 : 0 }); if (i < 3) g.arrow(x + w + 3, 29, x + w + gap - 3, 29, { color: i < on ? "s1" : "axis", lw: 2 }); });
+  };
+  const divider = (g, x, y0, y1, hl) => {
+    const m = (y0 + y1) / 2; g.line([[x, y0], [x, y1]], { color: "axis", lw: 2 });
+    g.text(x, y0 - 10, "5 V", { size: 12, bold: true }); g.box(x - 13, y0 + 14, 26, m - y0 - 32, { fill: "surface", stroke: "ink2" }); g.box(x - 13, m + 18, 26, y1 - m - 32, { fill: "s8", stroke: "ink2", alpha: 0.85 });
+    g.text(x - 20, (y0 + m) / 2 - 2, "3,000 Ω", { size: 11.5, align: "right" }); g.text(x - 20, (y1 + m) / 2 + 2, "2,500 Ω", { size: 11.5, align: "right", color: "s8", bold: true }); g.line([[x - 12, y1], [x + 12, y1]], { color: "ink2", lw: 3 });
+    g.dot(x, m, 5, { tone: hl ? "s2" : "axis" }); return m;
+  };
+  const plot = (g, x, y, w, h, f, a, b, fmax) => { g.box(x, y, w, h, { fill: "surface", stroke: "axis" }); const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([x + u * w, y + h - f(a + u * (b - a)) / fmax * h]); } g.line(pts, { color: "s1", lw: 2.5 }); };
+  const steps = [
+    { how: 0, title: "The coolant sets the resistance", dur: 4, text: "The engine has stood overnight and the coolant is at 20 °C. The thermistor in it has 2,500 Ω. At 0 °C it would have 5,896 Ω, at 90 °C only 243 Ω.",
+      draw(g, p) { chain(g, 0); const W = g.W, H = g.H, y = 78, h = H - 118; g.box(W * 0.08, y, W * 0.32, h, { fill: "s1", stroke: "ink2", alpha: 0.25 }); g.text(W * 0.24, y + h + 16, "coolant, 20 °C", { size: 12 }); g.box(W * 0.24 - 14, y - 14, 28, h * 0.72, { fill: "surface", stroke: "ink2" }); g.dot(W * 0.24, y + h * 0.48, 10, { tone: "s8" });
+        [[0, 5896], [20, 2500], [90, 243]].forEach(([T, R], i) => { const u = g.seg(p, i * 0.25, i * 0.25 + 0.35), yy = y + 10 + i * (h / 3), wmax = W * 0.3; g.text(W * 0.53, yy + 12, T + " °C", { size: 12, align: "right", bold: i === 1 }); g.box(W * 0.55, yy, Math.max(3, wmax * R / 5896 * u), 24, { fill: "s8", stroke: "s8", alpha: i === 1 ? 0.95 : 0.4 }); g.text(W * 0.55 + Math.max(3, wmax * R / 5896 * u) + 8, yy + 12, R.toLocaleString("en-US") + " Ω", { size: 11.5, align: "left", bold: i === 1 }); }); } },
+    { how: 1, title: "The circuit makes a voltage", dur: 4, text: "The computer feeds 5 V through its own 3,000 Ω resistor. The thermistor's share of the 5 V is 2,500 / 5,500, so the point between them sits at 2.27 V.",
+      draw(g, p) { chain(g, 1); const W = g.W, H = g.H, m = divider(g, W * 0.3, 78, H - 24, true); for (let k = 0; k < 4; k++) { const u = (k / 4 + p * 1.5) % 1; g.dot(W * 0.3, 78 + u * (H - 102), 3.5, { tone: "s4" }); } g.arrow(W * 0.3 + 8, m, W * 0.6, m, { p: g.seg(p, 0.2, 0.6), color: "s2", lw: 3 }); g.box(W * 0.62, m - 26, W * 0.28, 52, { tone: "s2", text: (V0 * g.seg(p, 0.4, 0.8)).toFixed(2) + " V", sub: "at the computer's pin", size: 17 }); } },
+    { how: 2, title: "The voltage becomes a number", dur: 4, text: `The converter cuts 0 to 5 V into 1,024 levels of 4.9 mV each and stores the nearest one: ${N0}.`,
+      draw(g, p) { chain(g, 2); const W = g.W, H = g.H, x = W * 0.2, y0 = H - 24, h = H - 96, u = g.seg(p, 0, 0.6); g.box(x, y0 - h, 46, h, { fill: "surface", stroke: "ink2" }); g.box(x, y0 - h * V0 / 5 * u, 46, h * V0 / 5 * u, { fill: "s2", stroke: "s2", alpha: 0.85 }); for (let i = 0; i <= 5; i++) { g.line([[x - 6, y0 - h * i / 5], [x, y0 - h * i / 5]], { color: "ink2", lw: 1.5 }); g.text(x - 10, y0 - h * i / 5, i + " V", { size: 11, align: "right" }); }
+        g.arrow(x + 54, y0 - h * V0 / 5, W * 0.52, y0 - h * V0 / 5, { p: g.seg(p, 0.5, 0.8), color: "s2", lw: 2.5 }); g.box(W * 0.54, y0 - h * V0 / 5 - 32, W * 0.34, 64, { tone: "s1", text: String(Math.round(N0 * u)), sub: "of 0 … 1,023", size: 20 }); } },
+    { how: 3, title: "The curve turns it back into degrees", dur: 4.5, text: "The computer holds the sensor's curve in memory. It goes in at 2.27 V, meets the curve and comes out at 20 °C: a cold engine, so it will add extra fuel.",
+      draw(g, p) { chain(g, 3); const W = g.W, H = g.H, x = W * 0.16, y = 66, w = W * 0.52, h = H - 112; plot(g, x, y, w, h, vT, -40, 130, 5); const px = x + (T0 + 40) / 170 * w, py = y + h - V0 / 5 * h; g.arrow(x, py, px, py, { p: g.seg(p, 0.1, 0.45), color: "s2", lw: 2.5 }); g.arrow(px, py, px, y + h, { p: g.seg(p, 0.45, 0.8), color: "s2", lw: 2.5 }); g.dot(px, py, 5, { tone: "s2" }); g.text(x - 6, py, "2.27 V", { size: 11.5, align: "right", bold: true }); g.text(px, y + h + 13, "20 °C", { size: 11.5, bold: true, alpha: g.seg(p, 0.7, 0.9) }); g.text(x, y + h + 13, "−40", { size: 11 }); g.text(x + w, y + h + 13, "130 °C", { size: 11 }); g.text(x + w / 2, y + h + 30, "coolant temperature", { size: 11, color: "ink2" }); g.chip(W * 0.84, y + h / 2, "cold: extra fuel", { tone: "s3", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 4, title: "Teeth and gap give the position", dur: 5.5, text: "The starter turns the crankshaft at 250 rpm. Each tooth place makes one pulse, 4 ms apart. Then a pause of 12 ms: the two missing teeth. From this mark the computer counts 6° per tooth and knows where every piston is.",
+      draw(g, p) { const W = g.W, H = g.H, cx = W * 0.2, cy = H * 0.46, R1 = Math.min(W * 0.15, H * 0.3), a0 = p * 0.9 - 0.2; const pts = []; for (let k = 0; k < 60; k++) { const a = a0 + k * Math.PI / 30, w = Math.PI / 120, r = isTooth(k) ? R1 : R1 * 0.87; for (const [d, q] of [[-w, R1 * 0.87], [-w, r], [w, r], [w, R1 * 0.87]]) pts.push([cx + q * Math.cos(a + d), cy + q * Math.sin(a + d)]); } g.line(pts, { color: "ink2", lw: 1, fill: g.a("ink2", 0.3), close: true }); g.text(cx, cy, "60 − 2", { size: 13, bold: true }); g.box(cx + R1 + 5, cy - 9, 24, 18, { fill: "s4", stroke: "ink2" });
+        g.text(cx, cy + R1 + 20, "crankshaft wheel", { size: 11.5, color: "ink2" }); const x = W * 0.44, w = W * 0.52, y = cy, A = H * 0.17; g.line([[x, y], [x + w, y]], { color: "axis", lw: 1 }); const n = 300, tr = []; for (let i = 0; i <= n * p; i++) { const th = 52 + i / n * 14; tr.push([x + i / n * w, y + A * toothWave(th) / WMAX]); } if (tr.length > 1) g.line(tr, { color: "s1", lw: 2 });
+        const gx0 = x + (57 - 52) / 14 * w, gx1 = x + (60 - 52) / 14 * w, u = g.seg(p, 0.6, 0.75); if (u > 0) { g.box(gx0, y - A - 8, gx1 - gx0, 2 * A + 16, { fill: "s8", stroke: "s8", alpha: 0.18 * u }); g.text((gx0 + gx1) / 2, y - A - 20, "gap: 12 ms", { size: 12, bold: true, color: "s8", alpha: u }); } g.text(x + w * 0.18, y + A + 18, "one tooth: 4 ms", { size: 11.5 }); [1, 2, 3, 4, 5].forEach((q) => g.text(x + (59 + q - 52) / 14 * w, y + A + 18, String(q), { size: 11.5, bold: true, color: "s3", alpha: g.seg(p, 0.7 + q * 0.04, 0.75 + q * 0.04) })); } },
+    { how: 5, title: "Does the signal make sense?", dur: 4.5, text: "Now the thermistor's wire breaks. No current flows, and the pin rises to 5.00 V, which would mean colder than −40 °C. The computer does not believe it: it stores P0118, lights the lamp if it happens again, and runs on a substitute temperature.",
+      draw(g, p) { const W = g.W, H = g.H, m = divider(g, W * 0.24, 50, H - 24, true), u = g.seg(p, 0.1, 0.3); if (u > 0.5) { g.box(W * 0.24 - 6, m + 5, 12, 10, { fill: "surface", stroke: "surface" }); g.text(W * 0.24, m + 10, "✕", { size: 17, color: "s8", bold: true }); } const V = V0 + (5 - V0) * g.seg(p, 0.25, 0.5); g.arrow(W * 0.24 + 8, m, W * 0.42, m, { color: "s2", lw: 3 }); g.box(W * 0.44, m - 26, W * 0.2, 52, { tone: "s8", text: V.toFixed(2) + " V", sub: V > 4.9 ? "“below −40 °C”" : "20 °C", size: 16 }); g.arrow(W * 0.65, m, W * 0.71, m, { p: g.seg(p, 0.55, 0.65), color: "s8", lw: 2.5 }); g.box(W * 0.72, m - 62, W * 0.25, 48, { tone: "s8", text: "P0118", sub: "signal too high", alpha: g.seg(p, 0.6, 0.75) }); g.box(W * 0.72, m + 14, W * 0.25, 48, { tone: "s3", text: "substitute", sub: "engine keeps running", alpha: g.seg(p, 0.75, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch a temperature become a number", steps, height: (w) => Math.max(270, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

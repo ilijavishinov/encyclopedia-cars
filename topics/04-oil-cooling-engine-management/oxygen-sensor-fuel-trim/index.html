@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxygen sensors &amp; fuel trims</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="oxygen-sensor-fuel-trim">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Imagine seasoning soup with a friend who can only say "too salty" or "not salty enough". You add salt in small pinches while she says "not enough", and stop and take a little out when she says "too much". You never hit the exact amount, but you swing around it closely. If you notice that for this recipe you always end up adding a whole extra spoonful, you write it into the recipe so next time you start right. The oxygen sensor is the friend who tastes the exhaust; the short-term fuel trim is the pinches, and the long-term fuel trim is the note in the recipe. A big note is a clue: something is wrong with the ingredients.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The sensor's hot ceramic has outside air on one side and exhaust on the other. The difference in oxygen makes a voltage: about 0.1 V when the mixture is lean, about 0.8 V when it is rich, with a sharp step at λ = 1.</li>
+    <li>The computer compares the voltage with 0.45 V. All it learns is a yes or no: rich or lean.</li>
+    <li>The short-term fuel trim adds fuel steadily while the exhaust is lean and takes it away while it is rich, with a small jump at each switch. The mixture swings a per cent or two around λ = 1, about once a second.</li>
+    <li>The long-term fuel trim slowly learns the average of the short-term trim and keeps it, so the short-term trim can return to about zero and the correction is already there at the next start.</li>
+    <li>A fault in the air or the fuel moves the trims. Air that sneaks in through a leak is a large share at idle and a tiny one at speed; injectors that deliver too little need the same extra at every load.</li>
+    <li>If the total correction reaches the maker's limit, the computer stores "system too lean" (P0171) or "too rich" (P0172) and lights the warning lamp.</li>
+  </ol>
+</div>
+<h2>1976: the sensor that made the catalyst work</h2>
+<p>A three-way <a href="../../03-air-fuel-spark-exhaust/catalytic-converter/index.html">catalytic converter</a> cleans up carbon monoxide, unburnt fuel and nitrogen oxides at the same time only within about a per cent of the exact <a href="../../03-air-fuel-spark-exhaust/air-fuel-ratio/index.html">air–fuel ratio</a>, λ = 1. No meter of air and fuel is that accurate on its own over years of wear, dirt and changing fuel. The answer was to measure the result instead: Bosch started making its lambda sensor in 1976, and Volvo fitted it with a three-way catalyst to its 240 series for California, the first production cars to work this way. The engine computer no longer had to be exactly right; it only had to be told which way it was wrong. Today every petrol car has at least one such sensor before the catalyst and one behind it, which checks the catalyst.</p>
+<h2>How the sensor makes its voltage</h2>
+<p>The working part is a thimble of zirconium dioxide ceramic, coated inside and out with porous platinum. Above about 350 °C the ceramic lets oxygen ions pass through it, but not electrons. Wherever there is more oxygen on one side than on the other, ions drift across, and the two platinum layers become charged, like the two ends of a battery. The inside is open to outside air with 21 per cent oxygen. On the outside, the platinum burns up the last oxygen and fuel in the exhaust: if fuel is left over, almost no free oxygen remains, and the difference becomes huge.</p>
+$$ U = \frac{R\,T}{4F} \,\ln \frac{p_{\mathrm{O_2,\,air}}}{p_{\mathrm{O_2,\,exhaust}}} $$
+<span class="fx"><b>In words:</b> this is Nernst's equation for an oxygen cell. The voltage grows with the logarithm of how many times more oxygen the air side has. At 700 °C the factor in front is 0.021 V. Lean exhaust with 1 per cent oxygen has 21 times less than air: only 0.06 V. Rich exhaust has more than ten million million times less, and the voltage rises to about 0.8 V. Around λ = 1 the free oxygen at the platinum collapses, so the voltage jumps there.<span class="sym">$U$ — sensor voltage (V); $R$ — gas constant, 8.314 J/(mol·K); $T$ — temperature of the ceramic (K); $F$ — Faraday constant, 96,485 C/mol; the 4 is the four electrons one oxygen molecule takes as two ions; $p_{\mathrm{O_2}}$ — oxygen partial pressures on the two sides (bar)</span></span>
+<p>Because the sensor is a switch, not a gauge, it cannot say "5 per cent lean", only "lean". Since a cold sensor says nothing at all, modern ones have an electric heater that makes them work within seconds of a start; until then the computer runs on its maps alone (see <a href="../../04-oil-cooling-engine-management/ecu-engine-maps/index.html">the ECU and engine maps</a>). Many newer cars use a wideband sensor before the catalyst, which measures how far from λ = 1 the mixture is; the trims then work in the same way, just more smoothly.</p>
+<h2>Short-term and long-term fuel trims</h2>
+<p>The computer works out the fuel from the measured air and its maps, and then multiplies by the two trims, given in per cent. Plus means "I add fuel because the exhaust says lean", minus means "I take fuel away".</p>
+$$ t_{\text{inj}} = t_{\text{map}} \cdot \bigl(1 + \text{STFT} + \text{LTFT}\bigr) $$
+<span class="fx"><b>In words:</b> the injector stays open for the time from the map, made longer or shorter by the two corrections. The short-term trim (STFT) moves all the time, up while the sensor says lean and down while it says rich. The long-term trim (LTFT) creeps towards wherever the short-term trim has been on average and is stored, so after a while it carries the lasting correction and the short-term trim swings around zero again.<span class="sym">$t_{\text{inj}}$ — injector open time per cycle (ms); $t_{\text{map}}$ — open time from the map (ms); STFT, LTFT — short- and long-term fuel trim (a fraction, shown as per cent)</span></span>
+<p>Why does the mixture swing instead of settling? The gas needs time to get from the injector, through the cylinder and the exhaust, to the sensor: at idle about a third of a second. During that time the trim keeps moving the wrong way, so it always overshoots a little. A faster ramp corrects a fault sooner, but makes the swings bigger; the oxygen store of the catalyst can smooth out swings of a per cent or two, not much more.</p>
+<h2>What the trims tell the mechanic</h2>
+<p>When the trims settle, they show how far the real air–fuel balance is from what the computer measured. Two typical faults look different:</p>
+$$ \text{trim needed} = \frac{\dot m_{\text{true}}}{\dot m_{\text{measured}}} \cdot \frac{1}{1 - c} - 1 $$
+<span class="fx"><b>In words:</b> if more air reaches the cylinders than the air meter counted, or the injectors deliver less fuel than they are told to, the computer must ask for that much extra fuel. A leak in the intake behind the air meter lets in nearly the same amount of air at any load, because the manifold vacuum sucks it through the hole at about the speed of sound. At idle, where the engine breathes only about 10 kg/h, that is a big share; at 60 kg/h it is lost in the crowd. Injectors that deliver too little, or a weak fuel pump, are short by the same fraction everywhere.<span class="sym">$\dot m_{\text{true}}$ — air that really reaches the cylinders (kg/h); $\dot m_{\text{measured}}$ — air the air meter counted (kg/h); $c$ — fraction of the commanded fuel that is missing (0 to 1)</span></span>
+<p>So a large positive trim at idle that shrinks to almost nothing at 2,500 rpm points to a vacuum leak: a split hose, a loose intake joint, a leaking brake-booster line. A trim that is high everywhere points to the fuel side: dirty injectors, low fuel pressure, or an air meter that reads too little at all flows. A large negative trim means the engine gets more fuel than it should, for example from a leaking injector. Computers usually keep separate long-term values for idle and for part load, which makes this comparison easy on a scan tool.</p>
+<div class="callout"><b>Pitfall: a positive trim does not mean the engine runs rich</b>It means the computer is adding fuel because the sensor says lean. Usually the mixture in the cylinder is then just right again, and the trim tells you how hard the computer works to keep it there. Another trap: a sensor that is old and slow, or a leak in the exhaust in front of the sensor that sucks in outside air, also makes the computer see "lean" and add fuel, although the engine was fine. Ask the mechanic to check the intake for leaks (a smoke test) and to compare the trims at idle and at 2,500 rpm before parts are replaced. See <a href="../../14-maintenance-diagnostics/obd2-trouble-codes/index.html">trouble codes</a>.</div>
+<p><b>About the model.</b> A warm 2.0-litre petrol engine with an air-mass meter, breathing 10 kg/h at idle (manifold 33 kPa), 60 kg/h cruising at 2,500 rpm (45 kPa) and 170 kg/h pulling hard at 4,000 rpm (80 kPa); the driver, or the idle control, holds the total air constant. The leak is a round hole behind the air meter with a discharge coefficient of 0.7, using the standard flow formula for air through an orifice (choked below 53 kPa). The switching sensor is an idealised curve from 0.05 to 0.90 V with a short lag; the gas delay is 0.06 s plus 3 s divided by the airflow in kg/h (0.36 s at idle). The short-term trim jumps by 1 per cent at each switch and then ramps at the chosen rate; it is limited to ±25 per cent. The long-term trim learns with a time constant of 8 s, much faster than in a real car (minutes of driving), so you can watch it happen, and is limited to ±35 per cent. The fault is set after 3 s with the total beyond ±35 per cent; Toyota documents this limit, other makers use between about 20 and 38 per cent. Each run learns one long-term value from zero.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Healthy engine at idle (no leak, injectors clean, ramp 4 %/s): the voltage flips between about 0.06 and 0.89 V, about once a second, and λ swings by about ±1.6 per cent. Both trims stay near zero.</li>
+  <li>Make a 2 mm vacuum leak: 1.85 kg/h of air sneaks in, 18.5 per cent of the idle air. The trims climb; after 40 s the long-term trim has taken over (+22.5 per cent) and the short-term trim swings around zero again. Switch to cruising: the same hole needs only +3.2 per cent.</li>
+  <li>Make the hole 2.5 mm: idle now needs +41 per cent. The long-term trim stops at its +35 per cent limit, the short-term trim has to hold the remaining 6 per cent, and after 9 s P0171 is stored. At 4,000 rpm the same hole needs only +1.4 per cent.</li>
+  <li>No leak, but injectors 15 per cent short: the trim needed is +17.6 per cent at idle, cruising and full pull alike. That is the fuel-side pattern.</li>
+  <li>Healthy idle with the ramp at 20 %/s: the swings of λ grow to about ±8 per cent, far more than the catalyst can smooth out. At 1 %/s, the trims need 12 s to catch up with a 2 mm leak, instead of 4 s at 4 %/s.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Gasoline Engine Management" (Bosch Professional Automotive Information, Springer Vieweg, 2015), lambda sensors and lambda closed-loop control; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), exhaust-gas sensors; G. T. Engh and S. Wallman, "Development of the Volvo Lambda-Sond System", SAE paper 770295 (1977); Bosch press archive, "Lambda sensor, 1976"; Volvo Cars, "30 years of Volvo's revolutionary Lambda sensor" (press release, 2006); J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), exhaust oxygen sensors and flow through restrictions; Toyota technical training, fuel-trim diagnosis (P0171 and P0172 limits); P. W. Atkins and J. de Paula, "Physical Chemistry" (Oxford University Press), the Nernst equation.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="v"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const DT = 0.01, TMAX = 40, PJ = 0.01, TL = 8, LIM = 0.35, SLIM = 0.25, LLIM = 0.35, CD = 0.7, P0 = 100, T0 = 298, GAM = 1.4, RA = 287;
+const OPS = {
+  idle: { name: "idle, 800 rpm (33 kPa, 10 kg/h)", p: 33, air: 10 },
+  cruise: { name: "cruising, 2,500 rpm (45 kPa, 60 kg/h)", p: 45, air: 60 },
+  pull: { name: "pulling hard, 4,000 rpm (80 kPa, 170 kg/h)", p: 80, air: 170 },
+};
+function leakKgH(d, p) {   // air through a round hole of d mm into a manifold at p kPa (standard orifice formula, choked below 0.528)
+  if (d <= 0) return 0;
+  const A = Math.PI * (d / 1000) ** 2 / 4, pr = Math.max(p / P0, 0.528), ps = Math.pow(pr, 2 / GAM) - Math.pow(pr, (GAM + 1) / GAM);
+  return CD * A * P0 * 1000 * Math.sqrt(2 * GAM / ((GAM - 1) * RA * T0) * ps) * 3600;
+}
+const vO2 = (lam) => 0.05 + 0.85 / (1 + Math.exp((lam - 1) / 0.003));   // idealised switching sensor
+const needed = (c) => { const o = OPS[c.op], lk = leakKgH(c.leak, o.p); return o.air / (o.air - lk) / (1 - c.clog / 100) - 1; };
+function makeSim(get) {   // get() → { op, leak (mm), clog (%), gain (%/s) }, read every step so knobs act at once
+  const s = { t: 0, st: 0, lt: 0, V: 0.45, rich: false, buf: [], over: 0, fault: "", faultAt: null, sw: [], rec: { t: [], V: [], st: [], lt: [], lam: [] } };
+  s.step = () => {
+    const c = get(), o = OPS[c.op], meas = o.air - leakKgH(c.leak, o.p);
+    const lam = o.air / (meas * (1 + s.st + s.lt) * (1 - c.clog / 100));
+    s.buf.push(lam); const n = Math.round((0.06 + 3 / o.air) / DT); while (s.buf.length > n) s.buf.shift();
+    s.V += (vO2(s.buf[0]) - s.V) * DT / 0.06;
+    const rich = s.V > 0.45;
+    if (rich !== s.rich) { s.st += rich ? -PJ : PJ; s.rich = rich; s.sw.push(s.t); }
+    s.st = L.clamp(s.st + (rich ? -1 : 1) * c.gain / 100 * DT, -SLIM, SLIM);
+    s.lt = L.clamp(s.lt + s.st * DT / TL, -LLIM, LLIM);
+    const tot = s.st + s.lt; s.over = Math.abs(tot) > LIM ? s.over + DT : 0;
+    if (!s.fault && s.over >= 3) { s.fault = tot > 0 ? "P0171" : "P0172"; s.faultAt = s.t; }
+    s.t += DT; s.lamNow = lam;
+    if (Math.round(s.t / DT) % 2 === 0) { const r = s.rec; r.t.push(s.t); r.V.push(s.V); r.st.push(s.st * 100); r.lt.push(s.lt * 100); r.lam.push(lam); }
+  };
+  return s;
+}
+const PV = new L.Plot("#v", { height: 170, pad: { l: 50, r: 14, t: 12, b: 34 } });
+const P = new L.Plot("#c", { height: 250, xlim: [0, TMAX], pad: { l: 50, r: 14, t: 12, b: 36 } });
+const ui = L.controls("#ctl", {
+  op: { type: "select", label: "where the engine runs", options: Object.fromEntries(Object.entries(OPS).map(([k, o]) => [k, o.name])), value: "idle" },
+  leak: { label: "vacuum leak (hole diameter)", min: 0, max: 4, step: 0.5, value: 0, fmt: (v) => (+v).toFixed(1) + " mm" },
+  clog: { label: "injectors deliver too little by", min: 0, max: 30, step: 1, value: 0, fmt: (v) => v + " %" },
+  gain: { label: "short-term trim ramp (controller gain)", min: 1, max: 20, step: 1, value: 4, fmt: (v) => v + " %/s" },
+  btns: { type: "buttons", items: [{ label: "▶ Run 40 s", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); ui.set("op", "idle", false); ui.set("leak", 0, false); ui.set("clog", 0, false); ui.set("gain", 4, false); init(); finish(); draw(); } }] },
+}, (k) => { if (k === "op") loop.stop(); if (k === "op" || !loop.running) { init(); finish(); } draw(); });
+let S = null;
+const cfg = () => ({ op: ui.v.op, leak: +ui.v.leak, clog: +ui.v.clog, gain: +ui.v.gain });
+function init() { S = makeSim(cfg); }
+function finish() { while (S.t < TMAX - 1e-9) S.step(); }
+function swingPct(s, span) {   // half the peak-to-peak swing of lambda over the last `span` seconds, in per cent
+  const r = s.rec, t1 = s.t - span; let lo = 9, hi = 0; for (let i = r.t.length - 1; i >= 0 && r.t[i] >= t1; i--) { lo = Math.min(lo, r.lam[i]); hi = Math.max(hi, r.lam[i]); } return (hi - lo) / 2 * 100;
+}
+const flipsPerSec = (s, span) => s.sw.filter((t) => t > s.t - span).length / 2 / span;
+function draw() {
+  const s = S, r = s.rec, c = cfg(), need = needed(c) * 100, ink2 = L.col("ink2");
+  // sensor voltage, last 5 s
+  const t1 = Math.max(5, s.t), t0 = t1 - 5; PV.setLimits([t0, t1], [0, 1]);
+  PV.clear().axes({ xlabel: "time (s)", ylabel: "sensor (V)" });
+  PV.hline(0.45, { color: ink2, dash: [4, 4] }); PV.text("rich", t0, 0.93, { dx: 6, size: 11, color: ink2, align: "left" }); PV.text("lean", t0, 0.1, { dx: 6, size: 11, color: ink2, align: "left" });
+  let k0 = r.t.findIndex((t) => t >= t0); if (k0 < 0) k0 = r.t.length;
+  PV.line(r.t.slice(k0), r.V.slice(k0), { color: L.col("s1"), width: 1.8 });
+  // trims over the run
+  const top = Math.max(45, Math.ceil((need + 8) / 10) * 10); P.setLimits([0, TMAX], [-25, top]);
+  P.clear().axes({ xlabel: "time (s)", ylabel: "fuel trim (%)", yAxisAt0: false });
+  P.hline(0, { color: ink2, width: 1 }); P.hline(LIM * 100, { color: L.col("s8"), dash: [6, 4], width: 1.5 }); P.text("fault limit +35 %", 0.5, LIM * 100, { dy: -9, size: 11, color: L.col("s8"), align: "left" });
+  P.hline(need, { color: ink2, dash: [3, 3], width: 1.5 });
+  P.line(r.t, r.st, { color: L.col("s7"), width: 1.4 }); P.line(r.t, r.lt, { color: L.col("s2"), width: 2.5 });
+  P.line(r.t, r.st.map((v, i) => v + r.lt[i]), { color: L.col("s3"), width: 1.5, dash: [5, 3] });
+  if (s.faultAt != null) { P.vline(s.faultAt, { color: L.col("s8"), width: 1.5 }); P.text(s.fault + " stored", s.faultAt, top, { dx: -6, dy: 12, size: 11.5, weight: "600", color: L.col("s8"), align: "right" }); }
+  const o = OPS[c.op], lk = leakKgH(c.leak, o.p);
+  L.readout("#ro", {
+    "sensor now": s.V.toFixed(2) + " V (" + (s.V > 0.45 ? "rich" : "lean") + ")",
+    "λ swing (last 4 s)": "± " + swingPct(s, Math.min(4, s.t)).toFixed(1) + " %",
+    "rich–lean cycles": flipsPerSec(s, Math.min(4, s.t)).toFixed(1) + " per s",
+    "short-term trim": (s.st >= 0 ? "+" : "") + (s.st * 100).toFixed(1) + " %",
+    "long-term trim": (s.lt >= 0 ? "+" : "") + (s.lt * 100).toFixed(1) + " %",
+    "trim needed": (need >= 0 ? "+" : "") + need.toFixed(1) + " %",
+    "air through the leak": lk.toFixed(2) + " kg/h (" + (lk / o.air * 100).toFixed(1) + " %)",
+    "status": s.fault ? s.fault + ": system too " + (s.fault === "P0171" ? "lean" : "rich") : "no fault",
+  });
+}
+P.ondraw = draw; PV.ondraw = draw;
+L.legend("#leg", [{ label: "sensor voltage", color: L.col("s1"), kind: "line" }, { label: "short-term trim", color: L.col("s7"), kind: "line" }, { label: "long-term trim", color: L.col("s2"), kind: "line" }, { label: "total", color: L.col("s3"), kind: "dash" }, { label: "trim needed", color: L.col("ink2"), kind: "dash" }, { label: "fault limit", color: L.col("s8"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (S.t >= TMAX - 1e-9) init(); const n = Math.round(Math.min(dt, 0.05) * 4 / DT); for (let i = 0; i < n && S.t < TMAX - 1e-9; i++) S.step(); draw(); if (S.t >= TMAX - 1e-9) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run 40 s", "⏸ Pause"]);
+
+// mechanism flow: a healthy idle, then a 2 mm and a 2.5 mm vacuum leak
+(() => {
+  const run = (c) => { const s = makeSim(() => c); while (s.t < TMAX - 1e-9) s.step(); return s; };
+  const ok = run({ op: "idle", leak: 0, clog: 0, gain: 4 }), l2 = run({ op: "idle", leak: 2, clog: 0, gain: 4 }), l25 = run({ op: "idle", leak: 2.5, clog: 0, gain: 4 });
+  const win = (s, a, b) => { const r = s.rec, i0 = r.t.findIndex((t) => t >= a), i1 = r.t.findIndex((t) => t >= b); return { t: r.t.slice(i0, i1), V: r.V.slice(i0, i1), st: r.st.slice(i0, i1), lam: r.lam.slice(i0, i1) }; };
+  const w = win(ok, 36, 40), lk2 = leakKgH(2, 33), lk25 = leakKgH(2.5, 33);
+  const trace = (g, x, y, w0, h, xs, ys, lo, hi, o, p) => { const n = Math.max(2, Math.floor(xs.length * (p == null ? 1 : p))), pts = []; for (let i = 0; i < n; i++) pts.push([x + (xs[i] - xs[0]) / (xs[xs.length - 1] - xs[0]) * w0, y + h - (ys[i] - lo) / (hi - lo) * h]); g.line(pts, o); return pts[pts.length - 1]; };
+  const frameBox = (g, x, y, w0, h, label) => { g.box(x, y, w0, h, { fill: "surface", stroke: "axis" }); g.text(x + 4, y - 9, label, { size: 11.5, align: "left", color: "ink2" }); };
+  const scheme = (g, p, leak, hl) => {   // air meter -> manifold (leak) -> cylinder -> exhaust + sensor, with the computer below
+    const W = g.W, y = 36, h = 48, bw = Math.min(118, W * 0.19), gap = (W - 24 - 4 * bw) / 3, xs = [0, 1, 2, 3].map((i) => 12 + i * (bw + gap));
+    const names = [["air meter", "counts the air"], ["manifold", leak ? "leak!" : "33 kPa"], ["cylinder", "air + fuel"], ["exhaust", "oxygen sensor"]];
+    names.forEach(([a, b], i) => { g.box(xs[i], y, bw, h, { tone: hl === i ? (i === 1 && leak ? "s8" : "s1") : null, text: a, sub: b, size: 12, glow: hl === i ? 1 : 0 }); if (i < 3) g.arrow(xs[i] + bw + 2, y + h / 2, xs[i + 1] - 2, y + h / 2, { color: "axis", lw: 2 }); });
+    for (let k = 0; k < 4; k++) { const u = (k / 4 + p * 0.8) % 1, [tx, ty] = g.along([[xs[0] + bw / 2, y + h / 2], [xs[3] + bw / 2, y + h / 2]], u); if (!xs.some((x0) => tx > x0 - 4 && tx < x0 + bw + 4)) g.dot(tx, ty, 4, { tone: "s1" }); }
+    if (leak) { const lx = xs[1] + bw / 2; for (let k = 0; k < 3; k++) { const u = (k / 3 + p) % 1; g.dot(lx, y + h + 34 - u * 34, 4, { tone: "s8" }); } g.text(lx, y + h + 46, "unmeasured air", { size: 11.5, color: "s8", bold: true }); }
+    const cy = g.H - 70, cx = W / 2 - 90; g.box(cx, cy, 180, 44, { tone: hl === 4 ? "s1" : null, text: "engine computer", sub: "trims the fuel", glow: hl === 4 ? 1 : 0, size: 12 });
+    g.line([[xs[3] + bw / 2, y + h], [xs[3] + bw / 2, cy + 22], [cx + 180, cy + 22]], { color: "s2", lw: 2 }); g.line([[cx, cy + 22], [xs[2] + bw / 2, cy + 22], [xs[2] + bw / 2, y + h]], { color: "s4", lw: 2 });
+    g.text(xs[3] + bw / 2 + 6, cy - 10, "voltage", { size: 11, color: "s2", align: "left" }); g.text(xs[2] + bw / 2 + 6, cy - 10, "injector time", { size: 11, color: "s4", align: "left" });
+    return { xs, bw, y, h };
+  };
+  const steps = [
+    { how: 0, title: "The ceramic makes a voltage", dur: 4.5, text: "Inside the hot zirconia thimble is outside air, outside it the exhaust. Lean exhaust still holds 1 % oxygen: 0.06 V. Rich exhaust holds almost none: about 0.8 V. The step sits at λ = 1.",
+      draw(g, p) { const W = g.W, H = g.H, x = 20, y = 40, wd = W * 0.36, h = H - 90, u = g.seg(p, 0.1, 0.9), lam = 1.03 - 0.06 * u, rich = lam < 1;
+        g.box(x, y, wd * 0.38, h, { fill: "s1", stroke: "ink2", alpha: 0.18 }); g.box(x + wd * 0.38, y, wd * 0.14, h, { fill: "s4", stroke: "ink2", alpha: 0.55 }); g.box(x + wd * 0.52, y, wd * 0.48, h, { fill: rich ? "s8" : "s3", stroke: "ink2", alpha: 0.15 });
+        g.text(x + wd * 0.19, y + h + 14, "outside air", { size: 11.5 }); g.text(x + wd * 0.45, y + h + 14, "ZrO₂", { size: 11.5, bold: true }); g.text(x + wd * 0.76, y + h + 14, rich ? "rich exhaust" : "lean exhaust", { size: 11.5, bold: true, color: rich ? "s8" : "s3" });
+        for (let k = 0; k < 10; k++) g.dot(x + 8 + (k % 3) * wd * 0.11, y + 14 + Math.floor(k / 3) * h * 0.24, 4, { tone: "s1" });
+        const nEx = rich ? 0 : 3; for (let k = 0; k < nEx; k++) g.dot(x + wd * 0.62 + k * wd * 0.12, y + h * 0.3 + k * h * 0.2, 4, { tone: "s1" });
+        const flow = rich ? 1 : 0.2; for (let k = 0; k < 3; k++) { const v = (k / 3 + p * 2) % 1; g.dot(x + wd * 0.38 + v * wd * 0.14, y + h * (0.25 + 0.25 * k), 3, { tone: "s2", alpha: flow }); }
+        const gx = W * 0.5, gy = 40, gw = W * 0.44, gh = H - 100; g.box(gx, gy, gw, gh, { fill: "surface", stroke: "axis" }); const pts = []; for (let i = 0; i <= 80; i++) { const l = 0.97 + 0.06 * i / 80; pts.push([gx + i / 80 * gw, gy + gh - vO2(l) * gh]); } g.line(pts, { color: "s1", lw: 2.5 });
+        const px = gx + (lam - 0.97) / 0.06 * gw, py = gy + gh - vO2(lam) * gh; g.dot(px, py, 6, { tone: "s2" }); g.text(gx, gy + gh + 14, "λ 0.97", { size: 11, align: "left" }); g.text(gx + gw / 2, gy + gh + 14, "1.00", { size: 11 }); g.text(gx + gw, gy + gh + 14, "1.03", { size: 11, align: "right" });
+        g.chip(gx + gw / 2, gy - 12, "λ " + lam.toFixed(3) + "  →  " + vO2(lam).toFixed(2) + " V", { tone: rich ? "s8" : "s3" }); } },
+    { how: 1, title: "Rich or lean: a yes or no", dur: 4, text: "At idle the computer compares the voltage with 0.45 V. Above it the exhaust is rich, below it lean. In these 4 s of a healthy idle it flips " + ok.sw.filter((t) => t > 36).length + " times.",
+      draw(g, p) { const W = g.W, H = g.H, x = 50, y = 40, wd = W - 80, h = H - 100; frameBox(g, x, y, wd, h, "oxygen sensor voltage, 4 s of idle"); const yl = y + h - 0.45 * h; g.line([[x, yl], [x + wd, yl]], { color: "ink2", lw: 1.5, dash: [5, 4] }); g.text(x - 6, yl, "0.45 V", { size: 11, align: "right" });
+        for (let i = 1; i < w.t.length; i++) { if (i / w.t.length > p) break; const r = w.V[i] > 0.45, x0 = x + (w.t[i - 1] - 36) / 4 * wd, x1 = x + (w.t[i] - 36) / 4 * wd; g.ctx.fillStyle = g.a(r ? "s8" : "s3", 0.12); g.ctx.fillRect(x0, y, x1 - x0 + 0.5, h); }
+        trace(g, x, y, wd, h, w.t, w.V, 0, 1, { color: "s1", lw: 2.2 }, p); g.text(x + 6, y + 12, "rich", { size: 11.5, color: "s8", align: "left", bold: true }); g.text(x + 6, y + h - 12, "lean", { size: 11.5, color: "s3", align: "left", bold: true }); } },
+    { how: 2, title: "Short-term trim: pinch by pinch", dur: 4.5, text: "While lean, the trim ramps up 4 % per second; at each switch it jumps back 1 %. The gas needs 0.36 s to reach the sensor, so the trim always overshoots, and λ swings by about ±" + swingPct(ok, 4).toFixed(1) + " %.",
+      draw(g, p) { const W = g.W, H = g.H, x = 50, wd = W - 80, h = (H - 120) / 2; frameBox(g, x, 40, wd, h, "short-term trim (%)"); frameBox(g, x, 70 + h, wd, h, "λ in the cylinder");
+        const lo = Math.min(...w.st) - 0.5, hi = Math.max(...w.st) + 0.5; trace(g, x, 40, wd, h, w.t, w.st, lo, hi, { color: "s7", lw: 2.2 }, p); g.text(x - 6, 40 + h - (0 - lo) / (hi - lo) * h, "0", { size: 11, align: "right" });
+        trace(g, x, 70 + h, wd, h, w.t, w.lam, 0.975, 1.025, { color: "s2", lw: 2.2 }, p); const y1 = 70 + h + h / 2; g.line([[x, y1], [x + wd, y1]], { color: "ink2", lw: 1, dash: [4, 4] }); g.text(x - 6, y1, "1.00", { size: 11, align: "right" }); } },
+    { how: 4, title: "A vacuum leak at idle", dur: 4.5, text: "A 2 mm hole in a hose behind the air meter. The 67 kPa of vacuum pulls " + lk2.toFixed(2) + " kg/h through it: the meter counts " + (10 - lk2).toFixed(2) + " kg/h, the engine gets 10. With no correction λ would be " + (10 / (10 - lk2)).toFixed(2) + ": far too lean.",
+      draw(g, p) { const s = scheme(g, p, true, 1); g.chip(s.xs[0] + s.bw / 2, s.y - 14, "counted " + (10 - lk2).toFixed(2) + " kg/h", { tone: "s1" }); g.chip(s.xs[2] + s.bw / 2, s.y - 14, "real 10 kg/h", { tone: "s2", alpha: g.seg(p, 0.3, 0.5) }); g.chip(s.xs[3] + s.bw / 2, s.y + s.h + 18, "lean: 0.05 V", { tone: "s3", alpha: g.seg(p, 0.6, 0.8) }); } },
+    { how: 3, title: "The trims climb, then the long-term one takes over", dur: 5, text: "The short-term trim ramps up first. The long-term trim follows its average and keeps it: after 40 s it holds +" + (l2.lt * 100).toFixed(0) + " %, and the short-term trim swings around zero again. (The lab learns in seconds; a car takes minutes.)",
+      draw(g, p) { const W = g.W, H = g.H, x = 50, y = 30, wd = W - 80, h = H - 76, r = l2.rec, lo = -5, hi = 30; frameBox(g, x, y, wd, h, ""); const Y = (v) => y + h - (v - lo) / (hi - lo) * h;
+        [0, 10, 20].forEach((v) => { g.line([[x, Y(v)], [x + wd, Y(v)]], { color: "grid", lw: 1 }); g.text(x - 6, Y(v), (v > 0 ? "+" : "") + v + " %", { size: 11, align: "right" }); });
+        const nd = needed({ op: "idle", leak: 2, clog: 0 }) * 100; g.line([[x, Y(nd)], [x + wd, Y(nd)]], { color: "ink2", lw: 1.5, dash: [4, 4] }); g.text(x + wd - 4, Y(nd) - 10, "needed +" + nd.toFixed(1) + " %", { size: 11, align: "right", color: "ink2" });
+        trace(g, x, y, wd, h, r.t, r.st, lo, hi, { color: "s7", lw: 1.6 }, p); trace(g, x, y, wd, h, r.t, r.lt, lo, hi, { color: "s2", lw: 3 }, p);
+        g.text(x + 8, y + 12, "short-term", { size: 11.5, color: "s7", bold: true, align: "left" }); g.text(x + 100, y + 12, "long-term", { size: 11.5, color: "s2", bold: true, align: "left" }); g.text(x + wd, y + h + 14, "40 s", { size: 11, align: "right" }); g.text(x, y + h + 14, "0", { size: 11, align: "left" }); } },
+    { how: 4, title: "Where is the fault? Compare the loads", dur: 4.5, text: "The 2 mm leak needs +" + (needed({ op: "idle", leak: 2, clog: 0 }) * 100).toFixed(1) + " % at idle but only +" + (needed({ op: "cruise", leak: 2, clog: 0 }) * 100).toFixed(1) + " % cruising and +" + (needed({ op: "pull", leak: 2, clog: 0 }) * 100).toFixed(1) + " % pulling hard. Injectors 15 % short need +17.6 % everywhere.",
+      draw(g, p) { const W = g.W, H = g.H, keys = ["idle", "cruise", "pull"], lab = ["idle", "cruising", "pulling hard"], x0 = 60, y0 = H - 50, h = H - 110, bw = (W - x0 - 30) / 3, sc = h / 25;
+        g.line([[x0, y0], [W - 20, y0]], { color: "axis", lw: 1.5 }); [0, 10, 20].forEach((v) => g.text(x0 - 6, y0 - v * sc, "+" + v + " %", { size: 11, align: "right" }));
+        keys.forEach((k, i) => { const a = needed({ op: k, leak: 2, clog: 0 }) * 100, b = needed({ op: k, leak: 0, clog: 15 }) * 100, x = x0 + i * bw + bw * 0.15, u = g.seg(p, 0.1 + i * 0.15, 0.5 + i * 0.15);
+          g.box(x, y0 - a * sc * u, bw * 0.3, a * sc * u, { fill: "s8", stroke: "s8", alpha: 0.75 }); g.box(x + bw * 0.36, y0 - b * sc * u, bw * 0.3, b * sc * u, { fill: "s4", stroke: "s4", alpha: 0.75 });
+          g.text(x + bw * 0.15, y0 - a * sc * u - 10, "+" + a.toFixed(1), { size: 11.5, bold: true, alpha: u }); g.text(x + bw * 0.51, y0 - b * sc * u - 10, "+" + b.toFixed(1), { size: 11.5, bold: true, alpha: u }); g.text(x + bw * 0.33, y0 + 14, lab[i], { size: 11.5 }); });
+        g.chip(W * 0.35, 22, "2 mm vacuum leak", { tone: "s8" }); g.chip(W * 0.7, 22, "injectors 15 % short", { tone: "s4" }); } },
+    { how: 5, title: "Past the limit: a trouble code", dur: 4, text: "With a 2.5 mm hole idle needs +" + (needed({ op: "idle", leak: 2.5, clog: 0 }) * 100).toFixed(0) + " %. The long-term trim stops at its +35 % limit, the total stays beyond the fault limit, and " + (l25.faultAt != null ? "after " + l25.faultAt.toFixed(0) + " s " : "") + "the computer stores P0171, system too lean.",
+      draw(g, p) { const W = g.W, H = g.H, x = 50, y = 30, wd = W * 0.6, h = H - 76, r = l25.rec, lo = -5, hi = 50, Y = (v) => y + h - (v - lo) / (hi - lo) * h; frameBox(g, x, y, wd, h, "");
+        [0, 20, 40].forEach((v) => g.text(x - 6, Y(v), (v > 0 ? "+" : "") + v + " %", { size: 11, align: "right" })); g.line([[x, Y(35)], [x + wd, Y(35)]], { color: "s8", lw: 1.5, dash: [6, 4] }); g.text(x + 4, Y(35) - 10, "fault limit", { size: 11, color: "s8", align: "left" });
+        trace(g, x, y, wd, h, r.t, r.st.map((v, i) => v + r.lt[i]), lo, hi, { color: "s3", lw: 2.2 }, p); trace(g, x, y, wd, h, r.t, r.lt, lo, hi, { color: "s2", lw: 3 }, p);
+        g.text(x + wd - 4, Y(8), "long-term", { size: 11.5, color: "s2", bold: true, align: "right" }); g.text(x + wd - 4, Y(46), "total", { size: 11.5, color: "s3", bold: true, align: "right" });
+        const u = g.seg(p, 0.75, 0.9); g.box(W * 0.7, H * 0.3, W * 0.26, 64, { tone: "s8", text: "P0171", sub: "system too lean", alpha: u, size: 16 }); g.chip(W * 0.83, H * 0.3 + 90, "warning lamp", { tone: "s4", alpha: g.seg(p, 0.88, 1) }); } },
+  ];
+  L.flow({ title: "Watch the trims find a vacuum leak", steps, height: (w) => Math.max(290, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+L.preview(ui.els.play, finish, init);
+draw();
+</script>
+</body></html>

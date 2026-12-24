@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ECU &amp; engine maps</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="ecu-engine-maps">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A good cook does not work out from chemistry how long an egg must boil. She remembers: small egg, six minutes; large, seven; straight from the fridge, a bit longer. The engine computer (ECU) works the same way. During development, engineers ran the engine on a test bench at every combination of speed and load and noted the best fuel quantity and the best spark timing. Those notes are stored as tables, called maps. While you drive, the computer looks up the two numbers for this moment, adjusts them for a cold engine, and acts on them, many times each second.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The computer reads its sensors: engine speed and crank position, manifold pressure or airflow, coolant and air temperature.</li>
+    <li>Speed and load point to a place in the fuel map and in the spark map. It usually lies between four stored cells, so the computer blends them.</li>
+    <li>It corrects the values: more fuel for a cold engine and at full load, plus the time the injector needs to open; a slightly different spark for a cold or very hot engine.</li>
+    <li>It acts at the right crank angle: holds the injector open for the calculated milliseconds, then charges the coil and cuts its current at the calculated number of degrees before the top.</li>
+    <li>It listens to the result, with the oxygen sensor for the mixture and the knock sensor for the spark, trims the next cycles, and starts again for the next cylinder.</li>
+  </ol>
+</div>
+<h2>Before the map: weights, springs and vacuum</h2>
+<p>For most of the 20th century the "map" was mechanical. In the distributor, spinning weights pushed the spark earlier as the engine turned faster, and a small vacuum box moved it earlier at light load. A few springs can only draw simple curves, always a compromise. Meanwhile electronic <a href="../../03-air-fuel-spark-exhaust/fuel-injection/index.html">fuel injection</a> had its own separate control unit. In 1979 Bosch's Motronic, first sold in the BMW 732i, put both jobs into one digital computer. A stored table can have any shape, with a dip exactly where the engine would knock and a peak exactly where it saves fuel, and it never wears out. Every petrol car since the 1990s works this way, and today's computers hold thousands of such tables and settings.</p>
+<h2>From air to fuel: the fuel map</h2>
+<p>Fuel must match air, so the first question is how much air each cylinder takes in. This engine measures the manifold pressure and uses the gas law; others weigh the air directly (see <a href="../../04-oil-cooling-engine-management/engine-sensors/index.html">engine sensors</a>).</p>
+$$ m_a = \eta_v \,\frac{p\, V_d}{R\, T} $$
+<span class="fx"><b>In words:</b> the gas law gives the air that would fit in the cylinder at the manifold's pressure and temperature. The engine never fills perfectly, so the result is multiplied by the filling efficiency, which depends on speed and load in a way nobody can calculate exactly. That is the reason for a map: it is measured.<span class="sym">$m_a$ — air per cylinder and cycle (kg); $\eta_v$ — volumetric efficiency (0 to about 1); $p$ — absolute manifold pressure (Pa); $V_d$ — swept volume of the cylinder (m³); $R$ — gas constant of air, 287 J/(kg·K); $T$ — air temperature (K)</span></span>
+$$ t_{\text{inj}} = \frac{m_a}{14.7\,\lambda\; q}\, k_{\text{cold}} + t_0 $$
+<span class="fx"><b>In words:</b> divide the air by 14.7 to get the petrol it can burn, aim a little richer (λ below 1) at full load, divide by the injector's flow to turn milligrams into milliseconds, multiply by the cold-engine factor, and add the short delay before the injector really opens.<span class="sym">$t_{\text{inj}}$ — time the injector is switched on (ms); $\lambda$ — target <a href="../../03-air-fuel-spark-exhaust/air-fuel-ratio/index.html">lambda</a>; $q$ — injector flow (mg/ms); $k_{\text{cold}}$ — cold enrichment (1 when warm); $t_0$ — opening delay (ms)</span></span>
+<p>Why does a cold engine need extra? Not because cold air is denser; that is already in the gas law. Petrol sprayed into a cold port or cylinder partly stays liquid, on the walls, and liquid does not burn. The computer adds enough for the part that evaporates to be right. As the coolant warms, the extra fades to nothing. This is also why short winter trips use so much fuel.</p>
+<h2>The spark map</h2>
+<p>The <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">spark</a> must come before the top, because the flame needs time. Two effects shape the map. At higher rpm the piston covers more degrees while the flame crosses, so the spark must come earlier. At light load the thin charge burns slowly, so it must also come earlier. At high load and low rpm the best timing would make the engine <a href="../../02-engine-basics/combustion-knock-octane/index.html">knock</a>, so the map stays later there: that is the valley at the top left. At idle the spark is kept late on purpose. The computer can then add torque in an instant by moving the spark forward, much faster than by opening the throttle, and so hold the idle steady when the headlights or the air conditioning switch on.</p>
+<h2>Reading between the cells</h2>
+<p>The engine rarely runs at exactly 2,500 rpm and 50 kPa. The computer finds the four cells around the present point and takes a weighted mean:</p>
+$$ z = (1-u)(1-w)\,z_{00} + u(1-w)\,z_{10} + (1-u)w\,z_{01} + u w\,z_{11} $$
+<span class="fx"><b>In words:</b> each of the four neighbours counts according to how close the operating point is to it, and the four weights add up to 1. So the output glides instead of jumping from cell to cell. The method is called bilinear interpolation.<span class="sym">$z$ — value used (ms or degrees); $z_{00}$ … $z_{11}$ — the four stored neighbours; $u$, $w$ — position between them, 0 to 1, along the rpm and the load axis</span></span>
+<div class="callout"><b>Common misconception</b>"Remapping unlocks power the factory forgot." On an engine without a turbocharger the air sets the power, and the factory maps are already near the best timing, so there is little to gain. A turbocharged engine can gain a lot, because the new map asks for more boost; but the extra heat and force come out of the safety margins for the pistons, turbo, clutch and gearbox, for poor fuel and hot days. It can also void the warranty, break emission law and must usually be reported to the insurer.</div>
+<p><b>About the model.</b> One 0.5-litre cylinder of a 2.0-litre petrol engine without a turbocharger, intake air at 25 °C, port injectors of 250 cm³/min at 3 bar (3.1 mg/ms, as on the fuel-injection page) and an opening delay of 0.9 ms. The maps have 12 × 9 cells; real ones are often larger. Their shapes are typical of such an engine but not copied from one, and so are the cold factors (1.55 at −20 °C, 1.35 at 0 °C, 1.20 at 20 °C, 1.10 at 40 °C, 1 from 80 °C). The extra fuel right after starting, the corrections for sudden pedal movements, and the late spark that heats the catalyst in the first half-minute are left out.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (2,250 rpm, 45 kPa, warm: easy cruising) the injector is on for 4.67 ms and the spark comes 33.8° before the top. Cool the engine to 0 °C: the pulse grows to 5.99 ms. That is 35 per cent more fuel for the same air.</li>
+  <li>Warm again, open the throttle fully (100 kPa) at 2,000 rpm: the pulse is 12.7 ms and the spark retreats to 16°, because the engine would knock. Keep 100 kPa and go to 6,000 rpm: the spark moves out to 32.5°.</li>
+  <li>Go to 800 rpm and 35 kPa, idle: the pulse is only 3.0 ms, and nearly a third of it is the injector's opening delay. The spark sits at 12°.</li>
+  <li>At 3,000 rpm drop the pressure to 20 kPa, foot off the pedal downhill: the computer cuts the fuel completely. Rolling in gear uses no petrol at all.</li>
+  <li>Press ▶ Drive and watch the point wander over both maps while the coolant warms from 20 to 90 °C.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Gasoline Engine Management" (Bosch Professional Automotive Information, Springer Vieweg, 2015), Motronic, cylinder charge and ignition maps; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), electronic engine control; J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), volumetric efficiency, spark timing and mixture requirements; Bosch press archive, "Motronic: L-Jetronic and fully electronic ignition systems in a single control unit" (1979); BMW Group Classic, "BMW 732i (E23)"; "Electronic Engine Management at Bosch", SAE paper 840541 (1984).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="f"></canvas></div>
+  <div class="viz"><canvas id="g"></canvas></div>
+  <div class="viz"><canvas id="b"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const NR = [800, 1200, 1600, 2000, 2500, 3000, 3600, 4200, 4800, 5400, 6000, 6600], NP = [20, 30, 40, 50, 60, 70, 80, 90, 100];
+const Q = 250 / 60 * 0.745, T0INJ = 0.9;                                  // mg/ms; ms
+const airFull = (p) => p * 1000 * 0.0005 / (287 * 298.15) * 1e6;        // mg of air that would fit at 25 °C
+const VE = (n, p) => 0.92 * (1 - 0.35 * ((n - 4200) / 4200) ** 2) * (1 - 0.3 * (1 - p / 100));
+const lamT = (p) => (p <= 85 ? 1 : 1 - 0.12 * Math.min(1, (p - 85) / 15));
+const baseMs = (n, p) => VE(n, p) * airFull(p) / (14.7 * lamT(p)) / Q;
+const mbt = (n, p) => 18 + 16 * (1 - Math.exp(-(n - 800) / 2200)) + 0.15 * (100 - p);
+const klim = (n, p) => 8 + (n - 800) / 150 + 0.6 * (100 - p);
+const spark = (n, p) => (n <= 800 && p <= 50 ? 12 : Math.min(mbt(n, p), klim(n, p)));
+const FUEL = NP.map((p) => NR.map((n) => Math.round(baseMs(n, p) * 100) / 100)), SPK = NP.map((p) => NR.map((n) => Math.round(spark(n, p) * 2) / 2));
+const COLD = [[-20, 1.55], [0, 1.35], [20, 1.2], [40, 1.1], [60, 1.04], [80, 1], [120, 1]];
+function table(tb, x) { if (x <= tb[0][0]) return tb[0][1]; for (let i = 1; i < tb.length; i++) if (x <= tb[i][0]) { const u = (x - tb[i - 1][0]) / (tb[i][0] - tb[i - 1][0]); return tb[i - 1][1] + u * (tb[i][1] - tb[i - 1][1]); } return tb[tb.length - 1][1]; }
+function pos(ax, x) { let i = 0; while (i < ax.length - 2 && x > ax[i + 1]) i++; return { i, u: L.clamp((x - ax[i]) / (ax[i + 1] - ax[i]), 0, 1) }; }
+function look(M, n, p) { const a = pos(NR, n), b = pos(NP, p), u = a.u, w = b.u; return { a, b, u, w, z: (1 - u) * (1 - w) * M[b.i][a.i] + u * (1 - w) * M[b.i][a.i + 1] + (1 - u) * w * M[b.i + 1][a.i] + u * w * M[b.i + 1][a.i + 1] }; }
+const sparkCorr = (T) => (T < 60 ? Math.min(4, (60 - T) / 15) : T > 105 ? -(T - 105) * 0.5 : 0);
+function ecu(n, p, T) {
+  const F = look(FUEL, n, p), S = look(SPK, n, p), k = table(COLD, T), cut = p <= 22 && n > 1600 && T > 40;
+  const base = F.z, extra = base * (k - 1), t = cut ? 0 : base + extra + T0INJ, adv = S.z + sparkCorr(T), cyc = 120000 / n;
+  return { F, S, k, cut, base, extra, t, adv, cyc, duty: t / cyc, air: base * Q * 14.7 * lamT(p), fuel: cut ? 0 : (base + extra) * Q, lam: lamT(p), n, p, T };
+}
+const PF = new L.Plot("#f", { height: 226, xlim: [-0.5, 11.5], ylim: [-0.5, 8.5], pad: { l: 40, r: 6, t: 22, b: 34 } });
+const PS = new L.Plot("#g", { height: 226, xlim: [-0.5, 11.5], ylim: [-0.5, 8.5], pad: { l: 40, r: 6, t: 22, b: 34 } });
+const B = new L.Plot("#b", { height: 176, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const ui = L.controls("#ctl", {
+  n: { label: "engine speed", min: 800, max: 6600, step: 50, value: 2250, fmt: (v) => v + " rpm" },
+  p: { label: "load: manifold pressure", min: 20, max: 100, step: 1, value: 45, fmt: (v) => v + " kPa" },
+  T: { label: "coolant temperature", min: -20, max: 120, step: 1, value: 90, fmt: (v) => v + " °C" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); tt = 0; ui.set("n", 2250); ui.set("p", 45); ui.set("T", 90); init(); draw(); } }] },
+}, () => draw());
+const fx = (n) => { const a = pos(NR, n); return a.i + a.u; }, fy = (p) => { const b = pos(NP, p); return b.i + b.u; };
+function drawMap(P, M, r, o) {
+  const c = P.ctx, hi = r.b.i, hj = r.a.i, ink = L.col("ink"), ff = getComputedStyle(document.body).fontFamily;
+  P.clear();
+  const lo = o.lo, up = o.hi;
+  for (let i = 0; i < NP.length; i++) for (let j = 0; j < NR.length; j++) {
+    const x0 = P.X(j - 0.5), x1 = P.X(j + 0.5), y0 = P.Y(i + 0.5), y1 = P.Y(i - 0.5);
+    c.fillStyle = L.rgbStr(L.seq(L.clamp((M[i][j] - lo) / (up - lo), 0, 1)), 0.55); c.fillRect(x0, y0, x1 - x0 - 1, y1 - y0 - 1);
+    const near = (i === hi || i === hi + 1) && (j === hj || j === hj + 1);
+    c.fillStyle = ink; c.font = (near ? "700 " : "") + (P.W < 420 ? 9.5 : 10.5) + "px " + ff; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(M[i][j].toFixed(1).replace(/\.0$/, o.keep ? ".0" : ""), (x0 + x1) / 2, (y0 + y1) / 2 + 0.5);
+  }
+  c.strokeStyle = L.col("s2"); c.lineWidth = 2; c.strokeRect(P.X(hj - 0.5), P.Y(hi + 1.5), P.X(hj + 1.5) - P.X(hj - 0.5) - 1, P.Y(hi - 0.5) - P.Y(hi + 1.5) - 1);
+  const X = P.X(r.a.i + r.u), Y = P.Y(r.b.i + r.w); c.strokeStyle = L.col("surface"); c.lineWidth = 6; c.beginPath(); c.arc(X, Y, 7, 0, 7); c.stroke(); c.strokeStyle = L.col("s8"); c.lineWidth = 3; c.beginPath(); c.arc(X, Y, 7, 0, 7); c.stroke();
+  c.fillStyle = L.col("ink2"); c.font = "11px " + ff; NR.forEach((n, j) => { if (P.W > 420 || j % 2 === 0) c.fillText(String(n), P.X(j), P.pb + 9); }); c.textAlign = "right"; NP.forEach((p, i) => c.fillText(String(p), P.pl - 6, P.Y(i)));
+  c.fillText("engine speed (rpm)", P.pr, P.pb + 24); c.textAlign = "left"; c.fillText("load (kPa)", 2, 11); c.fillStyle = ink; c.font = "600 12px " + ff; c.fillText(o.title, 74, 11);
+}
+function drawOut(r) {
+  const c = B.ctx, W = B.W, ff = getComputedStyle(document.body).fontFamily, col = L.col; B.clear();
+  const txt = (s, x, y, o = {}) => { c.font = (o.bold ? "600 " : "") + (o.size || 11.5) + "px " + ff; c.fillStyle = col(o.color || "ink"); c.textAlign = o.align || "left"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+  // pulse, built up from its parts
+  const x0 = 12, sc = (W - 24) / 20, y = 26, h = 22; txt("injector pulse", x0, 12, { bold: true }); txt(r.cut ? "fuel cut: 0 ms" : r.t.toFixed(2) + " ms", W - 12, 12, { bold: true, align: "right" });
+  c.fillStyle = L.rgba(col("ink2"), 0.12); c.fillRect(x0, y, W - 24, h);
+  if (!r.cut) { let x = x0; for (const [v, k] of [[r.base, "s1"], [r.extra, "s2"], [T0INJ, "s4"]]) { c.fillStyle = L.rgba(col(k), 0.85); c.fillRect(x, y, v * sc, h); x += v * sc; } }
+  for (let m = 0; m <= 20; m += 5) txt(m + (m === 20 ? " ms" : ""), x0 + m * sc, y + h + 10, { size: 11, color: "ink2", align: m === 0 ? "left" : m === 20 ? "right" : "center" });
+  // the cycle: 720 degrees, spark near top dead centre of compression
+  const X = (d) => x0 + d / 720 * (W - 24), yy = 104, hh = 26; txt("one cycle of one cylinder (720°)", x0, 86, { bold: true }); txt("spark " + r.adv.toFixed(1) + "° before the top", W - 12, 86, { bold: true, align: "right" });
+  ["intake", "compression", "power", "exhaust"].forEach((s, i) => { c.fillStyle = L.rgba(col(["s1", "s7", "s8", "s3"][i]), 0.16); c.fillRect(X(i * 180), yy, X(180) - X(0) - 1, hh); txt(s, X(i * 180 + 90), yy + hh + 11, { size: 11, color: "ink2", align: "center" }); });
+  if (!r.cut) { const w = r.t * r.n * 0.006, e = 710; c.fillStyle = L.rgba(col("s1"), 0.9); const a = e - w; if (a >= 0) c.fillRect(X(a), yy + 5, X(e) - X(a), 16); else { c.fillRect(X(0), yy + 5, X(e) - X(0), 16); } }
+  const sx = X(360 - r.adv); c.strokeStyle = col("s2"); c.lineWidth = 3; c.beginPath(); c.moveTo(sx, yy - 6); c.lineTo(sx, yy + hh + 4); c.stroke(); c.strokeStyle = col("ink"); c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(360), yy - 6); c.lineTo(X(360), yy + hh + 4); c.stroke(); c.setLineDash([]);
+  txt("injector on: " + (r.cut ? "0" : Math.round(r.t * r.n * 0.006)) + "° of crank rotation", x0, yy + hh + 32, { size: 11, color: "ink2" }); txt("dashed: top dead centre", W - 12, yy + hh + 32, { size: 11, color: "ink2", align: "right" });
+}
+function draw() {
+  const v = ui.v, r = ecu(v.n, v.p, v.T);
+  drawMap(PF, FUEL, r.F, { lo: 0, hi: 14, title: "fuel map: warm pulse, without opening delay (ms)", keep: true });
+  drawMap(PS, SPK, r.S, { lo: 5, hi: 45, title: "spark map: degrees before the top" });
+  drawOut(r);
+  L.readout("#ro", {
+    "injector pulse": r.cut ? "0 ms (fuel cut)" : r.t.toFixed(2) + " ms", "spark advance": r.adv.toFixed(1) + "° before the top",
+    "cold factor": "× " + r.k.toFixed(2), "target λ": r.cut ? "no fuel" : r.lam.toFixed(2),
+    "air per cylinder": Math.round(r.air) + " mg", "fuel per cylinder": r.fuel.toFixed(1) + " mg",
+    "one cycle lasts": r.cyc.toFixed(1) + " ms", "four cylinders": Math.round(r.n / 30) + " injections and sparks per second",
+  });
+}
+PF.ondraw = PS.ondraw = B.ondraw = draw;
+[PF, PS].forEach((P) => { const go = (x, y) => { const at = (ax, z) => { const i = L.clamp(Math.floor(z), 0, ax.length - 2); return ax[i] + L.clamp(z - i, 0, 1) * (ax[i + 1] - ax[i]); }; loop.stop(); ui.set("n", Math.round(at(NR, x) / 50) * 50); ui.set("p", Math.round(at(NP, y))); draw(); }; P.interact({ down: (x, y) => { go(x, y); return true; }, drag: go }); });
+L.legend("#leg", [{ label: "from the map", color: L.col("s1"), kind: "box" }, { label: "cold extra", color: L.col("s2"), kind: "box" }, { label: "opening delay", color: L.col("s4"), kind: "box" }, { label: "spark", color: L.col("s2"), kind: "line" }]);
+const TRIP = [[0, 800, 35], [1.5, 800, 35], [3, 3000, 85], [3.6, 1700, 45], [5.5, 3600, 100], [6.2, 2100, 60], [8, 2400, 45], [10, 2400, 45], [11, 5400, 100], [12.2, 6000, 100], [12.8, 4200, 20], [15, 1800, 20], [16, 800, 35]];
+let tt = 0;
+const loop = L.loop((dt) => {
+  tt = Math.min(16, tt + dt); let i = 1; while (i < TRIP.length - 1 && tt > TRIP[i][0]) i++;
+  const a = TRIP[i - 1], b = TRIP[i], u = L.clamp((tt - a[0]) / (b[0] - a[0]), 0, 1);
+  ui.set("n", Math.round((a[1] + u * (b[1] - a[1])) / 50) * 50); ui.set("p", Math.round(a[2] + u * (b[2] - a[2]))); ui.set("T", Math.round(20 + 70 * tt / 16)); draw();
+  if (tt >= 16) { tt = 0; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Drive", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// mechanism flow: one cycle at 2,250 rpm, 45 kPa, coolant 20 °C
+(() => {
+  const r = ecu(2250, 45, 20), F = r.F, S = r.S, cells = (M, q) => [[M[q.b.i + 1][q.a.i], M[q.b.i + 1][q.a.i + 1]], [M[q.b.i][q.a.i], M[q.b.i][q.a.i + 1]]];
+  const quad = (g, x, y, s, M, q, tone, unit, title, p) => {
+    const m = cells(M, q), h = s * 0.62; g.text(x + s, y - 26, title, { size: 12, bold: true });
+    [0, 1].forEach((i) => [0, 1].forEach((j) => g.box(x + j * s, y + i * h, s - 3, h - 3, { fill: tone, stroke: tone, alpha: 0.22 }))); [0, 1].forEach((i) => [0, 1].forEach((j) => g.text(x + (j + 0.5) * s, y + (i + 0.5) * h - (i ? -h * 0.24 : h * 0.24), m[i][j].toFixed(1), { size: 12.5 })));
+    [NR[q.a.i], NR[q.a.i + 1]].forEach((n, j) => g.text(x + (j + 0.5) * s, y - 9, n.toLocaleString("en-US") + (j ? " rpm" : ""), { size: 11, color: "ink2" })); [NP[q.b.i + 1], NP[q.b.i]].forEach((v, i) => g.text(x - 6, y + (i + 0.5) * h, v + " kPa", { size: 11, color: "ink2", align: "right" }));
+    const px = x + (0.5 + q.u) * s, py = y + (1.5 - q.w) * h; [0, 1].forEach((i) => [0, 1].forEach((j) => g.arrow(x + (j + 0.5) * s, y + (i + 0.5) * h, px, py, { p: g.seg(p, 0.1, 0.5), color: tone, lw: 1.6, head: 5 }))); g.dot(px, py, 6, { tone: "s8" });
+    g.box(x + s * 0.4, y + 2 * h + 12, s * 1.2, 34, { tone, text: q.z.toFixed(unit === "ms" ? 2 : 1) + (unit === "ms" ? " ms" : "°"), size: 15, alpha: g.seg(p, 0.5, 0.75) });
+  };
+  const steps = [
+    { how: 0, title: "Read the sensors", dur: 4, text: "A cold morning, pulling gently along a street. The sensors report 2,250 rpm, 45 kPa in the manifold, coolant 20 °C. The gap in the crankshaft wheel tells the computer where the pistons are.",
+      draw(g, p) { const W = g.W, H = g.H, S0 = [["crankshaft", "2,250 rpm"], ["manifold pressure", "45 kPa"], ["coolant", "20 °C"], ["intake air", "25 °C"]], bh = Math.min(48, (H - 50) / 4); g.box(W * 0.6, H * 0.2, W * 0.32, H * 0.6, { tone: "s1", text: "engine computer", sub: "reads all of them", glow: g.seg(p, 0.6, 0.9) }); S0.forEach(([a, b], i) => { const y = 14 + i * (bh + 8); g.box(W * 0.06, y, W * 0.34, bh, { text: b, sub: a, size: 14, tone: "s3" }); g.arrow(W * 0.41, y + bh / 2, W * 0.59, H * 0.3 + i * H * 0.13, { p: g.seg(p, i * 0.15, i * 0.15 + 0.35), color: "s3", lw: 2 }); }); } },
+    { how: 1, title: "Look up both maps", dur: 5, text: `Between 2,000 and 2,500 rpm, 40 and 50 kPa. The point lies in the middle of four cells, so each counts a quarter: ${F.z.toFixed(2)} ms from the fuel map and ${S.z.toFixed(1)}° from the spark map.`,
+      draw(g, p) { const s = Math.min(g.W * 0.15, 105); quad(g, g.W * 0.14, 62, s, FUEL, F, "s1", "ms", "fuel map", p); quad(g, g.W * 0.62, 62, s, SPK, S, "s2", "°", "spark map", p); } },
+    { how: 2, title: "Correct for the cold", dur: 4.5, text: `The engine is at 20 °C: times ${r.k.toFixed(2)}, which adds ${r.extra.toFixed(2)} ms. The injector needs ${T0INJ} ms to open, so that is added too. Total: ${r.t.toFixed(2)} ms. The cold charge burns slowly, so the spark moves ${sparkCorr(20).toFixed(1)}° earlier, to ${r.adv.toFixed(1)}°.`,
+      draw(g, p) { const W = g.W, H = g.H, x0 = W * 0.08, sc = W * 0.84 / 7, y = H * 0.24, h = 44; let x = x0; [[r.base, "s1", "map " + r.base.toFixed(2)], [r.extra, "s2", "cold +" + r.extra.toFixed(2)], [T0INJ, "s4", "delay +" + T0INJ.toFixed(2)]].forEach(([v, t, s], i) => { const u = g.seg(p, i * 0.25, i * 0.25 + 0.25); g.box(x, y, Math.max(1, v * sc * u), h, { fill: t, stroke: t, alpha: 0.85 }); g.text(x + v * sc / 2, y - 14 - (i % 2 ? 16 : 0), s, { size: 12, alpha: u, bold: true }); x += v * sc; }); g.line([[x0, y + h + 6], [x0 + 7 * sc, y + h + 6]], { color: "axis", lw: 1 }); for (let m = 0; m <= 7; m++) g.text(x0 + m * sc, y + h + 18, m + (m === 7 ? " ms" : ""), { size: 11, color: "ink2" }); g.chip(W * 0.28, H * 0.78, "injector on: " + r.t.toFixed(2) + " ms", { tone: "s1", size: 13, alpha: g.seg(p, 0.7, 0.85) }); g.chip(W * 0.72, H * 0.78, "spark: " + r.adv.toFixed(1) + "° before the top", { tone: "s2", size: 13, alpha: g.seg(p, 0.8, 0.95) }); } },
+    { how: 3, title: "Act at the right moment", dur: 6, text: `The crankshaft turns 13.5° per millisecond, so the pulse covers ${Math.round(r.t * 13.5)}° just before the intake valve opens. The coil is charged during compression, and its current is cut ${r.adv.toFixed(1)}° before the top: the spark.`,
+      draw(g, p) { const W = g.W, H = g.H, x0 = W * 0.05, w = W * 0.9, X = (d) => x0 + d / 720 * w, y = H * 0.24, h = H * 0.3, w0 = r.t * 13.5, now = p * 720; ["exhaust", "intake", "compression", "power"].forEach((s, i) => { g.box(X(i * 180), y, w / 4 - 2, h, { fill: ["s3", "s1", "s7", "s8"][i], stroke: "axis", alpha: 0.18 }); g.text(X(i * 180 + 90), y + h + 14, s, { size: 11.5, color: "ink2" }); });
+        const e = 170, a = e - w0, q = L.clamp((now - a) / w0, 0, 1); if (q > 0) g.box(X(a), y + 8, (X(e) - X(a)) * q, h * 0.35, { fill: "s1", stroke: "s1" }); g.text(X((a + e) / 2), y - 12, "injector on", { size: 12, bold: true, color: "s1", alpha: q });
+        const sp = 540 - r.adv, dw = 27, d = L.clamp((now - (sp - dw)) / dw, 0, 1); if (d > 0) g.box(X(sp - dw), y + h * 0.55, (X(sp) - X(sp - dw)) * d, h * 0.35, { fill: "s4", stroke: "s4" }); if (now >= sp) { g.line([[X(sp), y - 6], [X(sp), y + h + 4]], { color: "s2", lw: 3.5 }); g.text(X(sp), y - 14, "spark " + r.adv.toFixed(1) + "°", { size: 12, bold: true, color: "s2" }); } g.line([[X(540), y - 4], [X(540), y + h + 4]], { color: "ink", lw: 1.2, dash: [4, 3] });
+        g.line([[X(now), y - 4], [X(now), y + h + 4]], { color: "ink2", lw: 1.5 }); g.text(W / 2, y + h + 40, "blue: injector, amber: coil charging (2 ms), dashed: top dead centre", { size: 11.5, color: "ink2" }); g.text(W / 2, y + h + 60, "one cycle = 720° = " + r.cyc.toFixed(1) + " ms", { size: 12, bold: true }); } },
+    { how: 4, title: "Check, trim, repeat", dur: 5, text: "Once warm, the oxygen sensor reports whether the mixture was lean or rich and the knock sensor whether the engine rattled; the computer trims the next pulses and sparks. With four cylinders the whole loop runs 75 times a second at this speed.",
+      draw(g, p) { const W = g.W, H = g.H, bw = Math.min(150, W * 0.26), pts = [[W * 0.2, H * 0.24], [W * 0.5, H * 0.24], [W * 0.8, H * 0.24], [W * 0.8, H * 0.72], [W * 0.2, H * 0.72], [W * 0.2, H * 0.24]]; g.line(pts, { color: "axis", lw: 2.5 }); [["read sensors", 0], ["look up + correct", 1], ["inject + spark", 2], ["burn", 3], ["λ and knock sensor", 4]].forEach(([s, i]) => { const [x, y] = pts[i], on = Math.floor(p * 9.99) % 5 === i; g.box(x - bw / 2, y - 22, bw, 44, { tone: on ? "s1" : null, text: s, size: 12, glow: on ? 1 : 0 }); }); g.dot(...g.along(pts, (p * 2) % 1), 6, { tone: "s8" }); g.text(W / 2, H * 0.72, "75 rounds per second", { size: 13, bold: true }); } },
+  ];
+  L.flow({ title: "Watch the computer handle one cycle", steps, height: (w) => Math.max(270, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

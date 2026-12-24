@@ -44,7 +44,7 @@
   G("throttle valve|throttle", "The valve in the intake that controls how much air a petrol engine breathes, and so its power.", "intake-throttle");
   G("intake manifold|manifold pressure", "The pipes that lead air from the throttle to each cylinder; the pressure inside drops to about 0.3 bar at idle.", "intake-throttle");
   G("engine knock|pinking", "Self-ignition of the unburnt end of the charge before the flame reaches it: a sharp pressure spike that sounds like metallic rattling and can damage pistons.", "combustion-knock-octane");
-  G("knock sensor", "A small vibration sensor on the engine block that hears knock, so the engine management can retard the spark.", "combustion-knock-octane");
+  G("knock sensor", "A small vibration sensor on the engine block that hears knock, so the engine management can retard the spark.", "engine-sensors");
   G("Wiebe function|Wiebe curve", "An S-shaped formula for the fraction of the charge burnt against crank angle, widely used in engine simulation.", "four-stroke-cycle");
   G("redline", "The highest engine speed the maker allows, marked in red on the rev counter; the engine management cuts fuel above it.", "torque-power-curves");
   G("dynamometer|dyno|chassis dyno", "A test machine that loads an engine (or the car's driven wheels) and measures torque at each speed, from which power is calculated.", "torque-power-curves");
@@ -53,7 +53,7 @@
   G("turbocharger|turbo", "A compressor driven by a turbine in the exhaust that forces extra air into the engine, raising its torque.", "turbocharger");
 
   G("fuel injector|injector", "An electrically opened valve with a fine nozzle that sprays petrol into the intake port or the cylinder; the engine computer meters fuel by how long it holds it open.", "fuel-injection");
-  G("ECU|engine control unit|engine computer", "The engine's computer: it reads the sensors (air flow, rpm, temperatures, oxygen in the exhaust) and sets the injection, the spark timing and more for every cycle.", "fuel-injection");
+  G("ECU|engine control unit|engine computer", "The engine's computer: it reads the sensors (air flow, rpm, temperatures, oxygen in the exhaust) and sets the injection, the spark timing and more for every cycle.", "ecu-engine-maps");
   G("lambda|excess-air ratio", "The air actually in the cylinder divided by the air the fuel needs to burn completely: λ = 1 is the exact (stoichiometric) mixture, below 1 rich, above 1 lean.", "air-fuel-ratio");
   G("stoichiometric|stoichiometric ratio|air–fuel ratio", "The exact mixture in which all the fuel and all the oxygen burn: about 14.7 kg of air per kg of petrol.", "air-fuel-ratio");
   G("port injection|port fuel injection|multi-point injection", "Fuel injection into each cylinder's intake port, onto the back of the intake valve, at about 3–5 bar.", "fuel-injection");
@@ -61,8 +61,8 @@
   G("pulse width|injection time", "How long the injector stays open on each cycle, in milliseconds; the fuel delivered is proportional to it.", "fuel-injection");
   G("duty cycle", "The fraction of each cycle an injector is held open; near 80–85 per cent a port injector has reached its limit.", "fuel-injection");
   G("fuel rail", "The pipe that feeds the injectors of all cylinders with fuel at the system pressure.", "fuel-injection");
-  G("oxygen sensor|lambda sensor|lambda probe", "A sensor in the exhaust that measures the oxygen left over, so the engine computer can correct the mixture towards λ = 1.", "air-fuel-ratio");
-  G("air-mass meter|mass airflow sensor|MAF sensor", "A sensor in the intake that measures the mass of air flowing into the engine, usually from how much a heated wire or film is cooled.", "fuel-injection");
+  G("oxygen sensor|lambda sensor|lambda probe", "A sensor in the exhaust that measures the oxygen left over, so the engine computer can correct the mixture towards λ = 1.", "oxygen-sensor-fuel-trim");
+  G("air-mass meter|mass airflow sensor|MAF sensor", "A sensor in the intake that measures the mass of air flowing into the engine, usually from how much a heated wire or film is cooled.", "engine-sensors");
   G("catalytic converter|three-way catalyst", "The exhaust part whose precious-metal coating turns carbon monoxide, unburnt fuel and nitrogen oxides into CO₂, water and nitrogen; it works well only near λ = 1.", "catalytic-converter");
   G("carburettor|carburetor", "The pre-injection way of mixing fuel: air speeding through a narrow throat sucks petrol from a jet roughly in proportion to the airflow.", "fuel-injection");
 
@@ -114,7 +114,7 @@
   G("rolling resistance", "The force a rolling tyre needs to keep rolling, mostly lost to the rubber flexing as it passes through the contact patch: about 1 per cent of the car's weight.", "road-load");
   G("drag coefficient", "A number (no unit) for how slippery a body's shape is in the air: about 0.25–0.35 for modern cars. Air drag is half the air density times the drag coefficient, the frontal area and the speed squared.", "road-load");
   G("overdrive", "A top gear so tall that the engine turns slower than the gearbox output (ratio below 1) and often cannot reach its power peak; it saves fuel when cruising.", "gear-ratios-road-speed");
-  G("synchromesh|synchro ring", "Small cone clutches in a manual gearbox that match the speeds of a gear and its shaft before the teeth engage, so gears change without grating.", "gear-ratios-road-speed");
+  G("synchromesh|synchro ring", "Small cone clutches in a manual gearbox that match the speeds of a gear and its shaft before the teeth engage, so gears change without grating.", "manual-gearbox-synchro");
   G("mass factor|rotating-mass factor", "How much heavier a car seems when accelerating because its engine, gears and wheels must be spun up too: about 1.05 in top gear and up to 1.5 in first.", "gear-ratios-road-speed");
 
   G("bite point|biting point", "The pedal position at which a clutch starts to pass torque: the plates touch and begin to drive the car while still slipping.", "clutch");
@@ -294,7 +294,7 @@
   G("freeze frame", "A snapshot the engine computer stores with a trouble code: engine speed, load, coolant temperature, road speed and fuel trims at the moment the fault was found.", "obd2-trouble-codes");
   G("pending code", "A trouble code stored after one failed self-test; it lights no lamp and is dropped if the test passes next time, or confirmed if it fails again.", "obd2-trouble-codes");
   G("readiness monitor|readiness monitors|readiness flags", "Flags that show which on-board self-tests have run since the codes were last cleared; inspections fail a car with too many still \"not ready\".", "obd2-trouble-codes");
-  G("fuel trim|long-term fuel trim|short-term fuel trim", "The correction, in per cent, that the engine computer adds to or takes from the mapped fuel quantity to keep the mixture at λ = 1; short-term reacts at once, long-term is learnt over time.", "obd2-trouble-codes");
+  G("fuel trim|long-term fuel trim|short-term fuel trim", "The correction, in per cent, that the engine computer adds to or takes from the mapped fuel quantity to keep the mixture at λ = 1; short-term reacts at once, long-term is learnt over time.", "oxygen-sensor-fuel-trim");
   G("EVAP|evaporative emission control", "The system that catches petrol vapour from the tank in a charcoal canister and feeds it to the engine to be burnt; the on-board diagnostics test it for leaks.", "obd2-trouble-codes");
   G("warm-up cycle|warm-up cycles", "For on-board diagnostics, a drive in which the coolant rises by at least 22.2 °C and reaches at least 71.1 °C; an old trouble code is erased after 40 of them without the fault.", "obd2-trouble-codes");
 
@@ -464,6 +464,38 @@
   G("light-off temperature|light-off", "The temperature at which a catalyst converts half of a pollutant, about 250–300 °C for a three-way catalyst; below it the gases pass through almost unchanged.", "catalytic-converter");
   G("oxygen storage|cerium oxide", "The ability of the cerium oxide in a catalyst's coating to soak up oxygen from lean exhaust and give it back in rich exhaust, which smooths the swings of the mixture.", "catalytic-converter");
   G("rhodium", "A rare precious metal; in a catalytic converter it splits nitrogen oxides into nitrogen and oxygen.", "catalytic-converter");
+
+  G("thermistor|NTC thermistor|NTC", "A resistor whose resistance changes strongly with temperature; the NTC kind (negative temperature coefficient) used in engine temperature sensors falls from tens of kilohms when frozen to under 200 Ω at 100 °C.", "engine-sensors");
+  G("MAP sensor|manifold absolute pressure", "A sensor that measures the absolute pressure in the intake manifold with a thin silicon membrane and strain gauges; with the rpm and air temperature it tells the engine computer how much air each cylinder takes in.", "engine-sensors");
+  G("strain gauge", "A thin resistor whose resistance changes slightly when it is stretched or squeezed; glued to a membrane or beam it turns bending into a voltage.", "engine-sensors");
+  G("piezoelectric|piezo ceramic", "Describes a crystal or ceramic that produces a voltage when it is squeezed; knock sensors use it to turn engine vibration into a signal.", "engine-sensors");
+  G("King's law", "The rule (L. V. King, 1914) that the heat a hot wire loses to a stream of air grows with about the square root of the flow; hot-wire and hot-film airflow meters follow it.", "engine-sensors");
+  G("calibration curve", "The stored relation between a sensor's output voltage and the quantity it measures, which the computer uses to turn a reading back into degrees, kilopascals or kilograms per hour.", "engine-sensors");
+  G("engine map|fuel map|spark map|ignition map", "A table in the engine computer that holds the fuel quantity or the spark timing for each combination of engine speed and load, measured on a test bench during development.", "ecu-engine-maps");
+  G("bilinear interpolation", "Reading a value between the cells of a two-dimensional table by blending the four surrounding cells, each weighted by how close the point is to it.", "ecu-engine-maps");
+  G("cold enrichment|cold-start enrichment", "The extra fuel the engine computer adds while the engine is cold, because part of the sprayed petrol stays liquid on the cold walls and does not burn.", "ecu-engine-maps");
+  G("Motronic", "Bosch's engine management system, first sold in the BMW 732i in 1979, which put fuel injection and electronic spark timing into one digital computer.", "ecu-engine-maps");
+  G("remapping|chip tuning", "Changing the tables in the engine computer, usually to get more power from a turbocharged engine by asking for more boost, at the cost of safety margins.", "ecu-engine-maps");
+  G("overrun fuel cut-off|fuel cut-off|deceleration fuel cut-off", "The engine computer switching the injectors off completely while the car rolls in gear with the foot off the pedal, so the engine uses no fuel at all.", "ecu-engine-maps");
+
+  G("zirconium dioxide|zirconia", "A ceramic that, when hotter than about 350 °C, lets oxygen ions pass through it but not electrons; the working part of the oxygen sensor.", "oxygen-sensor-fuel-trim");
+  G("Nernst equation", "The law that gives the voltage of an electrochemical cell from the ratio of concentrations on its two sides; for the oxygen sensor it grows with the logarithm of the oxygen ratio between air and exhaust.", "oxygen-sensor-fuel-trim");
+  G("vacuum leak", "A hole or loose joint in the intake behind the air meter or throttle, through which the manifold vacuum sucks in air that the engine computer has not measured; it makes the mixture lean, most of all at idle.", "oxygen-sensor-fuel-trim");
+  G("wideband sensor|wideband lambda sensor|air–fuel ratio sensor", "An oxygen sensor that measures how far the mixture is from λ = 1, not just which side it is on, by pumping oxygen ions in or out of a small chamber.", "oxygen-sensor-fuel-trim");
+
+  G("layshaft|countershaft", "The second shaft of a classic gearbox, below the input and output shafts: driven by the constant-mesh pair, it carries one gear for each ratio.", "manual-gearbox-synchro");
+  G("constant mesh|constant-mesh gearbox", "A gearbox whose gear pairs always stay in mesh; the chosen gear is locked to its shaft by a sliding sleeve or dog clutch instead of being slid into mesh.", "manual-gearbox-synchro");
+  G("dog clutch|dog teeth", "A ring of square teeth that locks two parts together when pushed into mesh; it cannot slip, so both parts must turn at the same speed when it engages.", "manual-gearbox-synchro");
+  G("blocker ring|baulk ring", "The brass ring of a synchromesh: its inner cone rubs the gear to the shaft's speed, and its pointed outer teeth block the sleeve until the speeds are equal.", "manual-gearbox-synchro");
+  G("selector sleeve|shift sleeve|synchro sleeve", "The toothed ring that turns with the output shaft and is slid sideways by the selector fork to lock a gear to the shaft.", "manual-gearbox-synchro");
+  G("double-declutching|double declutching|double-declutch", "Shifting with two clutch presses and a throttle blip in neutral, to bring the gearbox input to the new gear's speed by hand; needed on gearboxes without synchromesh.", "manual-gearbox-synchro");
+
+  G("planetary gearset|planetary gear set|epicyclic gearing|epicyclic gear", "A gear set with a sun gear in the middle, a ring gear with inner teeth outside and planet gears between them on a carrier; holding one member and driving another gives a fixed ratio, so automatic gearboxes and hybrid drives are built from them.", "planetary-gearsets");
+  G("sun gear", "The central gear of a planetary gearset, meshing with the planets around it.", "planetary-gearsets");
+  G("planet carrier", "The part of a planetary gearset that holds the planet gears' pins; it turns at a speed between those of the sun and the ring.", "planetary-gearsets");
+  G("planet gear|planet gears", "One of the small gears of a planetary gearset that mesh with the sun and the ring at once and turn on pins in the carrier.", "planetary-gearsets");
+  G("Willis's equation", "The rule for a planetary gearset (R. Willis, 1841): sun teeth × sun speed + ring teeth × ring speed = (sun + ring teeth) × carrier speed.", "planetary-gearsets");
+  G("power-split device|power split", "A planetary gearset with nothing held, used in hybrids such as the Toyota Prius: the engine drives the carrier, a generator the sun and the wheels the ring, so the engine speed can be chosen freely at any road speed.", "planetary-gearsets");
 
   window.GLOSSARY = out;
 })();
