@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric motors</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="electric-motors">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a trained high-voltage technician</b>An electric car's drive motor is part of its high-voltage system: the inverter feeds it with several hundred volts, enough to kill, and a spinning permanent-magnet motor makes a voltage by itself even when the car is switched off, for example while it is being towed. The orange cables and their connectors are never to be touched or opened by the owner. This page explains how the motor works; it is not a guide to working on it. Warning signs to report to a dealer or a certified EV workshop: a high-voltage or drive-system warning light, reduced power ("turtle" mode), a new whine, grinding or knocking from the drive unit.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Hold a compass and walk a bar magnet in a circle around it: the needle turns to follow. An electric motor does the same without moving parts outside the rotor: three sets of coils in the stator, the fixed outer ring, are fed with three alternating currents, each a third of a cycle behind the next. Their magnetic fields add up to one field of constant strength that turns smoothly round the motor. The rotor follows it: a rotor with permanent magnets is dragged round in step, like the compass needle; a rotor made of a cage of copper or aluminium bars is pulled along by the currents the passing field induces in it, always turning a little slower than the field. Because the field is controlled electronically, the motor gives its full torque from standstill.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The inverter turns the battery's direct current into three alternating currents, 120° apart, one for each phase winding of the stator.</li>
+    <li>The three fields add up to a single field of constant strength that rotates once per electrical cycle and pole pair: the faster the inverter's frequency, the faster it turns.</li>
+    <li>In a permanent-magnet motor the rotor's magnets lock onto the rotating field and turn exactly with it; the inverter keeps the field a quarter turn (of a pole pair) ahead, and the torque is proportional to the current.</li>
+    <li>In an induction motor the field sweeps over the rotor's bars slightly faster than they turn (the slip). That induces currents in the bars, and their field drags the rotor along.</li>
+    <li>As the speed rises the motor's own back-voltage approaches the battery voltage. Above this base speed the inverter must weaken the field: the torque falls, and the power levels off near its maximum.</li>
+  </ol>
+</div>
+<h2>From the rotating field to the drive unit</h2>
+<p>In 1885 the Italian physicist Galileo Ferraris built a motor driven by a rotating magnetic field made from two alternating currents, and published it in 1888; in the same year Nikola Tesla received his US patents for polyphase alternating-current motors, which Westinghouse then built. The induction motor became the workhorse of industry. Cars had to wait for power electronics that could make alternating current of any frequency from a battery: the inverter, built from fast transistors. Today most electric cars use permanent-magnet synchronous motors with neodymium magnets buried in the rotor, because they are the most efficient over typical driving; some use induction motors (no magnets, no drag when not powered, so they suit a second axle that idles most of the time) or electrically excited rotors. A compact EV's motor, like the 2018 Nissan Leaf's, gives about 110 kW and 320 N·m and turns up to about 10,000 rpm; a single reduction gear of about 8:1 is enough, with no gearbox (see <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gear ratios</a>).</p>
+$$ n_s = \frac{60\,f}{p} $$
+<span class="fx"><b>In words:</b> the field turns once per electrical cycle for each pair of magnetic poles. With four pole pairs, an inverter frequency of 200 Hz turns the field at 3,000 rpm; at 10,000 rpm the currents alternate 667 times a second.<span class="sym">$n_s$ — speed of the rotating field (rpm); $f$ — electrical frequency of the currents (Hz); $p$ — number of pole pairs (here 4)</span></span>
+$$ T = k_t\, I_q, \qquad P = T\,\omega $$
+<span class="fx"><b>In words:</b> below the base speed the torque is simply proportional to the part of the current that the inverter places a quarter turn ahead of the rotor's magnets, so the full torque is there from 0 rpm, unlike a <a href="../../02-engine-basics/torque-power-curves/index.html">combustion engine</a> that must be spinning. Power is torque times rotational speed: 320 N·m at 3,283 rpm (344 rad/s) is 110 kW.<span class="sym">$T$ — torque (N·m); $k_t$ — torque constant (N·m/A, here 0.8); $I_q$ — torque-producing current (A); $P$ — mechanical power (W); $\omega$ — rotor speed (rad/s), $\omega = 2\pi n/60$</span></span>
+$$ E = k_e\,\omega \le V_{\text{max}} $$
+<span class="fx"><b>In words:</b> a spinning motor is also a generator: its magnets induce a back-voltage that grows with speed and opposes the inverter. At the base speed it reaches what the battery can push against. To go faster, the inverter sends part of its current to weaken the magnets' field (field weakening); that part makes no torque, so above the base speed the torque falls roughly as $1/\omega$ and the power stays near its maximum. The same generator effect is what makes <a href="../../09-electrical-systems/alternator-charging/index.html">an alternator</a> work, and what lets an EV brake by recharging its battery.<span class="sym">$E$ — back-voltage (V); $k_e$ — voltage constant (V·s/rad); $V_{\text{max}}$ — highest voltage the inverter can apply, set by the battery (V)</span></span>
+$$ s = \frac{n_s - n}{n_s} $$
+<span class="fx"><b>In words:</b> an induction rotor must turn slower than the field, or the field would not cut through its bars and induce any current. The slip is small, a few per cent at most, and grows with the torque. Because the slip makes current flow in the rotor's bars, an induction motor also heats its rotor, one reason it is a little less efficient than a magnet motor.<span class="sym">$s$ — slip (0 to 1); $n$ — rotor speed (rpm)</span></span>
+<h2>Efficiency: where the losses are</h2>
+<p>A drive motor turns 85–97 per cent of its electrical input into mechanical work, much more than the 20–40 per cent of an engine. The losses are copper losses (current heating the windings, growing with the square of the torque, so worst at high torque and low speed), iron losses (the steel being magnetised back and forth hundreds of times a second, growing with speed) and friction. Plotted over torque and speed they make an efficiency map, an island of best efficiency surrounded by rings of worse. A permanent-magnet motor's magnets magnetise its steel even with no current, so at high speed and light load it pays iron and field-weakening losses; an induction motor has no magnets and can idle almost free, but its rotor currents cost it efficiency under load. The motor is cooled by oil or by the coolant circuit (see <a href="../../04-oil-cooling-engine-management/cooling-system/index.html">cooling</a>).</p>
+<p><b>About the model.</b> A permanent-magnet motor scaled to 320 N·m, 110 kW and 10,000 rpm, with 4 pole pairs and a torque constant of 0.8 N·m/A, and an induction motor with the same limits up to 2.5 times the base speed, beyond which its torque falls with the square of the speed. The "current" slider sets the share of the largest current the inverter may use; above the base speed the torque per ampere falls in proportion to the speed, as field weakening demands. Losses: winding resistance 16.7 mΩ per phase (and 12 mΩ in the induction rotor, with a 110 A magnetising current at full flux), iron losses growing with speed (and with the square of the flux), plus friction; constants chosen to give a best efficiency of about 97 per cent for the magnet motor and about 95–96 per cent for the induction motor, in the range of published values. Inverter and gearbox losses are left out. The cross-section shows one pole pair, slowed down a lot, with the induction slip drawn ten times larger than it is. Road speed assumes an 8.2:1 reduction gear and tyres of 0.32 m radius.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (permanent-magnet motor, 60 per cent current, 3,000 rpm): 192 N·m and 60.3 kW at 95.0 per cent efficiency. The field turns at 3,000 rpm, so the currents alternate at 200 Hz, and the car does 44 km/h. Press Spin: the rotor's magnets turn exactly with the field, a quarter turn behind it.</li>
+  <li>Set the current to 100 per cent and slide the speed: 320 N·m from 0 rpm all the way to 3,283 rpm, where the power reaches 110 kW. At 6,000 rpm only 175 N·m are left and at 10,000 rpm 105 N·m, yet the power stays at 110 kW: above the base speed the torque falls as the power levels off.</li>
+  <li>Find the losses: full current at 1,000 rpm (15 km/h) is only 80.5 per cent efficient, because 8.0 kW of copper loss heat the windings. Light load at 10,000 rpm (10 per cent current, 11 kW) gives 85.6 per cent, with the iron losses (0.96 kW) now bigger than the copper losses. In between, 60 N·m at 3,000 rpm reaches 96.9 per cent.</li>
+  <li>Switch to the induction motor: at the defaults it is less efficient (91.2 per cent) and its rotor slips 27 rpm behind the field (0.9 per cent); at full torque and 1,000 rpm the slip is 45 rpm (4.3 per cent). But at 10,000 rpm and about 10 N·m (12 per cent current) it reaches 93.8 per cent against the magnet motor's 85.6: with no magnets it has almost nothing to drag round. Its torque also falls off faster at the top: 86 N·m, 90 kW at 10,000 rpm.</li>
+</ul></div>
+<div class="refs">References: A. Hughes and B. Drury, "Electric Motors and Drives: Fundamentals, Types and Applications" (5th ed., Newnes, 2019), chapters on induction and synchronous motors and field weakening; J. R. Hendershot and T. J. E. Miller, "Design of Brushless Permanent-Magnet Machines" (Motor Design Books, 2010); J. G. Hayes and G. A. Goodarzi, "Electric Powertrain" (Wiley, 2018), chapters on machines and efficiency maps; G. Ferraris, "Rotazioni elettrodinamiche prodotte per mezzo di correnti alternate" (Atti della Reale Accademia delle Scienze di Torino, 1888); N. Tesla, US patents 381,968 and 382,279 (1888); Nissan New Zealand, "LEAF specifications" (motor 110 kW, 320 N·m, peak torque to 3,283 rpm).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="mot"></canvas></div>
+  <div class="viz"><canvas id="map"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const T_MAX = 320, P_MAX = 110000, N_MAX = 10000, PP = 4, KT = 0.8, I_MAX = T_MAX / KT, RS = 0.0167, RR = 0.012, IM0 = 110, GEAR = 8.2, RW = 0.32;
+const W_B = P_MAX / T_MAX, N_B = W_B * 60 / (2 * Math.PI);   // base speed: 344 rad/s = 3,283 rpm
+const rads = (n) => n * 2 * Math.PI / 60;
+function tEnv(type, n) {   // the most torque available at n rpm
+  const w = Math.max(rads(n), 1e-6);
+  if (n <= N_B) return T_MAX;
+  if (type === "pm" || n <= 2.5 * N_B) return P_MAX / w;
+  return P_MAX / rads(2.5 * N_B) * (2.5 * N_B / n) ** 2;
+}
+function losses(type, T, n) {   // watts: [copper, iron, friction]
+  const w = rads(n), fw = Math.min(1, N_B / Math.max(n, 1)), fr = 30 + 0.3e-6 * w ** 3;
+  if (type === "pm") {
+    const iq = T / KT, id = 150 * Math.max(0, 1 - fw);   // field-weakening current above the base speed
+    return [3 * (iq * iq + id * id) * RS, (0.6 * w + 0.0009 * w * w) * (0.4 + 0.6 * fw), fr];
+  }
+  const it = T / (KT * fw), im = IM0 * fw, i2 = it * it + im * im;   // induction: torque current grows as the flux is weakened
+  return [3 * i2 * RS + 3 * it * it * RR, (0.6 * w + 0.0009 * w * w) * fw * fw * 0.8, fr];
+}
+function eff(type, T, n) { if (T <= 0.5 || n < 20) return NaN; const P = T * rads(n), l = losses(type, T, n); return P / (P + l[0] + l[1] + l[2]); }
+const slipRpm = (T) => 60 * (3 * T / T_MAX) / PP;   // induction: 3 Hz of slip frequency at full torque
+const PM = new L.Plot("#mot", { height: 230, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PT = new L.Plot("#map", { height: 260, xlim: [0, N_MAX], ylim: [0, 360], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "motor type", options: { pm: "permanent-magnet synchronous", im: "induction (asynchronous)" }, value: "pm" },
+  cur: { label: "current (accelerator)", min: 0, max: 100, step: 1, value: 60, fmt: (v) => v + " % of " + Math.round(I_MAX) + " A" },
+  n: { label: "motor speed", min: 0, max: N_MAX, step: 100, value: 3000, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [{ label: "▶ Spin", primary: true, id: "play" }] },
+}, () => { mapDirty = true; draw(); });
+let mapDirty = true, theta = 0, thR = 0, mapImg = null;
+const state = () => stOf(ui.v.type, ui.v.cur, ui.v.n);
+function stOf(type, cur, n) {
+  const T = cur / 100 * tEnv(type, n), w = rads(n), P = T * w, l = losses(type, T, n), Ploss = l[0] + l[1] + l[2];
+  const sl = type === "im" && T > 0 ? slipRpm(T) : 0, ns = n + sl, f = ns * PP / 60;
+  return { type, n, T, P, l, Ploss, eta: P > 0 ? P / (P + Ploss) : NaN, sl, ns, f, v: n / GEAR * rads(1) * RW * 3.6 };
+}
+function drawMotor(P, st, th, thR, hl) {   // cross-section (one pole pair) and the three phase currents
+  const c = P.ctx, W = P.W, H = P.H, R = Math.min(H * 0.42, W * 0.22), cx = R + 16, cy = H / 2, phase = ["s1", "s2", "s3"], nm = ["A", "B", "C"];
+  c.save(); c.font = "11px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  c.strokeStyle = L.col("ink2"); c.lineWidth = R * 0.16; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
+  const I = st.T > 0 ? st.T / tEnv(st.type, st.n) : 0;
+  for (let j = 0; j < 3; j++) for (const side of [0, 1]) {   // coil sides of the three phases, 120° apart
+    const a = j * 2 * Math.PI / 3 + side * Math.PI, ij = Math.cos(th - j * 2 * Math.PI / 3) * (side ? -1 : 1), x = cx + Math.cos(a) * R, y = cy - Math.sin(a) * R;
+    c.fillStyle = L.rgba(L.col(phase[j]), 0.15 + 0.85 * Math.abs(ij) * Math.max(0.15, I)); c.beginPath(); c.arc(x, y, R * 0.13, 0, 2 * Math.PI); c.fill();
+    c.strokeStyle = L.col(phase[j]); c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = L.col("ink"); c.fillText(ij > 0.3 ? "•" : ij < -0.3 ? "×" : nm[j], x, y);
+  }
+  // rotor
+  const rr = R * 0.62; c.fillStyle = L.rgba(L.col("ink2"), 0.18); c.beginPath(); c.arc(cx, cy, rr, 0, 2 * Math.PI); c.fill();
+  if (st.type === "pm") {
+    const a = thR, hx = Math.cos(a) * rr * 0.78, hy = -Math.sin(a) * rr * 0.78;
+    c.lineWidth = rr * 0.42; c.lineCap = "butt";
+    c.strokeStyle = L.col("s8"); c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + hx, cy + hy); c.stroke();
+    c.strokeStyle = L.col("s1"); c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx - hx, cy - hy); c.stroke();
+    c.fillStyle = L.col("surface"); c.fillText("N", cx + hx * 0.6, cy + hy * 0.6); c.fillText("S", cx - hx * 0.6, cy - hy * 0.6);
+  } else {
+    for (let j = 0; j < 12; j++) { const a = thR + j * Math.PI / 6, x = cx + Math.cos(a) * rr * 0.8, y = cy - Math.sin(a) * rr * 0.8, ib = I * Math.sin(th - a);
+      c.fillStyle = Math.abs(ib) > 0.15 ? L.rgba(L.col("s4"), 0.3 + 0.7 * Math.abs(ib)) : L.col("ink2"); c.beginPath(); c.arc(x, y, rr * 0.1, 0, 2 * Math.PI); c.fill(); }
+    c.strokeStyle = L.col("ink"); c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(thR) * rr * 0.6, cy - Math.sin(thR) * rr * 0.6); c.stroke();
+  }
+  // the rotating field: the sum of the three phases
+  if (I > 0.01 || hl === 1) {
+    const L2 = R * 0.95, fx = Math.cos(th) * L2, fy = -Math.sin(th) * L2;
+    c.strokeStyle = L.col("s7"); c.lineWidth = 3; c.beginPath(); c.moveTo(cx - fx * 0.3, cy - fy * 0.3); c.lineTo(cx + fx, cy + fy); c.stroke();
+    const an = Math.atan2(fy, fx); c.beginPath(); c.moveTo(cx + fx, cy + fy); c.lineTo(cx + fx - 10 * Math.cos(an - 0.45), cy + fy - 10 * Math.sin(an - 0.45)); c.lineTo(cx + fx - 10 * Math.cos(an + 0.45), cy + fy - 10 * Math.sin(an + 0.45)); c.closePath(); c.fillStyle = L.col("s7"); c.fill();
+  }
+  // phase currents over one electrical cycle, with the present instant
+  const gx = cx + R + 30, gw = W - gx - 12, gy = 22, gh = H * 0.5, Y = (v) => gy + gh / 2 - v * gh * 0.42;
+  c.strokeStyle = L.col("axis"); c.lineWidth = 1; c.beginPath(); c.moveTo(gx, gy + gh / 2); c.lineTo(gx + gw, gy + gh / 2); c.stroke();
+  for (let j = 0; j < 3; j++) { c.strokeStyle = L.col(phase[j]); c.lineWidth = 2; c.beginPath(); for (let q = 0; q <= 60; q++) { const u = q / 60 * 2 * Math.PI, x = gx + q / 60 * gw, y = Y(Math.cos(u - j * 2 * Math.PI / 3)); q ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+  const u = ((th % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), xu = gx + u / (2 * Math.PI) * gw;
+  c.strokeStyle = L.col("ink"); c.setLineDash([3, 3]); c.beginPath(); c.moveTo(xu, gy); c.lineTo(xu, gy + gh); c.stroke(); c.setLineDash([]);
+  c.fillStyle = L.col("ink2"); c.textAlign = "left"; c.fillText("phase currents A, B, C over one electrical cycle", gx, gy - 10);
+  const lines = [["field turns at " + Math.round(st.ns) + " rpm (" + Math.round(st.f) + " Hz)", "s7"], [st.type === "pm" ? "rotor in step: " + Math.round(st.n) + " rpm" : "rotor " + Math.round(st.n) + " rpm, slip " + Math.round(st.sl) + " rpm (" + (st.ns > 0 ? (st.sl / st.ns * 100).toFixed(1) : "0") + " %)", "ink"], ["torque " + Math.round(st.T) + " N·m, power " + (st.P / 1000).toFixed(1) + " kW", "ink"]];
+  lines.forEach(([t, tone], j) => { c.fillStyle = L.col(tone); c.fillText(t, gx, gy + gh + 20 + j * 17); });
+  c.fillStyle = L.col("ink2"); c.fillText("• current towards you, × away · one pole pair, slowed down", 6, H - 8);
+  c.restore();
+}
+function buildMap(type) {   // efficiency over torque and speed, drawn once per motor type (a small off-screen image)
+  const nx = 100, ny = 72, img = { type, nx, ny, v: new Float32Array(nx * ny) };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const n = (i + 0.5) / nx * N_MAX, T = (j + 0.5) / ny * 360; img.v[j * nx + i] = T <= tEnv(type, n) ? eff(type, T, n) : NaN; }
+  return img;
+}
+function drawMap(P, st) {
+  if (!mapImg || mapImg.type !== st.type) mapImg = buildMap(st.type);
+  P.setLimits([0, N_MAX], [0, 360]); P.clear().axes({ xlabel: "motor speed (rpm)", ylabel: "torque (N·m)", grid: false });
+  const m = mapImg, dx = N_MAX / m.nx, dy = 360 / m.ny;
+  for (let j = 0; j < m.ny; j++) for (let i = 0; i < m.nx; i++) { const e = m.v[j * m.nx + i]; if (!(e > 0)) continue;
+    const t = Math.max(0, Math.min(1, (e - 0.80) / 0.17)); P.rect(i * dx, j * dy, (i + 1) * dx + 1, (j + 1) * dy + 1, { fill: L.rgbStr(L.seq(t)), alpha: 1 }); }
+  P.contour((n, T) => T <= tEnv(st.type, n) ? eff(st.type, T, n) : NaN, [0.85, 0.9, 0.93, 0.95, 0.96], { color: L.col("ink"), width: 1 });
+  P.fn((n) => tEnv(st.type, n), { from: 1, to: N_MAX, n: 300, color: L.col("ink"), width: 2.5 });
+  const done = {};   // label each efficiency ring where it crosses the 40 N·m line
+  for (let n = 100; n < N_MAX; n += 50) { const e = eff(st.type, 40, n); for (const lv of [0.85, 0.9, 0.93, 0.95, 0.96]) if (!done[lv] && e >= lv) { done[lv] = 1; P.text(Math.round(lv * 100) + " %", n, 40, { size: 10.5, dx: 2, dy: -14 - 12 * (lv === 0.93 || lv === 0.96 ? 1 : 0), align: "left", color: L.col("ink") }); } }
+  P.fn((n) => P_MAX / Math.max(rads(n), 1), { from: N_B * 0.6, to: N_MAX, n: 100, color: L.col("ink2"), width: 1, dash: [4, 4] });
+  P.vline(N_B, { color: L.col("ink2"), dash: [2, 3], width: 1 }); P.text("base speed", N_B, 345, { size: 10.5, align: "left", dx: 4, color: L.col("ink2") });
+  P.text("110 kW", 8800, P_MAX / rads(8800), { size: 10.5, dy: -10, color: L.col("ink2") });
+  P.dot(st.n, st.T, { r: 7, color: L.col("s8") });
+}
+function draw() {
+  const st = state();
+  PM.clear(); drawMotor(PM, st, theta, thR, 0);
+  if (mapDirty) { drawMap(PT, st); mapDirty = false; }
+  L.readout("#ro", {
+    "torque": Math.round(st.T) + " N·m (" + Math.round(st.T * 0.7376) + " lb·ft)", "power": (st.P / 1000).toFixed(1) + " kW (" + Math.round(st.P / 745.7) + " hp)",
+    "efficiency": isNaN(st.eta) ? "—" : (st.eta * 100).toFixed(1) + " %", "losses": (st.Ploss / 1000).toFixed(2) + " kW (copper " + (st.l[0] / 1000).toFixed(2) + ", iron " + (st.l[1] / 1000).toFixed(2) + ")",
+    "electrical frequency": Math.round(st.f) + " Hz", "road speed": Math.round(st.v) + " km/h (" + Math.round(st.v / 1.609) + " mph)",
+  });
+}
+PM.ondraw = () => draw(); PT.ondraw = () => { mapDirty = true; draw(); };
+L.legend("#leg", [{ label: "phase A", color: L.col("s1"), kind: "line" }, { label: "phase B", color: L.col("s2"), kind: "line" }, { label: "phase C", color: L.col("s3"), kind: "line" }, { label: "rotating field", color: L.col("s7"), kind: "line" }, { label: "most torque available", color: L.col("ink"), kind: "line" }, { label: "operating point", color: L.col("s8"), kind: "dot" }, { label: "efficiency 80 %", color: L.rgbStr(L.seq(0)), kind: "box" }, { label: "97 %", color: L.rgbStr(L.seq(1)), kind: "box" }]);
+const loop = L.loop((dt) => {
+  const st = state(), wv = 2 * Math.PI * 0.5 * (st.ns > 0 ? 1 : 0);   // shown at half a turn per second
+  theta += wv * dt; thR += wv * dt * (st.ns > 0 ? 1 - 10 * st.sl / st.ns : 1);
+  if (st.type === "pm") thR = theta - Math.PI / 2 * (st.T > 0 ? 1 : 0);
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Spin", "⏸ Pause"]);
+function init() { theta = 0.4; thR = theta - Math.PI / 2; mapDirty = true; }
+// mechanism flow: the default operating point, step by step
+(() => {
+  const pm = stOf("pm", 60, 3000), im = stOf("im", 60, 3000);
+  const box = (g, h) => ({ ctx: g.ctx, W: g.W, H: h || g.H });
+  function env(g, p) {
+    const x0 = 56, x1 = g.W - 16, y0 = 30, y1 = g.H - 36, X = (n) => x0 + n / N_MAX * (x1 - x0), Yt = (T) => y1 - T / 360 * (y1 - y0), Yp = (P) => y1 - P / 125000 * (y1 - y0);
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.line([[x0, y0], [x0, y1]], { color: "axis", lw: 1 });
+    [0, 2500, 5000, 7500, 10000].forEach((n) => g.text(X(n), y1 + 13, n + " rpm", { size: 10.5, color: "ink2", align: "center" }));
+    [100, 200, 300].forEach((T) => g.text(x0 - 6, Yt(T), T + " N·m", { size: 10.5, color: "ink2", align: "right" }));
+    const nn = p * N_MAX, tp = [], pp = []; for (let n = 0; n <= nn; n += 50) { tp.push([X(n), Yt(tEnv("pm", n))]); pp.push([X(n), Yp(tEnv("pm", n) * rads(n))]); }
+    g.line(tp, { color: "ink", lw: 2.5 }); g.line(pp, { color: "s2", lw: 2.5 });
+    g.line([[X(N_B), y0], [X(N_B), y1]], { color: "ink2", lw: 1, dash: [3, 3] }); g.text(X(N_B) + 4, y0 + 4, "base speed " + Math.round(N_B) + " rpm", { size: 10.5, color: "ink2", align: "left" });
+    const T = tEnv("pm", nn), P = T * rads(nn); g.dot(X(nn), Yt(T), 6, { tone: "ink" }); g.dot(X(nn), Yp(P), 6, { tone: "s2" });
+    g.chip(x1, 14, Math.round(nn) + " rpm: " + Math.round(T) + " N·m, " + (P / 1000).toFixed(0) + " kW", { tone: nn > N_B ? "s2" : "s1", align: "right" });
+    g.text(x1, Yp(P_MAX) - 10, "power (kW, orange)", { size: 10.5, color: "s2", align: "right" }); g.text(X(600), Yt(T_MAX) - 10, "torque at full current", { size: 10.5, color: "ink", align: "left" });
+  }
+  const turn = (p, k) => 0.4 + p * 2 * Math.PI * k;
+  const steps = [
+    { how: 0, title: "The inverter makes three currents", dur: 4,
+      text: "From the battery's direct current the inverter switches out three alternating currents, A, B and C, each a third of a cycle (120°) behind the last. At 3,000 rpm they alternate at 200 Hz. Watch the cursor run along them.",
+      draw(g, p) { const th = turn(p, 1); drawMotor(box(g), pm, th, th - Math.PI / 2, 1); g.chip(g.W - 14, g.H - 12, "inverter: 3 phases, 200 Hz", { tone: "s4", align: "right" }); } },
+    { how: 1, title: "They add up to a rotating field", dur: 4.5,
+      text: "Each coil's field grows and shrinks with its current, but their sum (the purple arrow) keeps a constant strength and turns smoothly. With 4 pole pairs it turns at $60 \\times 200 / 4$ = 3,000 rpm.",
+      draw(g, p) { const th = turn(p, 1); drawMotor(box(g), pm, th, th - Math.PI / 2, 1); } },
+    { how: 2, title: "Magnets turn in step", dur: 4.5,
+      text: "The permanent-magnet rotor turns exactly with the field, a quarter turn behind it, which is where the pull is strongest: 60 per cent of the largest current, 240 A, gives $T = 0.8 \\times 240$ = 192 N·m, 60 kW at 3,000 rpm.",
+      draw(g, p) { const th = turn(p, 1); drawMotor(box(g), pm, th, th - Math.PI / 2, 2); } },
+    { how: 3, title: "An induction rotor slips", dur: 5,
+      text: "The induction rotor has no magnets. The field sweeps over its bars " + Math.round(im.sl) + " rpm faster than they turn (" + (im.sl / im.ns * 100).toFixed(1) + " per cent slip, drawn ten times larger), inducing currents in them (lit up), and those currents drag the rotor along.",
+      draw(g, p) { const th = turn(p, 1.5); drawMotor(box(g), im, th, 0.4 + p * 2 * Math.PI * 1.5 * (1 - 10 * im.sl / im.ns), 3); } },
+    { how: 4, title: "Above the base speed: field weakening", dur: 5.5,
+      text: "Full current gives 320 N·m from standstill. At " + Math.round(N_B) + " rpm the back-voltage reaches the battery's limit and the power has reached 110 kW; beyond it the inverter weakens the field, the torque falls (105 N·m at 10,000 rpm) and the power stays flat.",
+      draw(g, p) { env(g, p); } },
+  ];
+  L.flow({ title: "Watch the motor turn", steps, height: (w) => Math.max(260, Math.min(300, w * 0.48)) });
+})();
+init(); draw();
+</script>
+</body></html>

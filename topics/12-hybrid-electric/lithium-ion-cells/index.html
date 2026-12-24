@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lithium-ion cells</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="lithium-ion-cells">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A damaged lithium-ion cell can overheat by itself (thermal runaway), vent burning gas and set fire to what is around it, and it can reignite hours or days later. Never puncture, crush, open or overheat a cell or battery, and don't charge one that is swollen, dented or has been dropped hard. A car's high-voltage traction battery is a job for trained technicians only: this page explains how the cells work, not how to handle them. After a crash, or if a battery smokes, hisses or smells sweet, keep away and call the fire service.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A lithium-ion cell is a rocking chair for lithium. Both electrodes are layered materials with gaps that lithium ions can slip into, like books into a shelf. Charging pushes the ions into the graphite of the negative electrode, where they would rather not be; on discharge they drift back through the liquid electrolyte to the metal oxide of the positive electrode, where they fit better. The ions themselves cannot carry the energy out of the cell: each one that leaves the graphite leaves an electron behind, and that electron has to go the long way round, through the wires and the motor, to meet its ion on the other side. That detour is the current that drives the car.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Charged, most of the cell's lithium sits between the graphite layers of the negative electrode (the anode), and the cell shows about 4.2 V (NMC) or 3.6 V (LFP) between its terminals.</li>
+    <li>When a load is connected, lithium atoms in the graphite give up an electron each and leave as positive lithium ions.</li>
+    <li>The ions cross the electrolyte through a thin porous separator; the electrons cannot, so they flow through the outside circuit, doing work in the motor on the way.</li>
+    <li>At the positive electrode (the cathode) ions and electrons meet again and the lithium slots into the metal-oxide layers.</li>
+    <li>As the anode empties the voltage falls along the cell's curve; current through the cell's internal resistance makes it sag lower still, and the cell is "empty" when the loaded voltage reaches the cut-off.</li>
+  </ol>
+</div>
+<h2>Three chemists and a camcorder</h2>
+<p>In the 1970s M. Stanley Whittingham built a lithium battery with a titanium disulphide cathode that stored lithium ions between its layers; it gave just over 2 V, but its anode of metallic lithium was dangerously reactive. In 1980 John B. Goodenough showed that lithium cobalt oxide could host lithium ions at about 4 V, twice as much. In 1985 Akira Yoshino replaced the lithium metal with a carbon material (petroleum coke) that also takes up lithium ions, and the first commercially workable lithium-ion battery was born. Sony began selling lithium-ion cells in 1991, first for camcorders and phones. The three shared the 2019 Nobel Prize in Chemistry. Today almost every electric car uses lithium-ion cells; the main families differ in the cathode: nickel-manganese-cobalt oxide (NMC) stores more energy per kilogram, while lithium iron phosphate (LFP) is cheaper, contains no cobalt or nickel, lasts more cycles and is more tolerant of heat and abuse.</p>
+$$ V = V_{\text{oc}}(\text{SoC}) - I\,R $$
+<span class="fx"><b>In words:</b> what you measure at the terminals. The open-circuit voltage is what the chemistry gives at a given state of charge with no current flowing; it falls as the cell empties, steadily for NMC and with a long flat plateau for LFP. Drawing a current costs a drop in proportion to it across the cell's internal resistance, so a hard-working cell shows a lower voltage than a resting one. The same internal resistance appears on the <a href="../../09-electrical-systems/battery-12v/index.html">12-volt battery</a> page.<span class="sym">$V$ — terminal voltage (V); $V_{\text{oc}}$ — open-circuit voltage (V); SoC — state of charge (0 to 100 per cent); $I$ — current (A); $R$ — internal resistance (Ω)</span></span>
+$$ I = C_{\text{rate}} \cdot Q $$
+<span class="fx"><b>In words:</b> currents are given relative to the cell's capacity. A "1C" current would empty the cell in one hour, 2C in half an hour, 0.2C in five hours. A 5 Ah cell at 1C delivers 5 A. An EV pack driven gently on the motorway works at about 0.2–0.5C; hard acceleration asks for 2–4C, and fast charging for 1–3C.<span class="sym">$C_{\text{rate}}$ — rate (1/h); $Q$ — rated capacity (Ah)</span></span>
+$$ E = \int V\,I\,dt, \qquad P_{\text{heat}} = I^2 R $$
+<span class="fx"><b>In words:</b> the energy you get out is the voltage times the current, added up over the discharge. The part lost inside grows with the square of the current: twice the current means four times the heat in the cell, which is why high power heats batteries and why packs need cooling.<span class="sym">$E$ — energy delivered (Wh); $P_{\text{heat}}$ — heat generated inside the cell (W)</span></span>
+$$ R(T) = R_{25}\,\exp\!\left[\frac{E_a}{R_g}\left(\frac{1}{T} - \frac{1}{298\ \text{K}}\right)\right] $$
+<span class="fx"><b>In words:</b> the cell's resistance comes mostly from slow chemistry at the electrode surfaces and from ions pushing through the electrolyte, and both speed up with temperature like most chemical reactions (Arrhenius' law). Cold makes the resistance climb steeply: in this model about 3 times at −10 °C and 4 times at −20 °C. The voltage then sags so far under load that the cut-off arrives while much of the charge is still inside: that is a large part of why EVs have less range and power in winter.<span class="sym">$R_{25}$ — resistance at 25 °C (Ω); $E_a$ — activation energy (J/mol, here 20,000); $R_g$ — gas constant, 8.314 J/(mol·K); $T$ — temperature (K)</span></span>
+<h2>Inside the can</h2>
+<p>A cell is a sandwich, rolled up or stacked: a copper foil coated with graphite (the anode), a polymer separator only 10–25 µm thick, an aluminium foil coated with the cathode oxide, all soaked in an electrolyte of a lithium salt dissolved in organic carbonates, which is flammable. In the first charge a thin film called the solid–electrolyte interphase (SEI) grows on the graphite; it lets ions through but stops the electrolyte from decomposing further, and its slow growth over the years is one reason cells lose capacity as they age. A cylindrical "21700" cell, 21 mm across and 70 mm long, weighs about 70 g and stores about 18 Wh; a car pack holds thousands of them, or a few hundred larger prismatic or pouch cells (see <a href="../../12-hybrid-electric/ev-charging/index.html">charging</a> for how they are filled).</p>
+<div class="callout"><b>Why cells hate the cold when charging</b>Below about 0 °C lithium ions slot into the graphite so slowly that a fast charge can make them plate out as metallic lithium on its surface instead. The plated lithium is lost capacity, and in the worst case it grows into needles that pierce the separator. The car's battery management limits the charging current in the cold and warms the pack first.</div>
+<p><b>About the model.</b> Two cells of the same 5 Ah capacity, so only the chemistry differs: an NMC cell (open-circuit voltage 4.2 V full, about 3.7 V at half charge) and an LFP cell (3.6 V full, a plateau near 3.3 V), with typical curve shapes from published data. Both have an internal resistance of 25 mΩ at 25 °C, 1.5 times that near empty, and it changes with temperature by the Arrhenius law above. The discharge runs at a constant current down to a 2.5 V cut-off. The cell does not warm itself up, there is no slow diffusion (real cells sag a little more over minutes of hard use, and in the cold they also lose some capacity that this model does not show), and ageing is ignored.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (NMC, 1C = 5 A, 25 °C): the cell delivers its full 5.00 Ah and 18.0 Wh in an hour, at an average of 3.61 V; the voltage sags 125 mV below the open-circuit curve, and 0.66 Wh turns into heat. At a gentle 0.2C you get 18.55 Wh with only 0.13 Wh of heat.</li>
+  <li>Discharge at 3C (15 A): the sag triples to 375 mV, you get 16.6 Wh in 19.8 minutes, and 1.94 Wh is heat. Three times the current gives three times the heat over a discharge three times shorter: nine times the heating power.</li>
+  <li>Cool the cell to −20 °C at 1C: the sag grows to 525 mV and the energy drops to 15.6 Wh. At −20 °C and 3C the loaded voltage hits the cut-off after only 0.45 Ah (9 per cent): the cell counts as empty while it is almost full. Warm it to −10 °C and it manages 74 per cent.</li>
+  <li>Switch to LFP: the same 5 Ah holds only 16.25 Wh at 0.2C because its voltage is lower. Between 20 and 80 per cent charge its open-circuit voltage changes only from 3.25 to 3.33 V (NMC: 3.56 to 3.95 V), which is why a battery computer cannot read an LFP cell's charge from its voltage alone. Its lower voltage also leaves less room above the cut-off: at 0 °C and 3C it delivers 60 per cent, the NMC cell 90.</li>
+</ul></div>
+<div class="refs">References: The Royal Swedish Academy of Sciences, "The Nobel Prize in Chemistry 2019: popular information" (nobelprize.org); D. Linden and T. B. Reddy (eds.), "Linden's Handbook of Batteries" (4th ed., McGraw-Hill, 2011), chapter on lithium-ion batteries; G. L. Plett, "Battery Management Systems, Volume I: Battery Modeling" (Artech House, 2015), chapters 2 and 3 (equivalent-circuit models, temperature dependence); A. K. Padhi, K. S. Nanjundaswamy and J. B. Goodenough, "Phospho-olivines as positive-electrode materials for rechargeable lithium batteries" (J. Electrochem. Soc., 1997); J. B. Goodenough and K.-S. Park, "The Li-ion rechargeable battery: a perspective" (J. Am. Chem. Soc., 2013).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="cell"></canvas></div>
+  <div class="viz"><canvas id="vq"></canvas></div>
+  <div class="viz"><canvas id="eb"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const Q = 5, R25 = 0.025, EA = 20000, RG = 8.314, V_CUT = 2.5;
+const CHEM = {   // open-circuit voltage against state of charge (0 = empty, 1 = full), typical shapes
+  nmc: { name: "NMC", pts: [[0, 2.9], [0.02, 3.2], [0.05, 3.38], [0.1, 3.47], [0.2, 3.56], [0.3, 3.62], [0.4, 3.66], [0.5, 3.71], [0.6, 3.79], [0.7, 3.87], [0.8, 3.95], [0.9, 4.06], [0.95, 4.12], [1, 4.2]] },
+  lfp: { name: "LFP", pts: [[0, 2.6], [0.02, 2.95], [0.05, 3.12], [0.1, 3.2], [0.2, 3.25], [0.3, 3.27], [0.4, 3.285], [0.5, 3.29], [0.6, 3.3], [0.7, 3.315], [0.8, 3.33], [0.9, 3.34], [0.95, 3.37], [0.98, 3.42], [1, 3.6]] },
+};
+function ocv(chem, s) { const p = CHEM[chem].pts; s = Math.max(0, Math.min(1, s)); for (let i = 1; i < p.length; i++) if (s <= p[i][0]) { const u = (s - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return p[i - 1][1] + u * (p[i][1] - p[i - 1][1]); } return p[p.length - 1][1]; }
+const rTemp = (Tc) => Math.exp(EA / RG * (1 / (Tc + 273.15) - 1 / 298.15));
+const resist = (s, Tc) => R25 * rTemp(Tc) * (1 + 0.5 * Math.max(0, (0.2 - s) / 0.2));   // rises near empty
+function discharge(o) {   // o: { chem, c (C-rate), T (°C) }; constant current until the loaded voltage reaches the cut-off
+  const I = o.c * Q, N = 600, ds = 1 / N;
+  const S = { q: [], v: [], oc: [], s: [], o, I };
+  let s = 1, E = 0, H = 0, q = 0;
+  for (let i = 0; i < N; i++) {
+    const R = resist(s, o.T), v = ocv(o.chem, s) - I * R;
+    if (v <= V_CUT) break;
+    S.q.push(q); S.v.push(v); S.oc.push(ocv(o.chem, s)); S.s.push(s);
+    const dq = ds * Q, dt = dq / I;   // Ah and hours
+    E += v * I * dt; H += I * I * R * dt; q += dq; s -= ds;
+  }
+  let Eoc = 0; for (let i = 0; i < N; i++) Eoc += ocv(o.chem, 1 - (i + 0.5) / N) * Q / N;   // all the chemical energy, at no current
+  S.qOut = q; S.E = E; S.H = H; S.Eoc = Eoc; S.left = Math.max(0, Eoc - E - H); S.vAvg = q > 0 ? E / q : 0;
+  S.sag0 = I * resist(1, o.T); S.hours = q / I; S.sEnd = s;
+  return S;
+}
+const PCELL = new L.Plot("#cell", { height: 215, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PV = new L.Plot("#vq", { height: 220, xlim: [0, 5], ylim: [2.4, 4.3], pad: { l: 50, b: 34 } });
+const PE = new L.Plot("#eb", { height: 120, xlim: [0, 20], ylim: [0, 1], pad: { l: 90, b: 30 } });
+const ui = L.controls("#ctl", {
+  chem: { type: "select", label: "chemistry", options: { nmc: "NMC (nickel-manganese-cobalt oxide)", lfp: "LFP (lithium iron phosphate)" }, value: "nmc" },
+  c: { label: "discharge rate", min: 0.2, max: 5, step: 0.1, value: 1, fmt: (v) => v.toFixed(1) + "C = " + (v * Q).toFixed(1) + " A" },
+  T: { label: "cell temperature", min: -20, max: 45, step: 5, value: 25, fmt: (v) => v + " °C (" + Math.round(v * 1.8 + 32) + " °F)" },
+  btns: { type: "buttons", items: [{ label: "▶ Discharge", primary: true, id: "play" }] },
+}, () => { resim(); kc = S.q.length - 1; draw(); });
+let S = null, REF = null, kc = 0, playing = false;
+function resim() { S = discharge({ chem: ui.v.chem, c: ui.v.c, T: ui.v.T }); REF = discharge({ chem: ui.v.chem, c: 0.2, T: 25 }); }
+function drawCell(P, S, soc, I, frac, k, hl) {   // hl: 1 anode, 2 separator, 3 cathode   // the sandwich: anode | separator | cathode, ions moving left → right during discharge
+  const c = P.ctx, W = P.W, H = P.H, x0 = 12, x1 = W - 12, top = 34, bot = H - 46, mid = (x0 + x1) / 2;
+  const aw = (x1 - x0) * 0.32, sepw = 10, ax0 = x0, ax1 = x0 + aw, cx1 = x1, cx0 = x1 - aw;
+  c.save(); c.font = "11px sans-serif"; c.textBaseline = "middle"; c.textAlign = "center";
+  c.fillStyle = L.rgba(L.col(hl === 1 ? "s4" : "ink2"), hl === 1 ? 0.3 : 0.12); c.fillRect(ax0, top, aw, bot - top);
+  c.fillStyle = L.rgba(L.col(hl === 3 ? "s4" : "ink2"), hl === 3 ? 0.3 : 0.12); c.fillRect(cx0, top, aw, bot - top);
+  c.fillStyle = L.rgba(L.col("s7"), hl === 2 ? 0.45 : 0.18); c.fillRect(mid - sepw / 2, top, sepw, bot - top);
+  c.strokeStyle = L.col("ink2"); c.lineWidth = 1.5; for (let j = 1; j < 8; j++) { const y = top + j * (bot - top) / 8; c.beginPath(); c.moveTo(ax0 + 4, y); c.lineTo(ax1 - 4, y); c.stroke(); c.beginPath(); c.moveTo(cx0 + 4, y); c.lineTo(cx1 - 4, y); c.stroke(); }
+  c.fillStyle = L.col("ink"); c.fillText("anode: graphite (−)", (ax0 + ax1) / 2, bot + 13); c.fillText("cathode: " + (S.o.chem === "nmc" ? "NMC oxide" : "LFP") + " (+)", (cx0 + cx1) / 2, bot + 13);
+  c.fillStyle = L.col("s7"); c.fillText("separator", mid, bot + 13);
+  c.fillStyle = L.col("ink2"); c.fillText("electrolyte", (ax1 + mid) / 2, top + 10); c.fillText("electrolyte", (mid + cx0) / 2, top + 10);
+  // lithium: in the anode slots in proportion to the charge left, the rest in the cathode slots
+  const nTot = 56, nA = Math.round(nTot * soc), slots = (xa, xb, n, off) => { const out = []; for (let j = 0; j < n; j++) { const row = j % 7, col = Math.floor(j / 7); out.push([xa + 8 + (col + 0.5) * (xb - xa - 16) / 8, top + (row + 1) * (bot - top) / 8 + off]); } return out; };
+  slots(ax0, ax1, nA, -5).forEach(([x, y]) => { c.fillStyle = L.col("s2"); c.beginPath(); c.arc(x, y, 3.6, 0, 2 * Math.PI); c.fill(); });
+  slots(cx0, cx1, nTot - nA, -5).forEach(([x, y]) => { c.fillStyle = L.col("s2"); c.beginPath(); c.arc(x, y, 3.6, 0, 2 * Math.PI); c.fill(); });
+  if (I > 0 && soc > 0.005) {   // ions in transit, more of them at a higher current
+    const n = Math.min(12, 2 + Math.round(I / Q * 2));
+    for (let j = 0; j < n; j++) { const u = (frac * 0.9 + j / n) % 1, x = ax1 + u * (cx0 - ax1), y = top + ((j * 37) % 100) / 100 * (bot - top - 16) + 8; c.fillStyle = L.col("s2"); c.globalAlpha = 0.85; c.beginPath(); c.arc(x, y, 3.6, 0, 2 * Math.PI); c.fill(); c.globalAlpha = 1; c.fillStyle = L.col("ink"); c.font = "9px sans-serif"; c.fillText("+", x, y - 7); c.font = "11px sans-serif"; }
+    // electrons round the outside circuit
+    const path = [[(ax0 + ax1) / 2, top], [(ax0 + ax1) / 2, 12], [(cx0 + cx1) / 2, 12], [(cx0 + cx1) / 2, top]];
+    c.strokeStyle = L.col("ink2"); c.lineWidth = 2; c.beginPath(); path.forEach(([x, y], j) => j ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+    c.fillStyle = L.col("surface"); c.fillRect(mid - 34, 4, 68, 16); c.strokeStyle = L.col("s4"); c.strokeRect(mid - 34, 4, 68, 16); c.fillStyle = L.col("ink"); c.fillText("motor", mid, 12);
+    const len = (path[1][1] - path[0][1]) * -2 + (path[2][0] - path[1][0]);
+    for (let j = 0; j < 6; j++) { let u = ((frac * 1.3 + j / 6) % 1) * len, x, y; const l1 = path[0][1] - path[1][1], l2 = path[2][0] - path[1][0];
+      if (u < l1) { x = path[0][0]; y = path[0][1] - u; } else if (u < l1 + l2) { x = path[1][0] + (u - l1); y = 12; } else { x = path[2][0]; y = 12 + (u - l1 - l2); }
+      if (Math.abs(x - mid) < 36 && y < 22) continue;
+      c.fillStyle = L.col("s1"); c.beginPath(); c.arc(x, y, 3.2, 0, 2 * Math.PI); c.fill(); }
+    c.fillStyle = L.col("s1"); c.textAlign = "left"; c.fillText("e⁻", path[1][0] + 6, 22);
+  }
+  c.fillStyle = L.col("ink"); c.textAlign = "left"; c.fillText("Li⁺ in the graphite: " + Math.round(soc * 100) + " % (state of charge)", x0, H - 11);
+  c.textAlign = "right"; c.fillStyle = L.col("s1"); c.fillText(k !== null ? S.v[k].toFixed(2) + " V at " + I.toFixed(1) + " A" : "", x1, H - 11);
+  c.restore();
+}
+function draw() {
+  if (!S) resim();
+  const k = Math.max(0, Math.min(S.q.length - 1, kc)), soc = S.s.length ? S.s[k] : 1;
+  PCELL.clear(); drawCell(PCELL, S, soc, S.I, k / 40, S.q.length ? k : null, 0);
+  const vmax = S.o.chem === "nmc" ? 4.3 : 3.7;
+  PV.setLimits([0, Q], [2.4, vmax]); PV.clear().axes({ xlabel: "charge taken out (Ah)", ylabel: "cell voltage (V)", grid: true });
+  const qs = L.linspace(0, Q, 201);
+  PV.line(qs, qs.map((q) => ocv(S.o.chem, 1 - q / Q)), { color: L.col("ink"), width: 1.5, dash: [5, 4] });
+  PV.line(REF.q, REF.v, { color: L.col("ink2"), width: 1.3 });
+  PV.hline(V_CUT, { color: L.col("s8"), dash: [3, 3], width: 1 }); PV.text("cut-off 2.5 V", Q, V_CUT, { size: 10.5, align: "right", dy: -8, color: L.col("s8") });
+  PV.line(S.q, S.v, { color: L.col("s1"), width: 1.2, alpha: 0.35 });
+  PV.line(S.q.slice(0, k + 1), S.v.slice(0, k + 1), { color: L.col("s1"), width: 2.8 });
+  if (S.q.length) { PV.dot(S.q[k], S.v[k], { r: 5, color: L.col("s1") }); PV.line([S.q[k], S.q[k]], [S.v[k], S.oc[k]], { color: L.col("s2"), width: 2 }); }
+  // where the energy goes
+  const Emax = Math.max(19, S.Eoc) * 1.05;
+  PE.setLimits([0, Emax], [0, 1]); PE.clear().axes({ xlabel: "energy (Wh)", yticks: [], grid: false });
+  const bars = [[S.E, "s3", "delivered"], [S.H, "s2", "heat"], [S.left, "ink2", "left inside"]];
+  let x = 0; bars.forEach(([e, tone]) => { PE.rect(x, 0.3, x + e, 0.75, { fill: L.col(tone), alpha: 0.85 }); x += e; });
+  PE.text("chemical energy " + S.Eoc.toFixed(1) + " Wh", 0, 0.88, { size: 11, align: "left", color: L.col("ink") });
+  PE.text("cell", 0, 0.52, { size: 11, align: "right", dx: -6, color: L.col("ink2") });
+  L.readout("#ro", {
+    "charge delivered": S.qOut.toFixed(2) + " Ah (" + Math.round(S.qOut / Q * 100) + " % of 5 Ah)",
+    "energy delivered": S.E.toFixed(1) + " Wh",
+    "lost as heat": S.H.toFixed(2) + " Wh (" + (S.I * S.I * resist(0.5, S.o.T)).toFixed(2) + " W at half charge)",
+    "left inside at cut-off": S.left.toFixed(1) + " Wh",
+    "voltage sag at the start": (S.sag0 * 1000).toFixed(0) + " mV",
+    "average voltage": S.vAvg.toFixed(2) + " V",
+    "time to cut-off": !S.q.length ? "at once: the sag is below 2.5 V" : S.hours >= 1 ? S.hours.toFixed(2) + " h" : (S.hours * 60).toFixed(1) + " min",
+  });
+}
+[PCELL, PV, PE].forEach((P) => P.ondraw = draw);
+L.legend("#leg", [{ label: "open-circuit voltage", color: L.col("ink"), kind: "dash" }, { label: "under load (this setting)", color: L.col("s1"), kind: "line" }, { label: "gentle 0.2C at 25 °C", color: L.col("ink2"), kind: "line" }, { label: "sag I·R", color: L.col("s2"), kind: "line" }, { label: "Li⁺ ion", color: L.col("s2"), kind: "dot" }, { label: "electron", color: L.col("s1"), kind: "dot" }, { label: "delivered", color: L.col("s3"), kind: "box" }, { label: "heat", color: L.col("s2"), kind: "box" }, { label: "left inside", color: L.col("ink2"), kind: "box" }]);
+let acc = 0;
+const loop = L.loop((dt) => {
+  if (!playing) { kc = 0; playing = true; acc = 0; }
+  acc += dt * 110; while (acc >= 1) { kc++; acc--; } draw();
+  if (kc >= S.q.length - 1) { kc = S.q.length - 1; playing = false; draw(); return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Discharge", "⏸ Pause"]);
+function init() { playing = false; resim(); kc = S.q.length - 1; }
+// mechanism flow: one NMC cell discharged at 1C and 25 °C
+(() => {
+  const A = discharge({ chem: "nmc", c: 1, T: 25 }), C = discharge({ chem: "nmc", c: 3, T: -10 });
+  const kOf = (soc) => Math.max(0, Math.min(A.s.length - 1, Math.round((1 - soc) * 600)));
+  const cell = (g, soc, I, frac, k, hl) => { const h = Math.min(g.H - 28, 240); drawCell({ ctx: g.ctx, W: g.W, H: h }, A, soc, I, frac, k, hl); };
+  function vq(g, p) {
+    const x0 = 56, x1 = g.W - 16, y0 = 24, y1 = g.H - 36, X = (q) => x0 + q / Q * (x1 - x0), Y = (v) => y1 - (v - 2.4) / (4.3 - 2.4) * (y1 - y0);
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.line([[x0, y0], [x0, y1]], { color: "axis", lw: 1 });
+    [2.5, 3, 3.5, 4].forEach((v) => g.text(x0 - 6, Y(v), v.toFixed(1) + " V", { size: 10.5, color: "ink2", align: "right" }));
+    [0, 1, 2, 3, 4, 5].forEach((q) => g.text(X(q), y1 + 12, q + " Ah", { size: 10.5, color: "ink2", align: "center" }));
+    const oc = []; for (let q = 0; q <= Q; q += 0.05) oc.push([X(q), Y(ocv("nmc", 1 - q / Q))]);
+    g.line(oc, { color: "ink", lw: 1.5, dash: [5, 4] });
+    g.line([[x0, Y(V_CUT)], [x1, Y(V_CUT)]], { color: "s8", lw: 1, dash: [3, 3] }); g.text(x1, Y(V_CUT) - 9, "cut-off 2.5 V", { size: 10.5, color: "s8", align: "right" });
+    const n = Math.round(p * (A.q.length - 1));
+    g.line(A.q.slice(0, n + 1).map((q, j) => [X(q), Y(A.v[j])]), { color: "s1", lw: 2.5 });
+    g.dot(X(A.q[n]), Y(A.v[n]), 5, { tone: "s1" });
+    const m = Math.round(g.seg(p, 0.4, 1) * (C.q.length - 1));
+    if (p > 0.4) { g.line(C.q.slice(0, m + 1).map((q, j) => [X(q), Y(C.v[j])]), { color: "s7", lw: 2.5 }); }
+    g.text(x0 + 8, y0 + 4, "1C at 25 °C: " + A.E.toFixed(1) + " Wh", { size: 11, color: "s1", align: "left" });
+    if (p > 0.4) g.text(x0 + 8, y0 + 20, "3C at −10 °C: cut-off after " + C.qOut.toFixed(1) + " Ah, " + C.E.toFixed(1) + " Wh", { size: 11, color: "s7", align: "left" });
+  }
+  const k50 = kOf(0.5);
+  const steps = [
+    { how: 0, title: "Charged: lithium in the graphite", dur: 3.5,
+      text: "The full cell holds its lithium between the graphite layers of the anode. With nothing connected it shows its open-circuit voltage, " + ocv("nmc", 1).toFixed(2) + " V for NMC.",
+      draw(g, p) { cell(g, 1, 0, 0, null, 1); g.chip(g.W / 2, g.H - 14, "open circuit: " + ocv("nmc", 1).toFixed(2) + " V, no current", { tone: "s4" }); } },
+    { how: 1, title: "Switch on: ions leave the anode", dur: 4,
+      text: "A load draws 1C = 5 A. Each lithium atom that leaves the graphite gives up an electron and becomes a Li⁺ ion. The terminal voltage drops at once by $I R$ = 5 A × 25 mΩ = 0.125 V, to " + A.v[0].toFixed(2) + " V.",
+      draw(g, p) { const k = Math.round(g.lerp(0, kOf(0.95), p)); cell(g, A.s[k], A.I, p * 3, k, 1); } },
+    { how: 2, title: "Ions through the separator, electrons through the motor", dur: 4.5,
+      text: "The ions drift through the electrolyte and the porous separator; the separator blocks electrons, so they take the outside path and do work in the motor: about 3.6 V × 5 A = 18 W from this one cell.",
+      draw(g, p) { const k = Math.round(g.lerp(kOf(0.95), kOf(0.8), p)); cell(g, A.s[k], A.I, 3 + p * 4, k, 2); } },
+    { how: 3, title: "Into the cathode", dur: 4.5,
+      text: "At the cathode the ions and electrons meet and the lithium slots into the oxide layers. After half an hour half the lithium has moved: " + Math.round(A.s[k50] * 100) + " per cent charge, " + A.oc[k50].toFixed(2) + " V at rest and " + A.v[k50].toFixed(2) + " V under load.",
+      draw(g, p) { const k = Math.round(g.lerp(kOf(0.8), k50, p)); cell(g, A.s[k], A.I, 7 + p * 4, k, 3); } },
+    { how: 4, title: "Down the curve to the cut-off", dur: 5.5,
+      text: "The voltage falls as the anode empties, slowly in the middle and steeply at the end; the loaded curve reaches 2.5 V after " + A.qOut.toFixed(2) + " Ah and " + A.E.toFixed(1) + " Wh. At 3C and −10 °C the resistance is three times higher and the current three times larger: the cut-off comes after " + C.qOut.toFixed(1) + " Ah.",
+      draw(g, p) { vq(g, p); } },
+  ];
+  L.flow({ title: "Watch a cell discharge", steps, height: (w) => Math.max(270, Math.min(300, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

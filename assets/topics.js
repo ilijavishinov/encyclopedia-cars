@@ -112,6 +112,21 @@ window.TOPICS = [
   { slug: "airbags", cat: "safety", year: 1981, title: "Airbags",
     who: "John Hetrick and Walter Linderer (patents 1951–1953); Allen Breed (crash sensor, 1968); Mercedes-Benz S-Class (1981)", paper: "",
     blurb: "Crash sensors decide within about 10–20 ms whether to fire, a gas generator fills the bag in about 30 ms, and the bag then vents to cushion you." },
+  { slug: "electronic-stability-control", cat: "safety", year: 1995, title: "Electronic stability control (ESC)",
+    who: "Bosch and Mercedes-Benz (1995)", paper: "",
+    blurb: "ESC compares the turn the driver asks for with the turn the car actually makes, and brakes a single wheel to stop a skid before it starts." },
+  { slug: "adaptive-cruise-control", cat: "adas", year: 1995, title: "Cruise & adaptive cruise control",
+    who: "Ralph Teetor (cruise control, 1950s); Mitsubishi (1995), Mercedes-Benz (radar, 1998–99)", paper: "",
+    blurb: "Cruise control is a feedback loop that holds your speed; adaptive cruise adds a radar that holds a time gap to the car ahead, braking and accelerating with it." },
+  { slug: "lithium-ion-cells", cat: "ev", year: 1991, title: "Lithium-ion cells",
+    who: "M. Stanley Whittingham, John B. Goodenough, Akira Yoshino (Nobel Prize 2019); first sold in 1991", paper: "",
+    blurb: "Lithium ions shuttle between a graphite anode and a metal-oxide cathode; the cell's voltage falls as it empties and sags more at high current or in the cold." },
+  { slug: "electric-motors", cat: "ev", year: 1888, title: "Electric motors",
+    who: "Galileo Ferraris and Nikola Tesla (rotating field, 1885–1888)", paper: "",
+    blurb: "Three stator currents make a rotating magnetic field that drags the rotor round, giving full torque from standstill until the power levels off at higher speed." },
+  { slug: "ev-charging", cat: "ev", year: 2010, title: "Charging: AC, DC & charging curves",
+    who: "CHAdeMO (2010), Combined Charging System (2012)", paper: "",
+    blurb: "Home AC charging goes through the car's on-board charger at a few kW, DC fast chargers feed the pack directly, and the power tapers as the battery fills." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

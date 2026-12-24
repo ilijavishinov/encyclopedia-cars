@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronic stability control (ESC)</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="electronic-stability-control">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>ESC cannot add grip: it only shares out the grip the tyres have. A flashing ESC light while driving means the system is working because the car was close to skidding: ease off and slow down. A light that stays on means ESC is switched off or faulty; drive gently and have the car checked. Repairs to the ESC unit, its sensors and the brake hydraulics are for a qualified mechanic.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>When you steer, you ask the car to rotate at a certain rate. On a good road it does. When the tyres run out of grip it either rotates too little (the front slides wide: understeer) or too much (the rear swings out: oversteer, which can end in a spin). Electronic stability control watches for the difference. It knows what you ask for from the steering wheel and the speed, and it measures what the car does with a yaw-rate sensor, a small gyroscope in the middle of the car. If the two disagree it brakes one single wheel: braking a wheel on one side pulls that side back, like dragging one oar in a rowing boat, and turns the car the way it needs to go.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A steering-angle sensor reads how far the driver turns the wheel, and the wheel-speed sensors give the speed. From both, the computer works out the yaw rate the driver wants, capped at what the road's grip allows.</li>
+    <li>The yaw-rate sensor measures how fast the car really rotates, and a lateral-acceleration sensor how hard it corners. The computer compares wanted and real rotation many times a second.</li>
+    <li>Too much rotation (oversteer, the rear sliding out): it brakes the <b>outer front</b> wheel. That wheel's drag twists the car back out of the spin.</li>
+    <li>Too little rotation (understeer, the front sliding wide): it brakes the <b>inner rear</b> wheel and can cut the engine's torque, which turns the nose into the bend and slows the car.</li>
+    <li>The ABS hydraulic unit builds pressure in just that one brake, without the driver touching the pedal, and lets it off again the moment the rotation matches: the car stays on the line the driver steers.</li>
+  </ol>
+</div>
+<h2>From the "elk test" to a legal requirement</h2>
+<p>Bosch began working on skid prevention in 1983 and joined forces with Daimler-Benz in 1992. Their "Electronic Stability Program" (ESP) reached the market in 1995 on the Mercedes-Benz S 600 Coupé, built on the hardware of <a href="../../08-brakes/abs/index.html">ABS</a> and traction control plus a new yaw-rate sensor. Its breakthrough came in 1997, when a Mercedes A-Class tipped over in a Swedish magazine's swerve test, the "elk test": Mercedes made ESP standard on the A-Class and soon on all its cars, and other makers followed. Studies by the US Insurance Institute for Highway Safety found that ESC cuts the risk of a fatal single-vehicle crash by about half and of a fatal single-vehicle rollover by about three quarters. It became compulsory on all new light vehicles in the USA from September 2011 (standard FMVSS 126) and on all new cars in the European Union from November 2014. ESC, ESP, DSC, VSC and VSA are different makers' names for the same idea.</p>
+<p>The car's natural turning behaviour, which ESC uses as its reference, is the subject of <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer and oversteer</a>; why tyres lose grip once their <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a> grows too large is explained there too.</p>
+$$ \dot\psi_{\text{ref}} = \frac{v\,\delta}{L + K\,v^2} $$
+<span class="fx"><b>In words:</b> the rotation the driver asks for. At low speed a car steered by $\delta$ follows a circle set by its wheelbase, so the yaw rate grows with speed. A normal, slightly understeering car needs a little more steering as the cornering gets harder; the term $K v^2$ builds that in. This is how the car behaves when the tyres still have grip, and that is what ESC tries to keep.<span class="sym">$\dot\psi_{\text{ref}}$ — wanted yaw rate (rad/s); $v$ — speed (m/s); $\delta$ — steering angle of the front wheels (rad), the steering-wheel angle divided by the steering ratio, here 15; $L$ — wheelbase (m, here 2.65); $K$ — understeer factor of the car (s²/m)</span></span>
+$$ |\dot\psi_{\text{ref}}| \le 0.85\,\frac{\mu\,g}{v} $$
+<span class="fx"><b>In words:</b> a car turning at yaw rate $\dot\psi$ at speed $v$ needs a sideways acceleration of $v\dot\psi$, and the tyres can give at most $\mu g$. On ice no steering input can make the car turn faster than that, so ESC caps its target there (with a small margin) instead of fighting for a rotation the road cannot give.<span class="sym">$\mu$ — friction coefficient of the road (about 1 dry, 0.7 wet, 0.3 on packed snow); $g$ — 9.81 m/s²</span></span>
+$$ M_z = F_x \cdot \frac{t}{2} $$
+<span class="fx"><b>In words:</b> a braking force on one wheel acts half a track width from the car's centre line, so it twists the car. 3 kN of braking on one front wheel of a car with a 1.55 m track makes a twisting moment of about 2.3 kN·m: as much as the rear tyres' entire spare grip in a hard corner. Because it is one wheel only, the car loses little speed.<span class="sym">$M_z$ — yaw moment (N·m); $F_x$ — braking force of the chosen wheel (N); $t$ — track width, the distance between the left and right wheels (m)</span></span>
+<h2>What it does in a real swerve</h2>
+<p>The hardest test for a car is a quick swerve and back: the first steer loads the tyres, the counter-steer throws the weight to the other side, and the rear tyres may let go just as the car swings back. The US test for ESC, FMVSS 126, imitates exactly this with a robot driver: at 80 km/h (50 mph) it steers a sine wave at 0.7 Hz, holds the second peak for half a second (the "sine with dwell"), and steers straight. One second after the steering stops, the car's yaw rate must have fallen below 35 per cent of its peak, and after 1.75 seconds below 20 per cent: the car must stop rotating. It must also still have moved at least 1.83 m (6 ft) sideways after 1.07 s, so an ESC that simply refuses to turn fails too. The lab runs this test.</p>
+<div class="callout"><b>Common misconception</b>"ESC lets me drive faster on ice." ESC makes the car go where it is steered as long as the tyres have grip to share; it cannot stop a car that enters a bend too fast for the road. Winter tyres raise the grip itself. Switch ESC off only when the handbook says so, for example to rock a car out of deep snow, and switch it on again straight after.</div>
+<p><b>About the model.</b> A 1,500 kg car with a 2.65 m wheelbase, 55 per cent of its weight on the front, a 1.55 m track and a steering ratio of 15, using the same brush-model tyres as the <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer page</a>, one per corner, with the load shifting to the outer wheels as it corners. A braked wheel loses side grip by the friction-ellipse rule (braking force and side force together cannot exceed the tyre's grip), the brake force of a wheel builds up with a time constant of 0.1 s and is limited to 80 per cent of that wheel's grip. The driver coasts (no throttle), as in the official test. The ESC computer looks every 10 ms at the yaw error and the body slip angle and brakes one wheel in proportion: the outer front when the car rotates too much, the inner rear when it rotates too little. Real systems also estimate the road's grip and use the engine and more wheels; braking does not shift weight forward here. In the top view the sideways distances are stretched; the little ticks show where the nose points.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (sine with dwell at 80 km/h, 180° of steering, dry, ESC on): the car is stable. ESC brakes the outer front wheel each time the car rotates too fast, up to 4.2 kN on the front left during the counter-steer; the yaw rate is down to 0 per cent of its peak one second after the steering ends, the car has moved 2.99 m sideways after 1.07 s, and it is 15.6 km/h slower.</li>
+  <li>Untick "ESC on": the same car spins. One second after the steering ends it still rotates at 76 per cent of its peak (the test allows 35), and the body slip angle grows past 60°: the car is going sideways.</li>
+  <li>Without ESC, try smaller swerves: at 60° the car settles by itself; at 90° it still rotates at 42 per cent of its peak after one second, a fail. The faster and harder the swerve, the more the rear steps out on the counter-steer.</li>
+  <li>Switch to packed snow: without ESC even a 60° swerve spins the car. With ESC it stays stable, but it moves only 1.05 m sideways after 1.07 s instead of about 2 m on a dry road: ESC keeps the car pointing the right way, it cannot make more grip. For a real-world case pick the quick lane change on wet asphalt at 100 km/h with 120°: without ESC the car keeps rotating (47 per cent after 1 s, 17.6° of body slip), with ESC the body slip stays at 4.3°.</li>
+</ul></div>
+<div class="refs">References: K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapter on electronic stability program; R. Rajamani, "Vehicle Dynamics and Control" (2nd ed., Springer, 2012), chapter 8 (yaw stability control, desired yaw rate); US 49 CFR 571.126, "Standard No. 126: Electronic stability control systems for light vehicles" (sine-with-dwell test, phase-in to September 2011); IIHS, "Life-saving benefits of ESC continue to accrue" (2016); Bosch Media Service, "25 years of Bosch ESP" (2020); Regulation (EC) No 661/2009 on the general safety of motor vehicles (ESC from November 2014); T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 6.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="path"></canvas></div>
+  <div class="viz"><canvas id="car"></canvas></div>
+  <div class="viz"><canvas id="yaw"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const GRAV = 9.81, MASS = 1500, WB = 2.65, WF = 0.55, HCG = 0.55, TRK = 1.55, CA0 = 50000, FZ0 = 4000, RATIO = 15, DT = 0.002, DEG = Math.PI / 180;
+const A_ = WB * (1 - WF), B_ = WB * WF, IZ = MASS * A_ * B_, FZF = MASS * GRAV * WF, FZR = MASS * GRAV * (1 - WF), T_BOS = 0.5;
+let RMAXF = 0.85, RS = 0.6, BTH = 4 * DEG, DBU = 0.05;   // yaw target cap, front share of the roll stiffness, body-slip threshold, understeer dead band (rad/s)
+const KP = 15000, DB = 0.035, KB = 30000, TAU = 0.1, TREF = 0.15, FCAP = 0.8, ECU = 5;   // N·m per rad/s, oversteer dead band (rad/s), N·m per rad, brake lag (s), target lag (s), share of grip, look every 5 steps
+const SURF = { dry: { name: "dry asphalt", mu: 1.0 }, wet: { name: "wet asphalt", mu: 0.7 }, snow: { name: "packed snow", mu: 0.3 } };
+const WHEEL = ["front left", "front right", "rear left", "rear right"];
+function tyreFy(al, Fz, mu) {   // brush model, as on the slip-angle and understeer pages
+  if (Fz <= 0 || mu <= 0) return 0;
+  const m = mu * (1 - 0.1 * (Fz - FZ0) / FZ0), C = CA0 * (Fz / FZ0) ** 0.7, x = Math.min(1, C * Math.abs(Math.tan(al)) / (3 * m * Fz));
+  return Math.sign(al) * m * Fz * (3 * x - 3 * x * x + x * x * x);
+}
+const CF = 2 * CA0 * (FZF / 2 / FZ0) ** 0.7, CR = 2 * CA0 * (FZR / 2 / FZ0) ** 0.7, KUS = MASS / WB * (B_ / CF - A_ / CR);
+const steerLen = (man) => man === "swd" ? 1 / 0.7 + 0.5 : 2;
+function steerSW(t, o) {   // steering-wheel angle (degrees, + = left) at time t after the beginning of steer
+  if (t < 0) return 0;
+  if (o.man === "swd") {
+    const w = 2 * Math.PI * 0.7, T = 1 / 0.7, t1 = 0.75 * T;
+    if (t < t1) return o.amp * Math.sin(w * t);
+    if (t < t1 + 0.5) return -o.amp;
+    if (t < T + 0.5) return o.amp * Math.sin(w * (t - 0.5));
+    return 0;
+  }
+  return t < 2 ? o.amp * Math.sin(Math.PI * t) : 0;   // one full sine at 0.5 Hz: over to the next lane
+}
+function simulate(o) {   // o: { v (m/s), amp (deg), surf, man, esc }
+  const mu = SURF[o.surf].mu, tSE = T_BOS + steerLen(o.man), T_END = tSE + 2.6, n = Math.round(T_END / DT);
+  let vx = o.v, vy = 0, r = 0, X = 0, Y = 0, psi = 0, ay = 0, spun = false, rf = 0;
+  const Fb = [0, 0, 0, 0], cmd = [0, 0, 0, 0];
+  const S = { t: [], X: [], Y: [], psi: [], r: [], rref: [], beta: [], sw: [], fb: [], v: [], mode: [], o, mu, tSE };
+  let brakeE = 0;
+  for (let i = 0; i <= n; i++) {
+    const t = i * DT, sw = steerSW(t - T_BOS, o), d = sw / RATIO * DEG;
+    const rmax = RMAXF * mu * GRAV / Math.max(vx, 1), rref0 = Math.max(-rmax, Math.min(rmax, vx * d / (WB + KUS * vx * vx)));
+    rf += (rref0 - rf) * DT / TREF; const rref = rf;   // the car needs a moment to answer the steering: the target follows with a lag
+    const beta = Math.atan2(vy, vx);
+    const dFf = RS * MASS * ay * HCG / TRK, dFr = (1 - RS) * MASS * ay * HCG / TRK;
+    const Fz = [FZF / 2 - dFf, FZF / 2 + dFf, FZR / 2 - dFr, FZR / 2 + dFr].map((f) => Math.max(0, f));
+    let mode = 0;
+    if (i % ECU === 0) {
+      cmd.fill(0);
+      if (o.esc && vx > 20 / 3.6) {
+        const e = r - rref, ref = Math.abs(rref) > 0.02 ? rref : r, bx = Math.abs(beta) - BTH, slide = bx > 0 && beta * r < 0;   // slide: the rear swings out
+        const over = e * ref > 0 || slide, db = over ? DB : DBU;   // over: the car rotates more than wanted
+        let M = Math.abs(e) > db ? -KP * (e - Math.sign(e) * db) : 0;
+        if (slide) M += KB * Math.sign(beta) * bx;
+        if (M !== 0) {
+          const left = M > 0, k = (over ? 0 : 2) + (left ? 0 : 1);
+          cmd[k] = Math.min(Math.abs(M) / (TRK / 2), FCAP * mu * Fz[k]);
+        }
+      }
+    }
+    for (let k = 0; k < 4; k++) { Fb[k] += (cmd[k] - Fb[k]) * DT / TAU; if (Fb[k] < 1) Fb[k] = Math.max(0, Fb[k]); }
+    const af = d - Math.atan2(vy + A_ * r, vx), ar = -Math.atan2(vy - B_ * r, vx);
+    const Fy = [0, 1, 2, 3].map((k) => { const m = mu * Math.sqrt(Math.max(0.05, 1 - (Fb[k] / Math.max(1, mu * Fz[k])) ** 2)); return tyreFy(k < 2 ? af : ar, Fz[k], m); });
+    const Ff = Fy[0] + Fy[1], Fr = Fy[2] + Fy[3], Bf = Fb[0] + Fb[1], Br = Fb[2] + Fb[3];
+    const Mb = ((Fb[0] - Fb[1]) * Math.cos(d) + (Fb[2] - Fb[3])) * TRK / 2;   // braking a left wheel turns the car left
+    const Fxb = -Bf * Math.cos(d) - Ff * Math.sin(d) - Br, Fyb = Ff * Math.cos(d) - Bf * Math.sin(d) + Fr;
+    mode = Fb[0] + Fb[1] > 200 ? 1 : Fb[2] + Fb[3] > 200 ? 2 : 0;
+    if (i % 10 === 0) {
+      S.t.push(t); S.X.push(X); S.Y.push(Y); S.psi.push(psi); S.r.push(r); S.rref.push(rref); S.beta.push(beta);
+      S.sw.push(sw); S.fb.push(Fb.slice()); S.v.push(vx); S.mode.push(mode);
+    }
+    if (Math.abs(beta) > 30 * DEG) spun = true;
+    if (vx < 3 || Math.abs(beta) > 80 * DEG) break;
+    brakeE += (Bf + Br) * vx * DT;
+    ay = Fyb / MASS;
+    const rdot = (A_ * (Ff * Math.cos(d) - Bf * Math.sin(d)) - B_ * Fr + Mb) / IZ;
+    vx += (Fxb / MASS + vy * r) * DT; vy += (Fyb / MASS - vx * r) * DT; r += rdot * DT; psi += r * DT;
+    X += (vx * Math.cos(psi) - vy * Math.sin(psi)) * DT; Y += (vx * Math.sin(psi) + vy * Math.cos(psi)) * DT;
+  }
+  S.spun = spun; S.tEnd = S.t[S.t.length - 1];
+  // FMVSS 126 style numbers: first yaw peak after the steering changes sign, yaw 1 s and 1.75 s after the steering ends, lateral move at 1.07 s
+  const at = (tt) => Math.min(S.t.length - 1, Math.max(0, Math.round(tt / (DT * 10))));
+  const tSign = T_BOS + (o.man === "swd" ? 0.5 / 0.7 : 1);
+  let pk = 0; for (let k = at(tSign); k <= at(tSE); k++) pk = Math.max(pk, Math.abs(S.r[k]));
+  S.peak = pk; S.r1 = Math.abs(S.r[at(tSE + 1)]); S.r175 = Math.abs(S.r[at(tSE + 1.75)]);
+  S.ratio1 = pk > 0 ? S.r1 / pk : 0; S.ratio175 = pk > 0 ? S.r175 / pk : 0;
+  S.lat107 = S.Y[at(T_BOS + 1.07)]; S.betaMax = Math.max(...S.beta.map(Math.abs)) / DEG;
+  S.vLoss = (o.v - S.v[S.v.length - 1]) * 3.6; S.yEnd = S.Y[S.Y.length - 1]; S.psiEnd = S.psi[S.psi.length - 1] / DEG;
+  S.fbMax = [0, 1, 2, 3].map((k) => Math.max(...S.fb.map((f) => f[k])));
+  return S;
+}
+const PT = new L.Plot("#path", { height: 190, xlim: [0, 120], ylim: [-4, 8], pad: { l: 44, b: 30 } });
+const PC = new L.Plot("#car", { height: 210, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PY = new L.Plot("#yaw", { height: 190, xlim: [0, 5], ylim: [-60, 60], pad: { l: 52, b: 32 } });
+const ui = L.controls("#ctl", {
+  man: { type: "select", label: "manoeuvre", options: { swd: "sine with dwell (the FMVSS 126 test)", lc: "quick lane change (one steering sine at 0.5 Hz)" }, value: "swd" },
+  v: { label: "speed", min: 50, max: 120, step: 5, value: 80, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  amp: { label: "steering-wheel angle", min: 30, max: 270, step: 10, value: 180, fmt: (v) => v + "°" },
+  surf: { type: "select", label: "road", options: { dry: "dry asphalt (μ = 1.0)", wet: "wet asphalt (μ = 0.7)", snow: "packed snow (μ = 0.3)" }, value: "dry" },
+  esc: { type: "check", label: "ESC on", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Swerve", primary: true, id: "play" }] },
+}, () => { resim(); tc = S.tEnd; draw(); });
+let S = null, SO = null, tc = 0, playing = false;
+function resim() {
+  const o = { man: ui.v.man, v: ui.v.v / 3.6, amp: ui.v.amp, surf: ui.v.surf, esc: ui.v.esc };
+  S = simulate(o); SO = simulate(Object.assign({}, o, { esc: !o.esc }));
+}
+const kAt = (T, t) => Math.max(0, Math.min(T.t.length - 1, Math.round(t / (DT * 10))));
+const verdict = (T) => T.spun ? "spins" : T.ratio1 > 0.35 || T.ratio175 > 0.2 ? "keeps rotating" : "stable";
+function drawPath(P, S, SO, k) {
+  const all = S.X.concat(SO.X), xmax = Math.max(...all) * 1.04;
+  const ys = S.Y.concat(SO.Y), ylo = Math.min(-2.5, ...ys) - 0.5, yhi = Math.max(6, ...ys) + 0.5;
+  P.setLimits([0, xmax], [ylo, yhi]); P.clear().axes({ xlabel: "distance (m)", ylabel: "sideways (m)" });
+  if (S.o.man === "lc") { [-1.75, 5.25].forEach((y) => P.hline(y, { color: L.col("ink2"), width: 1.5 })); P.hline(1.75, { color: L.col("ink2"), width: 1, dash: [8, 8] }); }
+  else P.hline(0, { color: L.col("ink2"), width: 1, dash: [2, 4] });
+  const cOn = (T) => L.col(T.o.esc ? "s1" : "s8");
+  P.line(SO.X, SO.Y, { color: cOn(SO), width: 1.5, dash: [5, 4] });
+  [S, SO].forEach((T, j) => { if (T.spun && (j === 1 || k === T.t.length - 1)) { const n = T.X.length - 1; P.cross(T.X[n], T.Y[n], { size: 7, color: cOn(T) }); P.text("spins", T.X[n], T.Y[n], { size: 11, dx: 8, dy: -8, align: "left", color: cOn(T) }); } });
+  P.line(S.X.slice(0, k + 1), S.Y.slice(0, k + 1), { color: cOn(S), width: 3 });
+  const c = P.ctx, sx = (P.X(xmax) - P.X(0)) / xmax, sy = (P.Y(0) - P.Y(1));
+  c.save(); c.lineWidth = 2;
+  for (let j = 0; j <= k; j += 25) {   // nose ticks every 0.5 s, drawn at the true heading
+    const px = P.X(S.X[j]), py = P.Y(S.Y[j]), h = S.psi[j];
+    c.strokeStyle = cOn(S); c.beginPath(); c.moveTo(px - 9 * Math.cos(h), py + 9 * Math.sin(h)); c.lineTo(px + 9 * Math.cos(h), py - 9 * Math.sin(h)); c.stroke();
+    c.fillStyle = cOn(S); c.beginPath(); c.arc(px + 9 * Math.cos(h), py - 9 * Math.sin(h), 2.6, 0, 2 * Math.PI); c.fill();
+  }
+  c.restore();
+  P.dot(S.X[k], S.Y[k], { r: 6, color: cOn(S) });
+  P.text((sy / sx >= 1.5 ? "sideways stretched ×" + Math.round(sy / sx) + " · " : "") + "ticks: where the nose points", P.pr - 4, P.pt + 10, { px: true, size: 10.5, align: "right", color: L.col("ink2") });
+}
+function drawCar(P, S, k) {   // close-up: velocity up, the car turned by its body slip angle, braked wheel glowing
+  const c = P.ctx, W = P.W, H = P.H, cx = W * 0.36, cy = H * 0.52, s = Math.min(H / 6.4, W / 6);
+  const be = S.beta[k], th = -be, d = S.sw[k] / RATIO * DEG * 3;
+  const tr = (bx, by) => { const x = bx * Math.cos(th) - by * Math.sin(th), y = bx * Math.sin(th) + by * Math.cos(th); return [cx - y * s, cy - x * s]; };
+  c.save(); c.font = "11px sans-serif"; c.textBaseline = "middle";
+  const poly = (pts, fill, stroke, lw) => { c.beginPath(); pts.forEach((p, j) => { const [x, y] = tr(p[0], p[1]); j ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1.5; c.stroke(); } };
+  c.globalAlpha = 0.18; poly([[A_ + 0.85, -0.9], [A_ + 0.85, 0.9], [-B_ - 0.8, 0.9], [-B_ - 0.8, -0.9]], L.col("s1")); c.globalAlpha = 1;
+  poly([[A_ + 0.85, -0.9], [A_ + 0.85, 0.9], [-B_ - 0.8, 0.9], [-B_ - 0.8, -0.9]], null, L.col("s1"), 1.5);
+  poly([[A_ - 0.1, -0.7], [A_ - 0.1, 0.7], [A_ - 0.5, 0.65], [A_ - 0.5, -0.65]], L.col("ink2"));   // windscreen marks the front
+  const fb = S.fb[k], fmx = MASS * GRAV * 0.25;
+  [[A_, TRK / 2, d], [A_, -TRK / 2, d], [-B_, TRK / 2, 0], [-B_, -TRK / 2, 0]].forEach(([bx, by, ang], j) => {
+    const on = fb[j] > 150, L2 = 0.36;
+    const p1 = tr(bx + L2 * Math.cos(ang), by + L2 * Math.sin(ang)), p2 = tr(bx - L2 * Math.cos(ang), by - L2 * Math.sin(ang));
+    c.strokeStyle = on ? L.col("s8") : L.col("ink"); c.lineWidth = on ? 9 : 7; c.lineCap = "round"; c.beginPath(); c.moveTo(...p1); c.lineTo(...p2); c.stroke();
+    if (on) {   // braking force arrow, pointing backwards along the car
+      const len = Math.min(1.6, fb[j] / fmx * 1.2), [x0, y0] = tr(bx, by + Math.sign(by) * 0.55), [x1, y1] = tr(bx - len, by + Math.sign(by) * 0.55);
+      c.strokeStyle = L.col("s8"); c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+      const an = Math.atan2(y1 - y0, x1 - x0); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - 8 * Math.cos(an - 0.5), y1 - 8 * Math.sin(an - 0.5)); c.moveTo(x1, y1); c.lineTo(x1 - 8 * Math.cos(an + 0.5), y1 - 8 * Math.sin(an + 0.5)); c.stroke();
+    }
+  });
+  // velocity arrow straight up from the centre of gravity
+  c.strokeStyle = L.col("s7"); c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx, cy - 2.9 * s); c.stroke();
+  c.beginPath(); c.moveTo(cx, cy - 2.9 * s); c.lineTo(cx - 6, cy - 2.9 * s + 10); c.moveTo(cx, cy - 2.9 * s); c.lineTo(cx + 6, cy - 2.9 * s + 10); c.stroke();
+  c.fillStyle = L.col("s7"); c.textAlign = "left"; c.fillText("direction of travel", cx + 8, cy - 2.8 * s);
+  c.fillStyle = L.col("ink"); c.beginPath(); c.arc(cx, cy, 3.5, 0, 2 * Math.PI); c.fill();
+  // text panel
+  const n1 = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1), tx = W * 0.66, lines = [
+    ["t = " + S.t[k].toFixed(2) + " s", "ink"], ["steering wheel " + Math.round(S.sw[k]) + "°", "ink"],
+    ["yaw rate wanted " + n1(S.rref[k] / DEG) + " °/s", "ink2"], ["yaw rate real " + n1(S.r[k] / DEG) + " °/s", S.o.esc ? "s1" : "s8"],
+    ["body slip " + n1(S.beta[k] / DEG) + "°", "s7"],
+  ];
+  const kb = fb.indexOf(Math.max(...fb));
+  lines.push(fb[kb] > 150 ? ["ESC brakes " + WHEEL[kb] + ": " + (fb[kb] / 1000).toFixed(1) + " kN", "s8"] : [S.o.esc ? "ESC: no wheel braked" : "ESC switched off", "ink2"]);
+  lines.forEach(([t, tone], j) => { c.fillStyle = L.col(tone); c.textAlign = "left"; c.fillText(t, tx, 16 + j * 18); });
+  c.fillStyle = L.col("ink2"); c.fillText("close-up, steer angle ×3", 6, H - 10);
+  c.restore();
+}
+function draw() {
+  if (!S) resim();
+  const k = kAt(S, tc), kO = kAt(SO, tc);
+  drawPath(PT, S, SO, k);
+  PC.clear(); drawCar(PC, S, k);
+  const tEnd = Math.max(S.tEnd, SO.tEnd), rr = [S, SO].flatMap((T) => T.r.concat(T.rref)).map((v) => Math.abs(v) / DEG), ym = Math.max(20, ...rr) * 1.1;
+  PY.setLimits([0, tEnd], [-ym, ym]); PY.clear().axes({ xlabel: "time (s)", ylabel: "yaw rate (°/s, + = left)", grid: true });
+  const band = (T, m, tone) => { for (let j = 0; j < T.mode.length; j++) if (T.mode[j] === m) PY.rect(T.t[j], -ym, T.t[j] + DT * 10, -ym * 0.86, { fill: L.col(tone), alpha: 0.7 }); };
+  band(S, 1, "s2"); band(S, 2, "s3");
+  PY.line(S.t, S.sw.map((v) => v / 10), { color: L.col("ink2"), width: 1, alpha: 0.6 });
+  PY.line(S.t, S.rref.map((v) => v / DEG), { color: L.col("ink"), width: 1.5, dash: [5, 4] });
+  PY.line(SO.t, SO.r.map((v) => v / DEG), { color: L.col(SO.o.esc ? "s1" : "s8"), width: 1.3, alpha: 0.6 });
+  PY.line(S.t.slice(0, k + 1), S.r.slice(0, k + 1).map((v) => v / DEG), { color: L.col(S.o.esc ? "s1" : "s8"), width: 2.5 });
+  PY.vline(S.tSE + 1, { color: L.col("ink2"), dash: [2, 3], width: 1 }); PY.text("+1 s", S.tSE + 1, ym * 0.9, { size: 10.5, dx: 3, align: "left", color: L.col("ink2") });
+  PY.vline(S.t[k], { color: L.col("ink2"), width: 1 });
+  L.readout("#ro", {
+    "result": verdict(S) + " (ESC " + (S.o.esc ? "off" : "on") + ": " + verdict(SO) + ")",
+    "yaw 1 s after steering": Math.round(S.ratio1 * 100) + " % of peak (limit 35 %)",
+    "yaw after 1.75 s": Math.round(S.ratio175 * 100) + " % (limit 20 %)",
+    "sideways at 1.07 s": S.lat107.toFixed(2) + " m" + (S.o.man === "swd" ? " (at least 1.83 m)" : ""),
+    "largest body slip": S.betaMax.toFixed(1) + "°",
+    "largest ESC brake force": S.o.esc ? (Math.max(...S.fbMax) / 1000).toFixed(1) + " kN (" + WHEEL[S.fbMax.indexOf(Math.max(...S.fbMax))] + ")" : "—",
+    "speed lost": S.spun ? "— (spun)" : S.vLoss.toFixed(1) + " km/h",
+  });
+}
+PT.ondraw = draw; PC.ondraw = draw; PY.ondraw = draw;
+L.legend("#leg", [{ label: "with ESC", color: L.col("s1"), kind: "line" }, { label: "without ESC", color: L.col("s8"), kind: "line" }, { label: "other setting", color: L.col("ink2"), kind: "dash" }, { label: "yaw rate wanted", color: L.col("ink"), kind: "dash" }, { label: "steering-wheel angle ÷ 10", color: L.col("ink2"), kind: "line" }, { label: "ESC brakes a front wheel", color: L.col("s2"), kind: "box" }, { label: "ESC brakes a rear wheel", color: L.col("s3"), kind: "box" }]);
+const loop = L.loop((dt) => {
+  if (!playing) { tc = 0; playing = true; }
+  tc = Math.min(S.tEnd, tc + dt * 0.7); draw();
+  if (tc >= S.tEnd) { playing = false; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Swerve", "⏸ Pause"]);
+function init() { playing = false; resim(); tc = S.tEnd; }
+// mechanism flow: the default sine-with-dwell run with ESC, step by step
+(() => {
+  const A = simulate({ man: "swd", v: 80 / 3.6, amp: 180, surf: "dry", esc: true }), B = simulate({ man: "swd", v: 80 / 3.6, amp: 180, surf: "dry", esc: false });
+  const big = (f) => Math.max(...f), find = (from, test) => { for (let k = from; k < A.t.length; k++) if (test(A.fb[k], k)) return k; return A.t.length - 1; };
+  const k1 = find(0, (f) => big(f) > 150), w1 = A.fb[k1].indexOf(big(A.fb[k1])), k1e = find(k1, (f) => f[w1] <= 150 || f.indexOf(big(f)) !== w1);
+  const k2 = find(k1e, (f) => f[0] > 150 && f.indexOf(big(f)) === 0);
+  let k2p = k2; for (let k = k2; k < A.t.length && A.fb[k][0] > 150; k++) if (A.fb[k][0] > A.fb[k2p][0]) k2p = k;
+  const k2e = find(k2p, (f) => f[0] <= 150 || f.indexOf(big(f)) !== 0);
+  const v0 = 80 / 3.6, d0 = 180 / RATIO * DEG, raw = v0 * d0 / (WB + KUS * v0 * v0) / DEG, cap = RMAXF * GRAV / v0 / DEG;
+  const f1 = (x) => x.toFixed(1), tMax = A.tSE + 1.2;
+  function miniYaw(g, x, y, w, h, k, ghost) {
+    const ym = 70, X = (t) => x + t / tMax * w, Y = (r) => y + h / 2 - r / ym * h / 2, kk = Math.min(k, kAt(A, tMax));
+    g.line([[x, y + h / 2], [x + w, y + h / 2]], { color: "axis", lw: 1 }); g.line([[x, y], [x, y + h]], { color: "axis", lw: 1 });
+    g.text(x + 4, y + 6, "yaw rate (°/s): wanted (dashed), real", { size: 10.5, color: "ink2", align: "left" });
+    const seg = (T, arr, n) => arr.slice(0, n + 1).map((r, j) => [X(T.t[j]), Y(Math.max(-ym, Math.min(ym, r / DEG)))]);
+    if (ghost) g.line(seg(B, B.r, Math.min(kk, B.t.length - 1)), { color: "s8", lw: 1.5, alpha: 0.7 });
+    g.line(seg(A, A.rref, kk), { color: "ink", lw: 1.5, dash: [5, 4] });
+    g.line(seg(A, A.r, kk), { color: "s1", lw: 2.5 });
+    for (let j = 0; j <= kk; j++) if (big(A.fb[j]) > 150) g.line([[X(A.t[j]), y + h - 5], [X(A.t[j]) + 1.5, y + h - 5]], { color: A.fb[j][0] + A.fb[j][1] > A.fb[j][2] + A.fb[j][3] ? "s2" : "s3", lw: 6 });
+    g.text(x + w, y + h - 14, "orange: ESC brakes a front wheel", { size: 10.5, color: "s2", align: "right" });
+  }
+  function frame(g, k, ghost) {
+    const top = Math.min(210, g.H * 0.58), ctx = g.ctx;
+    drawCar({ ctx, W: g.W, H: top }, A, k);
+    miniYaw(g, 14, top + 8, g.W - 28, g.H - top - 16, k, ghost);
+  }
+  function wheel(g, x, y, R, ang) {
+    g.ring(x, y, R, { tone: "ink", lw: 6 });
+    for (const a0 of [0, 2.2, -2.2]) { const a = a0 - ang - Math.PI / 2; g.line([[x, y], [x + Math.cos(a) * R, y + Math.sin(a) * R]], { color: "ink", lw: 4 }); }
+  }
+  function understeer(g, p) {
+    const W = g.W, H = g.H, ctx = g.ctx, cx = W * 0.42, cy = H * 0.95, R = H * 0.8;
+    ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = g.c("ink2"); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx - R, cy, R, -0.95, 0); ctx.stroke(); ctx.restore();
+    g.text(cx - R * 0.42, cy - R * 0.92, "line the driver steers", { size: 11, color: "ink2", align: "left" });
+    // the car on the arc, pointing up and slightly left; it drifts straight on (wide)
+    const px = cx - 4, py = cy - H * 0.36, s = Math.min(H / 11, W / 13), rot = -0.12 - 0.1 * g.seg(p, 0.5, 1);
+    const tr = (bx, by) => [px + (-by * Math.cos(rot) + bx * Math.sin(rot)) * s, py - (bx * Math.cos(rot) + by * Math.sin(rot)) * s];
+    const quad = (pts, o) => g.line(pts.map((q) => tr(q[0], q[1])), Object.assign({ close: true }, o));
+    quad([[A_ + 0.85, -0.9], [A_ + 0.85, 0.9], [-B_ - 0.8, 0.9], [-B_ - 0.8, -0.9]], { color: "s1", lw: 1.5, fill: g.a("s1", 0.15) });
+    const wl = (bx, by, a, tone, lw) => { const c = Math.cos(a) * 0.36, sn = Math.sin(a) * 0.36; g.line([tr(bx + c, by + sn), tr(bx - c, by - sn)], { color: tone, lw }); };
+    wl(A_, TRK / 2, 0.3, "ink", 7); wl(A_, -TRK / 2, 0.3, "ink", 7); wl(-B_, -TRK / 2, 0, "ink", 7);
+    const on = g.seg(p, 0.15, 0.4); wl(-B_, TRK / 2, 0, on > 0 ? "s8" : "ink", on > 0 ? 9 : 7);
+    if (on > 0) { const [x0, y0] = tr(-B_, TRK / 2 + 0.55), [x1, y1] = tr(-B_ - 1.3 * on, TRK / 2 + 0.55); g.arrow(x0, y0, x1, y1, { color: "s8", lw: 3 }); g.text(x1 - 6, y1, "1.5 kN", { size: 11, color: "s8", align: "right" }); }
+    const [fx, fy] = tr(A_ + 0.9, 0); g.arrow(fx, fy, fx + 1.2 * s, fy - 1.8 * s, { color: "s7", lw: 2.5 }); g.text(fx + 1.3 * s, Math.max(70, fy - 1.9 * s), "front tyres slide wide", { size: 11, color: "s7", align: "left" });
+    const mo = g.seg(p, 0.4, 0.75);
+    if (mo > 0) { ctx.save(); ctx.strokeStyle = g.c("s3"); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, py, s * 1.9, -Math.PI / 2 - 0.2, -Math.PI / 2 - 0.2 - 1.3 * mo, true); ctx.stroke(); ctx.restore();
+      g.chip(W - 12, 22, "1.5 kN × 0.78 m = 1.2 kN·m: nose turns in", { tone: "s3", align: "right" }); }
+    if (g.seg(p, 0.75, 1) > 0) g.chip(W - 12, 50, "engine torque cut", { tone: "s4", align: "right" });
+    g.text(12, H - 12, "worked example: a left bend taken too fast", { size: 10.5, color: "ink2", align: "left" });
+  }
+  function paths(g, p) {
+    const W = g.W, H = g.H, xs = A.X.concat(B.X), ys = A.Y.concat(B.Y), x1 = Math.max(...xs), y0 = Math.min(-2, ...ys), y1 = Math.max(6, ...ys);
+    const X = (x) => 14 + x / x1 * (W - 28), Y = (y) => 40 + (y1 - y) / (y1 - y0) * (H - 70);
+    g.line([[X(0), Y(0)], [X(x1), Y(0)]], { color: "ink2", lw: 1, dash: [2, 4] });
+    const run = (T, tone) => { const n = Math.max(1, Math.round(p * (T.t.length - 1))); g.line(T.X.slice(0, n + 1).map((x, j) => [X(x), Y(T.Y[j])]), { color: tone, lw: 3 });
+      for (let j = 0; j <= n; j += 25) { const h = T.psi[j], qx = X(T.X[j]), qy = Y(T.Y[j]); g.line([[qx - 9 * Math.cos(h), qy + 9 * Math.sin(h)], [qx + 9 * Math.cos(h), qy - 9 * Math.sin(h)]], { color: tone, lw: 2 }); }
+      g.dot(X(T.X[n]), Y(T.Y[n]), 6, { tone }); };
+    run(B, "s8"); run(A, "s1");
+    g.text(14, 14, "with ESC: rotation down to " + Math.round(A.ratio1 * 100) + " % of its peak 1 s after the steering ends", { size: 11, color: "s1", align: "left", max: W - 28 });
+    g.text(14, 30, "without ESC: the rear lets go and the car spins (body slip " + Math.round(B.betaMax) + "°)", { size: 11, color: "s8", align: "left", max: W - 28 });
+    g.text(W - 14, H - 10, "top view; ticks show where the nose points", { size: 10.5, color: "ink2", align: "right" });
+  }
+  const steps = [
+    { how: 0, title: "What the driver asks for", dur: 4,
+      text: "At 80 km/h the test robot turns the steering wheel 180° to the left, so the front wheels turn 12°. With unlimited grip that would ask for " + Math.round(raw) + " °/s of rotation; the road allows only about $0.85\\,\\mu g/v$ = " + f1(cap) + " °/s, so that becomes the target.",
+      draw(g, p) {
+        const W = g.W, H = g.H, a = 180 * DEG * g.seg(p, 0, 0.5);
+        wheel(g, W * 0.2, H * 0.45, Math.min(70, H * 0.22), a);
+        g.chip(W * 0.2, H * 0.45 + Math.min(70, H * 0.22) + 24, "steering wheel " + Math.round(a / DEG) + "° · speed 80 km/h", { tone: "s1" });
+        const bx = W * 0.42, bw = W * 0.54;
+        g.box(bx, H * 0.14, bw, 54, { text: "grippy-road answer: v·δ / (L + K v²)", sub: Math.round(raw * g.seg(p, 0.3, 0.6)) + " °/s", alpha: g.seg(p, 0.25, 0.45), size: 11 });
+        g.box(bx, H * 0.14 + 70, bw, 54, { text: "grip limit: 0.85 μ g / v", sub: f1(cap) + " °/s on dry asphalt", alpha: g.seg(p, 0.5, 0.7), size: 11 });
+        g.box(bx, H * 0.14 + 140, bw, 54, { tone: "s1", text: "target yaw rate", sub: f1(cap) + " °/s to the left", alpha: g.seg(p, 0.75, 0.95), glow: 1, size: 11 });
+      } },
+    { how: 1, title: "The yaw-rate sensor checks", dur: 4.5,
+      text: "Every 10 ms the computer compares the target with the yaw-rate sensor. The car answers the steering with a short delay, so the target follows with one too. At t = " + A.t[k1].toFixed(2) + " s the car turns at " + f1(A.r[k1] / DEG) + " °/s against " + f1(A.rref[k1] / DEG) + " °/s wanted: it is starting to rotate too much.",
+      draw(g, p) { frame(g, Math.round(g.lerp(0, k1, p))); } },
+    { how: 2, title: "Oversteer: brake the outer front", dur: 4.5,
+      text: "The car turns left too fast, so ESC brakes the outer wheel, the " + WHEEL[w1] + ", up to " + f1(Math.max(...A.fb.slice(k1, k1e + 1).map((f) => f[w1])) / 1000) + " kN. Its drag pulls the right side back and twists the nose out of the turn.",
+      draw(g, p) { frame(g, Math.round(g.lerp(k1, k1e, p))); } },
+    { how: 3, title: "Understeer: brake the inner rear", dur: 4.5,
+      text: "The opposite case, in a bend taken too fast: the front tyres slide and the car runs wide, rotating less than wanted. ESC brakes the inner rear wheel; 1.5 kN half a track width (0.78 m) from the centre twists the nose into the bend, and the engine's torque is cut to slow the car.",
+      draw(g, p) { understeer(g, p); } },
+    { how: 4, title: "Counter-steer: the other front wheel", dur: 5,
+      text: "As the robot steers back and holds, the car swings right and the rear wants to step out. Now the front left wheel is the outer one: the hydraulic unit builds up to " + f1(A.fb[k2p][0] / 1000) + " kN in that brake alone, then lets it off at t = " + A.t[k2e].toFixed(2) + " s, once the rotation matches again.",
+      draw(g, p) { frame(g, Math.round(g.lerp(k2, k2e, p))); } },
+    { how: 4, title: "Back on line", dur: 5,
+      text: "With ESC the car stops rotating when the steering stops: " + Math.round(A.ratio1 * 100) + " % of the peak yaw rate after 1 s (the test allows 35 %), " + A.lat107.toFixed(2) + " m sideways after 1.07 s, " + Math.round(A.vLoss) + " km/h slower. Without ESC the same car spins.",
+      draw(g, p) { paths(g, p); } },
+  ];
+  L.flow({ title: "Watch ESC catch a swerve", steps, height: (w) => Math.max(330, Math.min(380, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

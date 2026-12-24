@@ -121,12 +121,12 @@ Crumple zones & the safety cell | the front and rear are designed to fold progre
 Seat belts, pretensioners & load limiters | the belt ties you to the slowing car early; a pretensioner reels in slack within milliseconds and a load limiter lets the belt give a little to cap the force on your chest | seat-belts
 Airbags | crash sensors decide in roughly 15–30 ms whether to fire, a gas generator fills the bag in about 30 ms and the bag then vents to cushion you | airbags
 Traction control | the system watches wheel speeds and cuts engine torque or brakes a spinning wheel to hold slip near the tyre's peak grip
-Electronic stability control (ESC) | ESC compares the yaw the driver asks for (from steering angle and speed) with the yaw-rate sensor and brakes single wheels to stop a skid
+Electronic stability control (ESC) | ESC compares the yaw the driver asks for (from steering angle and speed) with the yaw-rate sensor and brakes single wheels to stop a skid | electronic-stability-control
 Rollover & vehicle stability | a vehicle tips when the cornering force times CG height beats its weight times half its track, so tall narrow vehicles have a lower threshold
 
 ## Driver assistance
 Automotive radar | a radar sends a frequency-swept chirp; the frequency offset of the echo gives the distance and its Doppler shift the closing speed, even in rain or fog
-Cruise & adaptive cruise control | cruise control is a feedback loop on speed, and adaptive cruise adds radar to hold a time gap to the car ahead, braking and accelerating with it
+Cruise & adaptive cruise control | cruise control is a feedback loop on speed, and adaptive cruise adds radar to hold a time gap to the car ahead, braking and accelerating with it | adaptive-cruise-control
 Automatic emergency braking | the car estimates the time to collision, warns, then brakes partly and fully; detection delay, speed and road grip decide whether it avoids the crash or only softens it
 Cameras & lane detection | a camera finds lane lines by looking for bright edges in the image and fitting lines through them; glare, rain and worn paint make that harder
 Lane keeping assist | from the camera's lateral offset and heading the system adds a gentle steering torque to keep the car in lane, and too much gain makes it ping-pong
@@ -136,13 +136,13 @@ Sensor fusion & tracking | combining radar, camera and lidar with a Kalman filte
 Levels of driving automation | SAE levels 0–5 say who drives, who watches the road and who is the fallback; up to level 2 the driver must supervise all the time
 
 ## Hybrid & electric vehicles
-Lithium-ion cells | lithium ions shuttle between a graphite anode and a metal-oxide cathode; the cell's voltage falls as it empties and sags more at high current or in the cold
+Lithium-ion cells | lithium ions shuttle between a graphite anode and a metal-oxide cathode; the cell's voltage falls as it empties and sags more at high current or in the cold | lithium-ion-cells
 Battery packs: series & parallel | cells in series add voltage and in parallel add capacity; pack energy is volts × amp-hours, and higher voltage means less current and heat for the same power
 Battery management system (BMS) | the BMS watches every cell's voltage and temperature, estimates the state of charge, balances the cells and opens the contactors if anything leaves its safe limits
 Battery temperature, ageing & health | batteries like mild conditions: cold cuts power and charging speed, heat and long spells at full charge speed up ageing, and capacity fades slowly over years
-Electric motors | stator currents make a rotating magnetic field that drags the rotor round, giving full torque from standstill until power levels off at higher speed
+Electric motors | stator currents make a rotating magnetic field that drags the rotor round, giving full torque from standstill until power levels off at higher speed | electric-motors
 Inverters: DC to three-phase AC | transistors switch the battery's DC thousands of times a second (PWM) to build three sine-wave currents whose frequency sets the motor's speed
-Charging: AC, DC & charging curves | home AC charging goes through the car's on-board charger at a few kW, DC fast chargers feed the pack directly, and the power tapers as the battery fills
+Charging: AC, DC & charging curves | home AC charging goes through the car's on-board charger at a few kW, DC fast chargers feed the pack directly, and the power tapers as the battery fills | ev-charging
 EV range & efficiency | range depends on energy per km: aero drag rises with speed squared, cabin heating can take a big share in winter, and regen wins some back
 Hybrid architectures | mild, full and plug-in hybrids, and series, parallel and power-split layouts, route power between engine, motors, battery and wheels in different ways
 Power-split hybrid (e-CVT) | one planetary gearset links engine, generator and wheels so the engine speed can be chosen freely, working like a CVT with an electrical path

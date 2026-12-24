@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charging: AC, DC &amp; charging curves</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="ev-charging">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a licensed electrician</b>A home charger (wallbox) draws up to 32 A for hours on end, and must be installed by a licensed electrician on its own circuit with the right cable size and protection, including a residual-current device suited to the DC fault currents a car can cause. Plugging in and unplugging the car is everyday use; anything beyond that is not. Never use a charging cable or socket that is damaged, scorched or wet inside, never use extension reels, multi-way adapters or improvised plug adapters, and stop charging if the plug or socket gets hot or smells. The high-voltage parts of the car and of a charging station are for trained technicians only.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>The battery stores direct current (DC), while the grid delivers alternating current (AC). Somewhere a converter has to turn one into the other, and where it sits decides how fast you can charge. At home the car's own on-board charger does it: it has to be small and light, so it handles only a few kilowatts, and a night is enough. A DC fast charger is a large converter in a cabinet beside the road, and it feeds the battery directly at 50 to 350 kW. But the battery sets the pace: an empty cell takes current eagerly, a nearly full one has to be filled gently, like topping up a glass to the brim. So the power is high at low charge and tapers off towards full, and a cold battery has to be charged slowly until it warms up.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Plugged in, the car and the charger first talk: they agree on the highest current and voltage and check the cable's earth and insulation before the contactors close.</li>
+    <li>With AC, the wallbox only switches the grid through; the car's on-board charger rectifies it and controls the current, typically up to 7.4 kW on one phase or 11 kW on three.</li>
+    <li>With DC, the station's own converter does that work and feeds the battery directly, bypassing the on-board charger; the power is volts times amps, limited by the station, the cable's current and the battery.</li>
+    <li>The battery management sets how much current the cells may take at their present charge and temperature: high when nearly empty and warm, less as they fill and when cold, to avoid lithium plating.</li>
+    <li>Near full the cells reach their top voltage; the current is reduced step by step to hold it (constant voltage), which is why the last 20 per cent takes almost as long as the first 70.</li>
+  </ol>
+</div>
+<h2>Plugs, standards and power levels</h2>
+<p>Charging connectors were a patchwork until around 2010. In March 2010 Japanese carmakers and the utility TEPCO founded the CHAdeMO association, whose first DC protocol delivered up to 62.5 kW (125 A at 500 V); in 2012 European and American makers launched the Combined Charging System (CCS), which adds two DC pins below the AC plug, and in 2013 the EU chose the CCS "Combo 2" plug with the Type 2 AC connector as its standard. In North America the J1772 plug serves AC, and Tesla's connector has been opened up as SAE J3400. At home in Europe a wallbox gives 7.4 kW on one phase (230 V × 32 A) or 11 kW on three (3 × 230 V × 16 A); in the US a 240 V Level 2 charger gives 2.9–19.2 kW, typically about 7 kW, and a normal 120 V socket (Level 1) about 1.9 kW, roughly 8 km (5 miles) of range per hour. DC fast chargers deliver from 50 kW up to 350 kW and more; cars with an 800-volt battery, such as the Hyundai Ioniq 5, can go from 10 to 80 per cent in about 18 minutes at a 350 kW charger.</p>
+$$ P_{\text{AC}} = 3\,U_{\text{phase}}\,I \quad\text{(three phases)}, \qquad P_{\text{DC}} = V_{\text{pack}}\,I $$
+<span class="fx"><b>In words:</b> power is voltage times current. Three phases of 230 V at 16 A give 11 kW; one phase at 32 A gives 7.4 kW. On DC the current flows straight into the pack, so at the same current a pack with twice the voltage takes twice the power. Cables and plugs are limited by current (heat grows as $I^2 R$), which is why 800-volt cars charge fast with thinner cables.<span class="sym">$U_{\text{phase}}$ — voltage of one phase (V, 230 in Europe); $I$ — current (A); $V_{\text{pack}}$ — battery voltage (V, about 350–400 or 700–800)</span></span>
+$$ P = \min\big(P_{\text{charger}},\ I_{\text{max}}\,V_{\text{pack}},\ C_{\text{max}}(\text{SoC}, T)\,Q\,V_{\text{pack}}\big) $$
+<span class="fx"><b>In words:</b> the power you actually get is the smallest of three limits: what the charger can deliver, what its cable may carry at your pack's voltage, and what the battery management allows the cells to take at their present state of charge and temperature. Early in a fast charge one of the first two usually limits; later the battery's own taper takes over.<span class="sym">$P_{\text{charger}}$ — charger's rated power (W); $I_{\text{max}}$ — charger's highest current (A); $C_{\text{max}}$ — highest charging rate the cells may take (1/h, see <a href="../../12-hybrid-electric/lithium-ion-cells/index.html">lithium-ion cells</a>); $Q$ — pack capacity (Ah)</span></span>
+$$ t = \int_{\text{SoC}_1}^{\text{SoC}_2} \frac{E_{\text{pack}}\,d\,\text{SoC}}{P(\text{SoC})} $$
+<span class="fx"><b>In words:</b> the time to charge adds up, piece by piece, the energy each per cent needs divided by the power at that charge. Where the power is low the time piles up: at the top of the charge every per cent takes many times longer than in the middle. Stopping at 80 per cent on a long trip and driving on is often faster than waiting for 100.<span class="sym">$t$ — charging time (h); $E_{\text{pack}}$ — usable pack energy (kWh); $P(\text{SoC})$ — charging power at that state of charge (kW)</span></span>
+<h2>Why the curve tapers, and why cold is slow</h2>
+<p>While charging, lithium ions have to slip into the graphite of each cell's anode. When the anode is nearly full, or when the cell is cold and the ions move slowly, pushing harder makes the lithium plate out on the graphite surface as metal instead, which costs capacity and can damage the cell. Near the top, the cell's voltage also reaches its maximum, about 4.2 V for NMC cells, and the charger must lower the current to hold it there. Many cars therefore warm the battery on the way to a fast charger (preconditioning) when you choose it as a destination in the navigation. Energy is also lost on the way: roughly 5–10 per cent on DC and 10–15 per cent on AC, in the converters, the cables and the battery's internal resistance; the pack's <a href="../../04-oil-cooling-engine-management/cooling-system/index.html">cooling</a> circuit carries the heat away.</p>
+<p><b>About the model.</b> A 75 kWh pack of NMC cells (as on the <a href="../../12-hybrid-electric/lithium-ion-cells/index.html">cells page</a>), 96 in series for the 400-volt class or 192 for the 800-volt class, so its voltage follows the cell curve with charge. The battery may take at most about 2.8C in the middle of the charge, tapering to 1.3C at 80 per cent, 0.6C at 90 and nearly zero at 100; below 25 °C that allowance shrinks (to a quarter at 0 °C and about a tenth at −10 °C), a typical shape, as published charging curves show, not one particular car. The car's on-board charger takes at most 11 kW. Stations' current limits: 125 A at 50 kW, 375 A at 150 kW, 500 A at 350 kW. Efficiency from the grid: 90 per cent on AC, 95 per cent on DC. The battery's temperature stays fixed during the charge (a real one warms up as it charges). Range is counted at 17 kWh per 100 km.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (DC 150 kW, 400-volt pack, 25 °C, 10 → 80 per cent): 52.5 kWh go into the battery in 24.1 minutes. The peak is only 139.9 kW, at the station's limit of 375 A: at about 370 V that is all a 375 A cable can carry. Above about 70 per cent the battery's own taper takes over.</li>
+  <li>Switch to the 800-volt pack: now the station gives its full 150 kW at only 225 A, and the same charge takes 21.6 minutes. At the 350 kW station the 400-volt car is held to 500 A (182.2 kW at the peak, 19.2 minutes), while the 800-volt car reaches 210.5 kW, now limited by its battery, and needs 17.4 minutes.</li>
+  <li>Set the target to 100 per cent: 56.5 minutes instead of 24.1. The last 20 per cent alone (15 kWh) take 32.4 minutes, longer than the 52.5 kWh from 10 to 80.</li>
+  <li>Make it cold: at 0 °C the 10–80 per cent charge takes 69.5 minutes and at −10 °C 2 h 38 min, because the battery allows only a fraction of the current. Then try AC: the 11 kW wallbox needs 4 h 46 min, and the 22 kW one exactly the same, because the car's on-board charger takes only 11 kW; a 2.3 kW household socket needs 22 h 50 min.</li>
+</ul></div>
+<div class="refs">References: US Department of Energy, Alternative Fuels Data Center, "Charging Electric Vehicles at Home" and "Electric Vehicle Charging Stations" (afdc.energy.gov); IEC 61851-1, "Electric vehicle conductive charging system: general requirements" (IEC, 2017); IEC 62196-2/-3, plugs and couplers for AC and DC charging; CHAdeMO Association, history and protocol versions (chademo.com); Hyundai Motor Europe, "IONIQ 5 redefines electric mobility lifestyle" (press kit, 2021: 10–80 per cent in 18 minutes at 350 kW); G. L. Plett, "Battery Management Systems, Volume II: Equivalent-Circuit Methods" (Artech House, 2016), chapter on power limits; J. G. Hayes and G. A. Goodarzi, "Electric Powertrain" (Wiley, 2018), chapter on charging.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="path"></canvas></div>
+  <div class="viz"><canvas id="pw"></canvas></div>
+  <div class="viz"><canvas id="tm"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const E_PACK = 75, OBC = 11, CONS = 17;   // kWh, kW, kWh per 100 km
+const OCV = [[0, 2.9], [0.02, 3.2], [0.05, 3.38], [0.1, 3.47], [0.2, 3.56], [0.3, 3.62], [0.4, 3.66], [0.5, 3.71], [0.6, 3.79], [0.7, 3.87], [0.8, 3.95], [0.9, 4.06], [0.95, 4.12], [1, 4.2]];   // NMC cell, as on the cells page
+const CMAX = [[0, 2.0], [0.1, 2.8], [0.5, 2.8], [0.6, 2.4], [0.7, 1.9], [0.8, 1.3], [0.85, 0.9], [0.9, 0.6], [0.95, 0.35], [1, 0.03]];   // the battery's allowance (C) against charge
+const TF = [[-20, 0.05], [-10, 0.11], [0, 0.25], [10, 0.55], [20, 0.88], [25, 1], [40, 1], [50, 0.6]];   // and against temperature (°C)
+const interp = (p, x) => { if (x <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (x <= p[i][0]) { const u = (x - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return p[i - 1][1] + u * (p[i][1] - p[i - 1][1]); } return p[p.length - 1][1]; };
+const CHG = {
+  ac23: { name: "AC socket 2.3 kW (230 V, 10 A)", ac: true, P: 2.3, I: 10 },
+  ac74: { name: "AC wallbox 7.4 kW (one phase, 32 A)", ac: true, P: 7.4, I: 32 },
+  ac11: { name: "AC wallbox 11 kW (three phases, 16 A)", ac: true, P: 11, I: 16 },
+  ac22: { name: "AC 22 kW (three phases, 32 A)", ac: true, P: 22, I: 32 },
+  dc50: { name: "DC 50 kW (125 A)", ac: false, P: 50, I: 125 },
+  dc150: { name: "DC 150 kW (375 A)", ac: false, P: 150, I: 375 },
+  dc350: { name: "DC 350 kW (500 A)", ac: false, P: 350, I: 500 },
+};
+const NS = { 400: 96, 800: 192 };
+const qAh = (pv) => E_PACK * 1000 / (NS[pv] * 3.7);
+const vPack = (pv, s) => NS[pv] * interp(OCV, s);
+function limits(o, s) {   // kW at the battery: [charger, cable current, battery]
+  const c = CHG[o.chg], V = vPack(o.pv, s);
+  const bat = interp(CMAX, s) * interp(TF, o.T) * qAh(o.pv) * V / 1000;
+  if (c.ac) return [Math.min(c.P, OBC), Infinity, bat];   // the on-board charger converts AC to DC
+  return [c.P, c.I * V / 1000, bat];
+}
+const pAt = (o, s) => Math.min(...limits(o, s));
+function charge(o) {   // o: { chg, pv, T, s0, s1 } → time series
+  const S = { s: [], t: [], p: [], o }, ds = 0.0025;
+  let t = 0, s = o.s0, Eg = 0, pk = 0, pkI = 0;
+  while (s < o.s1 - 1e-9) {
+    const P = pAt(o, s + ds / 2), dE = E_PACK * Math.min(ds, o.s1 - s), dt = dE / P;
+    S.s.push(s); S.t.push(t); S.p.push(P);
+    if (P > pk) { pk = P; pkI = P * 1000 / vPack(o.pv, s); }
+    Eg += dE / (CHG[o.chg].ac ? 0.9 : 0.95); t += dt; s += Math.min(ds, o.s1 - s);
+  }
+  S.s.push(s); S.t.push(t); S.p.push(pAt(o, Math.min(1, s)));
+  S.hours = t; S.E = E_PACK * (o.s1 - o.s0); S.Eg = Eg; S.peak = pk; S.peakI = pkI; S.avg = t > 0 ? S.E / t : 0;
+  const lim = (s0) => { const l = limits(o, s0), m = Math.min(...l); return l.indexOf(m); }; S.limStart = lim(o.s0 + 0.01);
+  return S;
+}
+const PP = new L.Plot("#path", { height: 110, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PW = new L.Plot("#pw", { height: 220, xlim: [0, 100], ylim: [0, 250], pad: { l: 52, b: 34 } });
+const PT = new L.Plot("#tm", { height: 170, xlim: [0, 60], ylim: [0, 100], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  chg: { type: "select", label: "charger", options: Object.fromEntries(Object.entries(CHG).map(([k, c]) => [k, c.name])), value: "dc150" },
+  pv: { type: "select", label: "battery voltage class", options: { 400: "400 V (96 cells in series)", 800: "800 V (192 cells in series)" }, value: "400" },
+  T: { label: "battery temperature", min: -20, max: 45, step: 5, value: 25, fmt: (v) => v + " °C (" + Math.round(v * 1.8 + 32) + " °F)" },
+  s0: { label: "start charge", min: 0, max: 90, step: 5, value: 10, fmt: (v) => v + " %" },
+  s1: { label: "target charge", min: 20, max: 100, step: 5, value: 80, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Charge", primary: true, id: "play" }] },
+}, () => { resim(); tc = S.hours; draw(); });
+let S = null, tc = 0, playing = false;
+function opts() { const s0 = ui.v.s0 / 100, s1 = Math.max(s0 + 0.05, ui.v.s1 / 100); return { chg: ui.v.chg, pv: +ui.v.pv, T: ui.v.T, s0, s1: Math.min(1, s1) }; }
+function resim() { S = charge(opts()); }
+const fmtT = (h) => h >= 1 ? Math.floor(h) + " h " + String(Math.round((h % 1) * 60)).padStart(2, "0") + " min" : Math.round(h * 60) + " min";
+function kAt(t) { let k = 0; while (k < S.t.length - 1 && S.t[k + 1] <= t) k++; return k; }
+function drawPath(P, S, k, hl) {   // where the AC becomes DC
+  const c = P.ctx, W = P.W, H = P.H, ac = CHG[S.o.chg].ac, y = H * 0.52, bw = Math.min(130, W * 0.2), bh = 44;
+  const xs = [8, W * 0.27, W * 0.53, W - bw - 8], pw = S.p[k] || 0;
+  const nm = [["grid", "AC 230/400 V"], [ac ? "wallbox" : "DC station", ac ? "switch + safety" : "AC → DC " + CHG[S.o.chg].P + " kW"], ["on-board charger", ac ? "AC → DC, max 11 kW" : "bypassed"], ["battery", Math.round(vPack(S.o.pv, S.s[k] || S.o.s0)) + " V, " + Math.round((S.s[k] || 0) * 100) + " %"]];
+  c.save(); c.font = "11px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  nm.forEach(([t, sub], j) => { const on = !(j === 2 && !ac), x = xs[j]; c.globalAlpha = on ? 1 : 0.35; c.fillStyle = L.rgba(L.col(j === 3 ? "s3" : j === hl ? "s4" : "ink2"), j === hl ? 0.35 : 0.15); c.fillRect(x, y - bh / 2, bw, bh); c.strokeStyle = L.col(j === hl ? "s4" : "ink2"); c.lineWidth = 1.5; c.strokeRect(x, y - bh / 2, bw, bh);
+    c.fillStyle = L.col("ink"); c.font = "bold 11px sans-serif"; c.fillText(t, x + bw / 2, y - 8); c.font = "10.5px sans-serif"; c.fillStyle = L.col("ink2"); c.fillText(sub, x + bw / 2, y + 9); c.globalAlpha = 1; });
+  const seg = (x0, x1, tone, label) => { c.strokeStyle = L.col(tone); c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); if (label) { c.fillStyle = L.col(tone); c.fillText(label, (x0 + x1) / 2, y - bh / 2 - 8); } };
+  seg(xs[0] + bw, xs[1], "s1", "AC"); seg(xs[1] + bw, xs[2], ac ? "s1" : "s2", ac ? "AC" : "DC"); seg(xs[2] + bw, xs[3], "s2", "DC " + Math.round(pw * 1000 / vPack(S.o.pv, S.s[k] || S.o.s0)) + " A");
+  if (!ac) { c.strokeStyle = L.col("s2"); c.lineWidth = 3; c.setLineDash([]); c.beginPath(); c.moveTo(xs[1] + bw, y + 6); c.lineTo(xs[1] + bw + 10, y + 6); c.lineTo(xs[1] + bw + 10, y + bh / 2 + 10); c.lineTo(xs[3] - 10, y + bh / 2 + 10); c.lineTo(xs[3] - 10, y + 6); c.lineTo(xs[3], y + 6); c.stroke(); }
+  c.fillStyle = L.col("ink"); c.textAlign = "left"; c.fillText("into the battery now: " + pw.toFixed(1) + " kW", 8, 12);
+  c.restore();
+}
+function draw() {
+  if (!S) resim();
+  const k = kAt(tc), o = S.o;
+  PP.clear(); drawPath(PP, S, k, -1);
+  const sx = L.linspace(0, 1, 201), lim = sx.map((s) => limits(o, s)), ymax = Math.max(12, Math.min(260, Math.max(...lim.map((l) => Math.min(l[0], l[1], 400))) * 1.15, Math.max(...lim.map((l) => l[2])) * 1.15));
+  PW.setLimits([0, 100], [0, ymax]); PW.clear().axes({ xlabel: "state of charge (%)", ylabel: "power into battery (kW)", grid: true });
+  PW.rect(o.s0 * 100, 0, o.s1 * 100, ymax, { fill: L.col("s3"), alpha: 0.08 });
+  PW.line(sx.map((s) => s * 100), lim.map((l) => Math.min(l[2], ymax * 1.5)), { color: L.col("s7"), width: 1.5, dash: [5, 4] });
+  PW.line(sx.map((s) => s * 100), lim.map((l) => Math.min(l[0], ymax * 1.5)), { color: L.col("ink2"), width: 1.5, dash: [2, 3] });
+  if (!CHG[o.chg].ac) PW.line(sx.map((s) => s * 100), lim.map((l) => Math.min(l[1], ymax * 1.5)), { color: L.col("s4"), width: 1.5, dash: [6, 3] });
+  PW.line(sx.map((s) => s * 100), sx.map((s) => pAt(o, s)), { color: L.col("s1"), width: 1.2, alpha: 0.35 });
+  PW.line(S.s.slice(0, k + 1).map((s) => s * 100), S.p.slice(0, k + 1), { color: L.col("s1"), width: 3 });
+  PW.dot(S.s[k] * 100, S.p[k], { r: 6, color: L.col("s1") });
+  const tmax = Math.max(0.25, S.hours) * 60 * 1.05;
+  PT.setLimits([0, tmax], [0, 100]); PT.clear().axes({ xlabel: "time (min)", ylabel: "charge (%)", grid: true });
+  PT.line(S.t.map((t) => t * 60), S.s.map((s) => s * 100), { color: L.col("s3"), width: 1.2, alpha: 0.35 });
+  PT.line(S.t.slice(0, k + 1).map((t) => t * 60), S.s.slice(0, k + 1).map((s) => s * 100), { color: L.col("s3"), width: 3 });
+  PT.hline(o.s1 * 100, { color: L.col("ink2"), dash: [4, 4], width: 1 }); PT.dot(S.t[k] * 60, S.s[k] * 100, { r: 5, color: L.col("s3") });
+  const names = ["the charger", "the charger's current at this voltage", "the battery"];
+  L.readout("#ro", {
+    "time to target": fmtT(S.hours), "energy into battery": S.E.toFixed(1) + " kWh (" + S.Eg.toFixed(1) + " kWh from the grid)",
+    "average power": S.avg.toFixed(1) + " kW", "peak power": S.peak.toFixed(1) + " kW (" + Math.round(S.peakI) + " A DC into the battery)",
+    "limited at the start by": CHG[o.chg].ac ? (CHG[o.chg].P > OBC ? "the car's 11 kW on-board charger" : "the wallbox or socket") : names[S.limStart],
+    "range added": Math.round(S.E / CONS * 100) + " km (" + Math.round(S.E / CONS * 100 / 1.609) + " miles)",
+  });
+}
+[PP, PW, PT].forEach((P) => P.ondraw = draw);
+L.legend("#leg", [{ label: "charging power", color: L.col("s1"), kind: "line" }, { label: "battery allows", color: L.col("s7"), kind: "dash" }, { label: "charger power", color: L.col("ink2"), kind: "dash" }, { label: "charger current × pack voltage", color: L.col("s4"), kind: "dash" }, { label: "charge over time", color: L.col("s3"), kind: "line" }, { label: "start → target", color: L.col("s3"), kind: "box" }]);
+const loop = L.loop((dt) => {
+  if (!playing) { tc = 0; playing = true; }
+  tc = Math.min(S.hours, tc + dt * S.hours / 6); draw();
+  if (tc >= S.hours) { playing = false; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Charge", "⏸ Pause"]);
+function init() { playing = false; resim(); tc = S.hours; }
+// mechanism flow: plugging in, AC against DC, and the default DC charge
+(() => {
+  const o = { chg: "dc150", pv: 400, T: 25, s0: 0.1, s1: 1 }, A = charge(o), Aac = charge(Object.assign({}, o, { chg: "ac11", s1: 0.8 })), C0 = charge(Object.assign({}, o, { T: 0 }));
+  const k80 = A.s.findIndex((s) => s >= 0.8 - 1e-9), t80 = A.t[k80];
+  const path = (g, T, k, hl, y) => { const ctx = g.ctx; ctx.save(); ctx.translate(0, y); drawPath({ ctx, W: g.W, H: 110 }, T, k, hl); ctx.restore(); };
+  function curve(g, p, y0, cold) {
+    const x0 = 52, x1 = g.W - 14, y1 = g.H - 30, X = (s) => x0 + s * (x1 - x0), Y = (P) => y1 - P / 220 * (y1 - y0);
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.line([[x0, y0], [x0, y1]], { color: "axis", lw: 1 });
+    [0, 25, 50, 75, 100].forEach((q) => g.text(X(q / 100), y1 + 12, q + " %", { size: 10.5, color: "ink2", align: "center" }));
+    [50, 100, 150, 200].forEach((P) => g.text(x0 - 6, Y(P), P + " kW", { size: 10.5, color: "ink2", align: "right" }));
+    const bat = [], cur = []; for (let s = 0; s <= 1.0001; s += 0.01) { const l = limits(o, s); bat.push([X(s), Y(Math.min(215, l[2]))]); cur.push([X(s), Y(Math.min(l[0], l[1]))]); }
+    g.line(bat, { color: "s7", lw: 1.5, dash: [5, 4] }); g.line(cur, { color: "s4", lw: 1.5, dash: [6, 3] });
+    const n = Math.round(p * (A.s.length - 1)); g.line(A.s.slice(0, n + 1).map((s, j) => [X(s), Y(A.p[j])]), { color: "s1", lw: 3 }); g.dot(X(A.s[n]), Y(A.p[n]), 6, { tone: "s1" });
+    if (cold) { const m = Math.round(p * (C0.s.length - 1)); g.line(C0.s.slice(0, m + 1).map((s, j) => [X(s), Y(C0.p[j])]), { color: "s8", lw: 2.5 }); }
+    g.text(x1, y0 + 2, "battery allows (purple), station limit (amber)", { size: 10.5, color: "ink2", align: "right" });
+    return { X, Y };
+  }
+  const steps = [
+    { how: 0, title: "Handshake before any power flows", dur: 4,
+      text: "The car tells the station its battery voltage (" + Math.round(vPack(400, 0.1)) + " V at 10 per cent) and the most current it wants; the station checks the cable's earth and insulation. Only then do the contactors close.",
+      draw(g, p) {
+        const W = g.W, y = g.H * 0.3, bw = Math.min(170, W * 0.3);
+        g.box(16, y, bw, 70, { text: "car (battery management)", sub: "400 V class · wants up to 600 A", size: 11, tone: "s3" });
+        g.box(W - bw - 16, y, bw, 70, { text: "DC station", sub: "150 kW · max 375 A", size: 11, tone: "s4" });
+        const msgs = ["voltage " + Math.round(vPack(400, 0.1)) + " V, current up to 600 A?", "I can give 375 A, 150 kW", "insulation check: OK", "contactors closed: charging"];
+        msgs.forEach((m, j) => { const a = g.seg(p, j * 0.22, j * 0.22 + 0.2); if (a <= 0) return; const ltr = j % 2 === 0, yy = y + 90 + j * 26;
+          g.arrow(ltr ? 16 + bw : W - bw - 16, yy, ltr ? 16 + bw + (W - 2 * bw - 32) * a : W - bw - 16 - (W - 2 * bw - 32) * a, yy, { color: j === 3 ? "s3" : "ink2", lw: 2 });
+          g.text(W / 2, yy - 9, m, { size: 11, color: j === 3 ? "s3" : "ink", align: "center" }); });
+      } },
+    { how: 1, title: "AC: the car converts", dur: 4,
+      text: "At an 11 kW wallbox the grid's alternating current goes into the car, and its on-board charger turns it into direct current: 3 × 230 V × 16 A = 11 kW. From 10 to 80 per cent that takes " + fmtT(Aac.hours) + ".",
+      draw(g, p) { path(g, Aac, Math.round(p * (Aac.s.length - 1) * 0.5), 2, g.H * 0.25); } },
+    { how: 2, title: "DC: the station converts", dur: 4,
+      text: "At a DC station the converter is in the cabinet, and the car's on-board charger is bypassed. The station could give 150 kW, but its 375 A limit at a " + Math.round(vPack(400, 0.3)) + " V pack gives " + Math.round(limits(o, 0.3)[1]) + " kW.",
+      draw(g, p) { path(g, A, Math.round(g.lerp(0, A.s.findIndex((s) => s >= 0.3), p)), 1, g.H * 0.25); } },
+    { how: 3, title: "The battery sets the pace", dur: 5,
+      text: "The battery management allows up to 2.8C while the pack is warm and half empty, less as it fills: above about 70 per cent its allowance falls below the station's limit. In the cold it allows far less: at 0 °C (red) the peak is only " + C0.peak.toFixed(0) + " kW.",
+      draw(g, p) { curve(g, p * (k80 / (A.s.length - 1)), 26, p > 0.3); } },
+    { how: 4, title: "Constant voltage: the slow last 20 per cent", dur: 5,
+      text: "From 10 to 80 per cent took " + Math.round(t80 * 60) + " minutes; near the top the cells hold their highest voltage and the current shrinks step by step, so 80 to 100 per cent takes another " + Math.round((A.hours - t80) * 60) + " minutes.",
+      draw(g, p) { const k = Math.round(g.lerp(k80, A.s.length - 1, p)); curve(g, k / (A.s.length - 1), 26, false); g.chip(g.W - 14, 46, Math.round(A.s[k] * 100) + " % after " + Math.round(A.t[k] * 60) + " min", { tone: "s1", align: "right" }); } },
+  ];
+  L.flow({ title: "Watch a car charge", steps, height: (w) => Math.max(280, Math.min(320, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

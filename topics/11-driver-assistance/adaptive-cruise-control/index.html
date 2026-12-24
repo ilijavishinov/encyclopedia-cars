@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruise &amp; adaptive cruise control</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="adaptive-cruise-control">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Adaptive cruise control is a comfort system, not an autopilot: you stay responsible for the car. It brakes only gently (about a third of what the brakes can do), may not react to stopped cars, cyclists or vehicles cutting in, and works poorly in heavy rain, snow or with a dirty sensor. Keep your foot ready, take over at once when the car warns you, and don't use cruise control on slippery roads.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Ordinary cruise control does what your right foot does on an empty motorway: it watches the speedometer, and when the speed drops a little (a hill, a headwind) it opens the throttle a little more; when the speed creeps up, it backs off. That is a feedback loop: measure, compare with the target, correct, again and again. Adaptive cruise control adds eyes: a radar behind the grille measures the distance and the closing speed of the car ahead. When that car is slower, the system stops aiming at your set speed and aims at a gap instead, measured in seconds, so the distance grows with speed the way a good driver's does.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The driver sets a speed and a time gap. On a clear road the speed loop compares the measured speed with the set speed and opens or closes the throttle in proportion to the error.</li>
+    <li>A radar sends out radio waves at about 77 GHz. The echo's delay gives the distance to the car ahead, and its Doppler shift gives how fast the gap is closing.</li>
+    <li>When a slower car is ahead, the computer works out the gap it wants, a standstill distance plus the time gap times your speed, and asks for an acceleration from the gap error and the speed difference: the car slows to match.</li>
+    <li>If the car ahead brakes, ACC brakes too, but only up to about 3.5 m/s². If it would need more, it sounds a take-over warning: now the driver must brake.</li>
+    <li>When the road clears, the gap error turns positive, the speed loop wins again, and the car accelerates gently back to the set speed.</li>
+  </ol>
+</div>
+<h2>From a blind inventor to radar</h2>
+<p>Cruise control was invented by Ralph Teetor, a blind engineer said to be annoyed by his driver's habit of speeding up and slowing down while talking. His "Speedostat" was patented in 1950 and first sold on the 1958 Chrysler Imperial as "Auto-Pilot"; Cadillac later gave it the name cruise control. Early systems were mechanical and vacuum-driven; today the engine computer simply adjusts the electronic throttle. In 1995 Mitsubishi offered "Preview Distance Control" on the Diamante in Japan, with a laser (lidar) sensor that could close the throttle and change down but not brake. Mercedes-Benz offered "Distronic", the first radar ACC, on the S-Class presented in 1998 (on sale from 1999); later systems added full braking authority and "stop and go" down to standstill. The standard ISO 15622 sets what an ACC must do: for instance, the shortest time gap a driver may choose is 0.8 s, and at least one setting must lie between 1.5 and 2.2 s.</p>
+$$ a_{\text{speed}} = k_v\,(v_{\text{set}} - v) $$
+<span class="fx"><b>In words:</b> the speed loop. The further you are below the set speed, the harder it accelerates; above it, it backs off. Real systems add an integral term, which slowly adds throttle as long as any error remains, so that a long hill or a headwind does not leave the car permanently a little slow.<span class="sym">$a_{\text{speed}}$ — acceleration asked for (m/s²); $k_v$ — speed gain (1/s, here 0.3); $v_{\text{set}}$ — set speed (m/s); $v$ — measured speed (m/s)</span></span>
+$$ d^{*} = d_0 + \tau\,v $$
+<span class="fx"><b>In words:</b> the gap ACC aims for grows in proportion to speed, so the time to reach the other car's position stays the same: with a time gap of 1.8 s that is 50 m at 90 km/h and 27.5 m at 45 km/h. The small standstill distance keeps the cars apart when both stop. This is the "two-second rule" made automatic (see <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a>).<span class="sym">$d^{*}$ — wanted gap (m); $d_0$ — standstill distance (m, here 5); $\tau$ — time gap (s); $v$ — your speed (m/s)</span></span>
+$$ a_{\text{gap}} = k_1\,(d - d^{*}) + k_2\,(v_{\text{lead}} - v), \qquad a = \min(a_{\text{speed}},\, a_{\text{gap}}) $$
+<span class="fx"><b>In words:</b> the gap loop. It accelerates when the gap is too big and brakes when it is too small, and it also reacts to the closing speed straight away, before the gap has had time to shrink: that second term is what makes it smooth and quick. Whichever of the two loops asks for less wins, and the result is clipped to what a comfort system may do (here −3.5 to +2 m/s²). High gains react sharply but feel jerky; low gains are smooth but let the gap shrink further when the car ahead brakes.<span class="sym">$d$ — measured gap (m); $v_{\text{lead}}$ — speed of the car ahead (m/s); $k_1$ — gap gain (1/s²); $k_2$ — speed-difference gain (1/s)</span></span>
+<h2>The radar</h2>
+<p>Most ACC radars work in the 76–77 GHz band, with a wavelength of about 4 mm. The distance comes from the time the echo takes: radio waves travel at the speed of light, so a car 50 m ahead returns the echo after 0.33 microseconds. In practice the radar sweeps its frequency up and down (FMCW radar) and measures the difference between the outgoing and the returning frequency, which is easier than timing nanoseconds. The relative speed comes from the Doppler effect: a gap closing at 1 m/s shifts the echo's frequency by about 513 Hz. Several receiving antennas compare the echo's arrival to find the angle, so the system can tell whether a car is in your lane or the next one.</p>
+$$ f_D = \frac{2\,v_{\text{rel}}\,f_0}{c} $$
+<span class="fx"><b>In words:</b> the echo from a car coming closer returns at a slightly higher frequency, twice the usual Doppler shift because the wave travels out and back. At 77 GHz each metre per second of closing speed adds about 513 Hz, easy to measure precisely.<span class="sym">$f_D$ — Doppler shift (Hz); $v_{\text{rel}}$ — closing speed (m/s); $f_0$ — radar frequency (Hz, 77 GHz); $c$ — speed of light, 3.0 × 10⁸ m/s</span></span>
+<div class="callout"><b>Common misconception</b>"ACC will stop for anything." Many systems ignore objects that were never seen moving (a stopped car around a bend looks much like a sign or a bridge to a radar), and their braking is limited by design. Automatic emergency braking is a separate system that may brake harder at the last moment; ACC itself is for following traffic comfortably.</div>
+<p><b>About the model.</b> Your car starts at the set speed with a car 120 m ahead doing 90 km/h. At t = 20 s that car brakes at the chosen rate down to 45 km/h, holds it for 6 s, speeds up again at 1.5 m/s² to 90 km/h, and from t = 38 s moves into the next lane; from t = 40 s the radar no longer counts it. The radar sees 150 m ahead and measures perfectly. Your car's engine and brakes answer the asked-for acceleration with a lag of 0.5 s; ACC may ask for −3.5 to +2 m/s² and issues a take-over warning when stopping behind the other car would take more than 3.5 m/s². Gains $k_v$ = 0.3/s, and at "gain 1" $k_1$ = 0.2/s², $k_2$ = 0.6/s; the gain slider scales both. Nobody else brakes in this toy: a real driver would react to the warning, and automatic emergency braking would step in.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (adaptive cruise, set to 110 km/h, time gap 1.8 s, gain ×1, the car ahead brakes at 3 m/s²): your car closes in and settles behind it, 50.8 m back at 90.8 km/h just before t = 20 s. When the car ahead brakes, ACC brakes at up to 2.87 m/s², and the closest approach is 28.7 m at 45 km/h, just above the wanted 27.5 m. Once the lane is clear it is back at 110 km/h at t = 47.6 s.</li>
+  <li>Make the car ahead brake at 6 m/s²: ACC reaches its limit (3.48 m/s²) and sounds the take-over warning at t = 20.2 s; thanks to the 1.8 s gap it still keeps 28.1 m. Now shorten the time gap to 0.8 s: the gap shrinks to 4.2 m, a time gap of only 0.32 s. Short gaps leave nothing in reserve.</li>
+  <li>Back at the defaults, turn the gain down to ×0.3: the sluggish loop lets the gap shrink to 12.1 m (0.92 s) and needs a warning at t = 23.0 s. At ×3 it holds 30.8 m but jerks the car more (the largest jerk rises from 2.37 to 3.61 m/s³). Gain ×0.3 with a 0.8 s gap and 6 m/s² braking ends in a collision at t = 22.6 s, closing at 33 km/h.</li>
+  <li>Choose plain cruise control: it holds 110 km/h perfectly, and that is the problem. It has no idea the slower car is there and hits it at t = 20.7 s, closing at 27 km/h.</li>
+</ul></div>
+<div class="refs">References: H. Winner, S. Hakuli, F. Lotz and C. Singer (eds.), "Handbook of Driver Assistance Systems" (Springer, 2016), chapter "Adaptive Cruise Control"; ISO 15622, "Intelligent transport systems: Adaptive cruise control systems: Performance requirements and test procedures" (ISO, 2018); R. Rajamani, "Vehicle Dynamics and Control" (2nd ed., Springer, 2012), chapters 5 and 6 (cruise and adaptive cruise control, constant time-gap policy); K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapter on adaptive cruise control; Smithsonian Magazine, "The Sightless Visionary Who Invented Cruise Control" (2018); Mercedes-Benz Classic archive, "220 series S-Class Saloons 1998–2002".</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="road"></canvas></div>
+  <div class="viz"><canvas id="spd"></canvas></div>
+  <div class="viz"><canvas id="gap"></canvas></div>
+  <div class="viz"><canvas id="acc"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const DT = 0.02, T_END = 55, T_BRAKE = 20, T_LANE = 38, T_GONE = 40, V_LEAD = 90 / 3.6, V_LOW = 45 / 3.6, HOLD = 6, A_UP = 1.5, D0 = 5, GAP0 = 120, RANGE = 150;
+const KV = 0.3, K1 = 0.2, K2 = 0.6, A_MIN = -3.5, A_MAX = 2.0, LAG = 0.5, CAR = 4.5;
+function leadSpeed(t, aL) {   // the car ahead: 90 km/h, brakes at aL down to 45 km/h, holds, speeds up again
+  const t1 = T_BRAKE + (V_LEAD - V_LOW) / aL, t2 = t1 + HOLD, t3 = t2 + (V_LEAD - V_LOW) / A_UP;
+  if (t < T_BRAKE) return V_LEAD; if (t < t1) return V_LEAD - aL * (t - T_BRAKE); if (t < t2) return V_LOW; if (t < t3) return V_LOW + A_UP * (t - t2); return V_LEAD;
+}
+function simulate(o) {   // o: { vset (m/s), tau (s), gain, aL (m/s²), acc (bool) }
+  let v = o.vset, a = 0, xe = 0, xl = GAP0, crash = null, tor = null;
+  const S = { t: [], v: [], vl: [], d: [], dstar: [], a: [], acmd: [], mode: [], tor: [], o };
+  const n = Math.round(T_END / DT);
+  for (let i = 0; i <= n; i++) {
+    const t = i * DT, vl = leadSpeed(t, o.aL), d = xl - xe - CAR;
+    const aS = KV * (o.vset - v), seen = o.acc && d < RANGE && t < T_GONE, dstar = D0 + o.tau * v;   // from T_GONE the car ahead has left your lane
+    const aG = seen ? o.gain * (K1 * (d - dstar) + K2 * (vl - v)) : Infinity;
+    let acmd = Math.min(aS, aG), mode = aG < aS ? 1 : 0;
+    acmd = Math.max(A_MIN, Math.min(A_MAX, acmd));
+    const aLnow = (leadSpeed(t - DT, o.aL) - vl) / DT, room = d - 2 - v * LAG / 2;   // the radar sees the car ahead slowing at aLnow
+    const need = !seen ? 0 : aLnow > 0.5 ? v * v / (2 * Math.max(0.5, room + vl * vl / (2 * aLnow))) : v > vl ? (v - vl) ** 2 / (2 * Math.max(0.5, room)) : 0;   // braking needed if it went on to a stop
+    const warn = need > -A_MIN;
+    if (warn && tor === null && t > 1) tor = t;
+    if (i % 5 === 0) { S.t.push(t); S.v.push(v); S.vl.push(vl); S.d.push(d); S.dstar.push(dstar); S.a.push(a); S.acmd.push(acmd); S.mode.push(mode); S.tor.push(warn ? 1 : 0); }
+    if (d <= 0 && t < T_GONE) { crash = { t, dv: (v - vl) * 3.6 }; break; }
+    a += (acmd - a) * DT / LAG; v = Math.max(0, v + a * DT); xe += v * DT; xl += vl * DT;
+  }
+  S.crash = crash; S.tor0 = tor; S.tEnd = S.t[S.t.length - 1];
+  let kmin = -1; for (let k = 0; k < S.t.length; k++) if (S.t[k] >= T_BRAKE && S.t[k] < T_LANE && (kmin < 0 || S.d[k] < S.d[kmin])) kmin = k;
+  S.kmin = kmin; S.dmin = kmin >= 0 ? S.d[kmin] : null;
+  let tg = Infinity; for (let k = 0; k < S.t.length; k++) if (S.t[k] >= T_BRAKE && S.t[k] < T_LANE && S.v[k] > 1) tg = Math.min(tg, S.d[k] / S.v[k]); S.tgMin = tg;
+  let jk = 0; for (let k = 1; k < S.t.length; k++) jk = Math.max(jk, Math.abs(S.a[k] - S.a[k - 1]) / (DT * 5)); S.jerk = jk;
+  let us = Infinity; for (let k = 0; k < S.t.length && S.t[k] < T_BRAKE; k++) if (S.mode[k]) us = Math.min(us, S.d[k] - S.dstar[k]); S.under = us;
+  const kb = S.t.findIndex((t) => t >= T_BRAKE - 0.1); S.dFollow = kb >= 0 ? S.d[kb] : null; S.vFollow = kb >= 0 ? S.v[kb] : null;
+  S.aMin = Math.min(...S.a); S.aMax = Math.max(...S.a.slice(Math.max(0, kb)));
+  return S;
+}
+const PR = new L.Plot("#road", { height: 120, xlim: [-10, 160], ylim: [-3, 3], pad: { l: 14, r: 14, t: 22, b: 26 } });
+const PS = new L.Plot("#spd", { height: 170, xlim: [0, T_END], ylim: [0, 140], pad: { l: 52, b: 32 } });
+const PG = new L.Plot("#gap", { height: 150, xlim: [0, T_END], ylim: [0, 130], pad: { l: 52, b: 32 } });
+const PA = new L.Plot("#acc", { height: 130, xlim: [0, T_END], ylim: [-8, 3], pad: { l: 52, b: 32 } });
+const ui = L.controls("#ctl", {
+  mode: { type: "select", label: "system", options: { acc: "adaptive cruise (radar on)", cc: "plain cruise control (no radar)" }, value: "acc" },
+  vset: { label: "set speed", min: 80, max: 130, step: 5, value: 110, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  tau: { label: "time gap", min: 0.8, max: 2.5, step: 0.1, value: 1.8, fmt: (v) => v.toFixed(1) + " s" },
+  gain: { label: "controller gain", min: 0.3, max: 3, step: 0.1, value: 1, fmt: (v) => "× " + v.toFixed(1) },
+  aL: { label: "car ahead brakes at", min: 1, max: 8, step: 0.5, value: 3, fmt: (v) => v.toFixed(1) + " m/s² (" + (v / 9.81).toFixed(2) + " g)" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive", primary: true, id: "play" }] },
+}, () => { resim(); tc = S.tEnd; draw(); });
+let S = null, tc = 0, playing = false;
+function resim() { S = simulate({ vset: ui.v.vset / 3.6, tau: ui.v.tau, gain: ui.v.gain, aL: ui.v.aL, acc: ui.v.mode === "acc" }); }
+const kAt = (t) => Math.max(0, Math.min(S.t.length - 1, Math.round(t / (DT * 5))));
+function drawRoad(P, k) {
+  const d = S.d[k], seen = S.o.acc && d < RANGE;
+  P.clear();
+  P.rect(-10, -2.6, 160, 2.6, { fill: L.col("ink2"), alpha: 0.12 }); P.hline(0, { color: L.col("ink2"), dash: [10, 10], width: 1 });
+  [-2.6, 2.6].forEach((y) => P.hline(y, { color: L.col("ink2"), width: 1.5 }));
+  if (seen) { const c = P.ctx; c.save(); c.fillStyle = L.rgba(L.col("s3"), 0.13); c.beginPath(); c.moveTo(P.X(0), P.Y(-1.3)); c.lineTo(P.X(158), P.Y(-2.6)); c.lineTo(P.X(158), P.Y(2.6)); c.closePath(); c.fill(); c.restore(); }
+  P.rect(-CAR, -2.1, 0, -0.5, { fill: L.col("s1"), alpha: 0.85, stroke: L.col("ink"), width: 1 });
+  const lat = 2.6 * Math.max(0, Math.min(1, (S.t[k] - T_LANE) / (T_GONE + 1 - T_LANE)));   // the car ahead moves to the next lane
+  if (d < 158 && d > 0) P.rect(d, -2.1 + lat, d + CAR, -0.5 + lat, { fill: L.col("s2"), alpha: 0.85, stroke: L.col("ink"), width: 1 });
+  if (d < 158 && d > 2 && S.t[k] < T_GONE) { P.arrow(0.5, 1.2, d - 0.5, 1.2, { color: L.col("ink2"), head: 6, width: 1 }); P.text(Math.round(d) + " m · " + (d / Math.max(0.1, S.v[k])).toFixed(1) + " s", Math.min(d / 2, 120), 1.9, { size: 11, color: L.col("ink") }); }
+  else if (S.t[k] < T_GONE) P.text("car ahead " + Math.round(d) + " m away", 140, 1.4, { size: 11, align: "right", color: L.col("ink2") });
+  P.text("you " + Math.round(S.v[k] * 3.6) + " km/h", -CAR, -2.9, { size: 11, align: "left", color: L.col("s1"), baseline: "top" });
+  if (d < 158 && d > 0) P.text(Math.round(S.vl[k] * 3.6) + " km/h", d, -2.9 + lat, { size: 11, align: "left", color: L.col("s2"), baseline: "top" });
+  const tag = S.crash && k === S.t.length - 1 ? ["collision at " + Math.round(S.crash.dv) + " km/h closing speed", "s8"] : S.tor[k] ? ["⚠ take over: brake!", "s8"] : !S.o.acc ? ["cruise: holding " + Math.round(S.o.vset * 3.6) + " km/h", "s1"] : S.mode[k] ? ["following: gap loop in charge", "s3"] : S.t[k] >= T_GONE ? ["road clear: back to the set speed", "s1"] : ["cruising at set speed", "s1"];
+  P.text(tag[0], P.pr - 2, P.pt - 10, { px: true, size: 12, weight: "bold", align: "right", color: L.col(tag[1]) });
+  P.text("t = " + S.t[k].toFixed(1) + " s", P.pl, P.pt - 10, { px: true, size: 11, align: "left", color: L.col("ink2") });
+}
+function draw() {
+  if (!S) resim();
+  const k = kAt(tc), kk = Math.min(k, S.t.length - 1), cut = (arr) => arr.slice(0, kk + 1), tt = cut(S.t);
+  drawRoad(PR, kk);
+  PS.setLimits([0, T_END], [0, 140]); PS.clear().axes({ xlabel: "time (s)", ylabel: "speed (km/h)", grid: true });
+  PS.hline(S.o.vset * 3.6, { color: L.col("ink2"), dash: [5, 4], width: 1 });
+  PS.line(S.t, S.vl.map((v) => v * 3.6), { color: L.col("s2"), width: 1.2, alpha: 0.35 });
+  PS.line(tt, cut(S.vl).map((v) => v * 3.6), { color: L.col("s2"), width: 2 }); PS.line(tt, cut(S.v).map((v) => v * 3.6), { color: L.col("s1"), width: 2.5 });
+  const dm = Math.max(130, ...S.d.filter((x) => x < 400)) ;
+  PG.setLimits([0, T_END], [0, Math.min(160, dm * 1.05)]); PG.clear().axes({ xlabel: "time (s)", ylabel: "gap (m)", grid: true });
+  const kg = Math.min(kk, kAt(T_GONE)), tg = S.t.slice(0, kg + 1);   // after T_GONE the car ahead is in another lane
+  if (S.o.acc) PG.line(tg, S.dstar.slice(0, kg + 1), { color: L.col("ink"), width: 1.5, dash: [5, 4] });
+  PG.line(tg, S.d.slice(0, kg + 1).map((x) => Math.min(x, 159)), { color: L.col("s3"), width: 2.5 });
+  if (kk >= kAt(T_GONE)) PG.text("lane clear", T_GONE, 8, { size: 10.5, align: "left", dx: 4, color: L.col("ink2") });
+  if (S.kmin >= 0 && S.kmin <= kk) { PG.marker(S.t[S.kmin], S.d[S.kmin], { r: 6, color: L.col("s8") }); PG.text("closest " + S.d[S.kmin].toFixed(1) + " m", S.t[S.kmin], S.d[S.kmin], { size: 11, dx: 8, dy: 12, align: "left", color: L.col("s8") }); }
+  PA.setLimits([0, T_END], [-8, 3]); PA.clear().axes({ xlabel: "time (s)", ylabel: "accel. (m/s²)", grid: true });
+  PA.rect(0, A_MIN, T_END, A_MAX, { fill: L.col("s3"), alpha: 0.08 });
+  [A_MIN, A_MAX].forEach((y) => PA.hline(y, { color: L.col("s3"), dash: [3, 3], width: 1 }));
+  PA.line(tt, cut(S.vl).map((v, j) => j ? (v - S.vl[j - 1]) / (DT * 5) : 0), { color: L.col("s2"), width: 1.5 });
+  PA.line(tt, cut(S.a), { color: L.col("s1"), width: 2.5 });
+  for (let j = 0; j <= kk; j++) if (S.tor[j]) PA.rect(S.t[j], -8, S.t[j] + DT * 5, -7.3, { fill: L.col("s8"), alpha: 0.8 });
+  [PS, PG, PA].forEach((P) => P.vline(S.t[kk], { color: L.col("ink2"), width: 1 }));
+  L.readout("#ro", {
+    "following just before t = 20 s": S.dFollow === null || S.crash && S.crash.t < T_BRAKE ? "—" : S.dFollow.toFixed(1) + " m at " + Math.round(S.vFollow * 3.6) + " km/h (" + (S.dFollow / S.vFollow).toFixed(2) + " s)",
+    "closest approach": S.crash ? "collision at t = " + S.crash.t.toFixed(1) + " s" : S.dmin.toFixed(1) + " m",
+    "shortest time gap (t = 20–38 s)": S.crash ? "—" : S.tgMin.toFixed(2) + " s",
+    "largest jerk": S.jerk.toFixed(1) + " m/s³",
+    "hardest braking": (-S.aMin).toFixed(2) + " m/s²",
+    "take-over warning": S.tor0 === null ? "none" : "at t = " + S.tor0.toFixed(1) + " s",
+    "back at set speed (road clear from t = 40 s)": (() => { const j = S.t.findIndex((t, q) => t > T_GONE && Math.abs(S.v[q] - S.o.vset) < 0.5); return S.crash ? "—" : j < 0 ? "not by t = 55 s" : "at t = " + S.t[j].toFixed(1) + " s"; })(),
+  });
+}
+[PR, PS, PG, PA].forEach((P) => P.ondraw = draw);
+L.legend("#leg", [{ label: "your car", color: L.col("s1"), kind: "line" }, { label: "car ahead", color: L.col("s2"), kind: "line" }, { label: "set speed", color: L.col("ink2"), kind: "dash" }, { label: "gap", color: L.col("s3"), kind: "line" }, { label: "wanted gap d*", color: L.col("ink"), kind: "dash" }, { label: "ACC's limits", color: L.col("s3"), kind: "box" }, { label: "take-over warning", color: L.col("s8"), kind: "box" }]);
+const loop = L.loop((dt) => {
+  if (!playing) { tc = 0; playing = true; }
+  tc = Math.min(S.tEnd, tc + dt * 6); draw();
+  if (tc >= S.tEnd) { playing = false; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Drive", "⏸ Pause"]);
+function init() { playing = false; resim(); tc = S.tEnd; }
+// mechanism flow: the default drive, step by step
+(() => {
+  const o = { vset: 110 / 3.6, tau: 1.8, gain: 1, aL: 3, acc: true }, A = simulate(o), B = simulate(Object.assign({}, o, { aL: 6 }));
+  const K = (t) => Math.max(0, Math.min(A.t.length - 1, Math.round(t / (DT * 5))));
+  const kb = K(T_BRAKE - 0.1), back = A.t.findIndex((t, q) => t > T_GONE && Math.abs(A.v[q] - o.vset) < 0.5);
+  const c = 3.0e8, f0 = 77e9, dv0 = A.v[0] - A.vl[0], fd = 2 * dv0 * f0 / c, echo = 2 * A.d[0] / c * 1e6;
+  function road(g, k, y0, h, opt) {
+    const W = g.W, x0 = 16, x1 = W - 16, X = (m) => x0 + (m + 6) / 156 * (x1 - x0), lane = h / 2, d = A.d[k];
+    g.line([[x0, y0], [x1, y0]], { color: "ink2", lw: 1.5 }); g.line([[x0, y0 + h], [x1, y0 + h]], { color: "ink2", lw: 1.5 }); g.line([[x0, y0 + lane], [x1, y0 + lane]], { color: "ink2", lw: 1, dash: [10, 10] });
+    const lat = lane * Math.max(0, Math.min(1, (A.t[k] - T_LANE) / (T_GONE + 1 - T_LANE)));
+    const cw = Math.max(30, X(CAR) - X(0));   // cars drawn at least 30 px long so they stay visible
+    g.box(X(0) - cw, y0 + lane + 5, cw, lane - 10, { tone: "s1", alpha: 0.9 });
+    if (d < 150 && d > 0) g.box(X(d), y0 + lane + 5 - lat, cw, lane - 10, { tone: "s2", alpha: 0.9 });
+    if (opt && opt.waves !== undefined) {   // radar pulses travelling out and back
+      for (let j = 0; j < 3; j++) { const u = (opt.waves * 1.5 + j / 3) % 1, out = u < 0.5, xx = out ? X(0) + (X(d) - X(0)) * u * 2 : X(d) - (X(d) - X(0)) * (u - 0.5) * 2;
+        g.ring(xx, y0 + lane * 1.5, 6 + 4 * j % 8, { tone: out ? "s3" : "s7", lw: 2 }); }
+    }
+    g.text(X(0) - cw, y0 + h + 12, "you " + Math.round(A.v[k] * 3.6) + " km/h", { size: 11, color: "s1", align: "left" });
+    if (d < 150 && d > 0) g.text(X(d), y0 + h + 12 - lat, Math.round(A.vl[k] * 3.6) + " km/h", { size: 11, color: "s2", align: "left" });
+    if (d < 150 && d > 2 && A.t[k] < T_GONE) g.text((X(0) + X(d)) / 2, y0 - 8, Math.round(d) + " m · " + (d / A.v[k]).toFixed(1) + " s", { size: 11, color: "ink", align: "center" });
+  }
+  function charts(g, k, y0, h) {
+    const W = g.W, x0 = 46, x1 = W - 14, X = (t) => x0 + t / T_END * (x1 - x0), hh = (h - 22) / 2;
+    const Yv = (v) => y0 + hh - v * 3.6 / 130 * hh, Yd = (dd) => y0 + hh + 22 + hh - Math.min(130, dd) / 130 * hh;
+    [y0 + hh, y0 + 2 * hh + 22].forEach((yy) => g.line([[x0, yy], [x1, yy]], { color: "axis", lw: 1 }));
+    g.text(x0 - 6, y0 + 4, "km/h", { size: 10.5, color: "ink2", align: "right" }); g.text(x0 - 6, y0 + hh + 26, "gap m", { size: 10.5, color: "ink2", align: "right" });
+    g.line([[x0, Yv(o.vset)], [x1, Yv(o.vset)]], { color: "ink2", lw: 1, dash: [5, 4] });
+    const n = Math.min(k, A.t.length - 1), ng = Math.min(n, K(T_GONE)), pts = (arr, Y, m) => arr.slice(0, m + 1).map((v, j) => [X(A.t[j]), Y(v)]);
+    g.line(pts(A.vl, Yv, n), { color: "s2", lw: 2 }); g.line(pts(A.v, Yv, n), { color: "s1", lw: 2.5 });
+    g.line(pts(A.dstar, Yd, ng), { color: "ink", lw: 1.5, dash: [5, 4] }); g.line(pts(A.d, Yd, ng), { color: "s3", lw: 2.5 });
+    g.text(x1, y0 + hh + 34, "gap (green), wanted gap (dashed)", { size: 10.5, color: "ink2", align: "right" });
+  }
+  const frame = (g, k, opt) => { road(g, k, 30, 52, opt); charts(g, k, 112, g.H - 124); };
+  const steps = [
+    { how: 0, title: "The speed loop", dur: 4,
+      text: "You set 110 km/h. The loop measures the speed, compares it with the set speed and asks for an acceleration in proportion to the error: 2 km/h too slow gives $0.3 \\times 0.56$ = 0.17 m/s² more. With the road clear, it just holds 110 km/h.",
+      draw(g, p) {
+        const W = g.W, H = g.H, bw = Math.min(150, W * 0.24), y = H * 0.32, xs = [W * 0.04, W * 0.29, W * 0.54, W * 0.76].map((x) => Math.min(x, W - bw - 6));
+        const lab = [["set speed", "110 km/h"], ["compare", "error 2 km/h"], ["speed loop", "a = 0.17 m/s²"], ["engine", "a little more throttle"]];
+        lab.forEach(([t, sub], j) => g.box(xs[j], y, Math.min(bw, W * 0.22), 52, { text: t, sub, tone: j === Math.floor(p * 4 - 0.01) ? "s1" : null, glow: j === Math.floor(p * 4 - 0.01) ? 1 : 0, size: 11 }));
+        for (let j = 0; j < 3; j++) g.arrow(xs[j] + Math.min(bw, W * 0.22), y + 26, xs[j + 1], y + 26, { color: "ink2", lw: 2 });
+        const bx = xs[3] + Math.min(bw, W * 0.22) / 2, ax = xs[1] + Math.min(bw, W * 0.22) / 2;
+        g.line([[bx, y + 52], [bx, y + 110], [ax, y + 110]], { color: "s3", lw: 2 }); g.arrow(ax, y + 110, ax, y + 52, { color: "s3", lw: 2 });
+        g.text((ax + bx) / 2, y + 124, "measured speed: back to the start of the loop", { size: 11, color: "s3", align: "center" });
+        const tok = g.along([[xs[0] + 40, y + 26], [bx, y + 26], [bx, y + 110], [ax, y + 110], [ax, y + 52]], p); g.dot(tok[0], tok[1], 6, { tone: "s4" });
+      } },
+    { how: 1, title: "The radar finds the car ahead", dur: 4,
+      text: "The 77 GHz radar sees a car " + Math.round(A.d[0]) + " m ahead: its echo returns after " + echo.toFixed(2) + " µs. You are " + Math.round(dv0 * 3.6) + " km/h faster, so the echo comes back " + (fd / 1000).toFixed(1) + " kHz higher (Doppler shift).",
+      draw(g, p) { frame(g, 0, { waves: p }); g.chip(g.W - 14, 14, "Doppler: +" + (fd / 1000).toFixed(1) + " kHz → closing " + Math.round(dv0 * 3.6) + " km/h", { tone: "s7", align: "right" }); } },
+    { how: 2, title: "The gap loop takes over", dur: 5,
+      text: "The wanted gap is $d^* = 5 + 1.8\\,v$: about 50 m at 90 km/h. The gap loop asks for less than the speed loop, so it takes charge, slows the car gently and settles " + A.d[kb].toFixed(1) + " m behind, at " + Math.round(A.v[kb] * 3.6) + " km/h.",
+      draw(g, p) { frame(g, Math.round(g.lerp(0, kb, p))); } },
+    { how: 3, title: "The car ahead brakes", dur: 5,
+      text: "At t = 20 s it brakes at 3 m/s². ACC brakes at up to " + (-A.aMin).toFixed(2) + " m/s² and the gap closes to " + A.dmin.toFixed(1) + " m at 45 km/h. Had it braked at 6 m/s², ACC would hit its 3.5 m/s² limit and warn the driver to take over (t = " + B.tor0.toFixed(1) + " s).",
+      draw(g, p) { const k = Math.round(g.lerp(kb, K(30), p)); frame(g, k); if (A.t[k] > T_BRAKE) g.chip(g.W - 14, 14, "ACC braking: " + Math.max(0, -A.a[k]).toFixed(1) + " m/s² now, " + Math.max(0, -Math.min(...A.a.slice(kb, k + 1))).toFixed(1) + " at most (limit 3.5)", { tone: "s8", align: "right" }); } },
+    { how: 4, title: "The road clears", dur: 5,
+      text: "At t = 38 s the other car changes lane. With nothing ahead the speed loop is in charge again and accelerates (at most 2 m/s²) back to 110 km/h, reached at t = " + A.t[back].toFixed(1) + " s.",
+      draw(g, p) { frame(g, Math.round(g.lerp(K(30), A.t.length - 1, p))); } },
+  ];
+  L.flow({ title: "Watch adaptive cruise follow a car", steps, height: (w) => Math.max(320, Math.min(360, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>
