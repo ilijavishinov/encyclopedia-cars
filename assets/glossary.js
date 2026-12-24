@@ -12,7 +12,7 @@
   G("static friction|static grip", "Friction between surfaces that are not sliding over each other: it matches the applied force exactly, up to a limit of the static coefficient times the normal force.", "friction-grip");
   G("kinetic friction|sliding friction", "Friction between surfaces that are sliding over each other: a roughly constant force, smaller than the static limit.", "friction-grip");
   G("normal force", "The force pressing two surfaces together at right angles to the contact; for a block or car on level ground it equals the weight, m g.", "friction-grip");
-  G("contact patch", "The palm-sized area of a tyre that touches the road at any moment; every force between car and road passes through the four contact patches.", "tyre-slip-curve");
+  G("contact patch", "The palm-sized area of a tyre that touches the road at any moment; every force between car and road passes through the four contact patches.", "contact-patch-grip");
   G("torque|moment of force", "The turning effect of a force: the force times its lever arm, measured in newton metres (N·m; 1 N·m = 0.738 lb·ft).", "torque-levers");
   G("lever arm|moment arm", "The perpendicular distance from the pivot to the line along which a force acts; torque is force times lever arm.", "torque-levers");
   G("wheel brace|lug wrench", "The L- or cross-shaped spanner supplied with a car for loosening and tightening its wheel nuts.", "torque-levers");
@@ -524,6 +524,25 @@
   G("Rzeppa joint|Birfield joint", "The usual outer CV joint: six balls in curved grooves, kept by a cage in the plane halfway between the two shafts.", "driveshaft-cv-joint");
   G("tripod joint|plunging joint", "An inner CV joint with three rollers in straight tracks, which can bend by about 26° and also slide in and out.", "driveshaft-cv-joint");
   G("CV boot", "The folded rubber gaiter that keeps grease in and dirt out of a CV joint.", "driveshaft-cv-joint");
+
+  G("front-wheel drive|front-driven", "A layout in which the engine drives only the front wheels, which must then pull and steer with the same grip.", "drive-layouts");
+  G("rear-wheel drive|rear-driven", "A layout in which the engine drives only the rear wheels; they gain load when the car accelerates, and the front tyres are free to steer.", "drive-layouts");
+  G("all-wheel drive|AWD", "A drive to all four wheels that can be used on any road, because a centre differential or a clutch lets the front and rear axle turn at different speeds.", "awd-4wd-transfer-case");
+  G("transfer case", "The gearbox behind the main gearbox of a four-wheel-drive vehicle that sends the drive to both axles and often has an extra low range.", "awd-4wd-transfer-case");
+  G("centre differential|center differential", "A differential between the front and rear axle: it lets them turn at different speeds in a bend and shares the torque between them.", "awd-4wd-transfer-case");
+  G("low range", "An extra reduction in a transfer case, for example 2.72 or 4 to 1, that multiplies the torque at the wheels and lets the vehicle crawl.", "awd-4wd-transfer-case");
+  G("part-time 4WD|part-time four-wheel drive", "Four-wheel drive that locks the front and rear axle together when selected; only for loose or slippery ground, because on dry roads the driveline winds up in turns.", "awd-4wd-transfer-case");
+  G("driveline wind-up|crow hop", "Torque trapped between two axles that are locked together in a turn on a grippy road: the shafts twist until the tyres scrub or hop.", "awd-4wd-transfer-case");
+  G("radial tyre|radial tire|radials", "A tyre whose body cords run straight across from bead to bead, at right angles to the direction of travel, with stiff belts under the tread.", "tyre-sizes-markings");
+  G("cross-ply tyre|bias-ply tyre|cross-ply", "An older kind of tyre whose body cords cross each other diagonally; it runs hotter and wears faster than a radial.", "tyre-sizes-markings");
+  G("tyre aspect ratio|aspect ratio", "The height of a tyre's sidewall as a percentage of its width: the 55 in 205/55 R16.", "tyre-sizes-markings");
+  G("load index", "A code number on the sidewall for the largest load a tyre may carry: 91 means 615 kg, 100 means 800 kg.", "tyre-sizes-markings");
+  G("speed rating", "A letter on the sidewall for the highest speed a tyre can sustain at its rated load: T 190, H 210, V 240, W 270, Y 300 km/h.", "tyre-sizes-markings");
+  G("tyre bead|bead wire|bead wires", "The edge of a tyre, stiffened by steel wire, that sits on the rim and holds the tyre there.", "tyre-sizes-markings");
+  G("tread-wear indicator|tread-wear bars|TWI", "Small bridges in the main grooves of a tyre that become level with the tread when only 1.6 mm is left.", "tyre-sizes-markings");
+  G("load sensitivity", "The tendency of a tyre's friction coefficient to fall as the load on it rises, so that twice the load gives less than twice the grip.", "contact-patch-grip");
+  G("aquaplaning|hydroplaning", "Floating of a tyre on a layer of water it can no longer push aside; steering and brakes then have almost no effect.", "contact-patch-grip");
+  G("friction circle|Kamm circle|traction circle", "A picture of a tyre's grip limit: braking, driving and cornering forces together can reach the edge of the circle, but not beyond.", "friction-circle");
 
   window.GLOSSARY = out;
 })();

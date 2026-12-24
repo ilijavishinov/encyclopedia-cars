@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyre construction, sizes and markings</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="tyre-sizes-markings">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Fit only tyre sizes that the car maker approves, and never a lower load index or speed rating than the handbook asks for. Toyota warns that other sizes can damage the drivetrain and make handling dangerous; Kia tells owners to keep the load rating of the factory tyres. The approved sizes and pressures are in the handbook and on a label in the car, usually on the driver's door frame.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A tyre is a flexible bag of air with a tough skin, and the air carries the car. The code on its side works like the size label in a shoe: how wide, how tall, which rim it fits, how much it can carry and how fast it may go. If you swap to another size, one number matters more than all others: the overall diameter. It sets how far the car travels per turn of the wheel, and the speedometer counts turns.</p>
+  <div class="how-title">How it works, step by step: 205/55 R16 91V</div>
+  <ol class="how">
+    <li><b>205</b> is the nominal width of the inflated tyre in millimetres, from sidewall to sidewall (the tread is narrower).</li>
+    <li><b>55</b> is the aspect ratio: the sidewall is 55 per cent as high as the tyre is wide, here 113 mm.</li>
+    <li><b>R</b> stands for radial: the cords of the body run straight across from bead to bead, and steel belts under the tread hold it flat.</li>
+    <li><b>16</b> is the rim diameter in inches, 406 mm. Rim plus two sidewalls gives the overall diameter, 632 mm.</li>
+    <li><b>91V</b> is the load index and the speed rating: this tyre may carry 615 kg and run at up to 240 km/h.</li>
+    <li>Fit a tyre with a larger overall diameter and each turn takes the car farther than the speedometer thinks.</li>
+  </ol>
+</div>
+<h2>From cross-ply to radial</h2>
+<p>Older tyres were cross-ply: layers of cord ran diagonally from one side to the other and rubbed against each other as the tyre flexed. They ran hot and wore out quickly. In the late 1930s the Michelin engineer Marius Mignol tried cords that ran straight across, at right angles to the direction of travel; colleagues called the odd-looking prototype the "fly trap". Michelin applied for a patent on its X tyre on 4 June 1946. The straight cords let the sidewall flex easily, while a belt of steel cords keeps the tread flat on the road. By Michelin's account it lasted about twice as long as a cross-ply tyre, ran cooler and used less fuel. The Lancia Aurelia B20 of 1951 was the first car delivered on radials, and today practically all car tyres are built this way.</p>
+$$ D = d + 2H, \qquad H = \frac{A}{100}\, W, \qquad d = 25.4\, d_{\text{in}} $$
+<span class="fx"><b>In words:</b> the tyre's height is the rim plus two sidewalls, one above and one below. The sidewall is given as a percentage of the width, so a wider tyre with the same second number is also taller. For 205/55 R16: the sidewall is 0.55 × 205 = 112.75 mm, the rim 16 × 25.4 = 406.4 mm, and the total 631.9 mm. This is the formula of the UN tyre regulation.<span class="sym">$D$ — overall diameter of the new, unloaded tyre (mm); $d$ — nominal rim diameter (mm); $d_{\text{in}}$ — the same in inches, as in the code; $H$ — sidewall (section) height (mm); $W$ — nominal section width (mm); $A$ — aspect ratio (per cent)</span></span>
+$$ v_{\text{true}} = v_{\text{shown}}\, \frac{D_{\text{new}}}{D_{\text{old}}} $$
+<span class="fx"><b>In words:</b> the car counts wheel turns and multiplies by the distance per turn of the original tyre. A tyre 3 per cent larger covers 3 per cent more road per turn, so the car is 3 per cent faster than the needle says. The same error goes into the odometer, and the engine feels a slightly longer <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gear</a>.<span class="sym">$v_{\text{true}}$ — real road speed (km/h); $v_{\text{shown}}$ — what the speedometer shows, if it was exact with the original tyre (km/h); $D_{\text{new}}$, $D_{\text{old}}$ — overall diameters of the new and the original size (mm)</span></span>
+<p>The UN rule for speedometers (Regulation No. 39) says that they may never show less than the true speed, and at most 10 per cent plus 4 km/h too much. So a slightly smaller tyre only makes the needle read high, but a larger one can make it read too low, which is not allowed and can cost you a speeding ticket.</p>
+<h2>What else is on the sidewall</h2>
+<p><b>Load index.</b> A code number, not kilograms: 82 means 475 kg, 88 is 560 kg, 91 is 615 kg, 95 is 690 kg and 100 is 800 kg per tyre. <b>Speed rating.</b> T is 190 km/h, H 210, V 240, W 270 and Y 300 km/h. <b>Date.</b> Four digits at the end of the DOT code give the week and year: 2526 would be week 25 of 2026. <b>Reinforced</b> or XL (extra load) marks a stronger carcass for a higher pressure. <b>TWI</b> or a small arrow at the shoulder points to the tread-wear bars, small bridges in the main grooves that become level with the tread at 1.6 mm.</p>
+<p>The British Highway Code requires at least 1.6 mm of tread across the central three-quarters of a car tyre and all the way round, and pressures set to the car maker's figures for the load; many other countries use the same 1.6 mm. Wet grip fades well before that, because shallow grooves carry less water (see <a href="../../06-wheels-tyres/contact-patch-grip/index.html">the contact patch</a>).</p>
+<div class="callout"><b>Common misconception</b>"A lower profile means a smaller tyre." The second number is a percentage of the width, not a size. A 225/45 R17 has a sidewall only 11.5 mm lower than a 205/55 R16, but its rim is an inch larger, so the whole tyre is 2.4 mm taller. Bigger rims with lower sidewalls are how car makers offer several wheel sizes on one car without upsetting the speedometer.</div>
+<p><b>About the model.</b> Everything is computed from the nominal sizes. Real tyres of one size differ by some millimetres between makes, and a tyre rolling under load behaves as if it were slightly smaller than its free diameter: this site uses 0.31 m for a 205/55 R16, whose free radius is 0.316 m. The speedometer is taken to be exact on the original size; real ones usually read a little high. The cross-section is a simplified drawing to scale: the rim width (three quarters of the tyre's width) and the tread (four fifths of it) are typical values. The lab does not know which sizes are approved for your car.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults: 225/45 R17 against the original 205/55 R16. The sidewall shrinks from 112.8 to 101.3 mm, but the overall diameter is almost equal: 634.3 against 631.9 mm, 0.4 per cent more.</li>
+  <li>Change only the aspect ratio, 225/55 R17: the tyre grows to 679.3 mm, 7.5 per cent more. At a shown 100 km/h you would drive 107.5 km/h.</li>
+  <li>Try 195/65 R15: narrower and on a smaller rim, yet 634.5 mm tall. In the chart, look for all the points close to the dashed line.</li>
+  <li>Press ▶ Roll 100 m with 225/55 R17: the original makes 50.4 turns, the larger tyre only 46.9.</li>
+</ul></div>
+<div class="refs">References: UNECE, Regulation No. 30, "Pneumatic tyres for motor vehicles and their trailers" (definitions, formula for the outer diameter, speed categories, load-index table, tread-wear indicators); UNECE, Regulation No. 39, "Speedometer equipment" (paragraph 5.4); Michelin, "The triumph of the radial tyre" (2020); Toyota, "4Runner owner's manual", section 6-3, tires; Kia, owner's manual, "Tyre sidewall labelling"; UK Department for Transport, "The Highway Code", annex 6, vehicle maintenance, safety and security.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const SIZES = { "205/55 R16": [205, 55, 16], "185/65 R15": [185, 65, 15], "195/65 R15": [195, 65, 15], "225/45 R17": [225, 45, 17], "235/60 R16": [235, 60, 16] };
+const mk = (W, A, R) => { const H = W * A / 100, d = R * 25.4, D = d + 2 * H; return { W, A, R, H, d, D, circ: Math.PI * D / 1000, name: W + "/" + A + " R" + R }; };
+const txtOn = (c, font) => (t, x, y, k = "ink", q = {}) => { c.save(); c.font = (q.bold ? "600 " : "") + (q.size || 11.5) + "px " + font; c.textAlign = q.align || "center"; c.textBaseline = "middle"; if (q.halo) { c.lineWidth = 3; c.strokeStyle = L.col("surface"); c.lineJoin = "round"; c.strokeText(t, x, y); } c.fillStyle = L.col(k); c.fillText(t, x, y); c.restore(); };
+// side view of one wheel standing on the ground line; k px per mm
+function wheelView(c, x, gy, t, k, tone, an) {
+  const R = t.D / 2 * k, r = t.d / 2 * k, y = gy - R; c.save(); c.beginPath(); c.arc(x, y, R, 0, 2 * Math.PI); c.moveTo(x + r, y); c.arc(x, y, r, 0, 2 * Math.PI, true); c.fillStyle = L.rgba(L.col(tone), 0.3); c.fill("evenodd"); c.lineWidth = 2.4; c.strokeStyle = L.col(tone); c.beginPath(); c.arc(x, y, R, 0, 7); c.stroke(); c.lineWidth = 1.4; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke();
+  c.strokeStyle = L.col("ink2"); c.lineWidth = 2; for (let j = 0; j < 5; j++) { const a = an + j * 1.25664; c.beginPath(); c.moveTo(x + r * 0.2 * Math.cos(a), y + r * 0.2 * Math.sin(a)); c.lineTo(x + r * 0.94 * Math.cos(a), y + r * 0.94 * Math.sin(a)); c.stroke(); }
+  c.lineWidth = 5; c.strokeStyle = L.col("s8"); c.beginPath(); c.moveTo(x + r * 1.04 * Math.cos(an + Math.PI / 2), y + r * 1.04 * Math.sin(an + Math.PI / 2)); c.lineTo(x + (R - 2) * Math.cos(an + Math.PI / 2), y + (R - 2) * Math.sin(an + Math.PI / 2)); c.stroke(); c.restore(); return { R, r, y };
+}
+// upper cross-section to scale; base line of the rim at y0; hl: "width" | "height" | "layers" | "rim"
+function section(c, x, y0, t, k, tone, hl, font) {
+  const T = txtOn(c, font), W = t.W * k, H = t.H * k, rw = W * 0.375, tw = W * 0.4, th = Math.min(9 * k, H * 0.2), col = L.col, on = (h) => hl === h;
+  const side = (off) => { const h = H - off, w = W / 2 - off * 0.75; return [[-rw + off * 0.4, 0], [-w, H * 0.42], [-tw + off * 0.4, h], [tw - off * 0.4, h], [w, H * 0.42], [rw - off * 0.4, 0]]; };
+  const path = (p) => { const P = (q) => [x + q[0], y0 - q[1]]; const [a, b, s1, s2, d, e] = p.map(P); c.moveTo(...a); c.bezierCurveTo(a[0] - W * 0.06, a[1] - H * 0.12, b[0], b[1] + H * 0.18, b[0], b[1]); c.bezierCurveTo(b[0], b[1] - H * 0.28, s1[0] - W * 0.05, s1[1] + H * 0.02, ...s1); c.quadraticCurveTo(x, y0 - (p[2][1] + H * 0.03), ...s2); c.bezierCurveTo(s2[0] + W * 0.05, s2[1] + H * 0.02, d[0], d[1] - H * 0.28, d[0], d[1]); c.bezierCurveTo(d[0], d[1] + H * 0.18, e[0] + W * 0.06, e[1] - H * 0.12, ...e); };
+  c.save(); c.lineJoin = "round"; c.beginPath(); path(side(0)); c.closePath(); c.fillStyle = L.rgba(col(tone), 0.35); c.fill(); c.strokeStyle = col(tone); c.lineWidth = 2; c.stroke();
+  const off = Math.max(6, 11 * k); c.beginPath(); path(side(off + th * 0.6)); c.closePath(); c.fillStyle = col("surface"); c.fill();
+  c.beginPath(); path(side(off * 0.75 + th * 0.4)); c.strokeStyle = col("s3"); c.lineWidth = on("layers") ? 4 : 2; c.stroke();   // radial carcass ply
+  for (let j = 0; j < 2; j++) { const yb = y0 - H + th + 2 + j * (on("layers") ? 6 : 4); c.beginPath(); c.moveTo(x - tw * (0.95 - 0.06 * j), yb); c.quadraticCurveTo(x, yb - H * 0.03, x + tw * (0.95 - 0.06 * j), yb); c.strokeStyle = col("s8"); c.lineWidth = on("layers") ? 3.4 : 2; c.setLineDash([5, 2]); c.stroke(); c.setLineDash([]); }
+  c.fillStyle = col("surface"); for (let j = -2; j <= 2; j++) if (j) c.fillRect(x + j * tw * 0.36 - 2.4, y0 - H - 3, 4.8, th * 0.8 + 3);   // grooves
+  [-1, 1].forEach((s) => { c.beginPath(); c.arc(x + s * (rw - 5), y0 - 7, 4, 0, 7); c.fillStyle = col("s4"); c.fill(); c.strokeStyle = col("ink"); c.lineWidth = 1; c.stroke(); });   // bead wires
+  c.strokeStyle = col(on("rim") ? "s7" : "ink2"); c.lineWidth = on("rim") ? 5 : 3.5; c.beginPath(); c.moveTo(x - rw - 7, y0 - 13); c.lineTo(x - rw - 3, y0 + 2); c.lineTo(x - rw * 0.62, y0 + 2); c.lineTo(x - rw * 0.45, y0 + 13); c.lineTo(x + rw * 0.45, y0 + 13); c.lineTo(x + rw * 0.62, y0 + 2); c.lineTo(x + rw + 3, y0 + 2); c.lineTo(x + rw + 7, y0 - 13); c.stroke();
+  const dim = (x1, y1, x2, y2, k2, w) => { c.strokeStyle = col(k2); c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); const v = Math.abs(x2 - x1) > 2 ? 0 : 1; [[x1, y1], [x2, y2]].forEach((p) => { c.moveTo(p[0] - (v ? 5 : 0), p[1] - (v ? 0 : 5)); c.lineTo(p[0] + (v ? 5 : 0), p[1] + (v ? 0 : 5)); }); c.stroke(); };
+  dim(x - W / 2, y0 + 26, x + W / 2, y0 + 26, on("width") ? "s2" : "ink2", on("width") ? 3 : 1.2); T(t.W + " mm wide", x, y0 + 39, on("width") ? "s2" : "ink", { bold: true });
+  dim(x + W / 2 + 13, y0, x + W / 2 + 13, y0 - H, on("height") ? "s2" : "ink2", on("height") ? 3 : 1.2); T(t.H.toFixed(1), x + W / 2 + 20, y0 - H / 2 - 7, on("height") ? "s2" : "ink", { bold: true, align: "left" }); T("mm high", x + W / 2 + 20, y0 - H / 2 + 7, "ink2", { align: "left", size: 11 });
+  c.restore();
+}
+const S = new L.Plot("#s", { height: 300, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 250, xlim: [25, 80], ylim: [500, 800], pad: { l: 58, b: 38, t: 12 } });
+const ui = L.controls("#ctl", {
+  old: { type: "select", label: "original size", options: Object.fromEntries(Object.keys(SIZES).map((k) => [k, k])), value: "205/55 R16" },
+  W: { label: "new width", min: 155, max: 315, step: 10, value: 225, fmt: (v) => v + " mm" },
+  A: { label: "new aspect ratio", min: 25, max: 80, step: 5, value: 45, fmt: (v) => v + " %" },
+  R: { label: "new rim diameter", min: 13, max: 21, step: 1, value: 17, fmt: (v) => v + " in" },
+  btns: { type: "buttons", items: [{ label: "▶ Roll 100 m", primary: true, id: "play" }] },
+}, () => draw());
+let dist = 0;
+function draw() {
+  const a = mk(...SIZES[ui.v.old]), b = mk(+ui.v.W, +ui.v.A, +ui.v.R), ff = getComputedStyle(document.body).fontFamily, c = S.ctx, W = S.W, H = S.H, T = txtOn(c, ff); S.clear();
+  const gy = H - 48, k = Math.min((gy - 22) / Math.max(a.D, b.D, 640), W * 0.53 / (a.D + b.D + 40)), xa = 8 + a.D / 2 * k, xb = xa + (a.D / 2 + b.D / 2 + 40) * k, x1 = xb + b.D / 2 * k;
+  c.save(); c.strokeStyle = L.col("ink"); c.lineWidth = 2; c.beginPath(); c.moveTo(4, gy + 1); c.lineTo(x1 + 8, gy + 1); c.stroke(); c.setLineDash([5, 4]); c.lineWidth = 1.2; c.strokeStyle = L.col("s1"); c.beginPath(); c.moveTo(xa, gy - a.D * k); c.lineTo(x1 + 8, gy - a.D * k); c.stroke(); c.restore();
+  wheelView(c, xa, gy, a, k, "s1", dist * 1000 / (a.D / 2)); wheelView(c, xb, gy, b, k, "s2", dist * 1000 / (b.D / 2));
+  T(a.name, xa, gy + 14, "s1", { bold: true, size: 12 }); T(b.name, xb, gy + 14, "s2", { bold: true, size: 12 }); T(dist > 0 ? (dist / a.circ).toFixed(1) + " turns" : a.D.toFixed(1) + " mm", xa, gy + 30, "ink"); T(dist > 0 ? (dist / b.circ).toFixed(1) + " turns" : b.D.toFixed(1) + " mm", xb, gy + 30, "ink");
+  if (dist > 0) T(dist.toFixed(0) + " m rolled", (4 + x1) / 2, 10, "ink", { bold: true });
+  const w2 = W - x1 - 24, ks = Math.min((w2 - 70) / b.W, (H - 96) / Math.max(b.H, 60), 1.15); section(c, x1 + 16 + (w2 - 62) / 2, H - 62, b, ks, "s2", null, ff); T("cross-section of the new tyre", x1 + 16 + w2 / 2, 10, "ink2", { size: 11 });
+  const rel = b.D / a.D, lo = Math.min(500, b.D - 30), hi = Math.max(800, b.D + 30); P.setLimits([25, 80], [lo, hi]); P.clear().axes({ xlabel: "aspect ratio (%)", ylabel: "overall diameter (mm)", grid: true });
+  P.rect(25, a.D, 80, hi, { color: L.col("s8"), alpha: 0.08 }); P.text("speedometer shows too little", 26, hi, { dy: 11, size: 11, color: L.col("ink2") });
+  P.clip(true); L.range(13, 22).forEach((r) => { const f = (A) => r * 25.4 + 2 * b.W * A / 100, on = r === b.R; P.fn(f, { from: 25, to: 80, color: L.col(on ? "s2" : "ink2"), width: on ? 3 : 1, alpha: on ? 1 : 0.45 }); }); P.clip(false);
+  L.range(13, 22).forEach((r) => { const y = r * 25.4 + 2 * b.W * 0.79; if (y < hi - 8 && (r % 2 || r === b.R)) P.text(r + " in", 79.5, y, { size: 10.5, align: "right", dy: 10, color: L.col(r === b.R ? "s2" : "ink2") }); });
+  P.hline(a.D, { color: L.col("s1"), dash: [6, 4], width: 2 }); P.dot(b.A, b.D, { r: 6, color: L.col("s2") });
+  L.readout("#ro", { "sidewall height": b.H.toFixed(1) + " mm (was " + a.H.toFixed(1) + ")", "overall diameter": b.D.toFixed(1) + " mm (" + (rel >= 1 ? "+" : "−") + Math.abs(100 * (rel - 1)).toFixed(1) + " %)", "turns per km": (1000 / b.circ).toFixed(0) + " (was " + (1000 / a.circ).toFixed(0) + ")", "true speed at a shown 100 km/h": (100 * rel).toFixed(1) + " km/h", "speedometer": Math.abs(rel - 1) < 5e-4 ? "exact" : "reads " + Math.abs(100 * (1 / rel - 1)).toFixed(1) + (rel > 1 ? " % low (not allowed)" : " % high") });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "original tyre", color: L.col("s1"), kind: "dash" }, { label: "new tyre, its rim size", color: L.col("s2"), kind: "line" }, { label: "other rim sizes, same width", color: L.col("ink2"), kind: "line" }, { label: "carcass ply", color: L.col("s3"), kind: "line" }, { label: "steel belts", color: L.col("s8"), kind: "dash" }, { label: "bead wires", color: L.col("s4"), kind: "dot" }]);
+const loop = L.loop((dt) => { dist = Math.min(100, dist + 10 * dt); draw(); if (dist >= 100) return false; });
+L.playButton(ui.els.play, loop, ["▶ Roll 100 m", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && dist >= 100) init(); play0(); };
+function init() { dist = 0; }
+
+// mechanism flow: reading 205/55 R16 91V part by part
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, a = mk(205, 55, 16), b = mk(225, 55, 17), parts = ["205", "/", "55", " ", "R", "16", " ", "91", "V"];
+  const code = (g, on) => { g.font(26, true); const ws = parts.map((s) => (s === " " ? 9 : g.ctx.measureText(s).width)); let x = g.W / 2 - ws.reduce((p, q) => p + q, 0) / 2; const at = (i) => x + ws.slice(0, i).reduce((p, q) => p + q, 0); if (on.length) g.box(at(on[0]) - 3, 8, at(on[on.length - 1] + 1) - at(on[0]) + 6, 34, { tone: "s2", r: 6 }); parts.forEach((s, i) => { const h = on.includes(i); g.text(x, 26, s, { size: 26, bold: true, align: "left", color: h || !on.length ? "ink" : "ink2", alpha: h || !on.length ? 1 : 0.55 }); x += ws[i]; }); };
+  const sec = (g, hl, cx = 0.5) => section(g.ctx, g.W * cx, g.H - 58, a, Math.min(1.25, (g.H - 122) / a.H), "s1", hl, ff);
+  const steps = [
+    { how: 0, title: "205: the width", dur: 4, text: "The inflated tyre is nominally 205 mm wide, measured across the sidewalls, not across the tread.", draw(g, p) { code(g, [0]); sec(g, "width"); } },
+    { how: 1, title: "55: the height of the sidewall", dur: 4.5, text: "55 per cent of the width: 0.55 × 205 = 112.75 mm from the rim to the tread.", draw(g, p) { code(g, [2]); sec(g, "height"); g.text(g.W * 0.16, g.H * 0.5, "0.55 × 205", { size: 13, bold: true, alpha: g.seg(p, 0.2, 0.5) }); g.text(g.W * 0.16, g.H * 0.5 + 18, "= 112.75 mm", { size: 13, alpha: g.seg(p, 0.4, 0.7) }); } },
+    { how: 2, title: "R: radial construction", dur: 6.5, text: "The green cords run straight across, at 90° to the direction of travel, from one bead to the other; on a cross-ply tyre they lie diagonally. Two belts of steel cord keep the tread flat. The bead wires hold the tyre on the rim.",
+      draw(g, p) { code(g, [4]); sec(g, "layers", 0.3); const x0 = g.W * 0.6, w = g.W * 0.31, y0 = 78, h = g.H - 150; g.text(x0 + w / 2, 62, "tread cut open, seen from above", { size: 11, color: "ink2" }); g.box(x0, y0, w, h, { fill: "surface", stroke: "axis", r: 2 });
+        const n = 13, u = g.seg(p, 0.05, 0.4); for (let i = 1; i < n; i++) g.line([[x0, y0 + h * i / n], [x0 + w * u, y0 + h * i / n]], { color: "s3", lw: 2 }); const v = g.seg(p, 0.45, 0.85), c = g.ctx; [[1, 0.52], [-1, 0.3]].forEach(([s, q]) => { const hh = h * q * v; if (hh < 2) return; c.save(); c.beginPath(); c.rect(x0 + w * 0.1, y0, w * 0.8, hh); c.clip(); c.globalAlpha = 0.85; c.fillStyle = g.c("surface"); c.fillRect(x0 + w * 0.1, y0, w * 0.8, hh); c.strokeStyle = g.c("s8"); c.lineWidth = 2; for (let k = -30; k < 60; k++) { c.beginPath(); c.moveTo(x0 + k * 9, y0 + (s > 0 ? 0 : h)); c.lineTo(x0 + k * 9 + h * 0.45, y0 + (s > 0 ? h : 0)); c.stroke(); } c.restore(); });
+        g.text(x0 + w / 2, y0 + h + 14, "green: carcass, red: two steel belts", { size: 11, color: "ink2" }); g.arrow(x0 + w + 24, y0 + h * 0.7, x0 + w + 24, y0 + h * 0.2, { color: "ink", lw: 2 }); g.text(x0 + w + 24, y0 + h * 0.7 + 12, "travel", { size: 11 }); } },
+    { how: 3, title: "16: the rim, and the whole tyre", dur: 5.5, text: "The rim measures 16 × 25.4 = 406.4 mm. Two sidewalls of 112.75 mm more make an overall diameter of 631.9 mm, and 1.985 m of road per turn.",
+      draw(g, p) { code(g, [5]); const gy = g.H - 14, k = (gy - 58) / a.D, x = g.W * 0.36, q = wheelView(g.ctx, x, gy, a, k, "s1", 0.6); g.line([[20, gy], [g.W - 20, gy]], { color: "ink", lw: 2 }); const xx = x + q.R + 18, y = [gy, gy - a.H * k, gy - (a.H + a.d) * k, gy - a.D * k], rows = [["sidewall 112.75 mm", "s2"], ["rim 406.4 mm", "s7"], ["sidewall 112.75 mm", "s2"]];
+        rows.forEach(([s, t], i) => { const al = g.seg(p, i * 0.2, i * 0.2 + 0.25); g.line([[xx, y[i] - 1], [xx, y[i + 1] + 1]], { color: t, lw: 5, alpha: al }); g.text(xx + 12, (y[i] + y[i + 1]) / 2, s, { align: "left", size: 12.5, bold: true, color: t, alpha: al }); }); g.chip(xx + 170, (y[0] + y[3]) / 2, "631.9 mm", { tone: "s1", alpha: g.seg(p, 0.65, 0.9), align: "left", size: 13 }); } },
+    { how: 4, title: "91V: load and speed", dur: 5, text: "Load index 91 stands for 615 kg per tyre, so four tyres can carry 2,460 kg at most. V means up to 240 km/h. Both are only valid at the right pressure.",
+      draw(g, p) { code(g, [7, 8]); const y0 = 82, h = 24, w = g.W * 0.4; [["load index", [["82", 475], ["88", 560], ["91", 615], ["95", 690], ["100", 800]], 800, " kg", 24], ["speed rating", [["T", 190], ["H", 210], ["V", 240], ["W", 270], ["Y", 300]], 300, " km/h", g.W * 0.53]].forEach(([nm, rows, max, un, x]) => { g.text(x, y0 - 16, nm, { align: "left", bold: true, size: 12.5 }); rows.forEach(([s, v], i) => { const y = y0 + i * (g.H - y0 - 10) / 5, on = i === 2; g.text(x + 24, y + h / 2, s, { size: 13, bold: on, align: "right" }); g.box(x + 32, y, (w - 100) * v / max * g.seg(p, 0, 0.6), h, { tone: on ? "s2" : "s1", r: 3, alpha: on ? 1 : 0.55 }); g.text(x + 40 + (w - 100) * v / max, y + h / 2, v + un, { size: 12, align: "left", bold: on }); }); }); } },
+    { how: 5, title: "A larger tyre fools the speedometer", dur: 7, text: `Both tyres make the same turn. The 225/55 R17 is ${(100 * (b.D / a.D - 1)).toFixed(1)} per cent taller, so it gets ${(1000 * (b.circ - a.circ)).toFixed(0)} mm farther. The speedometer counts only the turn: at a shown 100 km/h the car really does ${(100 * b.D / a.D).toFixed(1)} km/h.`,
+      draw(g, p) { const k = Math.min((g.H / 2 - 32) / b.D, 0.19), kx = (g.W - 90 - b.D * k) / b.circ / 1000, u = g.ease(p); [[a, "s1", g.H / 2 - 14], [b, "s2", g.H - 16]].forEach(([t, tone, gy]) => { const x0 = 20 + b.D * k / 2, x = x0 + t.circ * 1000 * kx * u; g.line([[10, gy], [g.W - 10, gy]], { color: "axis", lw: 1.5 }); g.line([[x0, gy + 1], [x, gy + 1]], { color: tone, lw: 4 }); wheelView(g.ctx, x, gy, t, k, tone, u * 2 * Math.PI); g.text(g.W * 0.4, gy - t.D * k * 0.7, t.name + ", one turn: " + (t.circ * u).toFixed(3) + " m", { size: 12.5, bold: true, color: tone, alpha: 1 }); }); } },
+  ];
+  L.flow({ title: "Read the code on the sidewall", steps, height: (w) => Math.max(290, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

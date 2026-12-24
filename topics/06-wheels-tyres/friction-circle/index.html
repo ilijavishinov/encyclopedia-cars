@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The friction circle</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="friction-circle">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Hold a dog on a lead with one arm. You can pull it back with all your strength, or sideways with all your strength, but not both at once: a diagonal pull shares the same muscle. A tyre is that arm. Its grip can be spent on braking, on accelerating or on turning, in any mixture, as long as the total stays within its budget. Draw the limit in every direction and you get a circle. Inside it the car does what you ask. Ask for a point outside it and the tyre slides.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Load times friction coefficient gives the tyre's budget, about the same in every direction: a circle around the tyre.</li>
+    <li>Cornering uses some of it sideways: an arrow pointing into the bend.</li>
+    <li>Braking adds an arrow backwards. The tyre feels the diagonal of the two, by Pythagoras.</li>
+    <li>If the diagonal pokes out of the circle, the tyre slides. Hard braking then takes its share first, the sideways force shrinks and the car runs wide.</li>
+    <li>So do the jobs one after the other: brake while the car is straight, then ease off the brakes as you turn in.</li>
+    <li>Rain, snow and ice shrink the whole circle, and with it everything you can ask for.</li>
+  </ol>
+</div>
+<h2>Kamm's circle</h2>
+<p>In German-speaking countries the picture is called the Kamm circle, after Wunibald Kamm, who founded the research institute for motor vehicles and engines in Stuttgart in the 1930s. English books say friction circle or traction circle. Race engineers plot a car's measured sideways and lengthways accelerations in the same way and look at how well a driver fills the circle. <a href="../../10-safety-systems/electronic-stability-control/index.html">Stability control</a> and automated driving software use the same limit to decide what a car can still do.</p>
+$$ \sqrt{F_x^2 + F_y^2} \le \mu F_z $$
+<span class="fx"><b>In words:</b> the lengthways and sideways forces of a tyre act at right angles, so together they make the diagonal of a rectangle. That diagonal can never be longer than the grip: friction coefficient times the load on the tyre.<span class="sym">$F_x$ — braking or driving force (N); $F_y$ — sideways (cornering) force (N); $\mu$ — friction coefficient between tyre and road (no unit); $F_z$ — load on the tyre (N)</span></span>
+$$ a_{y,\max} = \sqrt{(\mu g)^2 - a_x^2} $$
+<span class="fx"><b>In words:</b> divide by the car's mass and the same rule holds for its accelerations. What is left for turning is the other side of the triangle. The first bit of braking is almost free: using half of the grip for the brakes leaves 87 per cent for the bend. The last bit is expensive: at 90 per cent only 44 per cent is left, and at full braking nothing.<span class="sym">$a_{y,\max}$ — highest sideways acceleration left (m/s²); $a_x$ — braking or driving acceleration (m/s²); $g$ — 9.81 m/s²</span></span>
+$$ a_y = \frac{v^2}{r} $$
+<span class="fx"><b>In words:</b> what the bend asks for depends on the speed squared (see <a href="../../01-physics-for-drivers/cornering-circular-motion/index.html">cornering</a>). Braking therefore has two effects in a bend: it takes grip away at once, but it also lowers the demand as the car slows.<span class="sym">$a_y$ — sideways acceleration the bend needs (m/s²); $v$ — speed (m/s); $r$ — radius of the bend (m)</span></span>
+<h2>Why it is not quite a circle</h2>
+<p>Real tyres often grip a little better in one direction than in the other, so engineers draw an ellipse. The two directions also do not compete fairly. Michelin points out that braking <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">slip</a> makes the sideways force drop sharply, while a <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a> costs much less braking force. A locked wheel only slides and cannot steer. <a href="../../08-brakes/abs/index.html">ABS</a> prevents that: it holds the slip at about 10 to 20 per cent, where a tyre keeps roughly half of its sideways ability, so you can brake hard and still steer around something.</p>
+<p>Each tyre has its own circle, as large as the load on it. Braking in a bend moves load to the front (see <a href="../../01-physics-for-drivers/weight-transfer/index.html">weight transfer</a>): the front circles grow and the rear ones shrink, and the tail may slide first. A powerful rear-driven car can use up its rear circles with the accelerator and <a href="../../07-suspension-steering/understeer-oversteer/index.html">oversteer</a>; a front-driven one runs wide (see <a href="../../05-drivetrain/drive-layouts/index.html">front-, rear- and all-wheel drive</a>).</p>
+<div class="callout safety"><b>Safety first</b>Never try the limit on a public road. Choose your speed before the bend, look far ahead and brake in a straight line. If you must stop in an emergency in a car with ABS, press the brake hard, keep it pressed and steer where you want to go.</div>
+<div class="callout"><b>Common misconception</b>"Never brake in a bend." Gentle braking in a bend taken well within the limit is harmless: the first part of the budget hardly costs any side grip. The danger is braking hard, or suddenly, when the bend already uses most of the grip.</div>
+<p><b>About the model.</b> The whole car is one point with one circle; load transfer, slip and the ellipse are left out. It enters a right-hand bend at 72 km/h, and the cornering demand sets the radius: 0.60 g means a 68 m bend. Lengthways force is served first, as with a driver who stands on the pedal, and the tyres then give whatever side force is left. When the bend needs more, the car follows a wider curve; as soon as it is slow enough, it turns with the bend's radius again but stays outside the line. The run ends after 4 s or when the car stops. Braking harder than the grip counts as full braking.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (braking at 0.50 g, a bend that needs 0.60 g, dry μ 0.90): together 0.78 g, 87 per cent of the budget, and the car stays on its line.</li>
+  <li>Brake at 0.80 g instead: the point leaves the circle, only 0.41 g is left for turning and the car runs 0.4 m wide before it has slowed enough. At 0.90 g nothing is left for turning, and it runs 3.7 m wide.</li>
+  <li>Set the grip to 0.50 (wet) and take your foot off the brake (0 g): the bend still needs 0.60 g, and after 4 s the car is 6.7 m wide. Full braking, 0.50 g, is even worse: 11.4 m. Gentle braking at 0.20 g is best: 2.2 m, because it slows the car and leaves 0.46 g for turning.</li>
+  <li>Still wet, lower the cornering demand to 0.40 g without braking: 80 per cent of the budget, and the car stays on the line. In the lab this is a wider bend (102 m) at the same 72 km/h; in the 68 m bend it is the same as arriving at 59 km/h. Speed chosen before the bend beats everything you can do inside it.</li>
+</ul></div>
+<div class="refs">References: Société de Technologie Michelin, "The Tyre: Grip" (2001), pages 55–56 (combined grip, ABS slip range); kfz-tech.de, "Friction circle theory (Kamm)"; W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), chapters on tires and the g-g diagram; H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), combined slip; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapter 10.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const G = 9.81, V0 = 20, TEND = 4, DT = 0.02, LANE = 3.5;
+// one run through a right-hand bend; ax < 0 brakes (g), ay: sideways demand at 72 km/h (g)
+function run(ax, ay, mu) {
+  const axA = Math.sign(ax) * Math.min(Math.abs(ax), mu), left = Math.sqrt(Math.max(0, mu * mu - axA * axA)), R = ay > 0.005 ? V0 * V0 / (ay * G) : Infinity;
+  let x = 0, y = 0, h = 0, v = V0, wide = 0, slid = false; const pts = [{ x, y, h, v, need: ay, got: Math.min(ay, left) }];
+  for (let t = DT; t <= TEND + 1e-9; t += DT) {
+    const need = isFinite(R) ? v * v / R / G : 0, got = Math.min(need, left); if (need > left + 1e-6) slid = true;
+    if (v > 0.05) { h += got * G / v * DT; x += v * Math.sin(h) * DT; y += v * Math.cos(h) * DT; v = Math.max(0, v + axA * G * DT); }
+    if (isFinite(R)) wide = Math.max(wide, Math.hypot(x - R, y) - R);
+    pts.push({ x, y, h, v, need, got });
+  }
+  const tot = Math.hypot(ax, ay); return { ax, ay, mu, axA, left, R, pts, wide: wide < 0.05 ? 0 : wide, slid, tot, over: tot > mu + 1e-9 };
+}
+const C = new L.Plot("#c", { height: 330, xlim: [-1.25, 1.25], ylim: [-1.25, 1.25], equal: true, pad: { l: 52, b: 38, t: 12, r: 12 } });
+const S = new L.Plot("#s", { height: 270, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const ui = L.controls("#ctl", {
+  ax: { label: "brake (−) or accelerate (+)", min: -1.2, max: 0.8, step: 0.05, value: -0.5, fmt: (v) => (Math.abs(v) < 0.01 ? "0" : (v < 0 ? "brake " : "accelerate ") + Math.abs(v).toFixed(2) + " g") },
+  ay: { label: "cornering the bend asks for", min: 0, max: 1.1, step: 0.05, value: 0.6, fmt: (v) => (+v).toFixed(2) + " g" },
+  mu: { label: "road grip μ (0.9 dry, 0.5 wet, 0.1 ice)", min: 0.1, max: 1.1, step: 0.05, value: 0.9, fmt: (v) => (+v).toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Drive into the bend", primary: true, id: "play" }] },
+}, () => { reset(); draw(); });
+let s = null, k = 0, acc = 0;
+const reset = () => { s = run(+ui.v.ax, +ui.v.ay, +ui.v.mu); k = s.pts.length - 1; };   // show the finished run
+function carTop(c, x, y, h, m, tone) { c.save(); c.translate(x, y); c.rotate(h); c.fillStyle = L.rgba(L.col(tone), 0.85); c.beginPath(); c.roundRect(-0.9 * m, -2.1 * m, 1.8 * m, 4.2 * m, 0.4 * m); c.fill(); c.fillStyle = L.col("surface"); c.fillRect(-0.7 * m, -1.0 * m, 1.4 * m, 0.7 * m); c.restore(); }
+// bend seen from above; the car starts at the bottom and turns right
+function road(c, W, H, q, upto, font) {
+  const m = Math.min(W / 76, H / 84) * 1.02, x0 = Math.max(60, W * 0.24), y0 = H - 14, X = (x) => x0 + x * m, Y = (y) => y0 - y * m, ln = (pts, col, w, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1])))); c.stroke(); c.restore(); };
+  const len = 84, arc = (d) => L.range(61).map((i) => { const u = len * i / 60; if (!isFinite(q.R)) return [-d, u]; const a = Math.min(u / q.R, 3); return [q.R - (q.R + d) * Math.cos(a), (q.R + d) * Math.sin(a)]; });
+  ln(arc(0), L.rgba(L.col("ink2"), 0.22), LANE * m); ln(arc(LANE / 2), L.col("ink2"), 1.6); ln(arc(-LANE / 2), L.col("ink2"), 1.6); ln(arc(0), L.col("ink2"), 1, [6, 6]);
+  const tr = q.pts.slice(0, upto + 1).map((p) => [p.x, p.y]); if (tr.length > 1) ln(tr, L.col(q.slid ? "s8" : "s3"), 3); const p = q.pts[upto]; carTop(c, X(p.x), Y(p.y), p.h, m * 1.35, q.slid ? "s8" : "s3"); return p;
+}
+function draw() {
+  const ff = getComputedStyle(document.body).fontFamily, th = L.linspace(0, 2 * Math.PI, 120), mu = s.mu; C.clear().axes({ xlabel: "sideways (g), right-hand bend →", ylabel: "← brake   accelerate → (g)", grid: true });
+  const circ = th.map((a) => [mu * Math.cos(a), mu * Math.sin(a)]), c = C.ctx; c.save(); c.beginPath(); circ.forEach((p, i) => (i ? c.lineTo(C.X(p[0]), C.Y(p[1])) : c.moveTo(C.X(p[0]), C.Y(p[1])))); c.closePath(); c.fillStyle = L.rgba(L.col("s1"), 0.12); c.fill(); c.restore(); C.polyline(circ, { color: L.col("s1"), width: 2.6 });
+  C.hline(0, { color: L.col("axis") }); C.vline(0, { color: L.col("axis") });
+  C.line([s.ay, s.ay], [0, s.ax], { color: L.col("s4"), width: 3 }); C.line([0, s.ay], [0, 0], { color: L.col("s2"), width: 3 });
+  const got = [Math.min(s.ay, s.left), s.axA]; if (s.over) C.arrow(0, 0, got[0], got[1], { color: L.col("s3"), width: 3 });
+  C.arrow(0, 0, s.ay, s.ax, { color: L.col(s.over ? "s8" : "s3"), width: 3 }); C.dot(s.ay, s.ax, { r: 7, color: L.col(s.over ? "s8" : "s3") }); C.text("drag me", s.ay, s.ax, { dx: 11, dy: s.ax < 0 ? 12 : -12, size: 11, color: L.col("ink2") });
+  C.text("grip limit " + mu.toFixed(2) + " g", 0, mu, { dy: -10, size: 11.5, align: "center", color: L.col("s1"), weight: 600 });
+  S.clear(); const p = road(S.ctx, S.W, S.H, s, k, ff), tx = S.W * 0.66, T = (t, y, o = {}) => S.text(t, tx, y, Object.assign({ px: true, size: 12.5 }, o));
+  T(s.over ? "outside the circle" : "inside the circle", 24, { weight: 600, color: L.col(s.over ? "s8" : "s3"), size: 14 }); T("speed " + (p.v * 3.6).toFixed(0) + " km/h", 50); T("bend needs " + p.need.toFixed(2) + " g", 70); T("tyres give " + p.got.toFixed(2) + " g sideways", 90); T(k >= s.pts.length - 1 ? (s.wide ? "ran wide by " + s.wide.toFixed(1) + " m" : "stayed on the line") : "", 116, { weight: 600 }); T("bend radius " + (isFinite(s.R) ? s.R.toFixed(0) + " m" : "∞, straight"), S.H - 18, { size: 11, color: L.col("ink2") });
+  L.readout("#ro", { "grip asked for": s.tot.toFixed(2) + " g = " + (100 * s.tot / mu).toFixed(0) + " % of the budget", "left for turning": s.left.toFixed(2) + " g", "left for braking": (s.ay < mu ? Math.sqrt(mu * mu - s.ay * s.ay).toFixed(2) : "0") + " g", "after the run": s.wide ? s.wide.toFixed(1) + " m wide" : "on the line" });
+}
+C.ondraw = draw; S.ondraw = draw;
+const drag = (x, y) => { const r5 = (v) => Math.round(v * 20) / 20; ui.set("ay", r5(L.clamp(x, 0, 1.1)), false); ui.set("ax", r5(L.clamp(y, -1.2, 0.8)), false); reset(); draw(); };
+C.interact({ down: (x, y) => { drag(x, y); return true; }, drag });
+L.legend("#leg", [{ label: "grip limit", color: L.col("s1"), kind: "line" }, { label: "for turning", color: L.col("s2"), kind: "line" }, { label: "for braking or accelerating", color: L.col("s4"), kind: "line" }, { label: "total, within the limit", color: L.col("s3"), kind: "line" }, { label: "total asked for, too much", color: L.col("s8"), kind: "line" }]);
+const loop = L.loop((dt) => { acc += dt; k = Math.min(s.pts.length - 1, Math.round(acc / DT)); draw(); if (k >= s.pts.length - 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Drive into the bend", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && k >= s.pts.length - 1) { k = 0; acc = 0; } play0(); };
+function init() { reset(); acc = 0; }
+
+// mechanism flow: one front tyre with 4 kN on it, seen from above
+(() => {
+  const B = 3.6, kn = (x) => x.toFixed(1) + " kN";
+  // o: { mu radius kN, y side kN, x brake kN, note }
+  const tyre = (g, o) => { const cx = g.W * 0.34, cy = g.H * 0.5, sc = (g.H * 0.5 - 24) / 4.1, R = o.b * sc, c = g.ctx; c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.fillStyle = g.a("s1", 0.13); c.fill(); c.restore(); g.ring(cx, cy, R, { tone: "s1", lw: 2.6 });
+    g.box(cx - 13, cy - 38, 26, 76, { fill: g.a("ink2", 0.25), stroke: "ink2", r: 6 }); g.arrow(26, 74, 26, 30, { color: "ink2", lw: 2 }); g.text(26, 86, "travel", { size: 11, color: "ink2" });
+    const px = cx + (o.y || 0) * sc, py = cy + (o.x || 0) * sc, tot = Math.hypot(o.x || 0, o.y || 0), out = tot > o.b + 0.01; if (o.y > 0.05) g.arrow(cx, cy, px, cy, { color: "s2", lw: 4, head: 11 }); if (o.x > 0.05) g.arrow(cx, cy, cx, py, { color: "s4", lw: 4, head: 11 });
+    if (o.x > 0.05 && o.y > 0.05) { g.line([[px, cy], [px, py], [cx, py]], { color: "ink2", dash: [4, 3] }); g.arrow(cx, cy, px, py, { color: out ? "s8" : "s3", lw: 4.5, head: 13 }); } return { cx, cy, sc, px, py, tot, out }; };
+  const rows = (g, list) => { const x = g.W * 0.66; list.forEach(([t, tone, big], i) => { if (t) g.text(x, g.H * 0.22 + i * 26, t, { align: "left", size: big ? 15 : 13, bold: !!tone, color: tone || "ink", max: g.W - x - 6 }); }); };
+  const left = Math.sqrt(B * B - 3.2 * 3.2);
+  const steps = [
+    { how: 0, title: "The budget", dur: 4, text: "A front tyre seen from above, carrying 4 kN on a dry road with μ = 0.9. It can push with 0.9 × 4 = 3.6 kN in any direction, but not more: the circle.", draw(g, p) { const q = tyre(g, { b: B }), a = p * 2 * Math.PI - Math.PI / 2; g.arrow(q.cx, q.cy, q.cx + B * q.sc * Math.cos(a), q.cy + B * q.sc * Math.sin(a), { color: "s1", lw: 4, head: 12 }); rows(g, [["grip 3.6 kN", "s1", 1], ["in every direction"]]); } },
+    { how: 1, title: "Turning uses part of it", dur: 4, text: "In a bend taken at 0.6 g the tyre pushes sideways with 0.6 × 4 = 2.4 kN. That is 67 per cent of the budget.", draw(g, p) { const y = 2.4 * g.ease(p); tyre(g, { b: B, y }); rows(g, [["turning " + kn(y), "s2"], ["used " + (100 * y / B).toFixed(0) + " %"]]); } },
+    { how: 2, title: "Gentle braking still fits", dur: 5, text: `Now the driver brakes with 2.0 kN. The tyre feels √(2.4² + 2.0²) = ${Math.hypot(2.4, 2).toFixed(2)} kN, 87 per cent of the budget. The car slows and still follows the bend.`, draw(g, p) { const x = 2 * g.ease(p), q = tyre(g, { b: B, y: 2.4, x }); rows(g, [["turning 2.4 kN", "s2"], ["braking " + kn(x), "s4"], ["together " + q.tot.toFixed(2) + " kN", "s3"], ["used " + (100 * q.tot / B).toFixed(0) + " %"]]); } },
+    { how: 3, title: "Hard braking does not", dur: 6.5, text: `At 3.2 kN of braking the total would have to be 4.0 kN. The tyre slides. The brakes take their 3.2 kN, and only √(3.6² − 3.2²) = ${left.toFixed(2)} kN is left for turning instead of 2.4: the car runs wide.`,
+      draw(g, p) { const x = 2 + 1.2 * g.seg(p, 0, 0.35), u = g.seg(p, 0.55, 0.85), y = 2.4 + (left - 2.4) * u, q = tyre(g, { b: B, y, x }); if (q.out) g.dot(q.px, q.py, 6, { tone: "s8" }); rows(g, [["braking " + kn(x), "s4"], [u > 0 ? "turning only " + y.toFixed(2) + " kN" : "turning 2.4 kN", "s2"], [q.out ? "asked " + q.tot.toFixed(1) + " of 3.6 kN" : "at the limit", "s8"], [u > 0.9 ? "the car runs wide" : ""]]); } },
+    { how: 4, title: "One job after the other", dur: 7, text: "The better way: brake hard while still straight, then ease off the brakes while you turn in. The arrow swings round inside the edge of the circle and never pokes out.",
+      draw(g, p) { const a = Math.PI / 2 * g.seg(p, 0.3, 0.95), r = 3.3 * g.seg(p, 0, 0.2) * (1 - 0.27 * g.seg(p, 0.3, 0.95)), x = r * Math.cos(a), y = r * Math.sin(a), q = tyre(g, { b: B, x, y }); const tr = L.linspace(0, 1, 30).map((u) => { const b = a * u, rr = 3.3 * (1 - 0.27 * (a > 0 ? b / (Math.PI / 2) : 0)); return [q.cx + rr * Math.sin(b) * q.sc, q.cy + rr * Math.cos(b) * q.sc]; }); if (a > 0.02) g.line(tr, { color: "s3", lw: 2, dash: [3, 3] }); rows(g, [["braking " + kn(x), "s4"], ["turning " + kn(y), "s2"], [a < 0.02 ? "straight: brake" : a > 1.5 ? "in the bend: turn" : "ease off, turn in", "s3"]]); } },
+    { how: 5, title: "Ice shrinks the circle", dur: 4.5, text: "On ice (μ = 0.1) the same tyre has 0.4 kN in all. The bend that took 67 per cent of the budget on a dry road now asks for six times as much as there is.", draw(g, p) { const b = B + (0.4 - B) * g.ease(p), q = tyre(g, { b, y: 2.4 }); g.ring(q.cx, q.cy, B * q.sc, { tone: "s1", lw: 1, dash: [4, 4], alpha: 0.6 }); rows(g, [["grip " + kn(b), "s1", 1], ["bend asks 2.4 kN", "s2"], [2.4 > b ? "far too fast" : "", "s8"]]); } },
+  ];
+  L.flow({ title: "Watch one tyre spend its grip", steps, height: (w) => Math.max(290, Math.min(340, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

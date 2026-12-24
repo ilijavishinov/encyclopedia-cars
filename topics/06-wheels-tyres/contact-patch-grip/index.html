@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The contact patch and rubber grip</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="contact-patch-grip">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Press an eraser onto a rough table and try to slide it. Two things hold it. The soft rubber sinks into every bump and has to be dragged over it, and where rubber and table really touch, they stick a little, like weak tape. A tyre does both, on four patches the size of a postcard. Lean on the eraser harder and it grips harder, but not in step: twice the push gives a bit less than twice the grip. That small loss decides how a car behaves in a bend.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The load flattens the bottom of the tyre until the patch is large enough for the air pressure to carry it. 4 kN on a tyre at 2.3 bar needs roughly 170 to 180 cm².</li>
+    <li>Look closer: the rubber blocks rest on the tips of the stones. On a new road surface only 5 to 10 per cent of a block really touches, at 40 bar or more.</li>
+    <li>Keying: when the tyre slips a little, each stone pushes a dent through the rubber. Rubber springs back slowly, so it presses harder on the front of the stone than on its back. This works even on a wet road.</li>
+    <li>Sticking: where rubber and stone touch directly, their molecules bond, stretch and let go, again and again. This needs a clean, dry contact.</li>
+    <li>Double the load and the patch grows, but the rubber works a little less well for each newton: 8 kN gives 7.2 kN of grip, not 8.</li>
+    <li>In a bend the outer tyre gains load and the inner one loses the same. The gain in grip is smaller than the loss, so the pair grips less than before.</li>
+  </ol>
+</div>
+<h2>What rubber does that steel cannot</h2>
+<p>The old rule of <a href="../../01-physics-for-drivers/friction-grip/index.html">friction</a> says that the grip is a fixed fraction of the load, whatever the area. It fits steel or wood well. Rubber is different because it is soft and springs back with a delay. Michelin's engineers split its grip into two parts: the keying of the tread into bumps between a micrometre and a centimetre in size, and molecular adhesion, which acts over about a hundredth of a micrometre. Both need a tiny amount of sliding, which is why a tyre always works with some <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">slip</a>.</p>
+$$ A \approx \frac{F_z}{p} $$
+<span class="fx"><b>In words:</b> the air in the tyre carries most of the load, so the patch grows until its area times the pressure balances the load. Michelin gives 150 cm² for a car tyre at 2 bar, which fits a load of about 3 kN. It is a rule of thumb: the sidewalls carry a share too, so the real area changes a little less than the formula says.<span class="sym">$A$ — area of the contact patch including the grooves (m²; 1 m² = 10,000 cm²); $F_z$ — load on the tyre (N); $p$ — inflation pressure above the outside air (Pa; 1 bar = 100,000 Pa = 14.5 psi)</span></span>
+$$ F_{\max} = \mu(F_z)\, F_z, \qquad \mu(F_z) = 1.10 - 0.025\, \frac{F_z}{1\ \text{kN}} \cdot \frac{205}{W} $$
+<span class="fx"><b>In words:</b> the grip is still a friction coefficient times the load, but the coefficient shrinks as the load rises. In the lab it falls from 1.00 at 4 kN to 0.90 at 8 kN. Engineers call this load sensitivity. A wider tyre spreads the load, so its coefficient falls more slowly.<span class="sym">$F_{\max}$ — highest grip in any direction (N); $\mu$ — friction coefficient at that load (no unit); $W$ — nominal tyre width (mm)</span></span>
+<p>The second formula is a straight-line fit for the lab, not a law. Its trend is realistic: test data in Milliken and Milliken's textbook show the coefficient falling from 1.10 to 0.97 as the load doubles from 4 to 8 kN. The loss of grip under <a href="../../01-physics-for-drivers/weight-transfer/index.html">weight transfer</a> follows directly from it, and tuners use it to shift the balance between <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer and oversteer</a>.</p>
+<h2>Pressure and water</h2>
+<p>A soft tyre has a longer patch, yet it does not simply grip better. The load moves to its shoulders, the tread squirms, and the flexing heats the carcass. An over-inflated tyre stands on the middle of its tread. The makers choose the pressure for the best compromise, so keep to it.</p>
+$$ v_{\text{aqua}} = \sqrt{\frac{p}{K}} $$
+<span class="fx"><b>In words:</b> on standing water the tyre must push the water aside. The water pushes back with a pressure that grows with the square of the speed; when it reaches the pressure of the patch, the tyre floats. A smooth tyre at 2 bar starts to float at about 70 km/h by Michelin's estimate, and a good tread with deep grooves raises that to about 100 km/h. An under-inflated tyre floats sooner.<span class="sym">$v_{\text{aqua}}$ — speed at which aquaplaning (hydroplaning) starts (m/s); $p$ — inflation pressure (Pa); $K$ — 500 kg/m³ for a smooth tyre (half the density of water), about 250 for a new tyre with an effective tread</span></span>
+<div class="callout safety"><b>Safety first</b>Set the pressure the car maker gives for the load you carry, measured with cold tyres, and check the tread depth at the same time: British law requires at least 1.6 mm. Never let air out to "get more grip" on the road. If the steering suddenly feels light on a wet road, ease off the accelerator and slow down gradually.</div>
+<div class="callout"><b>Common misconception</b>"Wide tyres grip better because the patch is bigger." At the same load and pressure the patch of a wide tyre is mostly a different shape: wider and shorter. In the lab a 255 mm tyre gains only 2 per cent over a 205 mm one.</div>
+<p><b>About the model.</b> The length of the patch follows the <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a> page: 11 cm at 4 kN and 2.3 bar for a 205 mm tyre, growing with the load and shrinking with pressure (both to the power 0.6). Its width is about four fifths of the tyre's width. These are smooth fits, not one measured tyre. The lab leaves the dry friction coefficient unchanged when you change the pressure, because the effect differs from tyre to tyre. The effect of width on grip is our own assumption, not a measurement. The two aquaplaning speeds use Michelin's formula and ignore tyre width and water depth.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (4 kN, 2.3 bar, 205 mm, nothing moved): the patch is 11.0 cm long and covers 180 cm², a little more than the dashed postcard. The peak grip is 4.00 kN.</li>
+  <li>Raise the load to 8 kN: the patch grows to 294 cm², 1.6 times the area, and the grip to 7.20 kN, 1.8 times.</li>
+  <li>Back at 4 kN, move 2 kN to the outer tyre. It now has 6 kN and grips with 5.70; the inner one has 2 kN and 2.10. Together 7.80 instead of 8.00 kN, 2.5 per cent less. Move 3 kN and the loss is 5.6 per cent.</li>
+  <li>Fit a 255 mm tyre: the patch becomes shorter (9.2 cm) but only 5 per cent larger, and the grip rises by 2 per cent. Lower the pressure to 1.6 bar and watch the aquaplaning speed of a smooth tyre fall from 77 to 64 km/h.</li>
+</ul></div>
+<div class="refs">References: Société de Technologie Michelin, "The Tyre: Grip" (2001), parts I, II and IV (road roughness effects, molecular adhesion, contact patch, aquaplaning); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), figure 2.9, values cited from a secondary source; H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), chapter 1; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapter 10; UK Department for Transport, "The Highway Code", annex 6.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const plen = (F, p, W) => 0.11 * (F / 4) ** 0.6 * (2.3 / p) ** 0.6 * (205 / W) ** 0.8;   // m; F in kN, p in bar, W in mm
+const pwid = (F, p, W) => W / 1000 * Math.min(0.86, 0.8 * (F / 4) ** 0.15 * (2.3 / p) ** 0.15);
+const area = (F, p, W) => plen(F, p, W) * pwid(F, p, W) * 1e4;   // cm²
+const mu = (F, W) => 1.1 - 0.025 * F * 205 / W, grip = (F, W) => mu(F, W) * F, aqua = (p, K) => Math.sqrt(p * 1e5 / K) * 3.6;
+const txtOn = (c, font) => (t, x, y, k = "ink", q = {}) => { c.save(); c.font = (q.bold ? "600 " : "") + (q.size || 11.5) + "px " + font; c.textAlign = q.align || "center"; c.textBaseline = "middle"; c.fillStyle = L.col(k); c.fillText(t, x, y); c.restore(); };
+// footprint seen from below, travel upwards; k px per mm
+function patch(c, x, y, k, F, p, W, tone) {
+  const l = plen(F, p, W) * 1000 * k, w = pwid(F, p, W) * 1000 * k, r = Math.min(l, w) * 0.28; c.save(); c.beginPath(); c.roundRect(x - w / 2, y - l / 2, w, l, r); c.fillStyle = L.rgba(L.col(tone), 0.75); c.fill(); c.clip(); c.fillStyle = L.col("surface");
+  for (let j = -1.5; j <= 1.5; j++) c.fillRect(x + j * W * k * 0.19 - 4 * k, y - l, 8 * k, 2 * l);   // main grooves
+  for (let j = -9; j <= 9; j++) { c.fillRect(x - w / 2, y + j * 27 * k - 1, w * 0.17, 2.2); c.fillRect(x + w / 2 - w * 0.17, y + (j + 0.5) * 27 * k - 1, w * 0.17, 2.2); }
+  c.restore(); c.save(); c.beginPath(); c.roundRect(x - w / 2, y - l / 2, w, l, r); c.strokeStyle = L.col(tone); c.lineWidth = 1.8; c.stroke(); c.restore(); return { l, w };
+}
+// lower part of the tyre from the side, flattened over the patch length
+function sideTyre(c, x, gy, k, F, p, W, tone) {
+  const R = 316 * k, half = plen(F, p, W) * 500 * k, h = Math.sqrt(Math.max(1, R * R - half * half)), top = R * 0.72, cy = gy - h; c.save(); c.beginPath(); c.rect(x - R - 4, gy - top, 2 * R + 8, top + 3); c.clip(); const a = Math.asin(Math.min(0.9, half / R));
+  c.beginPath(); c.arc(x, cy, R, Math.PI / 2 + a, Math.PI / 2 - a + 2 * Math.PI); c.closePath(); c.fillStyle = L.rgba(L.col("ink2"), 0.3); c.fill(); c.strokeStyle = L.col("ink2"); c.lineWidth = 2; c.stroke(); c.beginPath(); c.arc(x, cy, 203 * k, 0, 2 * Math.PI); c.fillStyle = L.col("surface"); c.fill(); c.stroke(); c.restore();
+  c.save(); c.strokeStyle = L.col(tone); c.lineWidth = 5; c.beginPath(); c.moveTo(x - half, gy); c.lineTo(x + half, gy); c.stroke(); c.restore();
+}
+const card = (c, x, y, k) => { c.save(); c.setLineDash([5, 4]); c.strokeStyle = L.col("ink"); c.lineWidth = 1.4; c.strokeRect(x - 74 * k, y - 52.5 * k, 148 * k, 105 * k); c.restore(); };
+const S = new L.Plot("#s", { height: 270, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 260, xlim: [0, 9], ylim: [0, 9], pad: { l: 52, b: 38, t: 12 } });
+const ui = L.controls("#ctl", {
+  F: { label: "load on each tyre", min: 1, max: 8, step: 0.1, value: 4, fmt: (v) => (+v).toFixed(1) + " kN" },
+  d: { label: "load moved to the outer tyre", min: 0, max: 3.5, step: 0.1, value: 0, fmt: (v) => (+v).toFixed(1) + " kN" },
+  p: { label: "tyre pressure", min: 1.4, max: 3.4, step: 0.1, value: 2.3, fmt: (v) => (+v).toFixed(1) + " bar (" + (v * 14.504).toFixed(0) + " psi)" },
+  W: { label: "tyre width", min: 155, max: 315, step: 10, value: 205, fmt: (v) => v + " mm" },
+  btns: { type: "buttons", items: [{ label: "▶ Press harder", primary: true, id: "play" }] },
+}, () => draw());
+function draw() {
+  const F = +ui.v.F, d = Math.min(+ui.v.d, F - 0.3), p = +ui.v.p, W = +ui.v.W, c = S.ctx, ff = getComputedStyle(document.body).fontFamily, T = txtOn(c, ff), Wd = S.W, H = S.H; S.clear();
+  const two = d > 0.05, k = Math.min(Wd / 1080, 0.62), cy = 128, gy = 170;
+  if (!two) {
+    sideTyre(c, Wd * 0.26, gy, Math.min(0.55, k), F, p, W, "s1"); c.save(); c.strokeStyle = L.col("ink"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(10, gy + 3); c.lineTo(Wd * 0.52, gy + 3); c.stroke(); c.restore(); T("tyre from the side", Wd * 0.26, 14, "ink2"); T("flat over " + (plen(F, p, W) * 100).toFixed(1) + " cm", Wd * 0.26, gy + 22, "s1", { bold: true, size: 12 }); T("load " + F.toFixed(1) + " kN, " + p.toFixed(1) + " bar", Wd * 0.26, gy + 40, "ink");
+    patch(c, Wd * 0.76, cy, k * 1.45, F, p, W, "s1"); card(c, Wd * 0.76, cy, k * 1.45); T("contact patch, travel upwards", Wd * 0.76, 14, "ink2"); T("dashed: a postcard (A6, 155 cm²)", Wd * 0.76, H - 34, "ink2"); T(area(F, p, W).toFixed(0) + " cm²", Wd * 0.76, H - 16, "s1", { bold: true, size: 13 });
+  } else [[F - d, 0.27, "s2", "inner tyre"], [F + d, 0.73, "s3", "outer tyre"]].forEach(([f, u, tone, nm]) => { patch(c, Wd * u, cy, k, f, p, W, tone); card(c, Wd * u, cy, k); T(nm + ", " + f.toFixed(1) + " kN", Wd * u, 14, tone, { bold: true, size: 12.5 }); T(area(f, p, W).toFixed(0) + " cm²", Wd * u, H - 34, "ink"); T("grip " + grip(f, W).toFixed(2) + " kN", Wd * u, H - 16, tone, { bold: true, size: 12.5 }); });
+  const m4 = mu(4, W), xm = Math.max(9, F + d + 0.5); P.setLimits([0, xm], [0, xm]); P.clear().axes({ xlabel: "load on the tyre (kN)", ylabel: "peak grip (kN)", grid: true });
+  P.line([0, xm], [0, m4 * xm], { color: L.col("ink2"), dash: [5, 4], width: 1.5 }); P.fn((x) => grip(x, W), { from: 0, to: xm, color: L.col("s1"), width: 3 });
+  if (two) { const a = [F - d, grip(F - d, W)], b = [F + d, grip(F + d, W)], mid = (a[1] + b[1]) / 2; P.line([a[0], b[0]], [a[1], b[1]], { color: L.col("s8"), width: 2 }); P.dot(...a, { r: 6, color: L.col("s2") }); P.dot(...b, { r: 6, color: L.col("s3") }); P.dot(F, mid, { r: 5, color: L.col("s8") }); }
+  else P.dot(F, grip(F, W), { r: 6, color: L.col("s1") });
+  const pair = grip(F - d, W) + grip(F + d, W), base = 2 * grip(F, W);
+  L.readout("#ro", { "patch of one tyre at this load": (plen(F, p, W) * 100).toFixed(1) + " × " + (pwid(F, p, W) * 100).toFixed(1) + " cm, " + area(F, p, W).toFixed(0) + " cm²", "mean pressure on the road": (F * 100 / area(F, p, W)).toFixed(2) + " bar", "peak grip of one tyre": grip(F, W).toFixed(2) + " kN (μ " + mu(F, W).toFixed(2) + ")", "both tyres together": (two ? pair : base).toFixed(2) + " kN" + (two ? " (−" + (100 * (1 - pair / base)).toFixed(1) + " %)" : ""), "aquaplaning from": aqua(p, 500).toFixed(0) + " km/h smooth, " + aqua(p, 250).toFixed(0) + " new" });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "peak grip", color: L.col("s1"), kind: "line" }, { label: "if grip grew in step with load", color: L.col("ink2"), kind: "dash" }, { label: "inner tyre", color: L.col("s2"), kind: "dot" }, { label: "outer tyre", color: L.col("s3"), kind: "dot" }, { label: "average of the pair", color: L.col("s8"), kind: "dot" }]);
+let sw = 0;
+const loop = L.loop((dt) => { sw = Math.min(1, sw + dt / 6); ui.set("F", Math.round((1 + 7 * sw) * 10) / 10, false); draw(); if (sw >= 1) { sw = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Press harder", "⏸ Pause"]);
+function init() { sw = 0; }
+
+// mechanism flow: from the whole tyre down to the molecules and back to a pair of tyres
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, stones = [[0.09, 26], [0.24, 40], [0.41, 30], [0.58, 44], [0.75, 28], [0.91, 38]];
+  const prof = (g, y0) => L.range(201).map((i) => { const u = i / 200; let h = 0; stones.forEach(([x, r]) => { const d = (u - x) / 0.075; h = Math.max(h, r * Math.max(0, 1 - d * d)); }); return [u * g.W, y0 - h - 2 * Math.sin(u * 90)]; });
+  const steps = [
+    { how: 0, title: "The load makes the patch", dur: 4.5, text: `The tyre flattens until the patch can carry the 4 kN. At 2.3 bar, load divided by pressure gives ${(4000 / 2.3e5 * 1e4).toFixed(0)} cm²; the lab's tyre has ${area(4, 2.3, 205).toFixed(0)}.`,
+      draw(g, p) { const F = 0.3 + 3.7 * g.ease(p), gy = g.H - 56, x = g.W * 0.27; sideTyre(g.ctx, x, gy, 0.5, F, 2.3, 205, "s1"); g.line([[10, gy + 3], [g.W * 0.54, gy + 3]], { color: "ink", lw: 1.5 }); g.arrow(x, gy - 95, x, gy - 45, { color: "s4", lw: 4, head: 11 }); g.text(x + 12, gy - 78, F.toFixed(1) + " kN", { align: "left", bold: true }); g.text(x, gy + 20, "flat over " + (plen(F, 2.3, 205) * 100).toFixed(1) + " cm", { size: 12, color: "s1", bold: true }); patch(g.ctx, g.W * 0.78, g.H * 0.42, 0.85, F, 2.3, 205, "s1"); card(g.ctx, g.W * 0.78, g.H * 0.42, 0.85); g.text(g.W * 0.78, g.H - 36, area(F, 2.3, 205).toFixed(0) + " cm²", { bold: true, size: 13, color: "s1" }); g.text(g.W * 0.78, g.H - 18, "dashed: a postcard", { size: 11, color: "ink2" }); } },
+    { how: 1, title: "Rubber on the tips of the stones", dur: 5, text: "Seen through a magnifying glass, the block of rubber rests on the tips of the stones. Michelin measured that only 5 to 10 per cent of a block really touches a new road surface, with 40 bar or more at the tips.",
+      draw(g, p) { const y0 = g.H - 40, pts = prof(g, y0), yb = y0 - 60 + 25 * g.ease(p), low = pts.map(([x, y]) => [x, Math.min(yb, y)]); g.line([[0, g.H], ...pts, [g.W, g.H]], { close: true, color: "ink2", lw: 1.5, fill: g.a("ink2", 0.3) }); g.line([[0, 40], ...low, [g.W, 40]], { close: true, color: "s1", lw: 2, fill: g.a("s1", 0.3) }); pts.forEach(([x, y], i) => { if (i && y < yb + 0.5) g.line([low[i - 1], [x, y]], { color: "s8", lw: 5 }); }); g.text(g.W / 2, 62, "tread rubber", { bold: true }); g.text(g.W / 2, g.H - 14, "road stones, a few millimetres", { size: 12 }); g.chip(g.W - 14, 18, "red: real contact", { tone: "s8", align: "right" }); } },
+    { how: 2, title: "Keying: rubber dragged over a stone", dur: 6, text: "The rubber slips slowly to the right over a stone. It piles up on the side it comes from and does not spring back at once on the far side, so it presses harder on one side. The difference is a force against the slip: grip that works in the wet too.",
+      draw(g, p) { const y0 = g.H - 36, cx = g.W * 0.46, r = 95, hs = 74, off = g.ease(Math.min(1, p * 2)), pts = [], st = []; for (let i = 0; i <= 140; i++) { const x = g.W * i / 140, d = (x - cx) / r, h = hs * Math.max(0, 1 - d * d); st.push([x, y0 - h]); const s = x > cx ? 62 + 60 * off : 62 - 14 * off, y = y0 - 14 - (hs - 14) * Math.exp(-(((x - cx) / s) ** 2)); pts.push([x, Math.min(y, y0 - h)]); }
+        g.line([[0, y0], ...st, [g.W, y0], [g.W, g.H], [0, g.H]], { close: true, color: "ink2", fill: g.a("ink2", 0.3) }); g.line([[0, 38], ...pts, [g.W, 38]], { close: true, color: "s1", lw: 2, fill: g.a("s1", 0.3) }); for (let j = 0; j < 9; j++) { const x = ((j / 9 + p * 0.45) % 1) * g.W; g.line([[x, 42], [x, 54]], { color: "s1", lw: 2 }); }
+        g.arrow(g.W * 0.05, 20, g.W * 0.2, 20, { color: "s1", lw: 3, head: 10 }); g.text(g.W * 0.22, 20, "rubber slips this way", { align: "left", size: 12, bold: true, color: "s1" }); const u = g.seg(p, 0.3, 0.6), v = g.seg(p, 0.6, 0.85); g.arrow(cx - 112, y0 - 92, cx - 60, y0 - 50, { color: "s8", lw: 6, head: 14, alpha: u }); g.text(cx - 118, y0 - 100, "presses hard", { size: 12, bold: true, align: "right", alpha: u }); g.arrow(cx + 88, y0 - 62, cx + 68, y0 - 44, { color: "s8", lw: 2.5, head: 8, alpha: u }); g.text(cx + 94, y0 - 68, "presses lightly", { size: 12, bold: true, align: "left", alpha: u }); g.arrow(cx + 130, 76, cx + 20, 76, { color: "s2", lw: 5, head: 13, alpha: v }); g.text(cx + 138, 76, "grip on the rubber", { size: 12, bold: true, align: "left", alpha: v }); g.text(cx, g.H - 22, "stone", { size: 12, bold: true }); } },
+    { how: 3, title: "Sticking: bonds stretch and let go", dur: 6, text: "Far smaller still, about a hundredth of a micrometre: chains of rubber molecules bond to the stone, stretch as the tyre slips, let go and bond again. A film of water in between stops this part of the grip.",
+      draw(g, p) { const yr = g.H * 0.3, ys = g.H * 0.72, n = 11, xw = g.W * 0.62; g.box(0, 10, g.W, yr - 10, { tone: "s1", r: 0 }); g.text(g.W * 0.27, yr / 2 + 4, "rubber, slipping to the right →", { bold: true }); g.box(0, ys, g.W, g.H - ys, { fill: g.a("ink2", 0.3), stroke: "ink2", r: 0 }); g.text(g.W * 0.27, (ys + g.H) / 2, "stone", { bold: true });
+        for (let i = 0; i < n; i++) { const x0 = 56 + i * (g.W - 90) / (n - 1), ph = (p * 2.2 + i * 0.37) % 1; if (x0 > xw - 14) { g.line([[x0, yr], [x0 - 5, yr + 12], [x0 + 5, yr + 24], [x0, yr + 34]], { color: "s1", lw: 2.5 }); continue; } const x1 = x0 - 44 * ph, pts = [[x0, yr]]; for (let j = 1; j < 8; j++) pts.push([x0 + (x1 - x0) * j / 8 + (j % 2 ? 6 : -6) * (1 - 0.8 * ph), yr + (ys - yr) * j / 8]); pts.push([x1, ys]); g.line(pts, { color: ph > 0.85 ? "s8" : "s1", lw: 2.5 }); g.dot(x1, ys, 4.5, { tone: ph > 0.85 ? "s8" : "s3" }); }
+        g.box(xw, ys - 42, g.W - xw, 42, { tone: "s1", r: 0, dash: [4, 3] }); g.text((xw + g.W) / 2, ys - 21, "water film: no bonds", { size: 12, bold: true }); } },
+    { how: 4, title: "Twice the load, less than twice the grip", dur: 5.5, text: "From 4 to 8 kN the friction coefficient falls from 1.00 to 0.90. The grip rises from 4.0 to 7.2 kN: 0.8 kN less than in step with the load.",
+      draw(g, p) { const x0 = 40, y0 = g.H - 34, h = g.H - 92, w = (g.W - 80) / 4; [2, 4, 6, 8].forEach((f, i) => { const u = g.seg(p, i * 0.18, i * 0.18 + 0.3), x = x0 + i * w + w * 0.2, bw = w * 0.6, H1 = h * f / 8 * u, H2 = h * grip(f, 205) / 8 * u; g.box(x, y0 - H1, bw, H1, { fill: "surface", stroke: "ink2", dash: [4, 3], r: 2 }); g.box(x, y0 - H2, bw, H2, { tone: "s1", r: 2 }); if (u > 0.9) g.text(x + bw / 2, y0 - Math.max(H1, H2) - 12, grip(f, 205).toFixed(2) + " kN, μ " + mu(f, 205).toFixed(2), { size: 12, bold: true }); g.text(x + bw / 2, y0 + 16, f + " kN load", { size: 12 }); }); g.text(x0, 16, "dashed: load; blue: grip", { size: 11.5, color: "ink2", align: "left" }); } },
+    { how: 5, title: "A pair of tyres in a bend", dur: 6, text: `A bend moves 2 kN from the inner to the outer tyre. The outer one gains ${(grip(6, 205) - 4).toFixed(2)} kN of grip, the inner one loses ${(4 - grip(2, 205)).toFixed(2)}. Together they have ${(grip(6, 205) + grip(2, 205)).toFixed(2)} instead of 8.00 kN.`,
+      draw(g, p) { const d = 2 * g.ease(Math.min(1, p * 1.3)); [[4 - d, 0.24, "s2", "inner tyre"], [4 + d, 0.76, "s3", "outer tyre"]].forEach(([f, u, t, nm]) => { const x = g.W * u; patch(g.ctx, x, g.H * 0.44, 0.72, f, 2.3, 205, t); g.text(x, 20, nm + ", " + f.toFixed(1) + " kN", { bold: true, size: 13, color: t }); g.text(x, g.H - 46, "grip " + grip(f, 205).toFixed(2) + " kN", { bold: true, size: 13 }); }); g.arrow(g.W * 0.42, g.H * 0.44, g.W * 0.57, g.H * 0.44, { color: "s4", lw: 4, head: 12 }); g.text(g.W * 0.5, g.H * 0.44 - 18, "load moves", { size: 12 }); g.chip(g.W / 2, g.H - 18, "together " + (grip(4 - d, 205) + grip(4 + d, 205)).toFixed(2) + " kN", { tone: "s8", size: 12.5 }); } },
+  ];
+  L.flow({ title: "Watch rubber hold on to the road", steps, height: (w) => Math.max(280, Math.min(320, w * 0.48)) });
+})();
+init(); draw();
+</script>
+</body></html>

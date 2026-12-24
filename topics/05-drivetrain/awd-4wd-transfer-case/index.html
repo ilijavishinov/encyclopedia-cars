@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4WD, AWD and transfer cases</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="awd-4wd-transfer-case">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Two people carry a long ladder round a corner. The one in front walks a wider curve, so they must step faster. If the ladder is stretchy or they can slide their hands, all is well. If both are tied to it, they start to tug at each other. The two axles of a four-wheel-drive car are in the same position: in every bend the front axle travels farther than the rear. A centre differential or a clutch lets them turn at different speeds. A part-time system ties them together, which is excellent on snow and mud, where the tyres can slide a little, and harmful on dry tarmac, where they cannot.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The transfer case sits behind the gearbox and splits the drive: one shaft to the rear axle, one to the front. In low range an extra gear set multiplies the torque, by 2.72 in many Jeep Wranglers.</li>
+    <li>In a bend the front axle follows a larger circle than the rear. In a tight 6 m turn it has to cover 9 per cent more road.</li>
+    <li>An open centre differential lets the two shafts turn at different speeds and gives each axle the same torque. But if one axle is on ice, both get only what the ice can hold.</li>
+    <li>Lock the two shafts together, or squeeze them together with a clutch, and the axle with grip can take what the slippery one cannot.</li>
+    <li>Locked on a dry road in a tight turn, the axles fight: the rear pushes, the front is dragged backwards, and torque circulates in the shafts. This is driveline wind-up; the tyres scrub and hop.</li>
+    <li>On snow the tyres slip easily, so the same lock winds up only a little torque and does its job.</li>
+  </ol>
+</div>
+<h2>From a Dutch racing car to every ski resort</h2>
+<p>The Louwman Museum in The Hague owns the Spyker 60 HP, a Dutch racing car shown in Paris in December 1903, and describes it as the first petrol car with four-wheel drive. Its young engineer, Joseph Laviolette, designed a transmission that drove the front wheels as well as the rear. For decades four-wheel drive then stayed mainly with military and working vehicles. The Audi quattro of 1980 made it popular in fast road cars: a small bevel-gear centre differential inside the gearbox always sent half of the torque to each axle, and the driver could lock it on slippery ground.</p>
+$$ \frac{v_{\text{front}}}{v_{\text{rear}}} = \sqrt{1 + \frac{L^2}{R^2}} $$
+<span class="fx"><b>In words:</b> the rear axle rolls on a circle of radius $R$. The front axle sits a wheelbase ahead of it, so its circle is larger, by Pythagoras. The difference hardly matters in fast, wide bends (0.14 per cent at 50 m) but is large when parking (9.3 per cent at 6 m, almost 0.9 m of extra road in a quarter turn).<span class="sym">$v_{\text{front}}$, $v_{\text{rear}}$ — road speeds of the middle of the front and rear axle (m/s); $L$ — wheelbase (2.65 m in the lab); $R$ — turn radius, measured to the middle of the rear axle (m)</span></span>
+$$ T_{\text{wheels}} = T_e\, i_1\, i_{\text{tc}}\, i_{\text{fd}}, \qquad T_{\text{open}} \le 2\,\min(T_{\text{grip,f}},\,T_{\text{grip,r}}) $$
+<span class="fx"><b>In words:</b> the torque at the wheels is the engine's torque multiplied by every ratio on the way. Low range multiplies it once more and divides the speed by the same number, so the car crawls. An open centre differential, like the one in an axle, always shares equally, so the total is at most twice what the weaker axle can hold.<span class="sym">$T_{\text{wheels}}$ — torque of both axles together (N·m); $T_e$ — engine torque (N·m); $i_1$ — first gear (3.5 in the lab); $i_{\text{tc}}$ — transfer case (1 in high range, 2.72 in low); $i_{\text{fd}}$ — final drive (4.1); $T_{\text{grip}}$ — the most each axle's tyres can hold, $\mu F_z r$ (N·m)</span></span>
+<h2>Which system does what</h2>
+<p><b>Part-time 4WD</b> (many pick-ups and off-roaders) drives the rear axle only until you select 4H or 4L; then the transfer case locks the two shafts together. <b>Full-time 4WD</b> has a centre differential or a clutch, so it can be used on any road; the centre can often be locked for mud. <b>AWD</b> in cars and crossovers is similar but without a low range. Many of these cars are <b>on-demand</b>: they drive one axle, and a computer-controlled clutch brings in the other when the wheels start to slip. A <a href="../../05-drivetrain/limited-slip-differential/index.html">Torsen</a> centre differential, which Audi used from the second half of the 1980s, shifts torque to the gripping axle by gear friction alone. Names differ between makers, so read the handbook to learn which kind you have.</p>
+<p>All of this only shares torque between the axles. Each axle still has its own <a href="../../05-drivetrain/differential/index.html">differential</a>, so one spinning wheel per axle can still stop the car unless there are axle locks or <a href="../../10-safety-systems/traction-control/index.html">traction control</a>.</p>
+<div class="callout safety"><b>Safety first</b>Use part-time 4WD only on loose or slippery ground. Toyota's 4Runner handbook reserves 4H for surfaces that let the tyres slide, such as off-road tracks, ice and snow; Jeep warns that on dry pavement a part-time system binds and shudders ("crow hop"), which can overheat parts and make them fail early. If the car hops or groans in a tight turn, go back to 2H. Change range only as your handbook says, and never select 4WD while a wheel is spinning.</div>
+<div class="callout"><b>Common misconception</b>"4WD gives more grip." The tyres and the road set the grip. Four driven wheels let you use it all for pulling away and climbing, but they do not shorten the stopping distance or raise the speed limit of a bend.</div>
+<p><b>About the model.</b> A 1,400 kg car with 55 per cent of its weight in front and 0.31 m wheels creeps round a circle in first gear with the engine at 1,000 rpm. The locked case solves for the one shaft speed at which both axles' tyre forces add up to the drive, using the <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">slip curve</a> of a dry tyre, scaled with the grip. The on-demand clutch drives the front axle and passes up to 1,000 N·m to the rear, and is taken to open fully when the front tyres hold; it has no low range. The slope is the push divided by the weight. Load transfer, gear losses, side forces and the hopping itself are left out, and each axle is treated as one wheel. The ratios 3.5 and 4.1 are typical; 2.72 is Jeep's.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (locked, dry, 6 m turn, gentle 10 N·m from the engine): the front axle is dragged back with 1,375 N·m while the rear pushes with 1,518. So 1,375 N·m goes round in circles, almost ten times the 144 N·m that the engine sends to the wheels.</li>
+  <li>Switch to the centre differential: the wind-up is 0 and each axle gets 72 N·m. Or stay locked and set both grips to 0.30 (snow): the wind-up falls to 382 N·m; at 0.10 it is 42.</li>
+  <li>Set the turn to 100 m, front grip 0.10, rear 0.90 and 100 N·m from the engine. The open centre differential gives 234 N·m to each axle, a slope of 11 per cent. Locked, the rear takes 1,264 N·m and the car can climb 34 per cent. The clutch reaches 1,234 N·m in all: 29 per cent.</li>
+  <li>Set both grips to 0.90, stay at 100 m, choose locked with 100 N·m: 1,435 N·m at the wheels. Tick low range: the drive now asks for 3,903 N·m, slightly more than the 3,832 all four tyres can hold on a dry road, and the car crawls at 3.0 instead of 8.1 km/h.</li>
+</ul></div>
+<div class="refs">References: Louwman Museum, "Spyker 60-hp four-wheel drive racing car"; Audi Technology Portal, "Bevel gear center differential"; Jeep, "4x4 frequently asked questions and glossary" (full-time, part-time, crow hop); FCA US, "2026 Jeep Wrangler specifications" (transfer-case ratios 2.72 and 4.0 to 1); Toyota, "4Runner owner's manual", section 4-5, four-wheel drive system; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), all-wheel drive and transfer cases; H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const M = 1400, G = 9.81, W0 = M * G, FS = 0.55, RW = 0.31, LB = 2.65, I1 = 3.5, FD = 4.1, LOW = 2.72, KC = 1000, NE = 1000;
+const NAMES = { two: "2WD (2H, rear axle only)", open: "open centre differential", clutch: "on-demand clutch (AWD)", locked: "locked (part-time 4H or 4L)" };
+const tyre = (mu, Fz, s) => { const x = 16.7 * s; return mu * Fz * Math.sin(1.5 * Math.atan(x - 0.3 * (x - Math.atan(x)))) * RW; };   // axle torque (N·m) at slip s
+const rho = (R) => Math.sqrt(1 + (LB / R) ** 2);
+function locked(muF, muR, R, T) {   // one shaft speed w (1 = rolling speed of the rear axle)
+  const r = rho(R), f = (w) => { const a = tyre(muF, FS * W0, (w - r) / Math.max(w, r)), b = tyre(muR, (1 - FS) * W0, (w - 1) / Math.max(w, 1)); return [a, b]; };
+  let w0 = 0.98, p0 = f(w0); const N = 160, w1 = r * 1.15;
+  for (let i = 1; i <= N; i++) { const w = 0.98 + (w1 - 0.98) * i / N, p = f(w); if (p[0] + p[1] >= T) { let lo = w0, hi = w; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2, q = f(m); if (q[0] + q[1] >= T) hi = m; else lo = m; } const q = f(hi); return { f: q[0], r: q[1], spin: false, w: hi }; } w0 = w; p0 = p; }
+  return { f: muF * FS * W0 * RW, r: muR * (1 - FS) * W0 * RW, spin: true, w: w1 };
+}
+function state(o) {   // o: { kind, muF, muR, R, Te, low }
+  const low = o.low && o.kind !== "clutch" && o.kind !== "two" ? LOW : 1, T = o.Te * I1 * FD * low, cf = o.muF * FS * W0 * RW, cr = o.muR * (1 - FS) * W0 * RW, r = rho(o.R);
+  let tf = 0, tr = 0, sf = false, sr = false;
+  if (o.kind === "two") { tr = Math.min(T, cr); sr = T > cr; }
+  else if (o.kind === "open") { tf = tr = Math.min(T / 2, cf, cr); sf = T / 2 > cf && cf <= cr; sr = T / 2 > cr && cr <= cf; }
+  else if (o.kind === "clutch") { tf = Math.min(T, cf); sf = T > cf; tr = Math.min(T - tf, KC, cr); sr = T - tf > cr && cr < KC; if (sf && T - tf <= Math.min(KC, cr)) sf = false; }
+  else { const q = locked(o.muF, o.muR, o.R, T); tf = q.f; tr = q.r; sf = sr = q.spin; }
+  const wind = (Math.abs(tf) + Math.abs(tr) - Math.abs(tf + tr)) / 2, wc = NE / (I1 * FD * low), v = wc * 2 * Math.PI / 60 * RW * 3.6;
+  const nr = o.kind === "locked" ? wc : o.kind === "open" ? wc * 2 / (1 + r) : o.kind === "clutch" ? wc / r : wc, nf = o.kind === "locked" ? wc : nr * r;
+  return { ...o, T, low, tf, tr, sf, sr, cf, cr, wind, total: tf + tr, slope: 100 * Math.max(0, tf + tr) / RW / W0, v, nf, nr, r };
+}
+// top view of the driveline, front on the left; hl: highlighted part; o.t animation time
+function chassis(c, W, H, s, o) {
+  const col = L.col, sc = Math.min((W - 150) / LB, 210), xf = W / 2 - LB * sc / 2 + 10, xr = xf + LB * sc, y = H * 0.47, tr = Math.min(H * 0.33, 0.74 * sc), wl = 0.62 * sc * 0.55, ww = Math.max(12, wl * 0.36), xt = xf + (xr - xf) * 0.52, yf = y + 26;
+  const txt = (t, x, yy, k, q = {}) => { c.save(); c.font = (q.bold ? "600 " : "") + (q.size || 11.5) + "px " + o.font; c.fillStyle = col(k); c.textAlign = q.align || "center"; c.textBaseline = "middle"; c.fillText(t, x, yy); c.restore(); };
+  const ln = (pts, k, w, al = 1) => { c.save(); c.globalAlpha = al; c.strokeStyle = col(k); c.lineWidth = w; c.lineCap = "round"; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); c.restore(); };
+  const box = (x, yy, w, h, k, on) => { c.save(); c.fillStyle = col("surface"); c.fillRect(x, yy, w, h); c.fillStyle = L.rgba(col(k), on ? 0.4 : 0.15); c.fillRect(x, yy, w, h); c.strokeStyle = col(k); c.lineWidth = on ? 2.6 : 1.4; c.strokeRect(x, yy, w, h); c.restore(); };
+  const wT = (t) => 2.5 + 9 * Math.min(1, Math.abs(t) / 1700), kT = (t, sp, k) => sp || t < -1 ? "s8" : k;
+  const kf = kT(s.tf, s.sf, "s1"), kr = kT(s.tr, s.sr, "s2"), idleF = Math.abs(s.tf) < 1, idleR = Math.abs(s.tr) < 1;
+  // ground under each axle shows its grip
+  [[xf, s.muF], [xr, s.muR]].forEach(([x, mu]) => { c.save(); c.fillStyle = L.rgba(col("s1"), 0.05 + 0.28 * Math.max(0, 1 - mu)); c.fillRect(x - wl * 1.05, 24, wl * 2.1, H - 72); c.restore(); });
+  // shafts
+  ln([[xf, y - tr], [xf, y + tr]], idleF ? "ink2" : kf, wT(s.tf)); ln([[xr, y - tr], [xr, y + tr]], idleR ? "ink2" : kr, wT(s.tr));
+  ln([[xt, yf], [xf + 12, yf]], idleF ? "ink2" : kf, wT(s.tf)); ln([[xt, y], [xr - 12, y]], idleR ? "ink2" : kr, wT(s.tr));
+  box(xf + 22, y - 40, 0.17 * (xr - xf), 44, "ink2"); txt("engine", xf + 22 + 0.085 * (xr - xf), y - 18, "ink", { size: 11 }); const xg = xf + 22 + 0.17 * (xr - xf); box(xg, y - 33, xt - 26 - xg, 32, "ink2"); txt("gearbox", (xg + xt - 26) / 2, y - 17, "ink", { size: 11 });
+  box(xt - 26, y - 36, 52, 76, "s7", o.hl === "tc"); const mid = { two: "2H", open: "diff", clutch: "clutch", locked: "locked" }[s.kind]; txt(mid, xt, y - 20, "ink", { size: 11.5, bold: true }); txt(s.low > 1 ? "× 2.72" : "× 1", xt, y + 6, "ink", { size: 11 }); txt("transfer case", xt, y + 52, "s7", { bold: true });
+  box(xf - 13, yf - 13, 26, 26, "s1", o.hl === "f"); box(xr - 13, y - 13, 26, 26, "s2", o.hl === "r");
+  // wheels: front ones steered; tread stripes move with the shaft speed
+  const wheel = (x, yy, a, k, n) => { c.save(); c.translate(x, yy); c.rotate(a); c.fillStyle = L.rgba(col(k), 0.85); c.fillRect(-wl / 2, -ww / 2, wl, ww); c.strokeStyle = col("surface"); c.lineWidth = 1.6; const st = wl / 5, off = (n * o.t * 0.35 % st + st) % st; for (let q = -wl / 2 + off; q < wl / 2; q += st) { c.beginPath(); c.moveTo(q, -ww / 2 + 1.5); c.lineTo(q, ww / 2 - 1.5); c.stroke(); } c.restore(); };
+  const right = s.R < 99 ? 1 : 0, dl = right * Math.atan(LB / (s.R + 0.775)), dr = right * Math.atan(LB / Math.max(1.5, s.R - 0.775));   // turning towards the top of the picture (the car's right-hand side)
+  wheel(xf, y - tr, dr, idleF ? "ink2" : kf, s.nf * (s.sf ? 3 : 1)); wheel(xf, y + tr, dl, idleF ? "ink2" : kf, s.nf * (s.sf ? 3 : 1)); wheel(xr, y - tr, 0, idleR ? "ink2" : kr, s.nr * (s.sr ? 3 : 1)); wheel(xr, y + tr, 0, idleR ? "ink2" : kr, s.nr * (s.sr ? 3 : 1));
+  const f0 = (x) => Math.round(Math.abs(x)).toLocaleString("en-US"), lab = (x, t, n, sp, mu, nm) => { txt(nm + (t < -1 ? ": dragged back " : " axle: ") + f0(t) + " N·m" + (sp ? ", spins" : ""), x, H - 34, sp || t < -1 ? "s8" : nm === "front" ? "s1" : "s2", { bold: true }); txt(n.toFixed(1) + " rpm, grip μ " + mu.toFixed(2), x, H - 18, "ink2", { size: 11 }); };
+  lab(Math.max(104, xf), s.tf, s.nf, s.sf, s.muF, "front"); lab(Math.min(W - 96, xr), s.tr, s.nr, s.sr, s.muR, "rear");
+  // wind-up meter
+  if (!o.nometer) { const x0 = xt + 60, w = Math.max(50, xr - wl - 14 - x0), yy = y + 38; txt("wind-up " + f0(s.wind) + " N·m", x0, yy, s.wind > 300 ? "s8" : "ink2", { bold: true, align: "left" }); c.save(); c.strokeStyle = col("axis"); c.lineWidth = 1; c.strokeRect(x0, yy + 10, w, 9); c.fillStyle = col(s.wind > 300 ? "s8" : "s3"); c.fillRect(x0, yy + 10, w * Math.min(1, s.wind / 1700), 9); c.restore(); }
+  txt("seen from above, front on the left", 10, 12, "ink2", { size: 11, align: "left" });
+}
+const S = new L.Plot("#s", { height: 290, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 230, xlim: [5, 60], ylim: [0, 1800], pad: { l: 58, b: 38, t: 12 } });
+const ui = L.controls("#ctl", {
+  kind: { type: "select", label: "link between the axles", options: NAMES, value: "locked" },
+  low: { type: "check", label: "low range (4L)", value: false },
+  muF: { label: "grip under the front axle μ", min: 0.05, max: 1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  muR: { label: "grip under the rear axle μ", min: 0.05, max: 1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  R: { label: "turn radius", min: 5, max: 100, step: 1, value: 6, fmt: (v) => v >= 100 ? "100 m (almost straight)" : v + " m" },
+  Te: { label: "engine torque", min: 0, max: 200, step: 5, value: 10, fmt: (v) => v + " N·m" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive", primary: true, id: "play" }] },
+}, () => draw());
+let tt = 0;
+const now = () => state({ kind: ui.v.kind, low: ui.v.low, muF: +ui.v.muF, muR: +ui.v.muR, R: +ui.v.R, Te: +ui.v.Te });
+const RS = L.range(56).map((k) => 5 + k);
+let ck = "", cv = null;
+function draw() {
+  const s = now(), ff = getComputedStyle(document.body).fontFamily, f0 = (x) => Math.round(x).toLocaleString("en-US"); S.clear(); chassis(S.ctx, S.W, S.H, s, { t: tt, font: ff });
+  ui.els.low.closest(".ctl").style.opacity = s.kind === "open" || s.kind === "locked" ? 1 : 0.5;
+  const key = [s.muF, s.muR, s.Te].join(); if (key !== ck) { ck = key; const cur = (a, b, T) => RS.map((R) => { const q = locked(a, b, R, T); return (Math.abs(q.f) + Math.abs(q.r) - Math.abs(q.f + q.r)) / 2; }), T = s.Te * I1 * FD; cv = { dry: cur(0.9, 0.9, T), snow: cur(0.3, 0.3, T), now: cur(s.muF, s.muR, T) }; }
+  P.clear().axes({ xlabel: "turn radius (m)", ylabel: "wind-up torque (N·m)", grid: true, yfmt: (v) => f0(v) });
+  P.line(RS, cv.dry, { color: L.col("s2"), width: 1.8, dash: [6, 4] }); P.line(RS, cv.snow, { color: L.col("s1"), width: 1.8, dash: [6, 4] }); P.line(RS, cv.now, { color: L.col("s7"), width: 2.6 });
+  if (s.R <= 60) P.dot(s.R, Math.min(1780, s.wind), { r: 6, color: L.col("s8") });
+  L.readout("#ro", { "torque at the wheels": f0(s.total) + " of " + f0(s.T) + " N·m", "steepest slope": s.slope.toFixed(0) + " %", "wind-up": f0(s.wind) + " N·m" + (s.wind > 300 ? " (binds)" : ""), "front axle's extra path": "+" + ((s.r - 1) * 100).toFixed(1) + " %, " + (Math.PI / 2 * s.R * (s.r - 1)).toFixed(2) + " m per quarter turn", "speed at 1,000 rpm": s.v.toFixed(1) + " km/h" });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "locked, dry (μ 0.9)", color: L.col("s2"), kind: "dash" }, { label: "locked, snow (μ 0.3)", color: L.col("s1"), kind: "dash" }, { label: "locked, your grips", color: L.col("s7"), kind: "line" }, { label: "your car now", color: L.col("s8"), kind: "dot" }]);
+const loop = L.loop((dt) => { tt += dt; draw(); if (tt > 60) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Drive", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// mechanism flow: low range, the longer path, open centre on ice, lock on ice, lock on dry road, lock on snow
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, mk = (kind, muF, muR, R, Te, low) => state({ kind, muF, muR, R, Te, low }), f0 = (x) => Math.round(Math.abs(x)).toLocaleString("en-US");
+  const a1 = mk("locked", 0.9, 0.9, 100, 60, false), a2 = mk("locked", 0.9, 0.9, 100, 60, true), io = mk("open", 0.1, 0.9, 100, 100, false), il = mk("locked", 0.1, 0.9, 100, 100, false), dw = mk("locked", 0.9, 0.9, 6, 10, false), sw = mk("locked", 0.3, 0.3, 6, 10, false);
+  const show = (g, s, p, o = {}) => chassis(g.ctx, g.W, g.H, s, Object.assign({ t: p * 2, font: ff }, o));
+  const steps = [
+    { how: 0, title: "The transfer case splits the drive", dur: 5.5, text: `The engine gives 60 N·m. First gear (3.5) and the final drives (4.1) make ${f0(60 * I1 * FD)} N·m at the wheels, shared by both axles. Low range multiplies this by 2.72, to ${f0(a2.T)} N·m, and the car crawls that much slower.`, draw(g, p) { show(g, p < 0.5 ? a1 : a2, p, { hl: "tc", nometer: true }); g.chip(g.W / 2, 16, p < 0.5 ? "high range: × 1" : "low range: × 2.72", { tone: "s7" }); } },
+    { how: 1, title: "The front axle has farther to go", dur: 6, text: `In a 6 m turn the rear axle rolls on a 6.00 m circle and the front axle on a ${(6 * rho(6)).toFixed(2)} m circle. In a quarter turn the front covers ${(Math.PI / 2 * 6 * (rho(6) - 1)).toFixed(2)} m more road.`,
+      draw(g, p) { const cx = g.W * 0.24, cy = g.H - 34, k = (g.H - 60) / 7, r2 = 6 * rho(6), u = p * Math.PI / 2 * 0.72, d0 = Math.atan(LB / 6), arc = (r, a0, a1) => L.linspace(a0, a1, 40).map((a) => [cx + r * k * Math.cos(a), cy - r * k * Math.sin(a)]);
+        g.line([[cx, cy], [cx + 6 * k, cy]], { color: "ink2", dash: [3, 3] }); g.dot(cx, cy, 4, { tone: "ink" }); g.text(cx, cy + 16, "turn centre", { size: 11, color: "ink2" }); if (u > 0.01) { g.line(arc(6, 0, u), { color: "s2", lw: 3.5 }); g.line(arc(r2, d0, d0 + u), { color: "s1", lw: 3.5 }); }
+        const A = [cx + 6 * k * Math.cos(u), cy - 6 * k * Math.sin(u)], B = [cx + r2 * k * Math.cos(d0 + u), cy - r2 * k * Math.sin(d0 + u)], e = [(B[0] - A[0]) / (LB * k), (B[1] - A[1]) / (LB * k)], n = [-e[1], e[0]], q = (P, a, b) => [P[0] + e[0] * a * k + n[0] * b * k, P[1] + e[1] * a * k + n[1] * b * k];
+        g.line([q(A, -0.8, -0.85), q(B, 0.8, -0.85), q(B, 0.8, 0.85), q(A, -0.8, 0.85)], { close: true, color: "ink2", fill: g.a("ink2", 0.12) }); g.line([A, B], { color: "s7", lw: 3 }); g.line([q(A, 0, -0.75), q(A, 0, 0.75)], { color: "s2", lw: 6 }); g.line([q(B, 0, -0.75), q(B, 0, 0.75)], { color: "s1", lw: 6 });
+        const x = g.W * 0.72; g.text(x, g.H * 0.3, "front axle: " + (r2 * u).toFixed(2) + " m", { color: "s1", bold: true, size: 14 }); g.text(x, g.H * 0.42, "rear axle: " + (6 * u).toFixed(2) + " m", { color: "s2", bold: true, size: 14 }); g.text(x, g.H * 0.55, "difference: " + ((r2 - 6) * u).toFixed(2) + " m", { size: 13 }); } },
+    { how: 2, title: "Open centre, front axle on ice", dur: 5, text: `Almost straight ahead, with the front axle on ice (μ = 0.1). It can hold only ${f0(io.cf)} N·m and spins. The open centre differential gives the rear axle no more than that, although it stands on dry road.`, draw(g, p) { show(g, io, p, { hl: "tc", nometer: true }); } },
+    { how: 3, title: "Lock the centre", dur: 5, text: `Now both shafts must turn together. The front tyres slip a little on the ice and hold ${f0(il.tf)} N·m; the rear axle takes ${f0(il.tr)} N·m. The car gets ${(il.total / io.total).toFixed(1)} times the push.`, draw(g, p) { show(g, il, p, { hl: "tc", nometer: true }); } },
+    { how: 4, title: "Locked, on a dry road, in a tight turn", dur: 6, text: `Creeping round a 6 m turn, both axles turn at ${dw.nf.toFixed(1)} rpm, too slow for the front path and too fast for the rear. The front tyres are dragged back with ${f0(dw.tf)} N·m and the rear ones push with ${f0(dw.tr)}: that torque winds up the shafts until the tyres scrub and hop.`, draw(g, p) { show(g, dw, p, { hl: "tc" }); g.chip(g.W / 2, 16, "axles fight each other", { tone: "s8", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 5, title: "The same turn on snow", dur: 5, text: `At μ = 0.3 the tyres slip long before the shafts are loaded: only ${f0(sw.wind)} N·m winds up, less than a third. That is why the handbook allows 4H on snow and not on dry tarmac.`, draw(g, p) { show(g, sw, p, { hl: "tc" }); } },
+  ];
+  L.flow({ title: "Watch the torque go to both axles", steps, height: (w) => Math.max(290, Math.min(340, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

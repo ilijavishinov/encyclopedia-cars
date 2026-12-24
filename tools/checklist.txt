@@ -67,15 +67,15 @@ Dual-clutch transmission | two clutches feed the odd and even gears on separate 
 Driveshafts, U-joints & CV joints | a single universal joint at an angle speeds the output up and slows it down twice per turn; phased pairs or constant-velocity joints cancel that, which front-wheel drive needs | driveshaft-cv-joint
 The differential | an open differential lets the outer wheel turn faster in a bend while splitting torque equally, so if one wheel is on ice the other gets almost nothing | differential
 Limited-slip & locking differentials | clutch, gear (Torsen) and viscous differentials send more torque to the wheel with grip, up to a bias ratio, while a locker makes both wheels turn together | limited-slip-differential
-Front-, rear- & all-wheel drive | where the driven wheels are decides how much traction you get, because accelerating moves weight off the front axle and onto the rear
-4WD, AWD & transfer cases | a centre differential or clutch shares torque between the axles; part-time 4WD locks them, which winds up the driveline in grippy turns, and low range multiplies torque
+Front-, rear- & all-wheel drive | where the driven wheels are decides how much traction you get, because accelerating moves weight off the front axle and onto the rear | drive-layouts
+4WD, AWD & transfer cases | a centre differential or clutch shares torque between the axles; part-time 4WD locks them, which winds up the driveline in grippy turns, and low range multiplies torque | awd-4wd-transfer-case
 
 ## Wheels & tyres
-Tyre construction, sizes & markings | a radial tyre is plies, steel belts and rubber, and a sidewall code such as 205/55 R16 91V gives width, profile, rim size, load index and speed rating
-The contact patch & rubber grip | all the grip comes from a patch about the size of a hand where rubber keys into and sticks to the road, and doubling the load gives less than double the grip
+Tyre construction, sizes & markings | a radial tyre is plies, steel belts and rubber, and a sidewall code such as 205/55 R16 91V gives width, profile, rim size, load index and speed rating | tyre-sizes-markings
+The contact patch & rubber grip | all the grip comes from a patch about the size of a hand where rubber keys into and sticks to the road, and doubling the load gives less than double the grip | contact-patch-grip
 Slip ratio & the slip curve | a braking or driving tyre turns slightly slower or faster than the road passes; grip peaks at around 10–15 % slip and falls when the wheel locks or spins | tyre-slip-curve
 Slip angle & cornering force | a cornering tyre points slightly away from where it travels, and that slip angle twists the contact patch to make the sideways force until it saturates | slip-angle
-The friction circle | a tyre has one budget of grip for braking, accelerating and turning together, so braking hard in a bend leaves less for steering
+The friction circle | a tyre has one budget of grip for braking, accelerating and turning together, so braking hard in a bend leaves less for steering | friction-circle
 Tyre pressure, load & rolling resistance | an under-inflated tyre flexes more, runs hotter, wears its shoulders and costs fuel; TPMS warns when the pressure drops
 Aquaplaning & tread depth | at speed a wedge of water can lift the tyre off the road; tread grooves pump the water away, so worn tyres aquaplane (hydroplane) at lower speeds
 Wheels, balancing & unsprung mass | a few grams of imbalance on a wheel makes a force that grows with speed squared and shakes the steering, worst near the wheel-hop resonance

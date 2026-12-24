@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-, rear- and all-wheel drive</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="drive-layouts">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push a heavy cupboard in socks and your feet slide; put on a heavy rucksack and they hold. Driven wheels work the same way: the more weight presses them onto the road, the harder they can push. So it matters which wheels do the pushing. A front-wheel-drive car has the engine sitting on its driven wheels, which helps on ice. But the harder any car pulls away, the more its weight leans back onto the rear wheels, which helps rear-wheel drive. All-wheel drive uses the weight on all four and does not care where it goes.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>At rest each axle carries a fixed share of the weight, set by where the heavy parts sit. With the engine and gearbox at the front, the front axle often carries 55 to 60 per cent.</li>
+    <li>The driven tyres push backwards on the road, and the road pushes the car forwards at ground level. The car's inertia holds back at the centre of gravity, half a metre higher.</li>
+    <li>That height difference tips the car back: load leaves the front axle and lands on the rear, $m a h / L$ of it.</li>
+    <li>Each driven axle can push with at most $\mu$ times the load it carries at that moment. The front-driven car loses load just when it needs it; the rear-driven car gains it.</li>
+    <li>On ice the car can hardly accelerate, so hardly any load moves, and the share at rest decides. Four driven wheels use all of the weight on any surface.</li>
+    <li>Ask for more than the limit and the driven wheels spin: the extra torque turns the tyres, not the car.</li>
+  </ol>
+</div>
+<h2>Three ways to lay out a car</h2>
+<p>For its first half century the usual car had its engine in front and drove the rear wheels through a <a href="../../05-drivetrain/driveshaft-cv-joint/index.html">propeller shaft</a>. Front-wheel drive needed joints that could bend for steering and still turn evenly. A few makers sold it around 1930, and Citroën's Traction Avant of 1934, of which about 759,000 were built up to 1957, made it respectable. The layout that most small cars use today, with the engine set crosswise over the driven front wheels, spread after the Morris Mini-Minor of August 1959. All-wheel drive for the road became popular after the Audi quattro of 1980 (see <a href="../../05-drivetrain/awd-4wd-transfer-case/index.html">4WD, AWD and transfer cases</a>).</p>
+$$ F_{z,\text{front}} = m g\, f - \frac{m\,a\,h}{L}, \qquad F_{z,\text{rear}} = m g\,(1 - f) + \frac{m\,a\,h}{L} $$
+<span class="fx"><b>In words:</b> each axle carries its share at rest, and accelerating takes load from the front and gives it to the rear. The amount grows with the acceleration and the height of the centre of gravity, and shrinks with a longer wheelbase. The lab's 1,400 kg car moves 0.86 kN at 0.3 g: the front axle goes from 8.24 to 7.39 kN.<span class="sym">$F_{z,\text{front}}$, $F_{z,\text{rear}}$ — load on each axle (N); $m$ — mass (kg); $g$ — 9.81 m/s²; $f$ — share of the weight on the front axle at rest (0.6 = 60 per cent); $a$ — acceleration (m/s²); $h$ — height of the centre of gravity (m); $L$ — wheelbase, front to rear axle (m)</span></span>
+$$ \frac{a_{\text{FWD}}}{g} = \frac{\mu f}{1 + \mu h/L}, \qquad \frac{a_{\text{RWD}}}{g} = \frac{\mu (1-f)}{1 - \mu h/L}, \qquad \frac{a_{\text{AWD}}}{g} = \mu $$
+<span class="fx"><b>In words:</b> the highest acceleration is grip times the share of the weight on the driven wheels, corrected for the load that moves. The plus sign below the line is the front-driven car's handicap: the harder it pulls, the lighter its driven wheels get. The minus sign is the rear-driven car's bonus. With all four wheels driven in proportion to their loads, the whole weight works and the limit is simply the grip.<span class="sym">$a_{\text{FWD}}$, $a_{\text{RWD}}$, $a_{\text{AWD}}$ — highest acceleration before wheelspin with front-, rear- and all-wheel drive (m/s²); $\mu$ — friction coefficient between tyre and road (no unit)</span></span>
+$$ \tan\theta_{\max} = \frac{a_{\max}}{g} $$
+<span class="fx"><b>In words:</b> the same numbers tell you the steepest hill. A car holding a steady crawl up a slope needs its tyres just as much as one accelerating on the level: a layout that can reach 0.06 g on ice can just crawl up a 6 per cent slope on that ice, and no more.<span class="sym">$\theta_{\max}$ — steepest slope angle; its tangent is the slope as road signs give it (0.06 = 6 per cent)</span></span>
+<h2>Which layout grips best?</h2>
+<p>It depends on the road. Take a car with 60 per cent of its weight in front. On ice (μ = 0.1) front-wheel drive manages 0.059 g and rear-wheel drive only 0.041 g, a clear win for the front. On dry asphalt (μ = 0.9) load transfer closes the gap: 0.455 g against 0.443 g. Real rear-driven cars are built with less weight in front: Dodge gives 52 per cent for its rear-driven Charger of 2013, Chrysler 55 per cent for the front-driven Pacifica van. At 52 per cent, rear-wheel drive reaches 0.531 g in the dry. That is one reason why powerful cars drive the rear wheels or all four.</p>
+<p>Traction is not the only thing that counts. Front-wheel drive needs no shaft to the rear and leaves the cabin floor flat, but its front tyres must steer and pull with the same grip (see <a href="../../06-wheels-tyres/friction-circle/index.html">the friction circle</a>), so too much throttle in a bend makes the car run wide. Rear-wheel drive leaves the front tyres free to steer, but too much throttle can push the tail out (see <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer and oversteer</a>). All-wheel drive adds weight, cost and some fuel use.</p>
+<div class="callout"><b>Common misconception</b>"All-wheel drive makes a car safer on ice." It helps the car pull away and climb. It does nothing for stopping or for the top speed in a bend: every car brakes with all four wheels and corners on the same four tyres. Easy starts can hide how slippery the road is. Tyres suited to the season help with all three.</div>
+<div class="callout safety"><b>Safety first</b>Judge the grip by a gentle test of the brakes on an empty, straight road, not by how easily the car pulls away, and leave a longer gap (see <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a>).</div>
+<p><b>About the model.</b> A 1,400 kg car with its centre of gravity 0.55 m high and a 2.65 m wheelbase, on a level road. The left and right wheels have the same grip, so the <a href="../../05-drivetrain/differential/index.html">differential</a> plays no part. All-wheel drive is the ideal kind, with torque shared in proportion to the axle loads; a fixed split does a little worse. Air drag, rolling resistance and engine power are left out: only grip limits the car. When the wheels spin, the model still gives them their peak grip; real spinning tyres push somewhat less (see <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">the slip curve</a>). The 60, 52 and 40 per cent buttons are round examples; the last stands for a car with its engine behind the rear axle.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (front drive, 60 per cent in front, dry μ 0.90, asking for 0.30 g): the front axle drops from 8.24 to 7.39 kN and the tyres hold. The limit is 0.455 g. Raise the request to 0.60 g: the front wheels spin and the car still gets only 0.455 g.</li>
+  <li>Set the grip to 0.10 (ice): the limits are 0.059 g for front drive, 0.041 g for rear drive and 0.100 g for all-wheel drive. The steepest slope is 5.9 per cent with front drive.</li>
+  <li>Back at μ 0.90, choose rear-wheel drive and press "52 % front": the limit is 0.531 g. Press "40 % front" (rear engine): 0.664 g, and on ice it now beats front drive with 60 per cent, 0.061 against 0.059 g.</li>
+  <li>With rear drive and 60 per cent in front, look at the lower chart: the front- and rear-drive curves start apart on ice and almost meet at μ 0.90.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapters 1 and 2 (axle loads, traction-limited acceleration); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), drivetrain configurations; FCA US, "2013 Dodge Charger specifications" and Stellantis, "2026 Chrysler Pacifica specifications" (weight distribution); Science Museum Group, "Sectioned Morris Mini-Minor car", object record; Motor1, "Citroën Traction Avant (1934–1957)" (2024); Audi Technology Portal, "Bevel gear center differential".</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const M = 1400, G = 9.81, LB = 2.65, HC = 0.55, RW = 0.31, KH = HC / LB, W0 = M * G;
+const NAMES = { front: "front-wheel drive", rear: "rear-wheel drive", all: "all-wheel drive" }, TONE = { front: "s1", rear: "s2", all: "s3" };
+const limit = (lay, f, mu) => lay === "front" ? mu * f / (1 + mu * KH) : lay === "rear" ? mu * (1 - f) / (1 - mu * KH) : mu;   // in g
+function state(lay, f, mu, want) {
+  const cap = limit(lay, f, mu), a = Math.min(want, cap), spin = want > cap + 1e-9, Ff = W0 * (f - a * KH), Fr = W0 * (1 - f + a * KH), push = W0 * a;
+  const pf = lay === "front" ? push : lay === "rear" ? 0 : push * Ff / W0;
+  return { lay, f, mu, want, cap, a, spin, Ff, Fr, push, pf, pr: push - pf };
+}
+// side view, front on the left; o: { roll (m driven), font, showLimit }
+function carView(c, W, H, s, o) {
+  const col = L.col, sc = Math.min((W - 40) / 4.9, (H - 96) / 1.5), gy = H - 78, cx = W * (o.cx ?? 0.5), xf = cx - LB / 2 * sc, xr = cx + LB / 2 * sc, rw = RW * sc;
+  const txt = (t, x, y, k, q = {}) => { c.save(); c.font = (q.bold ? "600 " : "") + (q.size || 12) + "px " + o.font; c.fillStyle = col(k); c.textAlign = q.align || "center"; c.textBaseline = "middle"; c.fillText(t, x, y); c.restore(); };
+  const arr = (x0, y0, x1, y1, k, w = 3) => { const a = Math.atan2(y1 - y0, x1 - x0), n = Math.hypot(x1 - x0, y1 - y0); if (n < 4) return; const h = Math.min(10, n); c.save(); c.strokeStyle = c.fillStyle = col(k); c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - h * 0.7 * Math.cos(a), y1 - h * 0.7 * Math.sin(a)); c.stroke(); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - h * Math.cos(a - 0.45), y1 - h * Math.sin(a - 0.45)); c.lineTo(x1 - h * Math.cos(a + 0.45), y1 - h * Math.sin(a + 0.45)); c.fill(); c.restore(); };
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 2; c.beginPath(); c.moveTo(10, gy); c.lineTo(W - 10, gy); c.stroke(); c.strokeStyle = col("ink2"); c.lineWidth = 1; const st = 26, off = ((o.roll * sc) % st + st) % st; c.beginPath(); for (let x = 10 + off; x < W - 14; x += st) { c.moveTo(x + 7, gy); c.lineTo(x, gy + 7); } c.stroke();
+  // body, leaning back a little with the acceleration (exaggerated)
+  c.translate(cx, gy - 0.5 * sc); c.rotate(0.07 * s.a); c.translate(-cx, -(gy - 0.5 * sc));
+  const P = (x, y) => [cx + x * sc, gy - y * sc]; c.beginPath(); [[-2.05, 0.28], [-2.1, 0.68], [-1.15, 0.88], [-0.5, 1.4], [0.95, 1.42], [1.75, 0.95], [2.05, 0.9], [2.08, 0.28]].forEach(([x, y], i) => { const q = P(x, y); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); c.fillStyle = L.rgba(col("ink2"), 0.14); c.fill(); c.strokeStyle = col("ink2"); c.lineWidth = 1.6; c.stroke();
+  c.restore();
+  [[xf, s.lay !== "rear"], [xr, s.lay !== "front"]].forEach(([x, drv]) => { const k = drv ? (s.spin ? "s8" : TONE[s.lay]) : "ink2", an = -o.roll / RW * (drv && s.spin ? 3 : 1); c.save(); c.beginPath(); c.arc(x, gy - rw, rw, 0, 7); c.fillStyle = col("surface"); c.fill(); c.fillStyle = L.rgba(col(k), drv ? 0.35 : 0.15); c.fill(); c.lineWidth = 5; c.strokeStyle = col(k); c.stroke(); c.lineWidth = 1.6; for (let j = 0; j < 5; j++) { c.beginPath(); c.moveTo(x, gy - rw); c.lineTo(x + rw * 0.85 * Math.cos(an + j * 1.2566), gy - rw + rw * 0.85 * Math.sin(an + j * 1.2566)); c.stroke(); } c.restore(); });
+  // centre of gravity and inertia
+  const xg = xf + (1 - s.f) * LB * sc, yg = gy - HC * sc; c.save(); c.beginPath(); c.arc(xg, yg, 5, 0, 7); c.fillStyle = col("ink"); c.fill(); c.restore();
+  if (!o.noForce) { arr(xg, yg, xg + 18 + 110 * s.a, yg, "s7"); txt("inertia " + (s.push / 1000).toFixed(1) + " kN", xg + 24 + 110 * s.a, yg - 1, "s7", { align: "left", size: 11.5, bold: true });
+    [[xf, s.pf], [xr, s.pr]].forEach(([x, f]) => { if (f > 1) { const n = 14 + 9 * f / 1000; arr(x - rw - 6, gy - 7, x - rw - 6 - n, gy - 7, s.spin ? "s8" : TONE[s.lay], 3.5); txt("push " + (f / 1000).toFixed(1) + " kN", x - rw - 8, gy - 21, s.spin ? "s8" : TONE[s.lay], { align: "right", size: 11.5, bold: true }); } }); }
+  else txt("CG", xg + 10, yg - 10, "ink", { align: "left", size: 11 });
+  [[xf, s.Ff, s.f, "front"], [xr, s.Fr, 1 - s.f, "rear"]].forEach(([x, f, r, nm]) => { arr(x, gy + 10 + f / 1000 * 3.6 + 8, x, gy + 10, "s4", 4); txt(nm + " axle " + (f / 1000).toFixed(2) + " kN", x, gy + 60, "ink", { size: 12, bold: true }); txt("at rest " + (r * W0 / 1000).toFixed(2) + " kN", x, gy + 73, "ink2", { size: 11 }); });
+}
+const S = new L.Plot("#s", { height: 280, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 250, xlim: [0, 1.1], ylim: [0, 1.1], pad: { l: 54, b: 38, t: 12 } });
+const setF = (v) => () => { ui.set("f", v, false); init(); draw(); };
+const ui = L.controls("#ctl", {
+  lay: { type: "select", label: "driven wheels", options: NAMES, value: "front" },
+  f: { label: "weight on the front axle at rest", min: 35, max: 65, step: 1, value: 60, fmt: (v) => v + " %" },
+  cars: { type: "buttons", items: [{ label: "60 % front", onClick: setF(60) }, { label: "52 % front", onClick: setF(52) }, { label: "40 % front (rear engine)", onClick: setF(40) }] },
+  mu: { label: "road grip μ (0.1 ice, 0.3 snow, 0.9 dry)", min: 0.05, max: 1.1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  want: { label: "acceleration you ask for", min: 0, max: 1, step: 0.01, value: 0.3, fmt: (v) => v.toFixed(2) + " g" },
+  btns: { type: "buttons", items: [{ label: "▶ Pull away", primary: true, id: "play" }] },
+}, () => draw());
+let v = 0, roll = 0, tm = 0;
+const now = () => state(ui.v.lay, ui.v.f / 100, +ui.v.mu, +ui.v.want), VEND = 50 / 3.6;
+function draw() {
+  const s = now(), ff = getComputedStyle(document.body).fontFamily; S.clear(); carView(S.ctx, S.W, S.H, s, { roll, font: ff });
+  S.text(tm > 0 ? (v * 3.6).toFixed(0) + " km/h after " + tm.toFixed(1) + " s" : "ready to pull away", 12, 14, { px: true, size: 12, weight: 600 }); if (s.spin) S.text("driven wheels spin", S.W - 12, 14, { px: true, size: 12, weight: 600, align: "right", color: L.col("s8") });
+  P.clear().axes({ xlabel: "road grip μ", ylabel: "highest acceleration (g)", grid: true });
+  ["all", "rear", "front"].forEach((l) => P.fn((m) => limit(l, s.f, m), { from: 0.001, to: 1.1, color: L.col(TONE[l]), width: l === s.lay ? 3.4 : 1.8 }));
+  P.hline(s.want, { color: L.col("ink2"), dash: [5, 4] }); P.text("you ask for " + s.want.toFixed(2) + " g", 0.02, s.want, { dy: s.want > 0.95 ? 11 : -9, size: 11, color: L.col("ink2") });
+  P.vline(s.mu, { color: L.col("ink2"), dash: [2, 3] }); P.dot(s.mu, s.cap, { r: 6, color: L.col(s.spin ? "s8" : TONE[s.lay]) });
+  L.readout("#ro", { "highest acceleration": s.cap.toFixed(3) + " g", "the car gets": s.a.toFixed(3) + " g" + (s.spin ? " (wheels spin)" : " (tyres hold)"), "load moved to the rear": (W0 * s.a * KH / 1000).toFixed(2) + " kN", "steepest slope it can crawl up": (100 * s.cap).toFixed(1) + " %", "0 to 50 km/h, grip limit": (VEND / (s.cap * G)).toFixed(1) + " s" });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "front-wheel drive", color: L.col("s1"), kind: "line" }, { label: "rear-wheel drive", color: L.col("s2"), kind: "line" }, { label: "all-wheel drive", color: L.col("s3"), kind: "line" }, { label: "load on the axle", color: L.col("s4"), kind: "line" }, { label: "wheelspin", color: L.col("s8"), kind: "dot" }]);
+const loop = L.loop((dt) => { const a = now().a * G; v = Math.min(VEND, v + a * dt); roll += v * dt; tm += dt; draw(); if (v >= VEND || tm > 40 || a <= 0) return false; });
+L.playButton(ui.els.play, loop, ["▶ Pull away", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && (v >= VEND || tm > 40)) init(); play0(); };
+function init() { v = 0; roll = 0; tm = 0; }
+
+// mechanism flow: the 1,400 kg car, 60 % on the front axle, dry road, then ice
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, st = (l, mu, w) => state(l, 0.6, mu, w), kn = (x) => (x / 1000).toFixed(2), view = (g, s, roll, o = {}) => carView(g.ctx, g.W, g.H, s, Object.assign({ roll, font: ff }, o));
+  const A3 = st("front", 0.9, 0.3), XF = st("front", 0.9, 2), XR = st("rear", 0.9, 2), XA = st("all", 0.9, 2), IF = st("front", 0.1, 2), IR = st("rear", 0.1, 2), IA = st("all", 0.1, 2);
+  const table = (g, p, rows, max, head) => { const x0 = 150, w = g.W - x0 - 150; g.text(16, 24, head, { align: "left", size: 13, bold: true });
+    rows.forEach(([l, s, load], i) => { const y = 62 + i * (g.H - 80) / 3, u = g.seg(p, i * 0.22, 0.45 + i * 0.22), h = Math.min(30, (g.H - 110) / 6); g.text(16, y + h / 2, NAMES[l], { align: "left", size: 12, bold: true, color: TONE[l] });
+      g.box(x0, y, w * load / max, h, { fill: "surface", stroke: "s4", r: 3 }); g.box(x0, y, w * s.push / max * u, h, { tone: TONE[l], r: 3 }); g.text(x0 + w * load / max + 8, y + h / 2, u > 0.95 ? kn(s.push) + " kN, " + s.cap.toFixed(3) + " g" : "", { align: "left", size: 12, bold: true }); g.text(x0, y + h + 11, "outline: load on the driven wheels, " + kn(load) + " kN", { align: "left", size: 10.5, color: "ink2" }); }); };
+  const steps = [
+    { how: 0, title: "Weight at rest", dur: 3.5, text: `The car weighs 13.73 kN. With 60 per cent in front, the front axle carries ${kn(0.6 * W0)} kN and the rear ${kn(0.4 * W0)} kN.`, draw(g, p) { view(g, st("front", 0.9, 0), 0, { noForce: true }); } },
+    { how: 1, title: "The road pushes, the mass holds back", dur: 4.5, text: `Accelerating at 0.3 g takes a push of ${kn(A3.push)} kN at the front tyres, at road level. The car's inertia pulls back just as hard at the centre of gravity, 0.55 m higher.`, draw(g, p) { view(g, st("front", 0.9, 0.3 * g.ease(p)), 5 * p * p); } },
+    { how: 2, title: "Load moves to the rear", dur: 4.5, text: `The tipping moment is taken by the axles, 2.65 m apart: ${kn(A3.push)} × 0.55 / 2.65 = ${kn(A3.push * KH)} kN leaves the front axle and lands on the rear.`, draw(g, p) { view(g, A3, 5 + 9 * p); g.chip(g.W / 2, 16, kn(A3.push * KH) + " kN moves back →", { tone: "s4", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 3, title: "The limit on a dry road", dur: 6, text: `At μ = 0.9 each layout can push with 0.9 times the load on its driven wheels at that moment. Load transfer has taken weight off the front and put it on the rear, so front and rear drive end up almost level: ${XF.cap.toFixed(3)} and ${XR.cap.toFixed(3)} g.`, draw(g, p) { table(g, p, [["front", XF, XF.Ff], ["rear", XR, XR.Fr], ["all", XA, W0]], W0, "Dry road, μ = 0.9: highest push"); } },
+    { how: 4, title: "The limit on ice", dur: 6, text: `At μ = 0.1 almost no load moves. Front drive, with 60 per cent of the weight on its driven wheels, now clearly beats rear drive, and all-wheel drive has ${(IA.push / IF.push).toFixed(1)} times the push of front drive.`, draw(g, p) { table(g, p, [["front", IF, IF.Ff], ["rear", IR, IR.Fr], ["all", IA, W0]], W0, "Ice, μ = 0.1: highest push"); } },
+    { how: 5, title: "Asking for too much", dur: 5, text: `Ask the front-driven car for 0.6 g on the dry road and its front wheels spin: it still gets ${XF.cap.toFixed(3)} g at best, while the front tyres have nothing left for steering.`, draw(g, p) { view(g, st("front", 0.9, 0.6), 14 * p * p); g.chip(g.W / 2, 16, "asked 0.60 g, gets " + XF.cap.toFixed(3) + " g", { tone: "s8" }); } },
+  ];
+  L.flow({ title: "Watch the load move and the tyres push", steps, height: (w) => Math.max(280, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>
