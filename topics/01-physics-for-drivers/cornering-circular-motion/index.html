@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cornering &amp; circular motion</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="cornering-circular-motion">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Swing a bucket on a rope in a circle: you must pull on the rope all the time, and the faster you swing, the harder you pull. Let go and the bucket flies off in a straight line. A car in a bend is the bucket, and the tyres are the rope: they pull the car towards the centre of the bend through four small patches of rubber. If the bend asks for more pull than the tyres can give, the "rope" slips and the car runs wide.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A moving car keeps going straight unless a sideways force acts on it (Newton's first law).</li>
+    <li>To follow a circle of radius $r$ at speed $v$, the car must accelerate towards the centre at $v^2/r$, which takes a sideways force $m v^2 / r$: twice the speed needs four times the force.</li>
+    <li>Only the tyres can push sideways on the road, and on a flat road their grip gives at most $\mu m g$.</li>
+    <li>So the top speed for a bend is $v = \sqrt{\mu g r}$. Any faster, the tyres give all they can, but that only bends the car's path into a wider circle: it runs wide.</li>
+    <li>Banking tilts the road towards the inside, so part of the road's upward push points to the centre of the bend and the top speed rises.</li>
+  </ol>
+</div>
+<h2>Huygens, Newton and the pull towards the centre</h2>
+<p>Christiaan Huygens worked out in 1659 that a body moving in a circle pulls on its string with a force that grows with the speed squared and shrinks with the radius. He called it the centrifugal force and published the theorems, without proofs, at the end of his book on pendulum clocks, <i>Horologium Oscillatorium</i>, in 1673. Isaac Newton turned the picture round: in his <i>Principia</i> (1687) nothing pulls the body outwards; it simply tends to go straight on, and a force towards the centre, a centripetal force, keeps bending its path. Both views give the same number. Inside the car you feel pushed outwards because your body wants to keep going straight while the car turns underneath you.</p>
+$$ a_c = \frac{v^2}{r}, \qquad F_c = \frac{m v^2}{r} $$
+<span class="fx"><b>In words:</b> the acceleration towards the centre grows with the square of the speed and falls with the radius. Going from 60 to 80 km/h through the same bend asks for 78 per cent more sideways force; halving the radius asks for twice as much.<span class="sym">$a_c$ — centripetal (lateral) acceleration (m/s²; 9.81 m/s² = 1 g); $F_c$ — sideways force the tyres must give (N); $m$ — mass of the car (kg); $v$ — speed (m/s; km/h ÷ 3.6); $r$ — radius of the bend (m)</span></span>
+$$ v_{\max} = \sqrt{\mu g r} $$
+<span class="fx"><b>In words:</b> set the force needed equal to the most the tyres can give, $m v^2/r = \mu m g$, and the mass cancels: a heavy car and a light one on the same tyres and road have the same top speed for a bend. It grows only with the square root of the radius and of the grip, so a bend four times wider can be taken only twice as fast. In a 50 m bend on dry tarmac ($\mu$ = 0.9) that is 21 m/s, about 76 km/h; on a wet road ($\mu$ = 0.5) it drops to 56 km/h.<span class="sym">$v_{\max}$ — top speed for the bend (m/s); $\mu$ — friction coefficient between tyre and road (about 0.8 to 1.0 dry, 0.5 to 0.7 wet, 0.1 on ice); $g$ — 9.81 m/s²</span></span>
+$$ v_{\max} = \sqrt{g r \, \frac{\tan\theta + \mu}{1 - \mu \tan\theta}} $$
+<span class="fx"><b>In words:</b> on a banked road the road's push is tilted towards the inside of the bend, so part of it helps to turn the car. With no friction at all ($\mu$ = 0) the bank alone holds the car at $\sqrt{g r \tan\theta}$, and that is the speed a road engineer designs the bank for. Ordinary roads are tilted only a few degrees, a "superelevation" of a few per cent, mainly for drainage and to help in the wet; oval race tracks are banked at up to about 30 degrees.<span class="sym">$\theta$ — bank angle of the road (degrees)</span></span>
+<h2>What it means for a driver</h2>
+<p>Real cars run wide well before $\sqrt{\mu g r}$, because the grip has to be shared: braking in the bend uses some of it, the load moves to the outer tyres (see <a href="../../01-physics-for-drivers/weight-transfer/index.html">centre of gravity and weight transfer</a>), and the tyres need a <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a> to make their sideways force. Whether the front or the rear runs out of grip first decides whether the car <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeers or oversteers</a>, and <a href="../../10-safety-systems/electronic-stability-control/index.html">stability control</a> brakes single wheels to help. The square in $v^2$ is the reason bends that feel easy at the speed limit become impossible a little faster, and why a wet or icy road demands much lower bend speeds.</p>
+<div class="callout safety"><b>Safety first</b>Never test the grip limit on a public road. Brake before the bend while the car is still straight, then drive through it at a steady speed: braking or sudden steering in the middle of a bend asks the tyres for more grip than they may have left.</div>
+<p><b>About the model.</b> The car is a point of 1,500 kg with one friction coefficient for all four tyres, driving at a steady speed. When the bend asks for more than the tyres can give, the lab assumes the driver keeps steering and the tyres deliver their maximum sideways force: the car then follows the tightest circle that force allows, radius $v^2/a_{\max}$, and leaves the road when it is more than 2 m outside the lane's centre line. Real tyres lose some grip once they slide, so a real car often runs even wider.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (60 km/h, 50 m bend, μ 0.9, flat) the car needs 0.57 g, a sideways force of 8.3 kN, and holds its line: the top speed for this bend is 75.6 km/h.</li>
+  <li>Raise the speed to 80 km/h: the bend now asks for 1.01 g, more than the 0.9 g the tyres give. The car follows a 55.9 m circle instead of 50 m and leaves the road.</li>
+  <li>Back at 60 km/h, lower the grip to 0.5 (wet): the top speed drops to 56.4 km/h and the car runs wide at 60. Halve the speed to 30 km/h: the force needed drops to a quarter (0.14 g).</li>
+  <li>Set the grip to 0.1 (ice): a flat 50 m bend can be taken at only 25.2 km/h. Bank it by 10 degrees and the top speed rises to 42.3 km/h; on dry tarmac (μ 0.9) the same bank raises it from 75.6 to 90.2 km/h.</li>
+</ul></div>
+<div class="refs">References: C. Huygens, "Horologium Oscillatorium" (Paris, 1673), appendix "De vi centrifuga"; I. Newton, "Philosophiae Naturalis Principia Mathematica" (1687); D. Halliday, R. Resnick and J. Walker, "Fundamentals of Physics" (Wiley), chapter on uniform circular motion and banked curves; AASHTO, "A Policy on Geometric Design of Highways and Streets" (the "Green Book", 7th ed., 2018), horizontal curves and superelevation; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), tyre–road friction.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, MASS = 1500, EDGE = 2;   // the car leaves the road 2 m outside the lane's centre line
+const S = new L.Plot("#scene", { height: 300, xlim: [0, 1], ylim: [0, 1], pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 220, xlim: [0, 180], ylim: [0, 2], pad: { l: 52, b: 38 } });
+const ui = L.controls("#ctl", {
+  v: { label: "speed (km/h)", min: 20, max: 160, step: 5, value: 60, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  r: { label: "radius of the bend r (m)", min: 15, max: 300, step: 5, value: 50, fmt: (v) => v + " m" },
+  mu: { label: "road grip μ (dry 0.9, wet 0.5, snow 0.2, ice 0.1)", min: 0.1, max: 1.1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  th: { label: "banking θ (degrees)", min: 0, max: 35, step: 1, value: 0, fmt: (v) => v + "°" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive the bend", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, () => draw());
+let u = 1;   // progress through the drive, 0..1
+const amaxOf = (mu, thDeg) => { const t = Math.tan(thDeg * Math.PI / 180); return mu * t >= 1 ? Infinity : G0 * (t + mu) / (1 - mu * t); };
+function state() {
+  const v = ui.v.v / 3.6, r = ui.v.r, need = v * v / r, amax = amaxOf(ui.v.mu, ui.v.th);
+  const vmax = Math.sqrt(amax * r), slide = need > amax, rho = slide ? v * v / amax : r;
+  // path: circle of radius rho through the bend entry (r, 0), heading +y, centre (r - rho, 0); find where it leaves the road
+  let psiOff = null;
+  if (slide) { const n = 2000; for (let k = 1; k <= n; k++) { const ps = (Math.PI / 2) * k / n, x = r - rho + rho * Math.cos(ps), y = rho * Math.sin(ps);
+    if (Math.hypot(x, y) > r + EDGE) { psiOff = ps; break; } } }
+  const psiEnd = slide ? (psiOff ?? Math.PI / 2) : Math.PI / 2;
+  return { v, r, need, amax, vmax, slide, rho, psiOff, psiEnd, sOff: psiOff === null ? null : rho * psiOff };
+}
+function scene(c, W, H, s, uu, o = {}) {
+  const r = s.r, sc = Math.min((W - 20) / (1.6 * r), (H - 20) / (1.6 * r)), lw = Math.max(8, 2 * EDGE * sc);
+  const X = (x) => W / 2 + (x - 0.4 * r) * sc, Y = (y) => H / 2 - (y - 0.4 * r) * sc;
+  // road: straight entry below, the quarter bend, straight exit to the left
+  c.save(); c.lineCap = "butt"; c.strokeStyle = L.col("neutral"); c.lineWidth = lw;
+  c.beginPath(); c.moveTo(X(r), Y(-0.4 * r)); c.lineTo(X(r), Y(0)); c.arc(X(0), Y(0), r * sc, 0, -Math.PI / 2, true); c.lineTo(X(-0.4 * r), Y(r)); c.stroke();
+  c.strokeStyle = L.col("ink2"); c.lineWidth = 1.2; c.setLineDash([6, 6]);
+  c.beginPath(); c.moveTo(X(r), Y(-0.4 * r)); c.lineTo(X(r), Y(0)); c.arc(X(0), Y(0), r * sc, 0, -Math.PI / 2, true); c.lineTo(X(-0.4 * r), Y(r)); c.stroke();
+  c.setLineDash([]); c.fillStyle = L.col("ink"); c.beginPath(); c.arc(X(0), Y(0), 3, 0, 2 * Math.PI); c.fill(); c.restore();
+  c.save(); c.fillStyle = L.col("ink2"); c.font = "11px sans-serif"; c.textAlign = "left"; c.fillText("centre", X(0) + 6, Y(0) - 6); c.restore();
+  // the car's path for the whole run: entry straight, its circle, then straight on after leaving the road
+  const lead = 0.4 * r, arcLen = s.rho * s.psiEnd, tail = s.slide && s.psiOff !== null ? 0.35 * r : 0, total = lead + arcLen + tail;
+  const posAt = (d) => {
+    if (d <= lead) return [r, -lead + d, 0];
+    if (d <= lead + arcLen) { const ps = (d - lead) / s.rho; return [r - s.rho + s.rho * Math.cos(ps), s.rho * Math.sin(ps), ps]; }
+    const ps = s.psiEnd, x0 = r - s.rho + s.rho * Math.cos(ps), y0 = s.rho * Math.sin(ps), e = d - lead - arcLen; return [x0 - e * Math.sin(ps), y0 + e * Math.cos(ps), ps];
+  };
+  const col = s.slide ? L.col("s8") : L.col("s1"), dNow = total * uu;
+  c.save(); c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath();
+  for (let k = 0; k <= 120; k++) { const [x, y] = posAt(Math.min(dNow, total * k / 120)); if (k === 0) c.moveTo(X(x), Y(y)); else c.lineTo(X(x), Y(y)); } c.stroke(); c.restore();
+  const [x, y, ps] = posAt(dNow), hx = -Math.sin(ps), hy = Math.cos(ps);
+  c.save(); c.translate(X(x), Y(y)); c.rotate(Math.atan2(-hy, hx)); c.fillStyle = col; c.fillRect(-11, -5.5, 22, 11); c.fillStyle = L.col("ink"); c.fillRect(4, -4, 4, 8); c.restore();
+  if (o.arrow !== false && dNow > lead && dNow < lead + arcLen) {   // sideways force towards the path's centre
+    const len = 26 + 28 * Math.min(1.6, s.need / G0), nx = -Math.cos(ps), ny = -Math.sin(ps);
+    const ax = X(x) + nx * len, ay = Y(y) - ny * len; c.save(); c.strokeStyle = L.col("s3"); c.fillStyle = L.col("s3"); c.lineWidth = 3;
+    c.beginPath(); c.moveTo(X(x), Y(y)); c.lineTo(ax, ay); c.stroke(); const an = Math.atan2(ay - Y(y), ax - X(x));
+    c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax - 9 * Math.cos(an - 0.45), ay - 9 * Math.sin(an - 0.45)); c.lineTo(ax - 9 * Math.cos(an + 0.45), ay - 9 * Math.sin(an + 0.45)); c.closePath(); c.fill(); c.restore();
+  }
+  return { X, Y, sc, total, lead, arcLen };
+}
+function draw() {
+  const s = state();
+  S.clear(); scene(S.ctx, S.W, S.H, s, u);
+  S.text(s.slide ? (s.psiOff !== null ? "runs wide and leaves the road" : "runs wide") : "holds its line", S.W - 10, 16, { px: true, align: "right", size: 13, weight: 600, color: s.slide ? L.col("s8") : L.col("s1") });
+  const ymax = Math.max(1.2, Math.min(3, Math.max(s.amax / G0, (160 / 3.6) ** 2 / s.r / G0) * 1.1));
+  P.setLimits([0, 160], [0, ymax]);
+  P.clear().axes({ xlabel: "speed (km/h)", ylabel: "sideways acceleration (g)", grid: true });
+  P.clip(true);
+  if (isFinite(s.amax)) P.rect(0, s.amax / G0, 160, ymax, { color: L.col("s8"), alpha: 0.1 });
+  P.fn((k) => (k / 3.6) ** 2 / s.r / G0, { from: 0, to: 160, n: 200, color: L.col("s1"), width: 2.5 });
+  if (isFinite(s.amax)) P.hline(s.amax / G0, { color: L.col("s3"), width: 2, dash: [6, 4] });
+  P.clip(false);
+  if (s.vmax * 3.6 <= 160) { P.vline(s.vmax * 3.6, { color: L.col("ink2"), dash: [3, 3], width: 1 }); P.text("top speed " + L.fmt(s.vmax * 3.6, 0), s.vmax * 3.6, ymax, { dy: 12, dx: 4, align: "left", size: 11, color: L.col("ink2") }); }
+  P.dot(ui.v.v, s.need / G0, { r: 6, color: s.slide ? L.col("s8") : L.col("s1") });
+  L.readout("#ro", {
+    "sideways acceleration needed v²/r": L.fmt(s.need, 2) + " m/s² (" + L.fmt(s.need / G0, 2) + " g)",
+    "sideways force needed": L.fmt(MASS * s.need / 1000, 1) + " kN",
+    "most the tyres and bank give": isFinite(s.amax) ? L.fmt(s.amax / G0, 2) + " g" : "unlimited",
+    "top speed for this bend": isFinite(s.vmax) ? (s.vmax * 3.6).toFixed(1) + " km/h" : "unlimited",
+    "path radius": s.rho.toFixed(1) + " m",
+    "leaves the road after": s.sOff === null ? "–" : s.sOff.toFixed(0) + " m of the bend",
+  });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "needed: v²/r", color: L.col("s1"), kind: "line" }, { label: "grip limit (with bank)", color: L.col("s3"), kind: "dash" }, { label: "slides", color: L.rgba(L.col("s8"), 0.35), kind: "box" }, { label: "your speed", color: L.col("s1"), kind: "dot" }]);
+const loop = L.loop((dt) => { u = Math.min(1, u + dt / 5); draw(); if (u >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Drive the bend", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && u >= 1) u = 0; play0(); };
+function init() { u = 0; }
+
+// mechanism flow: a 1,500 kg car in a 50 m bend on dry tarmac
+(() => {
+  const r = 50, mu = 0.9, m = MASS, v60 = 60 / 3.6, v80 = 80 / 3.6, need60 = v60 * v60 / r, need80 = v80 * v80 / r, amax = mu * G0;
+  const F60 = m * need60, F80 = m * need80, Fg = m * amax, vmax = Math.sqrt(amax * r), rho80 = v80 * v80 / amax;
+  const mk = (v, slide) => { const s = { v, r, need: v * v / r, amax, slide, rho: slide ? v * v / amax : r, psiOff: null };
+    if (slide) for (let k = 1; k <= 2000; k++) { const ps = (Math.PI / 2) * k / 2000, x = r - s.rho + s.rho * Math.cos(ps), y = s.rho * Math.sin(ps); if (Math.hypot(x, y) > r + EDGE) { s.psiOff = ps; break; } }
+    s.psiEnd = slide ? (s.psiOff ?? Math.PI / 2) : Math.PI / 2; return s; };
+  const s60 = mk(v60, false), s80 = mk(v80, true);
+  const bars = (g, rows, x0, y0, w, max) => rows.forEach(([lab, val, tone], k) => { const y = y0 + k * 46, len = w * val / max;
+    g.text(x0, y - 4, lab, { align: "left", size: 11.5, bold: true }); g.box(x0, y + 4, len, 20, { tone, r: 4 }); g.text(x0 + len + 6, y + 14, (val / 1000).toFixed(1) + " kN", { align: "left", size: 11.5, bold: true, color: tone }); });
+  const half = (g) => ({ W: g.W * 0.58, H: g.H });
+  const steps = [
+    { how: 0, title: "Straight on, unless pushed", dur: 3.5,
+      text: "Without a sideways force the car would carry straight on past the bend: that is the first law. Something must keep pushing it towards the centre.",
+      draw(g, p) { const sc0 = scene(g.ctx, half(g).W, g.H, s60, 0, { arrow: false });
+        const x = sc0.X(r), y0 = sc0.Y(-0.4 * r), y1 = 14; g.arrow(x, y0, x, y0 + (y1 - y0) * p, { color: "s8", lw: 2.5, dash: [6, 4] });
+        g.wrap(half(g).W + 10, g.H * 0.3, "no sideways force: the car goes straight and misses the bend", g.W - half(g).W - 20, { size: 12 }); } },
+    { how: 1, title: "The bend asks for a force", dur: 4.5,
+      text: "At 60 km/h (16.7 m/s) in a 50 m bend the car must accelerate towards the centre at $v^2/r = 16.7^2/50 = 5.56$ m/s² (0.57 g): a sideways force of " + (F60 / 1000).toFixed(1) + " kN.",
+      draw(g, p) { scene(g.ctx, half(g).W, g.H, s60, 0.28 + 0.3 * p); bars(g, [["needed at 60 km/h", F60, "s3"]], half(g).W + 10, g.H * 0.35, g.W - half(g).W - 80, 16000); } },
+    { how: 2, title: "The tyres supply it", dur: 4,
+      text: "On dry tarmac ($\\mu$ = 0.9) the tyres can push sideways with up to $\\mu m g = 0.9 \\times 1500 \\times 9.81$ = " + (Fg / 1000).toFixed(1) + " kN. The bend needs 8.3 kN, so the car holds its line.",
+      draw(g, p) { scene(g.ctx, half(g).W, g.H, s60, 0.58 + 0.4 * p); bars(g, [["needed at 60 km/h", F60, "s3"], ["tyre grip μ·m·g", Fg * g.seg(p, 0, 0.6), "s1"]], half(g).W + 10, g.H * 0.3, g.W - half(g).W - 80, 16000); } },
+    { how: 3, title: "Too fast: the car runs wide", dur: 5,
+      text: "The top speed is $\\sqrt{\\mu g r}$ = " + (vmax * 3.6).toFixed(1) + " km/h. At 80 km/h the bend asks for " + (F80 / 1000).toFixed(1) + " kN; the tyres give their 13.2 kN, which only bends the path into a " + rho80.toFixed(1) + " m circle, and the car leaves the road.",
+      draw(g, p) { scene(g.ctx, half(g).W, g.H, s80, g.ease(p)); bars(g, [["needed at 80 km/h", F80, "s8"], ["tyre grip μ·m·g", Fg, "s1"]], half(g).W + 10, g.H * 0.3, g.W - half(g).W - 80, 16000); } },
+    { how: 4, title: "Banking helps", dur: 4.5,
+      text: "Tilt the road by 10°: the road's push leans towards the centre, so part of it turns the car. With $\\mu$ = 0.9 the top speed for the 50 m bend rises from 75.6 to 90.2 km/h.",
+      draw(g, p) { const th = 10 * Math.PI / 180 * g.ease(p), cx = g.W * 0.45, cy = g.H * 0.68, L0 = g.W * 0.36, ctx = g.ctx;
+        const dx = Math.cos(th), dy = Math.sin(th);
+        g.line([[cx - L0 * dx, cy - L0 * dy], [cx + L0 * dx, cy + L0 * dy]], { color: "ink2", lw: 5 });
+        g.text(cx + L0 * dx, cy + L0 * dy + 20, "inside of the bend →", { size: 11.5, color: "ink2", align: "right" });
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(th); ctx.fillStyle = g.c("s1"); ctx.fillRect(-36, -34, 72, 30); ctx.fillStyle = g.c("ink"); ctx.fillRect(-30, -6, 14, 8); ctx.fillRect(16, -6, 14, 8); ctx.restore();
+        const nx = Math.sin(th), ny = -Math.cos(th), bx = cx + 36 * Math.sin(th), by = cy - 36 * Math.cos(th) - 6, A = 140;
+        g.arrow(bx, by, bx + nx * A, by + ny * A, { color: "s3", lw: 3 }); g.text(bx + nx * A + 8, by + ny * A, "road's push, square to the road", { align: "left", size: 11.5, color: "s3", bold: true });
+        if (th > 0.02) { g.line([[bx + nx * A, by + ny * A], [bx + nx * A, by]], { color: "ink2", lw: 1, dash: [3, 3] }); g.arrow(bx, by, bx + nx * A, by, { color: "s2", lw: 3, head: 7 });
+          g.text(bx + nx * A + 8, by, "part towards the centre: " + Math.round(100 * Math.sin(th)) + " %", { align: "left", size: 11.5, color: "s2", bold: true }); }
+        g.chip(g.W / 2, 22, "bank " + (10 * g.ease(p)).toFixed(0) + "°:  top speed " + (Math.sqrt(amaxOf(mu, 10 * g.ease(p)) * r) * 3.6).toFixed(1) + " km/h", { tone: "s3" }); } },
+  ];
+  L.flow({ title: "Watch a car take a bend", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { u = 1; }, init);
+draw();
+</script>
+</body></html>

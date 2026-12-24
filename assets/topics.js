@@ -172,6 +172,21 @@ window.TOPICS = [
   { slug: "battery-management-system", cat: "ev", year: null, title: "Battery management system (BMS)",
     who: "", paper: "",
     blurb: "The BMS watches every cell's voltage and temperature, estimates the state of charge, balances the cells and opens the contactors if anything leaves its safe limits." },
+  { slug: "force-mass-acceleration", cat: "phys", year: 1687, title: "Force, mass & acceleration",
+    who: "Isaac Newton (1687)", paper: "Philosophiae Naturalis Principia Mathematica (1687)",
+    blurb: "Newton's second law at the wheel: the net force sets how fast the speed grows, so the same push accelerates a heavier car less." },
+  { slug: "gears-mechanical-advantage", cat: "phys", year: null, title: "Gears, pulleys & mechanical advantage",
+    who: "Leonhard Euler (involute teeth, 1760); Robert Willis (1841)", paper: "R. Willis, Principles of Mechanism (1841)",
+    blurb: "Two meshing gears trade speed for torque by their tooth ratio, while the power going through stays the same apart from a little friction." },
+  { slug: "work-energy-power", cat: "phys", year: 1782, title: "Work, energy & power",
+    who: "James Watt (the horsepower, 1782); Gaspard-Gustave Coriolis (work and ½mv², 1829)", paper: "",
+    blurb: "A moving car stores energy that grows with its speed squared; power is how fast the engine can deliver it, and it sets the best possible 0–100 km/h time." },
+  { slug: "cornering-circular-motion", cat: "phys", year: 1673, title: "Cornering & circular motion",
+    who: "Christiaan Huygens (1659, published 1673); Isaac Newton (1687)", paper: "Horologium Oscillatorium (1673), appendix on centrifugal force",
+    blurb: "To follow a bend a car needs a sideways force m·v²/r that only the tyres can give, so the top speed for a bend is about √(μ·g·r)." },
+  { slug: "weight-transfer", cat: "phys", year: null, title: "Centre of gravity & weight transfer",
+    who: "", paper: "",
+    blurb: "Braking, accelerating and cornering shift load between the wheels by mass × acceleration × CG height ÷ wheelbase (or track), and that changes how much grip each tyre has." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

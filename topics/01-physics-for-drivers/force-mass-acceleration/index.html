@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Force, mass &amp; acceleration</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="force-mass-acceleration">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push an empty supermarket trolley and it shoots away; push a full one just as hard and it only creeps into motion. A car is the same: its speed changes only while a net force acts on it, and the more mass there is to move, the slower the change. Nothing is needed to keep a car moving at a steady speed except to cancel what holds it back.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The engine turns the driven wheels; the tyres push the road backwards, and the road pushes the car forwards with the same force $F$ (Newton's third law).</li>
+    <li>Air and rolling resistance push back with a force $R$; what is left over is the net force $F - R$.</li>
+    <li>The net force accelerates the mass: $a = (F - R)/m$ (the second law). The same push on a heavier car gives less acceleration.</li>
+    <li>Every second the speed grows by $a$, so $v = a t$; the distance grows with the time squared, $s = \tfrac12 a t^2$.</li>
+    <li>When the driving force only matches the resistance, the net force is zero and the car keeps its speed without speeding up or slowing down (the first law).</li>
+  </ol>
+</div>
+<h2>Newton's three laws (1687)</h2>
+<p>Galileo's experiments with balls rolling down slopes had shown that a body keeps moving unless something slows it, against the old idea that motion needs a constant push. Isaac Newton turned this into three laws in his <i>Philosophiae Naturalis Principia Mathematica</i> of 1687. The first: a body keeps its state of rest or of steady straight-line motion unless a force acts on it. The second: the change of motion is proportional to the force. The third: to every action there is an equal and opposite reaction. Together they explain everything a car does along the road, from pulling away at the lights to braking for them.</p>
+$$ a = \frac{F_{\text{net}}}{m} = \frac{F - R}{m} $$
+<span class="fx"><b>In words:</b> the acceleration is the net force shared out over the mass. Only the part of the push that is left after the resistances counts, and every extra kilogram dilutes it: a 1,500 kg car gets two thirds of the acceleration a 1,000 kg car gets from the same net force.<span class="sym">$a$ — acceleration (m/s²; 9.81 m/s² is 1 g); $F_{\text{net}}$ — net force (N); $F$ — driving force at the tyres (N); $R$ — air and rolling resistance (N); $m$ — mass of the car with its load (kg)</span></span>
+<p>The unit of force is named after Newton: one newton (N) gives 1 kg an acceleration of 1 m/s². A 1,500 kg car that has to gain 2.4 m/s every second needs a net force of 3,600 N, about the weight of 370 kg resting on your hand. The driving force at the tyres comes from the engine's torque, multiplied by the gearbox and final drive and divided by the tyre radius (see <a href="../../01-physics-for-drivers/torque-levers/index.html">torque and levers</a> and <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gear ratios and road speed</a>); the resistance $R$ is the <a href="../../13-aero-fuel-economy/road-load/index.html">road load</a>.</p>
+$$ v = a t, \qquad s = \tfrac12 a t^2 $$
+<span class="fx"><b>In words:</b> with a steady acceleration the speed grows in step with the time, and the distance grows with the time squared, because each second is driven faster than the one before. After 2 s the car is twice as fast but has covered four times the distance it had after 1 s.<span class="sym">$v$ — speed (m/s; 100 km/h = 27.8 m/s); $t$ — time since starting (s); $s$ — distance covered (m)</span></span>
+$$ t_{0\text{–}100} = \frac{27.8\ \text{m/s}}{a}, \qquad s_{0\text{–}100} = \frac{(27.8\ \text{m/s})^2}{2a} $$
+<span class="fx"><b>In words:</b> the time from 0 to 100 km/h is the target speed divided by the acceleration, and the distance it takes is the speed squared over twice the acceleration. Halve the acceleration and both the time and the distance double.<span class="sym">$t_{0\text{–}100}$ — time from standstill to 100 km/h (s); $s_{0\text{–}100}$ — distance covered meanwhile (m)</span></span>
+<h2>What it means on the road</h2>
+<p>A typical family car needs 9 to 12 s from 0 to 100 km/h, an average acceleration of about 2.3 to 3 m/s², or a quarter to a third of a g. Load it with four adults and luggage (300 kg more) and the same engine gives roughly a sixth less acceleration: overtaking takes longer, and that is worth remembering on a two-lane road. Braking is the same law with the force pointing backwards: the brakes and tyres decelerate the car at up to about $\mu g$, which is how the <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a> is worked out. The driving force itself can never exceed the grip of the driven tyres, $\mu$ times the load on them (see <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a>).</p>
+<div class="callout"><b>Common misconception</b>"A moving car needs a force to keep going." It needs a force only to cancel the resistances. On a level road at a steady 100 km/h the engine's push just equals the drag and rolling resistance, so the net force is zero. Switch the engine off and the resistances become the net force, slowing the car down.</div>
+<p><b>About the model.</b> The lab keeps the driving force and the resistance constant, so each car accelerates at a steady rate until it reaches 100 km/h, where the driver eases off until the driving force equals the resistance and the speed stays put. A real engine's push falls as the speed rises (its power is limited, see <a href="../../01-physics-for-drivers/work-energy-power/index.html">work, energy and power</a>), gear changes interrupt it, and drag grows with the speed squared. The reference car always weighs 1,000 kg and gets the same forces as yours. The readout's acceleration in g tells you how much grip the push needs if every driven tyre takes its share: above about 0.5 g a front-wheel-drive car on dry tarmac starts to spin its wheels.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶ Drive with the defaults (4,000 N push, 1,500 kg, 400 N resistance): the net force is 3,600 N, the acceleration 2.4 m/s², and your car reaches 100 km/h after 11.6 s and 161 m. The 1,000 kg reference car with the same forces needs only 7.7 s.</li>
+  <li>Set the mass to 1,000 kg: the two cars become identical and their curves lie on top of each other.</li>
+  <li>Set the mass to 2,000 kg: the acceleration falls to 1.8 m/s² and 0–100 km/h takes 15.4 s, a third longer than at 1,500 kg.</li>
+  <li>Back at 1,500 kg, raise the resistance to 1,500 N: the net force drops to 2,500 N, the acceleration to 1.67 m/s² and 0–100 km/h takes 16.7 s. Set the push to 400 N with 400 N resistance: the net force is zero and the car never moves.</li>
+</ul></div>
+<div class="refs">References: I. Newton, "Philosophiae Naturalis Principia Mathematica" (London, 1687), Axioms or Laws of Motion; D. Halliday, R. Resnick and J. Walker, "Fundamentals of Physics" (Wiley), chapters on force and motion; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), vehicle dynamics and driving resistance; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapter 2, acceleration performance.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, TEND = 20, VT = 100 / 3.6, MREF = 1000;
+const S = new L.Plot("#scene", { height: 130, xlim: [0, 1], ylim: [0, 1], pad: { l: 0, r: 0, t: 0, b: 0 } });
+const PV = new L.Plot("#c", { height: 210, xlim: [0, TEND], ylim: [0, 120], pad: { l: 52, b: 38 } });
+const PD = new L.Plot("#c2", { height: 190, xlim: [0, TEND], ylim: [0, 400], pad: { l: 52, b: 38 } });
+const ui = L.controls("#ctl", {
+  F: { label: "driving force at the tyres F (newtons)", min: 0, max: 8000, step: 100, value: 4000, fmt: (v) => v.toLocaleString("en") + " N" },
+  m: { label: "mass of your car m (kg)", min: 800, max: 2500, step: 50, value: 1500, fmt: (v) => v.toLocaleString("en") + " kg" },
+  R: { label: "air and rolling resistance R (newtons)", min: 0, max: 1500, step: 50, value: 400, fmt: (v) => v.toLocaleString("en") + " N" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, () => draw());
+let tau = TEND;
+// one car: constant acceleration up to 100 km/h, then constant speed (net force zero)
+function car(F, R, m) {
+  const a = Math.max(0, F - R) / m, t1 = a > 0 ? VT / a : Infinity, s1 = a > 0 ? VT * VT / (2 * a) : Infinity;
+  const at = (t) => t <= t1 ? { v: a * t, s: 0.5 * a * t * t } : { v: VT, s: s1 + VT * (t - t1) };
+  return { a, t1, s1, at, net: Math.max(0, F - R) };
+}
+const mine = () => car(ui.v.F, ui.v.R, ui.v.m), ref = () => car(ui.v.F, ui.v.R, MREF);
+function carShape(c, x, y, col, label) {
+  const w = 46, h = 16;
+  c.save(); c.fillStyle = col; c.strokeStyle = col; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(x - w, y - 6); c.lineTo(x - w, y - h); c.lineTo(x - w * 0.62, y - h); c.lineTo(x - w * 0.45, y - h - 11); c.lineTo(x - w * 0.12, y - h - 11); c.lineTo(x + 2, y - h); c.lineTo(x, y - 6); c.closePath(); c.fill();
+  c.fillStyle = L.col("ink");
+  [x - w * 0.8, x - w * 0.22].forEach((wx) => { c.beginPath(); c.arc(wx, y - 6, 6, 0, 2 * Math.PI); c.fill(); });
+  c.restore();
+  S.text(label, L.clamp(x - w / 2, 50, S.W - 62), y - h - 20, { px: true, align: "center", size: 11.5, color: col, weight: 600 });
+}
+function drawScene(A, B) {
+  S.clear(); const c = S.ctx, W = S.W, H = S.H, x0 = 100, x1 = W - 12;
+  const smax = Math.max(50, A.at(TEND).s, B.at(TEND).s), sc = (x1 - x0) / smax;
+  const lanes = [H * 0.42, H * 0.8];
+  const step = smax > 600 ? 200 : smax > 250 ? 100 : 50;
+  lanes.forEach((y) => { c.save(); c.strokeStyle = L.col("ink2"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(8, y); c.lineTo(x1, y); c.stroke(); c.restore(); });
+  for (let d = 0; d <= smax; d += step) { S.text(d + " m", x0 + d * sc, H * 0.8 + 4, { px: true, align: "center", baseline: "top", size: 10.5, color: L.col("ink2"), halo: false });
+    c.save(); c.strokeStyle = L.col("ink2"); c.beginPath(); c.moveTo(x0 + d * sc, lanes[0] - 2); c.lineTo(x0 + d * sc, lanes[0] + 2); c.moveTo(x0 + d * sc, lanes[1] - 2); c.lineTo(x0 + d * sc, lanes[1] + 2); c.stroke(); c.restore(); }
+  const a = A.at(tau), b = B.at(tau);
+  carShape(c, x0 + a.s * sc, lanes[0], L.col("s1"), "yours " + L.fmt(a.v * 3.6, 0) + " km/h");
+  carShape(c, x0 + b.s * sc, lanes[1], L.col("s2"), "1,000 kg " + L.fmt(b.v * 3.6, 0) + " km/h");
+}
+function curve(C, key) { const ts = L.linspace(0, tau, 160); return [ts, ts.map((t) => C.at(t)[key] * (key === "v" ? 3.6 : 1))]; }
+function draw() {
+  const A = mine(), B = ref();
+  drawScene(A, B);
+  PV.clear().axes({ xlabel: "time (s)", ylabel: "speed (km/h)", grid: true });
+  PV.hline(100, { color: L.col("ink2"), dash: [4, 4], width: 1 });
+  let [t, y] = curve(B, "v"); PV.line(t, y, { color: L.col("s2"), width: 2, dash: [6, 4] });
+  [t, y] = curve(A, "v"); PV.line(t, y, { color: L.col("s1"), width: 3 });
+  PV.vline(tau, { color: L.col("ink2"), dash: [3, 3], width: 1 });
+  const smax = Math.max(50, A.at(TEND).s, B.at(TEND).s);
+  PD.setLimits(null, [0, Math.ceil(smax * 1.1 / 50) * 50]);
+  PD.clear().axes({ xlabel: "time (s)", ylabel: "distance (m)", grid: true });
+  [t, y] = curve(B, "s"); PD.line(t, y, { color: L.col("s2"), width: 2, dash: [6, 4] });
+  [t, y] = curve(A, "s"); PD.line(t, y, { color: L.col("s1"), width: 3 });
+  PD.vline(tau, { color: L.col("ink2"), dash: [3, 3], width: 1 });
+  const now = A.at(tau);
+  L.readout("#ro", {
+    "net force F − R": Math.round(A.net).toLocaleString("en") + " N",
+    "acceleration a": L.fmt(A.a, 2) + " m/s² (" + L.fmt(A.a / G0, 2) + " g)",
+    "0–100 km/h": isFinite(A.t1) ? L.fmt(A.t1, 1) + " s, " + L.fmt(A.s1, 0) + " m" : "never",
+    "1,000 kg car 0–100 km/h": isFinite(B.t1) ? L.fmt(B.t1, 1) + " s" : "never",
+    "time": L.fmt(tau, 1) + " s",
+    "your speed now": L.fmt(now.v * 3.6, 1) + " km/h (" + L.fmt(now.v * 3.6 / 1.609, 1) + " mph)",
+  });
+}
+S.ondraw = draw; PV.ondraw = draw; PD.ondraw = draw;
+L.legend("#leg", [{ label: "your car", color: L.col("s1"), kind: "line" }, { label: "1,000 kg car, same forces", color: L.col("s2"), kind: "dash" }]);
+const loop = L.loop((dt) => { tau = Math.min(TEND, tau + 2 * dt); draw(); if (tau >= TEND) return false; });
+L.playButton(ui.els.play, loop, ["▶ Drive", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && tau >= TEND) tau = 0; play0(); };
+function init() { tau = 0; }
+
+// mechanism flow: one launch from 0 to 100 km/h with the lab's default numbers
+(() => {
+  const F = 4000, R = 400, m = 1500, net = F - R, a = net / m, t1 = VT / a, s1 = VT * VT / (2 * a);
+  const body = (g, x, y, tone, txt, sub) => {
+    g.box(x - 60, y - 44, 120, 34, { tone, text: txt, sub, size: 12 });
+    g.dot(x - 36, y - 8, 9, { tone: "ink" }); g.dot(x + 36, y - 8, 9, { tone: "ink" });
+  };
+  const road = (g, y) => g.line([[16, y], [g.W - 16, y]], { color: "ink2", lw: 2 });
+  const steps = [
+    { how: 0, title: "Tyres push the road back", dur: 3.5,
+      text: "The driven tyres push the road backwards with 4,000 N. By the third law the road pushes the car forwards with the same 4,000 N: that is the driving force.",
+      draw(g, p) { const y = g.H * 0.6, x = g.W / 2; road(g, y); body(g, x, y, "s1", "1,500 kg", "your car");
+        g.arrow(x - 36, y + 6, x - 36 - 140 * p, y + 6, { color: "s8", lw: 3 }); g.text(x - 40, y + 26, "tyre pushes road back: 4,000 N", { align: "right", color: "s8", size: 12, alpha: p });
+        g.arrow(x + 64, y - 27, x + 64 + 140 * p, y - 27, { color: "s3", lw: 3 }); g.text(x + 70, y - 58, "road pushes car forward: 4,000 N", { align: "left", color: "s3", size: 12, alpha: p, max: g.W - x - 80 }); } },
+    { how: 1, title: "Resistance pushes back", dur: 3.5,
+      text: "Air and rolling resistance push back with 400 N. The net force is $4000 - 400 = 3600$ N.",
+      draw(g, p) { const y = g.H * 0.6, x = g.W / 2; road(g, y); body(g, x, y, "s1", "1,500 kg", "your car");
+        g.arrow(x + 64, y - 27, x + 204, y - 27, { color: "s3", lw: 3 }); g.text(x + 70, y - 58, "driving force 4,000 N", { align: "left", color: "s3", size: 12 });
+        g.arrow(x - 64, y - 27, x - 64 - 14 * p, y - 27, { color: "s2", lw: 3, head: 8 }); g.text(x - 70, y - 58, "resistance 400 N", { align: "right", color: "s2", size: 12, alpha: p });
+        g.chip(x, y + 44, "net force 4,000 − 400 = 3,600 N", { tone: "s3", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 2, title: "Mass shares out the force", dur: 4,
+      text: "The 3,600 N net force gives your 1,500 kg car $a = 3600/1500 = 2.4$ m/s². The same force on a 1,000 kg car gives 3.6 m/s².",
+      draw(g, p) { const rows = [["s1", "1,500 kg", 2.4], ["s2", "1,000 kg", 3.6]], x0 = 150, w = g.W - x0 - 90;
+        rows.forEach(([tone, lab, acc], k) => { const y = g.H * (0.33 + 0.36 * k); body(g, 78, y, tone, lab, "net 3,600 N");
+          const len = (acc / 4) * w * g.seg(p, 0.1 + 0.2 * k, 0.6 + 0.2 * k); g.box(x0, y - 36, len, 20, { tone, r: 4 });
+          g.text(x0 + len + 8, y - 26, "a = " + acc.toFixed(1) + " m/s²", { align: "left", size: 12.5, bold: true, color: tone, alpha: len > 2 ? 1 : 0 }); }); } },
+    { how: 3, title: "Speed grows every second", dur: 5,
+      text: "Each second adds 2.4 m/s of speed, but the distance grows with $t^2$: after 1, 2, 3, 4 and 5 s the car has covered 1.2, 4.8, 10.8, 19.2 and 30 m.",
+      draw(g, p) { const y = g.H * 0.62, x0 = 70, sc = (g.W - 140) / 30, tt = 5 * p; road(g, y);
+        for (let k = 1; k <= 5; k++) { if (tt < k - 0.02) break; const sx = x0 + 0.5 * a * k * k * sc;
+          g.line([[sx, y - 5], [sx, y + 5]], { color: "ink2", lw: 1.5 }); g.text(sx, y + 18, k + " s", { size: 11, color: "ink2" });
+          g.text(sx, y - 70 - (k % 2) * 16, (a * k).toFixed(1) + " m/s", { size: 11, color: "s1", bold: true }); }
+        const sx = x0 + 0.5 * a * tt * tt * sc; body(g, sx, y, "s1", (a * tt * 3.6).toFixed(0) + " km/h", null);
+        g.text(x0, g.H - 18, "distance s = ½·a·t²,  speed v = a·t", { align: "left", size: 11.5, color: "ink2" }); } },
+    { how: 4, title: "At 100 km/h: net force zero", dur: 4.5,
+      text: "After " + t1.toFixed(1) + " s and " + s1.toFixed(0) + " m the car reaches 100 km/h. The driver eases off until the push is only 400 N, equal to the resistance: no net force, so the speed stays at 100 km/h.",
+      draw(g, p) { const x0 = 56, y0 = g.H - 40, w = g.W - 90, h = g.H * 0.45, T = 16, tt = T * g.seg(p, 0, 0.7);
+        g.line([[x0, y0 - h - 8], [x0, y0], [x0 + w, y0]], { color: "axis", lw: 1.5 });
+        g.text(x0 - 6, y0 - h * (100 / 110), "100", { align: "right", size: 11, color: "ink2" }); g.text(x0 + w, y0 + 16, "16 s", { align: "right", size: 11, color: "ink2" });
+        g.text(x0 + 4, y0 - h - 14, "speed (km/h)", { align: "left", size: 11, color: "ink2" });
+        const pts = L.linspace(0, tt, 60).map((t) => [x0 + (t / T) * w, y0 - h * (Math.min(a * t, VT) * 3.6 / 110)]); g.line(pts, { color: "s1", lw: 3 });
+        const xc = x0 + (t1 / T) * w; if (tt > t1) g.chip(xc, y0 - h - 24, "100 km/h at " + t1.toFixed(1) + " s", { tone: "s1" });
+        const yb = g.H * 0.2, xb = g.W * 0.72, al = g.seg(p, 0.7, 1);
+        if (al > 0) { g.arrow(xb + 30, yb, xb + 64, yb, { color: "s3", lw: 3, head: 8 }); g.arrow(xb - 30, yb, xb - 64, yb, { color: "s2", lw: 3, head: 8 });
+          g.text(xb, yb - 18, "400 N push = 400 N resistance", { size: 11.5, alpha: al, bold: true, max: g.W - xb + 60 }); } } },
+  ];
+  L.flow({ title: "Watch a car accelerate to 100 km/h", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { tau = TEND; }, init);
+draw();
+</script>
+</body></html>

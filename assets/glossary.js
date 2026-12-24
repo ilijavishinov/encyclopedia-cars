@@ -174,7 +174,7 @@
   G("critical speed", "For an oversteering car, the speed above which it becomes unstable and would spin from the smallest steering input.", "understeer-oversteer");
   G("countersteer|counter-steer|countersteering", "Steering the front wheels towards the direction a sliding tail is going, to catch an oversteering car.", "understeer-oversteer");
   G("electronic stability control|ESC|ESP|stability control", "A system that compares the car's yaw rate with the one the steering asks for and brakes single wheels (and cuts engine torque) to stop it understeering or oversteering; first sold in 1995.", "electronic-stability-control");
-  G("load transfer|weight transfer", "The shift of load between the tyres when a car brakes, accelerates or corners: in a bend the outer tyres carry more and the inner ones less.", "understeer-oversteer");
+  G("load transfer|weight transfer", "The shift of load between the tyres when a car brakes, accelerates or corners: in a bend the outer tyres carry more and the inner ones less.", "weight-transfer");
   G("master cylinder|tandem master cylinder", "The cylinder at the pedal end of the brake system, where pistons pushed by the pedal turn force into fluid pressure; a tandem one has two pistons feeding two separate circuits.", "brake-hydraulics");
   G("brake booster|vacuum booster|brake servo", "A large round chamber between pedal and master cylinder that uses the pressure difference between engine vacuum and outside air (or an electric pump) to multiply the driver's force several times.", "brake-hydraulics");
   G("brake caliper|caliper|floating caliper", "The clamp around a brake disc: fluid pressure pushes its piston or pistons, which press the pads onto both faces of the disc.", "brake-hydraulics");
@@ -216,7 +216,7 @@
   G("crash box|crash boxes", "Short, thin-walled boxes behind the bumper beam that crush first in a minor impact; they bolt on and can be replaced.", "crumple-zones");
   G("force–crush curve|force-crush curve", "A plot of the force a car structure resists with against how far it has been crushed; the area under it is the energy absorbed.", "crumple-zones");
   G("crash pulse", "The deceleration of the car's passenger cell over the time of a crash, typically a pulse of 20–40 g lasting about a tenth of a second.", "crumple-zones");
-  G("kinetic energy", "The energy a body has because it moves: half its mass times its speed squared.", "crumple-zones");
+  G("kinetic energy", "The energy a body has because it moves: half its mass times its speed squared.", "work-energy-power");
   G("NCAP|Euro NCAP|New Car Assessment Program", "Crash-test programmes (in Europe, the US and elsewhere) that test new cars and publish star ratings for occupant protection.", "crumple-zones");
   G("three-point belt|three-point seat belt|lap-and-shoulder belt", "A seat belt anchored at three points that holds both the pelvis (lap part) and the rib cage (diagonal part); Nils Bohlin's 1959 design.", "seat-belts");
   G("retractor|belt retractor|inertia reel", "The spring-loaded spool that winds the belt in and out and locks it when the car decelerates hard or the webbing is pulled out fast.", "seat-belts");
@@ -237,7 +237,7 @@
   G("yaw moment", "A twisting effect about the car's vertical axis that speeds up or slows down its rotation; ESC makes one by braking a single wheel.", "electronic-stability-control");
   G("sine with dwell|sine-with-dwell", "The US test for stability control (FMVSS 126): at 80 km/h a robot steers a 0.7 Hz sine wave, holds the second peak for half a second, and the car must then stop rotating quickly.", "electronic-stability-control");
   G("elk test|moose test", "A sudden swerve into the other lane and back, as if avoiding an animal on the road; it became famous when a Mercedes A-Class tipped over in it in 1997.", "electronic-stability-control");
-  G("lateral acceleration|sideways acceleration", "How hard a car is accelerated sideways in a turn, speed squared divided by the radius, often given in g; the tyres' grip sets its limit.", "understeer-oversteer");
+  G("lateral acceleration|sideways acceleration", "How hard a car is accelerated sideways in a turn, speed squared divided by the radius, often given in g; the tyres' grip sets its limit.", "cornering-circular-motion");
   G("cruise control", "A feedback loop that holds a set speed by adjusting the throttle on its own; it knows nothing about other traffic.", "adaptive-cruise-control");
   G("adaptive cruise control|ACC|Distronic", "Cruise control with a radar (or camera) that also keeps a set time gap to the vehicle ahead, slowing down and speeding up with it, with limited braking.", "adaptive-cruise-control");
   G("time gap|time headway", "The distance to the vehicle ahead measured in seconds: how long it would take you to reach the spot where it is now.", "adaptive-cruise-control");
@@ -382,6 +382,24 @@
   G("coulomb counting", "Estimating a battery's state of charge by adding up the current that flows in and out over time.", "battery-management-system");
   G("insulation resistance|insulation monitoring", "The electrical resistance between an EV's high-voltage system and the car body; the BMS or a monitor checks it continuously and reports a fault if it drops.", "battery-management-system");
   G("cell-monitoring chip|cell monitoring unit", "An integrated circuit on each battery module that measures every cell's voltage and the temperatures and passes them to the BMS controller.", "battery-management-system");
+
+  G("Newton's laws of motion|Newton's laws|Newton's first law|Newton's second law|Newton's third law", "Isaac Newton's three rules of motion (1687): a body keeps its speed and direction unless a force acts; the acceleration equals the net force divided by the mass; and every force comes with an equal and opposite one.", "force-mass-acceleration");
+  G("net force|resultant force", "What is left of all the forces on a body after they are added up, with their directions; only the net force changes the speed (a = F/m).", "force-mass-acceleration");
+  G("mechanical advantage", "How many times a machine (a lever, a gear pair, a pulley block) multiplies the input force or torque; the speed or distance is divided by the same factor.", "gears-mechanical-advantage");
+  G("pitch circle|pitch radius|pitch diameter", "The imaginary circle on which two meshing gears roll against each other without slipping; its radius is proportional to the number of teeth.", "gears-mechanical-advantage");
+  G("idler gear", "A gear placed between two others: it reverses the turning direction once more, so the output turns the same way as the input, without changing the overall ratio.", "gears-mechanical-advantage");
+  G("involute|involute teeth|involute gear", "The curve traced by the end of a string unwound from a drum; gear teeth with this shape keep the speed ratio exactly constant as they roll over each other.", "gears-mechanical-advantage");
+  G("spur gear|helical gear", "Gears with teeth cut straight across the rim (spur) or at a slant (helical); helical teeth engage gradually and run more quietly, as in most car gearboxes.", "gears-mechanical-advantage");
+  G("block and tackle", "A set of rope pulleys in which the load hangs on several strands of one rope, so a small pull lifts a heavy load, at the cost of pulling more rope.", "gears-mechanical-advantage");
+  G("joule|kilojoule", "The SI unit of energy and work: one newton pushing through one metre. A 1,500 kg car at 100 km/h holds about 579 kJ.", "work-energy-power");
+  G("power-to-weight ratio|power-to-mass ratio", "Engine power divided by the car's mass, in kW per tonne: a quick guide to acceleration (about 30 for a small city car, 65 for a family car, over 200 for a sports car).", "work-energy-power");
+  G("metric horsepower", "The continental horsepower (PS, CV): 75 kilogram-force metres per second, 735.5 W, slightly less than Watt's 745.7 W horsepower.", "work-energy-power");
+  G("centripetal force|centripetal acceleration", "The force towards the centre that keeps a body on a curved path, m·v²/r; in a car the tyres supply it through their grip.", "cornering-circular-motion");
+  G("centrifugal force", "The outward push you feel in a turning car; it is your body's tendency to go straight on while the car turns underneath you.", "cornering-circular-motion");
+  G("banked curve|bank angle|superelevation", "A bend whose road surface tilts towards the inside, so part of the road's push helps to turn the car and the bend can be taken faster.", "cornering-circular-motion");
+  G("centre of gravity|center of gravity|CG", "The point where the whole weight of the car can be thought to act; its height decides how much load moves between the wheels when the car brakes, accelerates or turns.", "weight-transfer");
+  G("body roll|roll angle|roll gradient", "The sideways lean of the car's body on its springs in a bend, typically 3 to 7 degrees per g of sideways acceleration in passenger cars.", "weight-transfer");
+  G("static stability factor|SSF", "Half the track width divided by the height of the centre of gravity: the sideways acceleration, in g, at which a rigid vehicle would start to tip; used in rollover ratings.", "weight-transfer");
 
   window.GLOSSARY = out;
 })();

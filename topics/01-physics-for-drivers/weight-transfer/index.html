@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre of gravity &amp; weight transfer</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="weight-transfer">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand in a bus that brakes hard and you lurch forwards: your feet are stopped by the floor, but your body, higher up, wants to keep going. A car does the same. The tyres slow it at road level, while its mass, concentrated at the centre of gravity half a metre above the road, keeps pushing forwards. That tips the car onto its front wheels: they carry more of its weight, the rear wheels less. Accelerating tips it back, and a bend tips it onto the outer wheels.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>At rest the weight $m g$ sits on the four tyres, shared according to where the centre of gravity (CG) is: in a typical front-engined car about 58 per cent on the front axle.</li>
+    <li>Braking, the tyres pull the car back at road level while its inertia, $m a$, acts at the CG a height $h$ above the road: together they make a tipping moment $m a h$.</li>
+    <li>The axles answer that moment: the front axle gains $m a h / L$ and the rear loses the same. The total weight on the road does not change.</li>
+    <li>In a bend the same happens sideways across the track $t$: the outer wheels gain $m a h / t$ and the inner wheels lose it.</li>
+    <li>Springs let the body pitch or roll, but the total transfer is set by the mass, the acceleration, the CG height and the wheelbase or track; springs and anti-roll bars only decide how it is shared between the front and rear axles.</li>
+    <li>A tyre with more load grips more, but not in proportion, so moving load from one tyre to another costs total grip.</li>
+  </ol>
+</div>
+<h2>Why the height of the centre of gravity matters</h2>
+<p>The centre of gravity is the point where the whole weight of the car can be thought to act. In a typical saloon (sedan) it is about 0.5 to 0.6 m above the road, in an SUV or van 0.7 m or more, in a sports car less than 0.45 m. Engineers measure it by weighing the car with one axle raised. The rules below come straight from the balance of moments that Archimedes used for levers (see <a href="../../01-physics-for-drivers/torque-levers/index.html">torque and levers</a>) and Newton's second law (see <a href="../../01-physics-for-drivers/force-mass-acceleration/index.html">force, mass and acceleration</a>); vehicle-dynamics textbooks such as Gillespie's and Milliken's build everything on them.</p>
+$$ F_{z,\text{front}} = m g \frac{b}{L}, \qquad F_{z,\text{rear}} = m g \frac{L - b}{L} $$
+<span class="fx"><b>In words:</b> at rest each axle carries a share of the weight that depends on how close the CG is to it, like two people carrying a plank with a weight on it: the one nearer the weight carries more. With the CG 42 per cent of the wheelbase behind the front axle, the front axle carries 58 per cent.<span class="sym">$F_{z,\text{front}}$, $F_{z,\text{rear}}$ — vertical load on each axle (N); $m$ — mass (kg); $g$ — 9.81 m/s²; $L$ — wheelbase, from front to rear axle (m); $b$ — distance from the CG back to the rear axle (m)</span></span>
+$$ \Delta F_z = \frac{m\, a_x\, h}{L} $$
+<span class="fx"><b>In words:</b> braking or accelerating moves load between the axles in proportion to the acceleration and the CG height, and in inverse proportion to the wheelbase. A 1,500 kg car braking at 0.8 g with its CG 0.55 m high and a 2.7 m wheelbase moves 2.4 kN to the front axle: its share rises from 58 to 74 per cent. That is why the front brakes are bigger and do most of the work (see <a href="../../08-brakes/brake-hydraulics/index.html">brake hydraulics</a>), and why a front-wheel-drive car loses traction when it pulls away hard.<span class="sym">$\Delta F_z$ — load moved from one axle to the other (N); $a_x$ — braking or driving acceleration (m/s²); $h$ — height of the CG above the road (m)</span></span>
+$$ \Delta F_z = \frac{m\, a_y\, h}{t} $$
+<span class="fx"><b>In words:</b> in a bend the load moves from the inner wheels to the outer wheels, with the track width in place of the wheelbase. Tracks are shorter than wheelbases, so cornering moves more load: at 0.8 g the same car shifts 4.2 kN onto its outer wheels. When the shift equals the inner wheels' whole share, at $a_y = g\,t/(2h)$, they lift off and the car starts to tip; tall, narrow vehicles reach that point sooner.<span class="sym">$a_y$ — sideways (lateral) acceleration, $v^2/r$ (m/s²; see <a href="../../01-physics-for-drivers/cornering-circular-motion/index.html">cornering and circular motion</a>); $t$ — track width, between the centres of the left and right tyres (m)</span></span>
+<h2>Grip follows the load, but not fully</h2>
+<p>Each tyre's grip grows with the load on it, but a little less than in proportion: its friction coefficient falls as the load rises (see <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a>). So when a bend loads the outer tyres and unloads the inner ones, the outer pair gains less grip than the inner pair loses, and the axle as a whole grips less. That is the main tool for tuning a car's balance: a stiffer anti-roll bar at the front moves more of the sideways transfer onto the front axle, which then loses more grip, and the car <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeers</a> more. Sudden braking in a bend unloads the rear tyres, which is one way a car can spin.</p>
+<div class="callout safety"><b>Safety first</b>Loading changes all of this. Heavy luggage on a roof rack raises the centre of gravity and increases the transfer in every bend and stop; a heavily loaded boot (trunk) takes load off the front tyres that steer. Keep heavy items low and forward in the boot, respect the roof-load limit in the owner's manual, and set the tyre pressures for a loaded car.</div>
+<p><b>About the model.</b> The car weighs 1,500 kg with 58 per cent on the front axle. The lab uses the steady-state formulas above and ignores the small shift of the CG as the body rolls or pitches. The sideways transfer is shared between the axles in proportion to their static loads (as if the front and rear roll stiffness matched the weight split). The body angle in the drawing is three times exaggerated; real cars roll about 3 to 7 degrees per g. For the total grip each tyre's friction coefficient falls by 10 per cent from 4 to 8 kN of load, a typical trend. Loads cannot go below zero: a wheel at zero has lifted off.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults: braking at 0.8 g with the CG at 0.55 m and a 2.7 m wheelbase moves 2.40 kN to the front: the front axle goes from 8.53 kN (58 per cent) to 10.93 kN (74 per cent).</li>
+  <li>Raise the CG to 0.75 m, SUV height: the transfer grows to 3.27 kN and the front axle carries 80 per cent. Lengthen the wheelbase to 3.2 m: back down to 2.76 kN.</li>
+  <li>Switch to cornering at 0.8 g (CG 0.55 m, track 1.55 m): 4.18 kN moves to the outer wheels, the inner front tyre keeps only 1.84 kN, and the four tyres together lose 3 per cent of their grip.</li>
+  <li>Now set the CG to 0.85 m and the track to 1.40 m: the readout says the inner wheels lift at 0.82 g. Raise the acceleration to 0.85 g and both inner wheels show zero load.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapters 2 and 6 (load transfer, roll gradient); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), chapter on load transfer; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), vehicle dynamics; H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), load sensitivity of tyres; NHTSA, "Static Stability Factor" (the rollover rating, t/2h), www.nhtsa.gov.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, MASS = 1500, FRONT = 0.58, W0 = MASS * G0, EXAG = 3;
+const S = new L.Plot("#scene", { height: 290, xlim: [0, 1], ylim: [0, 1], pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 230, xlim: [0, 4], ylim: [0, 9], pad: { l: 52, b: 38 } });
+const ui = L.controls("#ctl", {
+  mode: { type: "select", label: "what the car does", options: { brake: "braking", accel: "accelerating", corner: "cornering (left-hand bend)" }, value: "brake" },
+  a: { label: "acceleration (g)", min: 0, max: 1.2, step: 0.05, value: 0.8, fmt: (v) => v.toFixed(2) + " g" },
+  h: { label: "CG height h (m)", min: 0.3, max: 0.9, step: 0.05, value: 0.55, fmt: (v) => v.toFixed(2) + " m" },
+  L: { label: "wheelbase L (m)", min: 2.2, max: 3.2, step: 0.05, value: 2.7, fmt: (v) => v.toFixed(2) + " m" },
+  t: { label: "track width t (m)", min: 1.3, max: 1.8, step: 0.05, value: 1.55, fmt: (v) => v.toFixed(2) + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Apply", primary: true, id: "play" }] },
+}, () => draw());
+let k = 1;   // ramp of the acceleration, 0..1
+const muOf = (Fz) => 1.1 - 0.025 * Fz / 1000;   // friction coefficient falls 10 % from 4 to 8 kN
+function loads(mode, ag, h, Lw, t) {
+  const sf = [FRONT * W0 / 2, FRONT * W0 / 2], sr = [(1 - FRONT) * W0 / 2, (1 - FRONT) * W0 / 2];
+  let fl = sf[0], fr = sf[1], rl = sr[0], rr = sr[1], dF = 0;
+  if (mode === "brake" || mode === "accel") { dF = MASS * ag * G0 * h / Lw; const s = mode === "brake" ? 1 : -1; fl += s * dF / 2; fr += s * dF / 2; rl -= s * dF / 2; rr -= s * dF / 2; }
+  else { dF = MASS * ag * G0 * h / t; const df = FRONT * dF, dr = (1 - FRONT) * dF; fl -= df; fr += df; rl -= dr; rr += dr; }
+  // a wheel cannot pull the road: below zero it has lifted, and its partner on the same side or axle carries the rest
+  const fix = (a, b) => (a < 0 ? [0, a + b] : [a, b]);
+  if (mode === "corner") { [fl, fr] = fix(fl, fr); [rl, rr] = fix(rl, rr); }
+  else { if (rl < 0) { fl += rl; rl = 0; } if (rr < 0) { fr += rr; rr = 0; } if (fl < 0) { rl += fl; fl = 0; } if (fr < 0) { rr += fr; fr = 0; } }
+  const Fz = [fl, fr, rl, rr], grip = L.sum(Fz.map((f) => muOf(f) * f)), grip0 = L.sum([...sf, ...sr].map((f) => muOf(f) * f));
+  return { Fz, static: [...sf, ...sr], dF, grip, grip0 };
+}
+function state() { const ag = ui.v.a * k; return Object.assign({ ag, mode: ui.v.mode, h: ui.v.h, Lw: ui.v.L, t: ui.v.t }, loads(ui.v.mode, ag, ui.v.h, ui.v.L, ui.v.t)); }
+function arrowPx(c, x0, y0, x1, y1, col, w = 3) {
+  const a = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0); if (len < 3) return;
+  c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - 7 * Math.cos(a), y1 - 7 * Math.sin(a)); c.stroke();
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - 10 * Math.cos(a - 0.45), y1 - 10 * Math.sin(a - 0.45)); c.lineTo(x1 - 10 * Math.cos(a + 0.45), y1 - 10 * Math.sin(a + 0.45)); c.closePath(); c.fill(); c.restore();
+}
+function txt(c, s, x, y, col, o = {}) { c.save(); c.fillStyle = col; c.font = (o.bold ? "600 " : "") + (o.size || 12) + "px sans-serif"; c.textAlign = o.align || "center"; c.textBaseline = "middle"; c.fillText(s, x, y); c.restore(); }
+// side view (braking/accelerating) or rear view (cornering): body tilted, CG, inertia arrow, axle loads
+function carView(c, W, H, s, o = {}) {
+  const side = s.mode !== "corner", span = side ? s.Lw : s.t, sc = Math.min((W - 60) / (side ? 4.6 : 2.6), (H - 104) / 1.45);
+  const gy = H - 72, cx = W / 2, rw = 0.32 * sc, ink = L.col("ink"), ink2 = L.col("ink2");
+  const xs = side ? [-span / 2, span / 2] : [-span / 2, span / 2];   // side: [front, rear] drawn front on the left; rear view: [left, right]
+  const sign = side ? (s.mode === "brake" ? 1 : -1) : 1, grad = side ? 1.5 : 5;   // degrees per g, drawn EXAG times larger
+  const ang = sign * grad * EXAG * (s.ag) * Math.PI / 180 * (side ? -1 : 1);
+  c.save(); c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(12, gy); c.lineTo(W - 12, gy); c.stroke(); c.restore();
+  xs.forEach((x) => { c.save(); c.fillStyle = ink; c.beginPath(); c.arc(cx + x * sc, gy - rw, rw, 0, 2 * Math.PI); c.fill(); c.fillStyle = L.col("surface"); c.beginPath(); c.arc(cx + x * sc, gy - rw, rw * 0.45, 0, 2 * Math.PI); c.fill(); c.restore(); });
+  const xcg = side ? (-span / 2 + (1 - FRONT) * span) : 0, ycg = gy - s.h * sc;
+  c.save(); c.translate(cx + xcg * sc, ycg); c.rotate(ang);
+  const bw = side ? span + 1.5 : span + 0.25, bx0 = (side ? -span / 2 - 0.8 : -bw / 2) - xcg, by0 = -(1.35 - s.h), bh = 1.0;
+  c.fillStyle = L.rgba(L.col("s1"), 0.22); c.strokeStyle = L.col("s1"); c.lineWidth = 2;
+  c.beginPath(); c.rect(bx0 * sc, by0 * sc, bw * sc, bh * sc); c.fill(); c.stroke();
+  c.restore();
+  c.save(); c.fillStyle = ink; c.beginPath(); c.arc(cx + xcg * sc, ycg, 6, 0, 2 * Math.PI); c.fill(); c.fillStyle = L.col("surface"); c.beginPath(); c.moveTo(cx + xcg * sc, ycg); c.arc(cx + xcg * sc, ycg, 6, 0, Math.PI / 2); c.lineTo(cx + xcg * sc, ycg); c.arc(cx + xcg * sc, ycg, 6, Math.PI, 1.5 * Math.PI); c.fill(); c.restore();
+  // inertia arrow at the CG: forwards (left) when braking, backwards when accelerating, outwards (right) in a left-hand bend
+  const dir = side ? (s.mode === "brake" ? -1 : 1) : 1, lenI = 30 + 60 * s.ag;
+  txt(c, "CG, " + s.h.toFixed(2) + " m up", cx + xcg * sc - dir * 10, ycg - 14, ink2, { size: 11, align: dir < 0 ? "left" : "right" });
+  if (s.ag > 0.01) { arrowPx(c, cx + xcg * sc, ycg, cx + xcg * sc + dir * lenI, ycg, L.col("s2")); txt(c, "m·a = " + (MASS * s.ag * G0 / 1000).toFixed(1) + " kN", cx + xcg * sc + dir * lenI, ycg - (1.55 - s.h) * sc - 8, L.col("s2"), { size: 11.5, bold: true }); }
+  // axle (or side) loads as upward arrows
+  const pair = side ? [s.Fz[0] + s.Fz[1], s.Fz[2] + s.Fz[3]] : [s.Fz[0] + s.Fz[2], s.Fz[1] + s.Fz[3]];
+  const names = side ? ["front", "rear"] : ["inner (left)", "outer (right)"];
+  xs.forEach((x, i) => { const len = 8 + pair[i] / 1000 * 4.5; arrowPx(c, cx + x * sc, gy + len + 2, cx + x * sc, gy + 2, L.col("s3"), 3);
+    txt(c, names[i] + ": " + (pair[i] / 1000).toFixed(2) + " kN", L.clamp(cx + x * sc, 75, W - 75), gy + 64, L.col("s3"), { size: 11.5, bold: true }); });
+  if (!o.noTitle) txt(c, side ? "side view, front on the left" : "seen from behind", 12, 14, ink2, { size: 11, align: "left" });
+}
+function draw() {
+  const s = state();
+  S.clear(); carView(S.ctx, S.W, S.H, s);
+  const ymax = Math.max(9, Math.ceil(Math.max(...s.Fz) / 1000 + 1));
+  P.setLimits([0, 4], [0, ymax]);
+  P.clear().axes({ xlabel: "wheel", ylabel: "load on the tyre (kN)", xticks: [], grid: true });
+  const names = ["front left", "front right", "rear left", "rear right"];
+  s.Fz.forEach((f, i) => { const x = i + 0.5, d = f - s.static[i], col = d > 10 ? L.col("s3") : d < -10 ? L.col("s2") : L.col("s1");
+    P.rect(x - 0.3, 0, x + 0.3, f / 1000, { color: col, alpha: 0.75, stroke: col });
+    P.line([x - 0.38, x + 0.38], [s.static[i] / 1000, s.static[i] / 1000], { color: L.col("ink"), width: 2, dash: [4, 3] });
+    P.text((f / 1000).toFixed(2), x, f / 1000, { dy: -10, align: "center", size: 11.5, weight: 600 });
+    P.text(names[i], x, 0, { dy: 14, align: "center", size: 11, color: L.col("ink2") }); });
+  const front = (s.Fz[0] + s.Fz[1]) / W0, lift = G0 * s.t / (2 * s.h) / G0;
+  L.readout("#ro", {
+    "load moved, ΔF": (s.dF / 1000).toFixed(2) + " kN (" + L.pct(s.dF / W0, 0) + " of the weight)",
+    "front axle now": ((s.Fz[0] + s.Fz[1]) / 1000).toFixed(2) + " kN (" + L.pct(front, 0) + ")",
+    "inner wheels lift in a bend at": lift.toFixed(2) + " g",
+    "total grip of the four tyres": (Math.abs(s.grip / s.grip0 - 1) < 0.0005 ? "±0.0 %" : (s.grip > s.grip0 ? "+" : "") + L.pct(s.grip / s.grip0 - 1, 1)) + " vs no transfer",
+  });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "gains load", color: L.col("s3"), kind: "box" }, { label: "loses load", color: L.col("s2"), kind: "box" }, { label: "load at rest", color: L.col("ink"), kind: "dash" }]);
+const loop = L.loop((dt) => { k = Math.min(1, k + dt / 1.5); draw(); if (k >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Apply", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && k >= 1) k = 0; play0(); };
+function init() { k = 0; }
+
+// mechanism flow: a 1,500 kg car, CG 0.55 m, wheelbase 2.7 m, track 1.55 m, at 0.8 g
+(() => {
+  const h = 0.55, Lw = 2.7, t = 1.55, ag = 0.8, mk = (mode, a) => Object.assign({ ag: a, mode, h, Lw, t }, loads(mode, a, h, Lw, t));
+  const st0 = mk("brake", 0), sb = mk("brake", ag), sc = mk("corner", ag), mom = MASS * ag * G0 * h;
+  const view = (g, s) => carView(g.ctx, g.W * 0.62, g.H, s, { noTitle: true });
+  const side = (g, lines) => { let y = g.H * 0.2; lines.forEach(([s, tone]) => { y += g.wrap(g.W * 0.64, y, s, g.W * 0.34, { size: 12, color: tone }) + 10; }); };
+  const steps = [
+    { how: 0, title: "The weight at rest", dur: 3.5,
+      text: "The 1,500 kg car weighs 14.7 kN. With 58 per cent on the front axle, the front carries 8.53 kN and the rear 6.18 kN.",
+      draw(g, p) { view(g, st0); side(g, [["front axle 8.53 kN (58 %)", "s3"], ["rear axle 6.18 kN (42 %)", "s3"], ["each front tyre 4.27 kN, each rear tyre 3.09 kN", "ink2"]]); } },
+    { how: 1, title: "Braking makes a tipping moment", dur: 4,
+      text: "Braking at 0.8 g, the car's inertia $m a$ = 11.8 kN pushes forwards at the CG, 0.55 m above the road, while the tyres pull back at road level: a tipping moment of $11.8 \\times 0.55$ = " + (mom / 1000).toFixed(2) + " kN·m.",
+      draw(g, p) { view(g, mk("brake", ag * g.ease(p) * 0.999 + 0.001)); side(g, [["inertia m·a = 11.8 kN at the CG", "s2"], ["tipping moment m·a·h = " + (mom / 1000).toFixed(2) + " kN·m", "ink"]]); } },
+    { how: 2, title: "The axles answer", dur: 4,
+      text: "The axles 2.7 m apart answer the moment: $\\Delta F = 6.47 / 2.7$ = 2.40 kN moves from the rear to the front. The front now carries 10.93 kN (74 per cent); the total is still 14.7 kN.",
+      draw(g, p) { view(g, sb); side(g, [["front 8.53 → 10.93 kN", "s3"], ["rear 6.18 → 3.78 kN", "s2"], ["total unchanged: 14.7 kN", "ink2"]]); } },
+    { how: 3, title: "Sideways in a bend", dur: 4,
+      text: "In a left-hand bend at 0.8 g the moment acts across the 1.55 m track: $\\Delta F = 11.8 \\times 0.55 / 1.55$ = " + (sc.dF / 1000).toFixed(2) + " kN moves from the inner to the outer wheels.",
+      draw(g, p) { view(g, mk("corner", ag * g.ease(p) * 0.999 + 0.001)); side(g, [["inertia m·a pushes outwards at the CG", "s2"], ["outer wheels +" + (sc.dF / 1000).toFixed(2) + " kN, inner wheels −" + (sc.dF / 1000).toFixed(2) + " kN", "s3"]]); } },
+    { how: 4, title: "The body rolls, the transfer stays", dur: 4,
+      text: "The springs compress on the outside and the body rolls (drawn three times exaggerated). Stiffer springs would roll it less, but the 4.18 kN moved across is set by mass, acceleration, CG height and track alone.",
+      draw(g, p) { view(g, sc); side(g, [["roll comes from the springs", "ink"], ["load transfer comes from m·a·h / t", "s3"], ["anti-roll bars only share it between front and rear", "ink2"]]); } },
+    { how: 5, title: "Grip follows load, but not fully", dur: 4.5,
+      text: "The outer front tyre now carries 6.69 kN and the inner one 1.84 kN. The loaded tyre's friction coefficient falls, so the four tyres together grip " + L.pct(1 - sc.grip / sc.grip0, 1) + " less than with the load evenly shared.",
+      draw(g, p) { const x0 = 40, y0 = g.H - 40, w = g.W - 80, bw = w / 4, hmax = g.H - 110, names = ["front left", "front right", "rear left", "rear right"];
+        sc.Fz.forEach((f, i) => { const f0 = sc.static[i], ff = f0 + (f - f0) * g.ease(p), hh = hmax * ff / 7500, x = x0 + i * bw + bw * 0.2;
+          g.box(x, y0 - hh, bw * 0.6, hh, { tone: f > f0 ? "s3" : "s2", r: 3 }); g.line([[x - 6, y0 - hmax * f0 / 7500], [x + bw * 0.6 + 6, y0 - hmax * f0 / 7500]], { color: "ink", lw: 2, dash: [4, 3] });
+          g.text(x + bw * 0.3, y0 - hh - 10, (ff / 1000).toFixed(2) + " kN", { size: 11.5, bold: true }); g.text(x + bw * 0.3, y0 + 16, names[i], { size: 11, color: "ink2" }); }); } },
+  ];
+  L.flow({ title: "Watch the load move between the wheels", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { k = 1; }, init);
+draw();
+</script>
+</body></html>

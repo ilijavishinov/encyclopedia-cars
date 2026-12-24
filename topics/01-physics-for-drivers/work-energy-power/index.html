@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work, energy &amp; power</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="work-energy-power">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of the car's speed as water in a bucket and the engine as a tap. Every bit of motion has to be poured in as energy, and the tap's flow rate is the power. The catch: the bucket for 100 km/h is not twice as big as the one for 50 km/h but four times as big, because energy of motion grows with the speed squared. That is why the last few km/h of a sprint take so long, and why a crash or a stop from motorway speed is so much harder than one from town speed.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A force that pushes the car along a distance does work, $W = F s$; that work is stored as the car's energy of motion.</li>
+    <li>The energy of motion is $E = \tfrac12 m v^2$: twice the speed holds four times the energy, and 130 km/h holds 69 per cent more than 100 km/h.</li>
+    <li>Power is how fast the energy is delivered, $P = W/t = F v$ (or torque times rotational speed at a shaft); 1 hp is about 0.746 kW.</li>
+    <li>At a fixed power the push at the wheels is $F = P/v$: very large at low speed (where the tyres' grip limits it) and smaller the faster the car goes, so each extra km/h takes longer.</li>
+    <li>To stop, the brakes have to turn the whole $\tfrac12 m v^2$ back into heat.</li>
+  </ol>
+</div>
+<h2>Watt's horse and the energy of motion</h2>
+<p>James Watt sold steam engines to mill and mine owners who used horses, so he needed a way to say how many horses an engine replaced. In 1782 he estimated that a mill horse could do about 32,400 foot-pounds of work per minute, and he and Matthew Boulton rounded it to 33,000 foot-pounds per minute: the horsepower, 745.7 W. Continental Europe later adopted a "metric horsepower" (PS or CV) of 75 kilogram-force metres per second, 735.5 W, so a car of "100 PS" has 73.5 kW. The idea that a force times the distance it moves is the true measure of a machine's effort was given its name, "work", by Gaspard-Gustave Coriolis in 1829, who also wrote the energy of motion as $\tfrac12 m v^2$. James Prescott Joule showed in the 1840s that mechanical work and heat are the same thing, and the SI unit of energy is named after him.</p>
+$$ W = F s $$
+<span class="fx"><b>In words:</b> the work done by a force is the force times the distance it pushes along. Push a car with 5,000 N for 20 m and you have put 100,000 joules into it. A force that moves nothing does no work, however hard you push.<span class="sym">$W$ — work (J, joules; 1 kJ = 1,000 J); $F$ — force along the direction of motion (N); $s$ — distance moved (m)</span></span>
+$$ E = \tfrac12 m v^2 $$
+<span class="fx"><b>In words:</b> the energy of motion grows with the mass and with the speed squared. A 1,500 kg car holds 145 kJ at 50 km/h, 579 kJ at 100 km/h and 978 kJ at 130 km/h: going 30 per cent faster takes $1.3^2 = 1.69$ times the energy. The same square appears in <a href="../../01-physics-for-drivers/stopping-distance/index.html">stopping distance</a> and <a href="../../10-safety-systems/crumple-zones/index.html">crash energy</a>.<span class="sym">$E$ — kinetic energy (J); $m$ — mass (kg); $v$ — speed (m/s; divide km/h by 3.6)</span></span>
+$$ P = \frac{W}{t} = F v = T \omega, \qquad t_{\text{ideal}} = \frac{\tfrac12 m v^2}{P} $$
+<span class="fx"><b>In words:</b> power is work per second. At the wheels it is the driving force times the road speed; at a shaft it is the torque times the turning speed (see <a href="../../02-engine-basics/torque-power-curves/index.html">torque and power curves</a>). If every watt of the engine's power went into motion, a car would reach a speed in the time it takes to pour in its energy at that rate: that is the ideal, best possible acceleration time.<span class="sym">$P$ — power (W; 1 kW = 1.341 hp); $t$ — time (s); $T$ — torque (N·m); $\omega$ — angular speed (rad/s); $t_{\text{ideal}}$ — shortest possible time to reach speed $v$ (s)</span></span>
+<h2>Why the real 0–100 km/h time is longer</h2>
+<p>A 1,500 kg car with 100 kW (134 hp) has an ideal 0–100 km/h time of 5.8 s, but such cars really need around 9 to 10 s. Part of the difference is grip: at low speed $P/v$ asks for a larger push than the driven tyres can give (see <a href="../../01-physics-for-drivers/friction-grip/index.html">friction and grip</a>), so the car accelerates at the grip limit and cannot use its full power. The rest is lost to gear changes, to the engine spending much of the run below its power peak, to friction in the drivetrain, to spinning up the wheels and engine parts, and to air and rolling resistance (see <a href="../../13-aero-fuel-economy/road-load/index.html">road load</a>). A ratio worth remembering is power to mass: about 65 kW per tonne for this car, 25 to 40 for small city cars and more than 200 for sports cars.</p>
+<div class="callout"><b>Common misconception</b>"Energy grows with speed, so 130 km/h is 30 per cent harder than 100 km/h." It is 69 per cent more energy to put in, and 69 per cent more energy the brakes must turn into heat or a crash must absorb. The air's drag force grows with the speed squared too, so the power needed to cruise grows even faster, with the speed cubed.</div>
+<p><b>About the model.</b> The lab pours the engine's full power into the car's energy of motion: no losses, no drag, no gear changes, no rotating parts, starting at once with all the power. With "limit by grip" on, the push is capped at what a front-wheel-drive car's tyres give on dry tarmac (friction coefficient 0.9 with 60 per cent of the weight on the driven wheels: $a_{\max}$ = 5.3 m/s²) until $P/v$ falls below that cap. Real times are typically 1.5 to 2 times the ideal ones.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (1,500 kg, 100 kW, 100 km/h) the car needs 579 kJ to reach 100 km/h: ideally 5.8 s. The readout shows that 130 km/h would hold 978 kJ, 1.69 times as much.</li>
+  <li>Set the mass to 2,000 kg: the energy and the ideal time both grow by a third, to 772 kJ and 7.7 s.</li>
+  <li>Back at 1,500 kg, set the target to 200 km/h: twice the speed needs four times the energy (2,315 kJ) and four times the time (23.1 s).</li>
+  <li>At 100 km/h, tick "limit by grip": the time grows from 5.8 to 7.0 s. Now double the power to 200 kW: the ideal time halves to 2.9 s, but with the grip limit it only falls to 5.3 s, because the first 90 km/h are limited by the tyres, not the engine.</li>
+</ul></div>
+<div class="refs">References: H. W. Dickinson and R. Jenkins, "James Watt and the Steam Engine" (Clarendon Press, 1927), on the horsepower; G.-G. Coriolis, "Du calcul de l'effet des machines" (Paris, 1829); D. Halliday, R. Resnick and J. Walker, "Fundamentals of Physics" (Wiley), chapters on kinetic energy, work and power; BIPM, "The International System of Units (SI)" (9th ed., 2019); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), driving dynamics and unit conversions.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, AMAX = 0.9 * 0.6 * G0;   // grip-limited acceleration of a front-wheel-drive car on dry tarmac
+const S = new L.Plot("#scene", { height: 150, xlim: [0, 1], ylim: [0, 1], pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 250, xlim: [0, 10], ylim: [0, 120], pad: { l: 52, b: 38 } });
+const ui = L.controls("#ctl", {
+  m: { label: "mass m (kg)", min: 800, max: 2500, step: 50, value: 1500, fmt: (v) => v.toLocaleString("en") + " kg" },
+  P: { label: "power at the wheels P (kW)", min: 40, max: 300, step: 5, value: 100, fmt: (v) => v + " kW (" + Math.round(v / 0.7457) + " hp)" },
+  vt: { label: "target speed (km/h)", min: 50, max: 200, step: 10, value: 100, fmt: (v) => v + " km/h" },
+  grip: { type: "check", label: "limit by grip (front-wheel drive, μ 0.9)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Accelerate", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, () => draw());
+let tau = 1e9;
+const ke = (m, v) => 0.5 * m * v * v;
+// speed as a function of time, and time to reach a speed, for constant power with an optional grip cap
+function model(m, Pw, grip) {
+  const vs = grip ? Pw / (m * AMAX) : 0, ts = grip ? vs / AMAX : 0;
+  const v = (t) => t <= ts ? AMAX * t : Math.sqrt(vs * vs + 2 * Pw * (t - ts) / m);
+  const tOf = (u) => u <= vs ? u / AMAX : ts + (ke(m, u) - ke(m, vs)) / Pw;
+  return { v, tOf, vs };
+}
+function st() {
+  const m = ui.v.m, Pw = ui.v.P * 1000, vt = ui.v.vt / 3.6, M = model(m, Pw, ui.v.grip), I = model(m, Pw, false);
+  return { m, Pw, vt, M, I, tEnd: M.tOf(vt) * 1.15, tT: M.tOf(vt) };
+}
+function drawScene(s, v) {
+  S.clear(); const c = S.ctx, W = S.W, H = S.H, x0 = 16, w = W - 32, y = H * 0.42, h = 30;
+  const marks = [50, 100, 130, ui.v.vt].filter((k, i, a) => a.indexOf(k) === i), Emax = Math.max(...marks.map((k) => ke(s.m, k / 3.6))) * 1.08;
+  c.save(); c.fillStyle = L.col("neutral"); c.fillRect(x0, y, w, h);
+  c.fillStyle = L.col("s1"); c.fillRect(x0, y, w * Math.min(1, ke(s.m, v) / Emax), h); c.restore();
+  marks.forEach((k, j) => { const E = ke(s.m, k / 3.6), x = x0 + w * E / Emax, tgt = k === ui.v.vt;
+    c.save(); c.strokeStyle = tgt ? L.col("s2") : L.col("ink2"); c.lineWidth = tgt ? 2.5 : 1.5; c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x, y + h + 6); c.stroke(); c.restore();
+    S.text(k + " km/h", x, y - 10, { px: true, align: "center", size: 11, color: tgt ? L.col("s2") : L.col("ink2"), weight: tgt ? 600 : 400 });
+    S.text(Math.round(E / 1000) + " kJ", x, y + h + 18, { px: true, align: "center", size: 11, color: tgt ? L.col("s2") : L.col("ink2") }); });
+  S.text("energy of motion ½·m·v² = " + Math.round(ke(s.m, v) / 1000) + " kJ at " + L.fmt(v * 3.6, 0) + " km/h", x0, 14, { px: true, align: "left", size: 12, weight: 600, color: L.col("s1") });
+}
+function draw() {
+  const s = st(); tau = Math.min(tau, s.tT); const v = s.M.v(tau);
+  drawScene(s, v);
+  P.setLimits([0, s.tEnd], [0, Math.max(60, ui.v.vt * 1.2)]);
+  P.clear().axes({ xlabel: "time (s)", ylabel: "speed (km/h)", grid: true });
+  P.hline(ui.v.vt, { color: L.col("s2"), dash: [5, 4], width: 1.5 });
+  const ts = L.linspace(0, s.tEnd, 200);
+  P.line(ts, ts.map((t) => s.I.v(t) * 3.6), { color: L.col("s3"), width: 2, dash: [6, 4] });
+  const tn = ts.filter((t) => t <= tau); if (tn.length) P.line(tn, tn.map((t) => s.M.v(t) * 3.6), { color: L.col("s1"), width: 3 });
+  P.dot(tau, v * 3.6, { r: 5, color: L.col("s1") });
+  const E100 = ke(s.m, 100 / 3.6), E130 = ke(s.m, 130 / 3.6);
+  L.readout("#ro", {
+    "energy at target": Math.round(ke(s.m, s.vt) / 1000).toLocaleString("en") + " kJ",
+    "ideal time to target": s.I.tOf(s.vt).toFixed(1) + " s",
+    "time to target, this run": s.M.tOf(s.vt).toFixed(1) + " s",
+    "130 vs 100 km/h energy": Math.round(E130 / 1000) + " / " + Math.round(E100 / 1000) + " kJ = " + (E130 / E100).toFixed(2) + "×",
+    "push at 50 km/h, P/v": Math.round(s.Pw / (50 / 3.6)).toLocaleString("en") + " N",
+    "power to mass": L.fmt(ui.v.P / (s.m / 1000), 0) + " kW per tonne",
+  });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "this run", color: L.col("s1"), kind: "line" }, { label: "ideal: all power into motion", color: L.col("s3"), kind: "dash" }, { label: "target speed", color: L.col("s2"), kind: "dash" }]);
+const loop = L.loop((dt) => { const e = st().tT; tau = Math.min(e, tau + dt * Math.max(1, e / 8)); draw(); if (tau >= e) return false; });
+L.playButton(ui.els.play, loop, ["▶ Accelerate", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && tau >= st().tT) tau = 0; play0(); };
+function init() { tau = 0; }
+
+// mechanism flow: a 1,500 kg car and a 100 kW engine
+(() => {
+  const m = 1500, Pw = 100000, E = (kmh) => ke(m, kmh / 3.6), v20 = Math.sqrt(2 * 100000 / m);
+  const t100 = E(100) / Pw, hdrop = E(100) / (m * G0), Fgrip = AMAX * m;
+  const car = (g, x, y, tone, txt) => { g.box(x - 44, y - 38, 88, 28, { tone, text: txt, size: 11.5 }); g.dot(x - 26, y - 8, 8, { tone: "ink" }); g.dot(x + 26, y - 8, 8, { tone: "ink" }); };
+  const bar = (g, x, y, w, frac, label, tone) => { g.box(x, y, w, 22, { fill: "surface", stroke: "ink2", r: 4 }); if (frac > 0.002) g.box(x, y, w * Math.min(1, frac), 22, { tone, r: 4 }); g.text(x, y - 12, label, { align: "left", size: 12, bold: true }); };
+  const steps = [
+    { how: 0, title: "Work goes in", dur: 4,
+      text: "Push the car with 5,000 N over 20 m: the work is $W = F s = 5000 \\times 20 = 100$ kJ. From rest, that energy gives it " + (v20 * 3.6).toFixed(0) + " km/h.",
+      draw(g, p) { const y = g.H * 0.5, x0 = 70, sc = (g.W - 140) / 20, s = 20 * p * p; g.line([[16, y], [g.W - 16, y]], { color: "ink2", lw: 2 });
+        car(g, x0 + s * sc, y, "s1", "1,500 kg"); g.arrow(x0 + s * sc - 96, y - 24, x0 + s * sc - 48, y - 24, { color: "s3", lw: 3, head: 9 });
+        g.text(x0 + s * sc - 100, y - 24, "5,000 N", { align: "right", size: 11.5, color: "s3", bold: true });
+        g.text(x0 + s * sc, y + 20, s.toFixed(1) + " m", { size: 11.5, color: "ink2" });
+        bar(g, 40, g.H * 0.78, g.W - 80, p * p, "work done: " + (100 * p * p).toFixed(0) + " kJ", "s3"); } },
+    { how: 1, title: "Energy grows with speed squared", dur: 4.5,
+      text: "The same car holds $\\tfrac12 m v^2$ = 145 kJ at 50 km/h, 579 kJ at 100 km/h and 978 kJ at 130 km/h: 69 per cent more than at 100 km/h.",
+      draw(g, p) { const rows = [[50, "s3"], [100, "s1"], [130, "s2"]], x0 = 104, w = g.W - x0 - 90;
+        rows.forEach(([k, tone], j) => { const y = g.H * (0.22 + 0.25 * j), f = E(k) / E(130) * g.seg(p, 0.1 + 0.2 * j, 0.5 + 0.2 * j);
+          g.text(x0 - 12, y + 11, k + " km/h", { align: "right", size: 12.5, bold: true }); g.box(x0, y, w * f, 22, { tone, r: 4 });
+          if (f > 0.01) g.text(x0 + w * f + 8, y + 11, Math.round(E(k) / 1000) + " kJ", { align: "left", size: 12, bold: true, color: tone }); }); } },
+    { how: 2, title: "Power pours it in", dur: 5,
+      text: "100 kW (134 hp) delivers 100 kJ every second. Ideally the 579 kJ for 100 km/h is in after $579/100 = 5.8$ s; the speed rises fast at first, slowly later.",
+      draw(g, p) { const t = t100 * g.ease(p), v = Math.sqrt(2 * Pw * t / m) * 3.6, x0 = 60, y0 = g.H - 46, w = g.W - 110, h = g.H * 0.5;
+        bar(g, 40, 34, g.W - 80, (Pw * t) / E(100), "energy poured in: " + (Pw * t / 1000).toFixed(0) + " kJ after " + t.toFixed(1) + " s", "s1");
+        g.line([[x0, y0 - h - 6], [x0, y0], [x0 + w, y0]], { color: "axis", lw: 1.5 });
+        g.text(x0 - 6, y0 - h, "100", { align: "right", size: 11, color: "ink2" }); g.text(x0 + w, y0 + 16, "5.8 s", { align: "right", size: 11, color: "ink2" });
+        const pts = L.linspace(0, t, 60).map((u) => [x0 + (u / t100) * w, y0 - h * Math.sqrt(2 * Pw * u / m) * 3.6 / 100]); g.line(pts, { color: "s1", lw: 3 });
+        g.chip(x0 + (t / t100) * w, y0 - h * v / 100 - 18, v.toFixed(0) + " km/h", { tone: "s1" }); } },
+    { how: 3, title: "The push falls as speed rises", dur: 4.5,
+      text: "At 100 kW the push is $P/v$: 18,000 N at 20 km/h (more than the tyres' " + Math.round(Fgrip).toLocaleString("en") + " N), 7,200 N at 50, 3,600 N at 100 and 2,770 N at 130 km/h.",
+      draw(g, p) { const ks = [20, 50, 100, 130], Fs = ks.map((k) => Pw / (k / 3.6)), Fmax = 19000, x0 = 70, y0 = g.H - 40, h = g.H - 110, bw = (g.W - 140) / 4;
+        ks.forEach((k, j) => { const f = Math.min(1, g.seg(p, 0.1 * j, 0.4 + 0.1 * j)), hh = h * Fs[j] / Fmax * f, x = x0 + j * bw + bw * 0.2;
+          g.box(x, y0 - hh, bw * 0.6, hh, { tone: Fs[j] > Fgrip ? "s8" : "s1", r: 3 }); g.text(x + bw * 0.3, y0 + 16, k + " km/h", { size: 11.5 });
+          if (f > 0.9) g.text(x + bw * 0.3, y0 - hh - 10, Math.round(Fs[j]).toLocaleString("en") + " N", { size: 11.5, bold: true }); });
+        const yg = y0 - h * Fgrip / Fmax; g.line([[x0 - 10, yg], [g.W - 40, yg]], { color: "s4", lw: 2, dash: [6, 4] });
+        g.text(g.W - 40, yg - 10, "grip limit " + Math.round(Fgrip).toLocaleString("en") + " N", { align: "right", size: 11.5, color: "s4", bold: true, alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 4, title: "Braking turns it into heat", dur: 4,
+      text: "To stop from 100 km/h the brakes must turn all 579 kJ into heat, as much energy as the car would gain falling from " + hdrop.toFixed(0) + " m, a 13-storey building.",
+      draw(g, p) { const y = g.H * 0.5; g.line([[16, y], [g.W - 16, y]], { color: "ink2", lw: 2 });
+        const q = g.ease(p), left = (1 - q) ** 2, x = 70 + (g.W - 180) * (1 - left); car(g, x, y, "s1", Math.round(100 * (1 - q)) + " km/h");
+        bar(g, 40, g.H * 0.72, (g.W - 80) / 2 - 10, left, "energy of motion: " + Math.round(579 * left) + " kJ", "s1");
+        bar(g, g.W / 2 + 10, g.H * 0.72, (g.W - 80) / 2 - 10, 1 - left, "heat in the brakes: " + Math.round(579 * (1 - left)) + " kJ", "s8"); } },
+  ];
+  L.flow({ title: "Watch energy go into a car", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { tau = 1e9; }, init);
+draw();
+</script>
+</body></html>
