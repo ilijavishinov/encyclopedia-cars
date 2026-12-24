@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque converter</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="torque-converter" data-noterms="stator, slip ring, turbocharger, creep, core">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Put two fans face to face and switch one on: its wind turns the other. Nothing solid joins them, so you can hold the second fan still with a finger while the first keeps running. Fill the space with oil instead of air, put both wheels in one closed housing, and you have the coupling between the engine and an automatic gearbox: the car can stand still in gear while the engine idles. The trick that makes it a torque <i>converter</i> is a third, small wheel between them, the stator. It catches the oil that comes back from the second wheel and turns it round, so that it helps the first wheel along instead of slowing it down. While the car pulls away, that gives about twice the engine's torque.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The engine turns the housing and, with it, the pump wheel (impeller). Its blades fling the oil outwards and give it spin.</li>
+    <li>The spinning oil crosses over into the turbine wheel and pushes on its blades. The turbine sits on the gearbox's input shaft, so the gearbox gets a torque, even while the car stands still.</li>
+    <li>The oil leaves the turbine near the axis, now spinning backwards. The stator's fixed blades turn it round to the pump's direction. The push that this takes is held by the gearbox housing, and it is added to the turbine's torque: up to about 2 to 1.</li>
+    <li>As the turbine catches up, the oil comes back less and less backwards and the extra torque fades. At a speed ratio of about 0.88 the oil hits the back of the stator blades, a one-way clutch lets the stator turn along, and the converter becomes a plain fluid coupling.</li>
+    <li>Some slip always remains, and slip is heat. At cruise a lock-up clutch presses a plate against the housing and joins engine and turbine directly: no slip, no loss.</li>
+    <li>At a red light the turbine stands and the engine idles against the oil. The small torque that still gets through makes the car creep when you let go of the brake.</li>
+  </ol>
+</div>
+<h2>From ship engines to automatic cars</h2>
+<p>Hermann Föttinger was chief designer at the Vulcan shipyard in Stettin, which had to connect fast steam turbines to slow ship propellers. His patents of 1905 covered both devices still in use: the fluid coupling, with two wheels, and the torque converter, with a third one that stands still. Leyland put converters into buses in 1933. In cars, General Motors' Hydra-Matic (1939, for the 1940 Oldsmobile) used a plain fluid coupling with four gears behind it; the Buick Dynaflow of the 1948 model year was the first car automatic built in large numbers with a torque converter. Packard's Ultramatic added a lock-up clutch in 1949. Lock-up then almost disappeared from American cars until fuel became a worry: Chrysler brought it back in most of its 1978 cars, and by the mid-1980s it was common. Today the converter sits between the engine and a <a href="../../05-drivetrain/planetary-gearsets/index.html">planetary gearbox</a> with six to ten speeds, and it is usually locked soon after the car has pulled away (see <a href="../../05-drivetrain/automatic-transmission/index.html">the automatic transmission</a>).</p>
+<h2>Why the turbine gets more torque than the engine gives</h2>
+<p>Torque on the oil is a change of its spin. Follow the oil once around the loop: the pump adds spin, the turbine takes spin out, the stator adds some, and at the end the oil is back where it started, with the same spin. So the three torques must balance.</p>
+$$ T_T = T_P + T_S = t\; T_P $$
+<span class="fx"><b>In words:</b> the turbine's torque is the pump's torque plus whatever the stator pushes back. This is no free energy: the stator does not turn, so it adds torque but no power, just as the fixed pivot of a <a href="../../01-physics-for-drivers/torque-levers/index.html">lever</a> does. Without a fixed part (a plain fluid coupling) the turbine could never get more torque than the engine gives.<span class="sym">$T_T$ — torque on the turbine, to the gearbox (N·m); $T_P$ — torque the pump takes from the engine (N·m); $T_S$ — torque held by the stator (N·m); $t$ — torque ratio: about 1.8 to 2.5 at standstill in most cars, 1 from the coupling point on</span></span>
+$$ s = \frac{n_T}{n_P} \qquad \eta = \frac{T_T\, n_T}{T_P\, n_P} = t\, s $$
+<span class="fx"><b>In words:</b> power is torque times speed, so the share of the power that gets through is the torque ratio times the speed ratio. At standstill $s = 0$: a lot of torque, but no power at all reaches the gearbox, and everything the engine gives heats the oil. In the middle the two effects trade off, and efficiency peaks at a little under 90 per cent. Beyond the coupling point $t = 1$, and the loss is simply the slip, $1 - s$.<span class="sym">$s$ — speed ratio (0 to 1); $n_P$, $n_T$ — speeds of the pump (the engine) and of the turbine (rpm); $\eta$ — efficiency</span></span>
+$$ T_P = \left(\frac{n_P}{K(s)}\right)^{2} $$
+<span class="fx"><b>In words:</b> the oil resists the pump with a torque that grows with the square of its speed, like a boat's propeller. That is why an engine idling at 800 rpm barely feels the converter, while at full throttle its speed rises only until the oil takes all the torque the engine has: the <i>stall speed</i>, roughly 1,500 to 2,300 rpm in ordinary cars. The capacity factor $K$ describes the size of the converter: a smaller or "looser" one has a larger $K$ and a higher stall speed. $K$ hardly changes at low speed ratios and then grows quickly towards $s = 1$, because oil only circulates if the two wheels turn at different speeds.<span class="sym">$K$ — capacity factor (rpm per square root of N·m); in the lab 190 at standstill</span></span>
+<h2>What you feel at the wheel</h2>
+<p>Because the torque ratio adjusts itself, a converter behaves like an extra, stepless low gear for pulling away, and it replaces the <a href="../../05-drivetrain/clutch/index.html">clutch</a>: nothing has to be slipped by hand and nothing wears, because the slip happens in oil. The oil also swallows the engine's torque pulses. The price is heat, which goes to the gearbox oil cooler, and fuel. So the gearbox computer locks the clutch as early as it can. At very low rpm a locked converter would let the engine's pulses through as a shudder, so it either stays open or is held at a tiny, controlled slip, and many lock-up plates carry springs like a <a href="../../05-drivetrain/flywheel-dual-mass/index.html">dual-mass flywheel</a>.</p>
+<div class="callout"><b>Common misconceptions</b>"The converter multiplies power." It multiplies torque and loses speed; some power always turns into heat. "The engine revs up without the car speeding up, so the converter is broken." A flare in engine speed when you press the pedal is normal while the converter is open. A real fault feels different: a shudder at steady light throttle, like driving over a rumble strip, often points to the lock-up clutch or old oil. Describe exactly when it happens (speed, gear, warm or cold) and ask the mechanic to check the oil's condition first.</div>
+<div class="callout safety"><b>Safety first</b>An automatic car in D pushes forward whenever the engine runs. Keep your foot on the brake at a stop; before getting out select P, apply the parking brake and switch the engine off. Never hold the car against full throttle to "test the stall speed": the whole engine power goes into the oil and overheats it within seconds, and if the brakes slip the car leaps forward.</div>
+<p><b>About the model.</b> The torque ratio falls from 2.0 at standstill to 1 at a speed ratio of 0.88, along a slightly bent line; $K$ is 190 rpm/√(N·m) at standstill and grows as $1/\sqrt{1 - s^6}$. These are typical shapes, not one maker's measured curves. The engine is the 2.0-litre petrol engine of the <a href="../../02-engine-basics/torque-power-curves/index.html">torque curve</a> page with its friction and idle control from the <a href="../../05-drivetrain/clutch/index.html">clutch</a> page; the car weighs 1,400 kg, has the eight gears of the automatic transmission page and a final drive of 3.15. The pull-away stays in the chosen gear, and the push is capped at 7.4 kN, what the tyres hold on a dry road. The blade picture is a sketch: the oil's angle behind the turbine follows the speed ratio, but it is not a flow calculation.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Default: the car stands, the engine turns 2,000 rpm. The pump takes 111 N·m and the turbine gets 222 N·m, but no power gets through: 23 kW heat the oil. Raise the speed to 12 km/h: the speed ratio is 0.76, the torque ratio 1.15 and the efficiency 88 per cent.</li>
+  <li>Set the engine to 800 rpm at standstill: only 18 N·m of pump torque, 35 N·m on the turbine. In first gear that pushes the car with about 1.6 kN: creep.</li>
+  <li>Press "Steady cruise" at 120 km/h in 8th gear: the engine turns 2,475 rpm for 2,157 rpm at the turbine, and 2.9 kW turn into heat. Tick the lock-up clutch: the engine drops to 2,157 rpm and the loss is gone.</li>
+  <li>Press ▶ Pull away: the engine jumps to about 1,700 rpm and stays there while the turbine catches up. With the throttle at 40 per cent it is already at 2,200 rpm after 0.7 s, while the turbine has only reached 1,200.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), hydrodynamic torque converter; H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), torque converters; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 2, automatic transmissions; "The 1978 Chrysler Torque Converter Lock-Up Clutch", SAE paper 780100 (1978); A. Severson, "Giving Slip the Slip: Lockup Torque Converters and Split Torque Automatic Transmissions" (Ate Up With Motor, 2017); MathWorks, "Torque Converter" (Simscape Driveline documentation), speed ratio, torque ratio and capacity factor.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="t"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const BAR = 1e5 * 2e-3 / (4 * Math.PI);   // N·m per bar of mean effective pressure, 2.0 L four-stroke
+const twot = (n) => { const u = n / 5500 - 1; return Math.max(0, 12.5 * (1 - (u < 0 ? 0.8 : 1.6) * u * u)) * BAR; };   // same engine as torque-power-curves
+const tfric = (n) => (1.0 + 0.3 * n / 1000) * BAR, KAIR = 1200000, IDLE = 800, JE = 0.17;
+const idleAir = (n) => L.clamp(tfric(IDLE) * IDLE / KAIR * (1 + 6 * (IDLE - n) / IDLE), 0, 3 * tfric(IDLE) * IDLE / KAIR);
+const engineT = (n, thr) => Math.min(twot(n) + tfric(n), Math.max(thr, idleAir(n)) * KAIR / Math.max(n, 300)) - tfric(n);
+// converter: torque ratio t(s), capacity 1 - s^6
+const SC0 = 0.88, T0 = 2.0, K0 = 190;
+const tr = (s) => (s >= SC0 ? 1 : 1 + (T0 - 1) * (1 - Math.pow(Math.max(0, s) / SC0, 1.15)));
+const cap = (s) => 1 - Math.pow(L.clamp(s, 0, 1), 6);
+function conv(np, nt) {   // np, nt in rpm -> pump torque, turbine torque (N·m); s > 1 is overrun
+  if (nt > np) { const T = nt > 0 ? (nt / K0) ** 2 * cap(np / nt) : 0; return { s: np > 0 ? nt / np : 0, Tp: -T, Tt: -T, t: 1 }; }
+  const s = np > 0 ? nt / np : 0, Tp = (np / K0) ** 2 * cap(s); return { s, Tp, Tt: tr(s) * Tp, t: tr(s) };
+}
+const GEARS = [4.714, 3.143, 2.106, 1.667, 1.285, 1.000, 0.839, 0.667], FD = 3.15, RW = 0.31, M = 1400, ETA = 0.92, GRIP = 7416, RPM = 60 / (2 * Math.PI);
+const road = (v) => M * 9.81 * 0.012 + 0.5 * 1.2 * 0.66 * v * v;
+const turb = (kmh, g) => kmh / 3.6 / RW * GEARS[g - 1] * FD * RPM;
+function steady(kmh, g) {   // engine rpm that holds this speed with the converter open
+  const nt = turb(kmh, g), need = road(kmh / 3.6) * RW / (GEARS[g - 1] * FD * ETA); let a = nt, b = nt + 6000;
+  for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (conv(m, nt).Tt < need) a = m; else b = m; } return (a + b) / 2;
+}
+function pull(thr, g) {   // pull away from rest in one gear, open converter
+  const dt = 0.002, tr2 = []; let n = IDLE, v = 0; const i = GEARS[g - 1] * FD, meff = M * 1.05;
+  for (let k = 0; k <= 5000; k++) {
+    const t = k * dt, nt = v * i / RW * RPM, q = conv(n, nt), th = t < 0.5 ? 0 : thr * Math.min(1, (t - 0.5) / 0.15);
+    if (k % 10 === 0) tr2.push({ t, n, nt, v, q });
+    n += (engineT(n, th) - q.Tp) / JE * dt * RPM; n = Math.max(300, n);
+    const F = Math.min(GRIP, q.Tt * i * ETA / RW); if (t >= 0.5) v = Math.max(0, v + (F - road(v)) / meff * dt);
+    if (nt > 6500) break;
+  }
+  return tr2;
+}
+// ---- picture: section through the converter (left) and its blade rows unrolled (right); used by the lab and by the flow
+function view(c, W, H, st, font, hl) {
+  const col = L.col, al = (k, on) => L.rgba(col(k), on ? 0.6 : 0.3), lit = (k) => hl == null || hl === k;
+  const txt = (s, x, y, o = {}) => { c.font = (o.bold ? "600 " : "") + (o.size || 11.5) + "px " + font; c.fillStyle = col(o.color || "ink"); c.textAlign = o.align || "center"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+  const line = (pts, color, lw, dash) => { c.strokeStyle = color; c.lineWidth = lw; c.setLineDash(dash || []); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.setLineDash([]); };
+  const wL = Math.min(W * 0.46, H * 1.02), ya = H * 0.53, R = H * 0.42, r0 = R * 0.345, rc = R * 0.6, xc = wL * 0.56, circ = st.locked ? 0 : Math.max(0, 1 - st.s);
+  const sector = (cx, cy, sg, a0, a1, ri, ro, fill, stroke, lw) => {   // angles from the right-hand side, positive away from the axis
+    c.beginPath(); const N = 20; for (let i = 0; i <= N; i++) { const a = a0 + (a1 - a0) * i / N; c.lineTo(cx + ro * Math.cos(a), cy + sg * ro * Math.sin(a)); } for (let i = N; i >= 0; i--) { const a = a0 + (a1 - a0) * i / N; c.lineTo(cx + ri * Math.cos(a), cy + sg * ri * Math.sin(a)); } c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke();
+  };
+  const D = Math.PI / 180, xl = xc - r0 - 20;
+  // shafts: engine from the left, turbine shaft to the right inside the fixed stator tube
+  line([[4, ya], [xl, ya]], col("s1"), 9); line([[xc - r0 * 0.6, ya], [wL + 8, ya]], col("s2"), 6);
+  [-1, 1].forEach((sg) => {
+    const cy = ya + sg * rc, ro = r0, ri = r0 * 0.4, top = cy + sg * (r0 + 5);
+    { const h = [[xl, ya], [xl, top], [xc, top]]; for (let a = 80; a >= -50; a -= 10) h.push([xc + (r0 + 5) * Math.cos(a * D), cy + sg * (r0 + 5) * Math.sin(a * D)]); line(h, col("s1"), 4); }   // housing, joined to the pump
+    line([[xc + r0 * 0.55, ya + sg * 7], [wL + 8, ya + sg * 7]], col("s3"), 3); line([[xc, cy - sg * r0], [xc + r0 * 0.55, ya + sg * 7]], col("s3"), 2.5);   // stator support tube
+    line([[xc - r0 * 0.75, cy - sg * r0 * 0.75], [xc - r0 * 0.6, ya]], col("s2"), 3);   // turbine hub
+    sector(xc, cy, sg, -58 * D, 87 * D, ri, ro, al("s1", lit("p")), col("s1"), lit("p") ? 2 : 1);
+    sector(xc, cy, sg, 93 * D, 238 * D, ri, ro, al("s2", lit("t")), col("s2"), lit("t") ? 2 : 1);
+    sector(xc, cy, sg, 246 * D, 294 * D, ri, ro, al("s3", lit("s")), col("s3"), lit("s") ? 2 : 1);
+    const xp = st.locked ? xl + 5 : xl + 11; line([[xp, ya + sg * 12], [xp, cy + sg * r0 * 0.75]], col("s8"), st.locked || hl === "l" ? 5 : 3); line([[xp, ya + sg * 12], [xc - r0 * 0.62, ya + sg * 12]], col("s8"), 2);
+    if (circ > 0.01) for (let k = 0; k < 11; k++) { const a = -(-1) * (st.ph + k / 11) * 2 * Math.PI, rr = r0 * 0.7; c.beginPath(); c.arc(xc + rr * Math.cos(a), cy + sg * rr * Math.sin(a), 2.6, 0, 7); c.fillStyle = L.rgba(col("ink"), 0.35 + 0.6 * Math.min(1, circ * 2)); c.fill(); }
+  });
+  txt("engine", 4, ya - 14, { align: "left", color: "s1", bold: true }); txt("to the gearbox", wL + 10, ya + 20, { align: "right", color: "s2", bold: true, size: 11 });
+  txt("lock-up clutch " + (st.locked ? "closed" : "open"), xl - 4, H - 8, { align: "left", color: "s8", size: 11, bold: st.locked }); if (hl == null) txt("section", xc, 9, { size: 11, color: "ink2" });
+  // unrolled blade rows: rotation is upwards
+  const x0 = wL + 46, x1 = W - 12, cw = (x1 - x0) / 5, y0 = 34, y1 = H - 34, h = y1 - y0, cols = [["pump", "s1", "p", st.ae], ["turbine", "s2", "t", st.at], ["stator", "s3", "s", st.as]];
+  c.save(); c.beginPath(); c.rect(x0 - 8, y0, x1 - x0 + 16, h); c.clip();
+  const sl2 = (st.s / SC0 - 1) * 1.05, free = st.locked || st.s >= SC0, sl3 = free ? sl2 : 0.45, sp = 30;
+  const SH = { p: [0.1, 0.9], t: [0.9, -1.3], s: [-0.7, 0.55] };   // blade slopes at entry and exit (up = with the rotation)
+  cols.forEach(([, k, id, ang], j) => { const xa = x0 + j * 2 * cw, [e0, e1] = SH[id], off = ((ang * 40) % sp + sp) % sp;
+    c.strokeStyle = L.rgba(col(k), lit(id) ? 1 : 0.45); c.lineWidth = 3.5;
+    for (let y = y1 + 2 * sp; y > y0 - 2 * sp; y -= sp) { c.beginPath(); for (let i = 0; i <= 8; i++) { const u = i / 8, yy = y - off - cw * (e0 * u + (e1 - e0) * u * u / 2); i ? c.lineTo(xa + u * cw, yy) : c.moveTo(xa, yy); } c.stroke(); } });
+  // oil paths seen from outside: slope = spin of the oil
+  const slope = (u) => (u < 1 ? 0.45 + (1 - 0.45) * u : u < 2 ? 1 : u < 3 ? 1 + (sl2 - 1) * (u - 2) : u < 4 ? sl2 : sl2 + (sl3 - sl2) * (u - 4)), PTS = [[0, 0]]; for (let i = 1; i <= 50; i++) PTS.push([i / 10, PTS[i - 1][1] + slope((i - 0.5) / 10) / 10]);
+  if (circ > 0.01) for (let q = -3; q < 7; q++) { const yb = y0 + h * (0.75 + 0.42 * q) , at = (u) => { const f = L.clamp(u, 0, 4.999) * 10, i = Math.floor(f); return [x0 + u * cw, yb - cw * 0.62 * (PTS[i][1] + (PTS[i + 1][1] - PTS[i][1]) * (f - i))]; };
+    c.strokeStyle = L.rgba(col("ink"), 0.35); c.lineWidth = 1.2; c.beginPath(); PTS.forEach((_, i) => { const [x, y] = at(i / 10); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+    for (let k = 0; k < 7; k++) { const [x, y] = at(((st.ph * 2 + k / 7) % 1) * 5); c.beginPath(); c.arc(x, y, 3, 0, 7); c.fillStyle = col("ink"); c.fill(); } }
+  c.restore();
+  const f0 = (x) => Math.round(x).toLocaleString("en-US");
+  cols.forEach(([nm, k, id], j) => { const x = x0 + j * 2 * cw + cw / 2; txt(nm, x, 9, { bold: true, color: k, size: 12 }); txt(id === "p" ? f0(st.np) + " rpm" : id === "t" ? f0(st.nt) + " rpm" : free ? "turns freely" : "held still", x, 24, { size: 11 }); });
+  txt("blade rows unrolled; rotation is upwards, dots are oil", (x0 + x1) / 2, H - 9, { size: 11, color: "ink2" });
+  line([[x0 - 18, y1 - 6], [x0 - 18, y0 + 14]], col("ink2"), 1.5); line([[x0 - 22, y0 + 21], [x0 - 18, y0 + 13], [x0 - 14, y0 + 21]], col("ink2"), 1.5);
+}
+const S = new L.Plot("#s", { height: 270, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 220, xlim: [0, 1], ylim: [0, 2.2], pad: { l: 46, b: 34, t: 12 } });
+const Q = new L.Plot("#t", { height: 190, xlim: [0, 6], ylim: [0, 4000], pad: { l: 52, b: 34, t: 12 } });
+const ui = L.controls("#ctl", {
+  n: { label: "engine speed", min: 600, max: 6000, step: 5, value: 2000, fmt: (v) => Math.round(v) + " rpm" },
+  v: { label: "car speed", min: 0, max: 160, step: 1, value: 0, fmt: (v) => Math.round(v) + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  g: { label: "gear", min: 1, max: 8, step: 1, value: 1, fmt: (v) => v + " (" + GEARS[v - 1].toFixed(2) + ")" },
+  lock: { type: "check", label: "lock-up clutch closed", value: false },
+  thr: { label: "throttle for the pull-away", min: 5, max: 100, step: 1, value: 15, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Pull away", primary: true, id: "play" }, { label: "Steady cruise at 120 km/h in 8th", id: "cruise", onClick: () => { stop(); ui.set("g", 8, false); ui.set("v", 120, false); ui.set("lock", false, false); ui.set("n", Math.round(steady(120, 8) / 5) * 5, false); draw(); } }] },
+}, (k) => { if (k === "thr" || k === "g") run = null; if (k !== "lock") tt = null; draw(); });
+let run = null, tt = null, spin = { ae: 0, at: 0, as: 0, ph: 0 };
+const stop = () => { loop.stop(); tt = null; };
+function state() {
+  const nt = turb(+ui.v.v, +ui.v.g), can = nt >= 1000, locked = ui.v.lock && can, np = locked ? nt : +ui.v.n, q = conv(np, nt);
+  return { np, nt, can, locked, over: !locked && nt > np, s: locked ? 1 : Math.min(1, np ? nt / np : 0), q };
+}
+function draw() {
+  const st = state(), ff = getComputedStyle(document.body).fontFamily, f0 = (x) => Math.round(x).toLocaleString("en-US"); if (!run) run = pull(ui.v.thr / 100, +ui.v.g);
+  S.clear(); view(S.ctx, S.W, S.H, { ...spin, ...st }, ff, null);
+  P.clear().axes({ xlabel: "speed ratio s = turbine speed ÷ engine speed", ylabel: "ratio", grid: true });
+  P.rect(SC0, 0, 1, 2.2, { color: L.col("s3"), alpha: 0.12 }); P.text("stator turns freely", 0.99, 2.08, { size: 11, align: "right", color: L.col("s3") });
+  const xs = L.linspace(0, 1, 101); P.line(xs, xs.map(tr), { color: L.col("s2"), width: 2.4 }); P.line(xs, xs.map((s) => tr(s) * s), { color: L.col("s3"), width: 2.4 }); P.line(xs, xs.map(cap), { color: L.col("s1"), width: 1.6, dash: [5, 4] });
+  if (!st.over) { P.vline(st.s, { color: L.col("ink2"), dash: [3, 3] }); if (st.locked) P.dot(1, 1, { r: 6, color: L.col("s8") }); else { P.dot(st.s, tr(st.s), { r: 6, color: L.col("s2") }); P.dot(st.s, tr(st.s) * st.s, { r: 6, color: L.col("s3") }); } }
+  const end = run[run.length - 1], tm = Math.max(3, Math.ceil(end.t)), ym = Math.max(2500, ...run.map((r) => r.n)) * 1.12; Q.setLimits([0, tm], [0, ym]);
+  Q.clear().axes({ xlabel: "time (s), pulling away in gear " + ui.v.g, ylabel: "speed (rpm)", grid: true });
+  Q.line(run.map((r) => r.t), run.map((r) => r.n), { color: L.col("s1"), width: 2.4 }); Q.line(run.map((r) => r.t), run.map((r) => r.nt), { color: L.col("s2"), width: 2.4 });
+  const cp = run.find((r) => r.t > 0.6 && r.nt / r.n >= SC0); if (cp) { Q.dot(cp.t, cp.n, { r: 5, color: L.col("s3") }); Q.text("coupling point, " + Math.round(cp.v * 3.6) + " km/h", cp.t, cp.n, { size: 11, dy: 17, dx: 10, align: "left" }); }
+  if (tt !== null) Q.vline(tt, { color: L.col("s8"), width: 1.5 });
+  L.legend("#leg", [{ label: "torque ratio t", color: L.col("s2"), kind: "line" }, { label: "efficiency t × s", color: L.col("s3"), kind: "line" }, { label: "pump torque at the same rpm (standstill = 1)", color: L.col("s1"), kind: "dash" }]);
+  L.legend("#leg2", [{ label: "engine (pump)", color: L.col("s1"), kind: "line" }, { label: "turbine", color: L.col("s2"), kind: "line" }]);
+  const q = st.q, Pin = q.Tp * st.np / 9549, Pout = q.Tt * st.nt / 9549, o = {};
+  o["engine / turbine speed"] = f0(st.np) + " / " + f0(st.nt) + " rpm"; o["speed ratio s"] = st.over ? "above 1: wheels drive the engine" : st.s.toFixed(2);
+  if (st.locked) { o["torque ratio"] = "1.00 (locked)"; o["efficiency"] = "100 %"; o["heat in the oil"] = "0 kW"; }
+  else { o["pump → turbine torque"] = f0(q.Tp) + " → " + f0(q.Tt) + " N·m"; o["torque ratio t"] = q.t.toFixed(2); o["efficiency"] = st.over ? "–" : L.pct(q.t * st.s, 0); o["heat in the oil"] = Math.abs(Pin - Pout).toFixed(1) + " kW"; if (!st.over) o["push at the wheels"] = (q.Tt * GEARS[ui.v.g - 1] * FD * ETA / RW / 1000).toFixed(1) + " kN"; }
+  o["stator"] = st.locked || st.s >= SC0 ? "turns freely" : "held by its one-way clutch";
+  if (ui.v.lock && !st.can) o["lock-up"] = "stays open below 1,000 rpm"; if (!st.locked && q.Tp > twot(st.np)) o["note"] = "more than this engine can give (" + f0(twot(st.np)) + " N·m)";
+  L.readout("#ro", o);
+}
+S.ondraw = draw; P.ondraw = draw; Q.ondraw = draw;
+const loop = L.loop((dt) => {
+  if (tt === null) { tt = 0; ui.set("lock", false, false); }
+  tt += dt * 0.6; const r = run[Math.min(run.length - 1, Math.floor(tt / 0.02))]; ui.set("n", Math.round(r.n / 5) * 5, false); ui.set("v", Math.round(r.v * 3.6), false);
+  const k = 0.0012 * dt; spin.ae += r.n * k; spin.at += r.nt * k; if (r.nt / r.n >= SC0) spin.as += r.nt * k * 0.8; spin.ph = (spin.ph + dt * 0.45 * Math.max(0, 1 - r.nt / r.n)) % 1;
+  draw(); if (tt >= run[run.length - 1].t) { tt = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Pull away", "⏸ Pause"]);
+function init() { run = null; tt = null; spin = { ae: 0, at: 0, as: 0, ph: 0 }; }
+
+// mechanism flow: standstill at full throttle, catching up, lock-up, idling
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, f0 = (x) => Math.round(x).toLocaleString("en-US");
+  let ns = 1500; for (let i = 0; i < 60; i++) ns += (twot(ns) - (ns / K0) ** 2) * 2; const Tp = (ns / K0) ** 2, Tt = Tp * T0, nc = Math.round(steady(120, 8) / 5) * 5, nl = turb(120, 8), Pl = (() => { const q = conv(nc, nl); return (q.Tp * nc - q.Tt * nl) / 9549; })(), id = conv(800, 0);
+  const vw = (g, st, hl, t) => { const k = 0.0012 * t; view(g.ctx, g.W, g.H, { ae: st.np * k, at: st.nt * k, as: st.s >= SC0 ? st.nt * k * 0.8 : 0, ph: (0.45 * t * Math.max(0, 1 - st.s)) % 1, ...st }, ff, hl); };
+  const stall = { np: ns, nt: 0, s: 0, locked: false };
+  const steps = [
+    { how: 0, title: "The pump flings the oil", dur: 4.5, text: `Full throttle against the brakes, for an instant: the engine turns the pump at ${f0(ns)} rpm. The oil is flung outwards and takes up the pump's spin; that costs the engine ${f0(Tp)} N·m.`, draw(g, p) { vw(g, stall, "p", p * 4.5); } },
+    { how: 1, title: "The oil pushes the turbine", dur: 4.5, text: "The spinning oil crosses to the turbine and is turned round by its blades. That pushes the turbine forwards, although it still stands: the gearbox already feels torque.", draw(g, p) { vw(g, stall, "t", 4.5 + p * 4.5); } },
+    { how: 2, title: "The stator sends it back the right way", dur: 5, text: `The oil leaves the turbine backwards. The fixed stator turns it forwards again and holds ${f0(Tt - Tp)} N·m doing so. Turbine torque = ${f0(Tp)} + ${f0(Tt - Tp)} = ${f0(Tt)} N·m: twice the engine's.`,
+      draw(g, p) { vw(g, stall, "s", 9 + p * 5); const a = g.seg(p, 0.35, 0.6); g.chip(g.W * 0.23, 13, `${f0(Tp)} + ${f0(Tt - Tp)} = ${f0(Tt)} N·m`, { tone: "s3", alpha: a }); } },
+    { how: 3, title: "The turbine catches up", dur: 6, text: "The car moves and the turbine speeds up. The oil comes back less and less backwards, and the torque ratio sinks from 2 to 1. At a speed ratio of 0.88 the stator starts to turn freely.",
+      draw(g, p) { const s = 0.94 * g.seg(p, 0.05, 0.9), n = 2300 + 700 * s; vw(g, { np: n, nt: n * s, s, locked: false }, s >= SC0 ? "s" : "t", 3 + p * 6); g.chip(g.W * 0.23, 13, `s = ${s.toFixed(2)}   t = ${tr(s).toFixed(2)}`, { tone: "s2" }); } },
+    { how: 4, title: "Lock-up at cruise", dur: 5, text: `At 120 km/h in 8th gear the turbine turns ${f0(nl)} rpm, but the engine needs ${f0(nc)} rpm to push that much torque through the oil; ${Pl.toFixed(1)} kW become heat. The lock-up clutch closes, and both turn ${f0(nl)} rpm.`,
+      draw(g, p) { const u = g.seg(p, 0.35, 0.65), n = g.lerp(nc, nl, u); vw(g, { np: n, nt: nl, s: nl / n, locked: u > 0.98 }, "l", p * 5); g.chip(g.W * 0.23, 13, u > 0.98 ? "no slip, no heat" : `slip ${f0(n - nl)} rpm`, { tone: "s8" }); } },
+    { how: 5, title: "Standing at the lights", dur: 4.5, text: `Engine idling at 800 rpm, car held by the brake: the pump takes only ${f0(id.Tp)} N·m, because the oil's torque grows with the square of the speed. The turbine still gets ${f0(id.Tt)} N·m. Release the brake and the car creeps.`,
+      draw(g, p) { vw(g, { np: 800, nt: 0, s: 0, locked: false }, "t", p * 2); g.chip(g.W * 0.23, 13, `creep: ${f0(id.Tt)} N·m on the turbine`, { tone: "s2", alpha: g.seg(p, 0.3, 0.6) }); } },
+  ];
+  L.flow({ title: "Watch the oil carry the torque", steps, height: (w) => Math.max(280, Math.min(330, w * 0.48)) });
+})();
+init(); draw();
+</script>
+</body></html>

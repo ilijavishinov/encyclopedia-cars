@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driveshafts, U-joints &amp; CV joints</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="driveshaft-cv-joint" data-noterms="ball joint, creep">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>The gearbox is bolted to the body, but the wheels bounce and steer. The shaft between them has to turn round corners while it carries the full torque. The oldest answer is the universal joint: two forks, held together by a small cross, like two hands gripping the arms of a plus sign. It bends freely, but it has a flaw. Turn one end evenly, and the other end does not turn evenly: it hurries and dawdles twice in every turn. At a few degrees nobody notices. At the angle of a steered front wheel the car would tug and shudder. A constant-velocity (CV) joint keeps both ends in step at any angle, and that is what made front-wheel drive comfortable.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A universal joint (U-joint) has a fork on each shaft and a cross between them. Each fork swings around one arm of the cross, so the shafts can bend while the torque passes through.</li>
+    <li>When the shafts meet at an angle, the cross tilts to and fro as it turns. The driven shaft runs ahead, then behind, twice per turn: at 30° its speed swings between 87 and 115 per cent of the input speed.</li>
+    <li>A second U-joint can undo what the first one did. For that the forks on the middle shaft must lie in the same plane, and both joints must bend by the same angle.</li>
+    <li>If the forks on the middle shaft are out of step, the two joints no longer cancel. At 90° they multiply each other's swing.</li>
+    <li>A CV joint carries the torque with six balls in curved grooves. A cage holds the balls in the plane that halves the angle between the shafts. Seen from there, both shafts look alike, so they turn at the same speed at every moment.</li>
+    <li>A front half shaft has two of them: a ball joint at the wheel, which can bend by more than 45° for steering, and a joint at the gearbox which can also slide in and out as the wheel goes up and down.</li>
+  </ol>
+</div>
+<h2>Three hundred years from Cardano's rings to the Mini</h2>
+<p>Gimbal rings that keep a compass or a lamp level are old; Gerolamo Cardano described them in the 16th century, and the "cardan joint" carries his name. Robert Hooke used the joint to turn astronomical instruments in the 1670s, noticed that the rotation was uneven, and in 1683 proposed a pair of joints to even it out. For cars with the engine in front and the driven wheels at the back, two U-joints on a long propeller shaft (propshaft) with small angles were good enough, and they still are. Front-wheel drive was harder: its driven wheels also steer. In 1926 Pierre Fenaille and Jean-Albert Grégoire built their Tracta car, front-wheel driven, with a constant-velocity joint of their own, later used under licence by DKW and Adler. In the same year Alfred Rzeppa, in the United States, worked out the joint with balls (patent 1928). Developed further by the British firm Birfield, it went into the Mini of 1959 and from there into most front-wheel-drive cars.</p>
+<h2>How uneven is a U-joint?</h2>
+$$ \frac{\omega_2}{\omega_1} = \frac{\cos\beta}{1 - \sin^2\!\beta\;\cos^2\theta} $$
+<span class="fx"><b>In words:</b> the output speed depends on where in the turn the joint is. When the input fork lies in the plane of the bend ($\theta = 0$), the output is fastest, $1/\cos\beta$ times the input; a quarter turn later it is slowest, $\cos\beta$ times. On average both turn equally fast, and no power is lost: when the output is slower, its torque is larger. With $\beta = 0$ the swing vanishes.<span class="sym">$\omega_1$, $\omega_2$ — speeds of the driving and the driven shaft (rad/s or rpm); $\beta$ — angle between the shafts; $\theta$ — position of the driving fork in its turn, counted from the plane of the bend</span></span>
+<p>For small angles the swing grows with the square of the angle: 3° gives ±0.14 per cent, 10° already ±1.5 and 40° about ±27. The trouble is less the speed than the acceleration, because the shaft and everything behind it must be sped up and braked twice per turn:</p>
+$$ \alpha_{\max} \approx \omega_1^{2}\,\beta^{2} $$
+<span class="fx"><b>In words:</b> the angular acceleration grows with the square of the speed and the square of the angle. That is why a fast propshaft must run nearly straight. The manufacturer Spicer advises no more than 3° for a vibration-free drive, and gives as upper limits 3.2° at 5,000 rpm but 8.7° at 2,000 rpm.<span class="sym">$\alpha_{\max}$ — largest angular acceleration of the driven shaft (rad/s²); $\beta$ — here in radians (1° = 0.0175); good for small angles</span></span>
+<h2>Why the balls find the right plane</h2>
+<p>Two shafts at an angle look like mirror images of each other, with the mirror standing in the bisecting plane, halfway between them. If the torque passes through points that always lie in this plane, the distance to both shafts is the same, so both turn equally fast. In a Rzeppa joint the grooves in the inner and the outer part are curved around slightly different centres, so they form a wedge that steers the cage, and with it the balls, into this plane. Two U-joints with the right phase do the same thing with a middle shaft: together they are symmetrical too. But at a steered wheel there is no room for a second one, and the angles do not stay equal.</p>
+<p>The joint at the wheel (outer, fixed) allows about 45 to 48°. The one at the gearbox (inner, plunging) is often a tripod: three rollers in straight tracks, good for some 26° and about 50 mm of sliding.</p>
+<div class="callout"><b>What wears, and what you can see</b>A CV joint lives in grease, inside a folded rubber boot (gaiter). A cracked boot flings the grease out and lets water and sand in, and then the joint wears out quickly. Signs: dark grease on the inside of the wheel or around it; a rhythmic clicking when you drive slowly with the steering at full lock (outer joint); a clunk when you go on and off the accelerator, or a shudder under load (inner joint, among other causes). A boot replaced in time saves the joint: ask the mechanic whether the joint itself is still dry and smooth.</div>
+<div class="callout safety"><b>Safety first</b>You can check the outer boots without lifting the car: park on level ground, parking brake on, engine off and cold, turn the steering to full lock and look at the boot behind the front wheel with a torch. Never crawl under a car that stands on a jack only, and never reach near a shaft that could turn. Replacing boots or shafts means undoing the hub nut and parts of the suspension: a workshop job.</div>
+<p><b>About the model.</b> Exact joint geometry, with rigid shafts and no play. The input turns at a constant speed. In the pair, both joints bend by the same angle, and the input and output shafts are parallel; "phase error" twists the forks of the middle shaft against each other. The CV joint is drawn with its six balls in the bisecting plane, without its cage and grooves. The rotation on the screen is slowed down.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Default: one U-joint at 30° and 1,000 rpm. The output swings between 866 and 1,155 rpm, 33 times a second. Raise the angle to 45°: 707 to 1,414 rpm.</li>
+  <li>Set 3° and 5,000 rpm, a propshaft at high speed: the swing is only ±0.14 per cent, yet the acceleration is already 752 rad/s². At 10° and the same speed it would be eleven times as large.</li>
+  <li>Choose two U-joints at 30°: the output is perfectly even. Now add a phase error of 45°: ±20.5 per cent, worse than a single joint. At 90° it is ±29 per cent, 750 to 1,333 rpm.</li>
+  <li>Choose the CV joint at 45°: nothing swings, and the red ring shows the balls in the halfway plane. Compare one U-joint at 40° and 300 rpm, a front wheel at about 35 km/h: 230 to 392 rpm, ten tugs a second in the steering.</li>
+</ul></div>
+<div class="refs">References: H. C. Seherr-Thoss, F. Schmelz and E. Aucktor, "Universal Joints and Driveshafts: Analysis, Design, Applications" (2nd ed., Springer, 2006); A. H. Rzeppa, "Universal joint", US patent 1,665,280 (1928); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), drive shafts and joints; Dana/Spicer, "Driveline Operating Angle Calculator" (spicerparts.com), recommended joint angles; "Universal joint" and "Constant-velocity joint" (Wikipedia; Hooke, Tracta, joint angles); L. Kingston, "PH Origins: The constant velocity joint" (PistonHeads, 2018).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="a"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const D2R = Math.PI / 180, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], add = (a, b, k = 1) => a.map((x, i) => x + k * b[i]), unit = (a) => { const n = Math.hypot(...a); return a.map((x) => x / n); };
+const gain = (th, b) => Math.cos(b) / (1 - (Math.sin(b) * Math.cos(th)) ** 2);          // speed ratio of one U-joint, th = driving fork from the bend plane
+const turn = (th, b) => { const k = Math.round(th / Math.PI); return k * Math.PI + Math.atan(Math.tan(th - k * Math.PI) / Math.cos(b)); };   // output angle, counted from the arm at a right angle
+function out(type, th, b, psi) {   // { r: speed ratio, a: output angle }
+  if (type === "cv") return { r: 1, a: th };
+  const f = turn(th, b); if (type === "single") return { r: gain(th, b), a: f };
+  const t2 = f + Math.PI / 2 + psi; return { r: gain(th, b) * gain(t2, b), a: turn(t2, b) - Math.PI / 2 - psi };
+}
+function ripple(type, b, psi) { let lo = 9, hi = 0, am = 0; const N = 720, h = 2 * Math.PI / N; for (let k = 0; k < N; k++) { const r = out(type, k * h, b, psi).r; lo = Math.min(lo, r); hi = Math.max(hi, r); am = Math.max(am, Math.abs(out(type, (k + 0.5) * h, b, psi).r - out(type, (k - 0.5) * h, b, psi).r) / h * r); } return { lo, hi, am }; }   // am: angular acceleration / input speed²
+const TONE = { in: "s1", mid: "s7", out: "s2" };
+// ---- picture in simple perspective-free 3D: x along the input shaft, y up, z towards the viewer
+function scene(c, W, H, type, th, b, psi, font, o = {}) {
+  const col = L.col, yaw = 0.5, pit = 0.3, sc = Math.min(W / 640, H / 250) * (o.zoom || 1), ox = W * (o.cx ?? 0.5), oy = H * (o.cy ?? 0.45);
+  const pr = (p) => { const x = p[0] * Math.cos(yaw) + p[2] * Math.sin(yaw), z = -p[0] * Math.sin(yaw) + p[2] * Math.cos(yaw), y = p[1] * Math.cos(pit) - z * Math.sin(pit); return [ox + sc * x, oy - sc * y, z * Math.cos(pit) + p[1] * Math.sin(pit)]; };
+  const items = [], seg = (a, b2, k, w, al = 1) => { const A = pr(a), B = pr(b2); items.push({ z: (A[2] + B[2]) / 2, f: () => { c.lineCap = "round"; c.strokeStyle = L.rgba(col("ink"), 0.8 * al); c.lineWidth = w * sc + 2; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); c.strokeStyle = L.rgba(col(k), al); c.lineWidth = w * sc; c.stroke(); c.lineCap = "butt"; } }); };
+  const ball = (p, r, k, dz = 0) => { const P = pr(p); items.push({ z: P[2] + dz, f: () => { c.beginPath(); c.arc(P[0], P[1], r * sc, 0, 7); c.fillStyle = col(k); c.fill(); c.strokeStyle = col("ink"); c.lineWidth = 1; c.stroke(); } }); };
+  const circle = (p, n, r, k, lw, fill, dz = 0) => { const u = unit(cross(n, [0, 0, 1])), v = cross(n, u), pts = L.range(37).map((j) => pr(add(add(p, u, r * Math.cos(j * Math.PI / 18)), v, r * Math.sin(j * Math.PI / 18)))); items.push({ z: pr(p)[2] + dz, f: () => { c.beginPath(); pts.forEach((q, j) => (j ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); if (fill) { c.fillStyle = fill; c.fill(); } c.strokeStyle = col(k); c.lineWidth = lw; c.stroke(); } }); };
+  const R = 34, fork = (J, d, a, k, sgn) => { const e = add(J, d, -sgn * 44); [-1, 1].forEach((v) => { seg(e, add(e, a, v * R), k, 9); seg(add(e, a, v * R), add(J, a, v * R), k, 9); }); return e; };
+  const d1 = [1, 0, 0], d2 = [Math.cos(b), -Math.sin(b), 0], z = [0, 0, 1], u2 = [Math.sin(b), Math.cos(b), 0], arm = (J, a1, a2) => { [a1, a2].forEach((a) => { seg(add(J, a, -R), add(J, a, R), "s4", 6); ball(add(J, a, R), 7, "s4", 2); ball(add(J, a, -R), 7, "s4", 2); }); };
+  const stripe = (p, d, a, k) => { const q = add(p, a, 8); seg(add(q, d, -14), add(q, d, 14), "surface", 2.4); };
+  const a1 = [0, Math.cos(th), Math.sin(th)], f = turn(th, b), a2 = add(z.map((x) => x * Math.cos(f)), u2, -Math.sin(f));   // second arm of the cross
+  const LM = 150;
+  if (type === "cv") {
+    const J = [0, 0, 0], m = unit(add(d1, d2)); seg([-190, 0, 0], [-52, 0, 0], TONE.in, 16); seg(add(J, d2, 12), add(J, d2, 190), TONE.out, 16);
+    circle(add(J, d1, -44), d1, 46, TONE.in, 2, L.rgba(col(TONE.in), 0.25), -30); circle(add(J, d1, 6), d1, 60, TONE.in, 3, L.rgba(col(TONE.in), 0.12), -20);
+    for (let k = 0; k < 6; k++) { const t = th + k * Math.PI / 3; seg(add(add(J, d1, -44), [0, 46 * Math.cos(t), 46 * Math.sin(t)]), add(add(J, d1, 6), [0, 60 * Math.cos(t), 60 * Math.sin(t)]), TONE.in, 4, 0.8); }
+    circle(J, m, 56, "s8", 1.6, L.rgba(col("s8"), 0.16), 0); circle(add(J, d2, 6), d2, 30, TONE.out, 3, L.rgba(col(TONE.out), 0.45), 4);
+    for (let k = 0; k < 6; k++) { const t = th + k * Math.PI / 3, v = [-Math.cos(t) * m[1] / m[0], Math.cos(t), Math.sin(t)], q = unit(v); ball(q.map((x) => x * 45), k ? 9 : 10.5, k ? "s4" : "s8", 6); }
+    stripe([-120, 0, 0], d1, a1); stripe(add(J, d2, 120), d2, add(u2.map((x) => x * Math.cos(th)), z, Math.sin(th)));
+  } else if (type === "single") {
+    const J = [0, 0, 0]; seg([-190, 0, 0], fork(J, d1, a1, TONE.in, 1), TONE.in, 16); seg(fork(J, d2, a2, TONE.out, -1), add(J, d2, 190), TONE.out, 16); arm(J, a1, a2);
+    stripe([-120, 0, 0], d1, a1); stripe(add(J, d2, 120), d2, a2);
+  } else {
+    const J1 = d2.map((x) => -x * LM / 2), J2 = d2.map((x) => x * LM / 2), b1 = add(z.map((x) => x * Math.cos(f + psi)), u2, -Math.sin(f + psi)), t2 = f + Math.PI / 2 + psi;   // b1: driving arm of joint 2
+    const c2 = unit(cross(d1, b1));
+    seg(add(J1, d1, -140), fork(J1, d1, a1, TONE.in, 1), TONE.in, 16); const e1 = fork(J1, d2, a2, TONE.mid, -1), e2 = fork(J2, d2, b1, TONE.mid, 1); seg(e1, e2, TONE.mid, 16); seg(fork(J2, d1, c2, TONE.out, -1), add(J2, d1, 140), TONE.out, 16);
+    arm(J1, a1, a2); arm(J2, b1, c2);
+  }
+  items.sort((p, q) => p.z - q.z).forEach((q) => q.f());
+  // dials: position of both ends
+  const txt = (s, x, y, q = {}) => { c.font = (q.bold ? "600 " : "") + (q.size || 11.5) + "px " + font; c.fillStyle = col(q.color || "ink"); c.textAlign = q.align || "center"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+  if (!o.nodial) { const O = out(type, th, b, psi), r0 = Math.min(26, H * 0.11), dial = (x, a, k, s) => { const y = H - r0 - 24; c.beginPath(); c.arc(x, y, r0, 0, 7); c.fillStyle = L.rgba(col(k), 0.14); c.fill(); c.strokeStyle = col(k); c.lineWidth = 1.5; c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + r0 * 0.9 * Math.sin(a), y - r0 * 0.9 * Math.cos(a)); c.stroke(); txt(s, x, H - 10, { color: k, bold: true }); };
+    dial(56, th, TONE.in, "input"); dial(W - 56, O.a, TONE.out, "output"); const df = (O.a - th) / D2R; txt("output speed now " + (100 * O.r).toFixed(0) + " %", 98, H - 40, { align: "left" }); txt(Math.abs(df) < 0.05 ? "exactly in step" : Math.abs(df).toFixed(1) + "° " + (df > 0 ? "ahead" : "behind"), 98, H - 24, { align: "left", color: "ink2" }); }
+}
+const S = new L.Plot("#s", { height: 280, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 210, xlim: [0, 360], ylim: [0.6, 1.5], pad: { l: 58, b: 34, t: 12 } });
+const A = new L.Plot("#a", { height: 190, xlim: [0, 45], ylim: [0, 100], pad: { l: 58, b: 34, t: 12 } });
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "joint", options: { single: "one U-joint", pair: "two U-joints with a middle shaft", cv: "CV joint (six balls)" }, value: "single" },
+  b: { label: "angle of each joint", min: 0, max: 45, step: 1, value: 30, fmt: (v) => v + "°" },
+  psi: { label: "phase error of the pair", min: 0, max: 90, step: 5, value: 0, fmt: (v) => (v ? v + "°" : "0° (forks in line)") },
+  n: { label: "input speed", min: 100, max: 5000, step: 50, value: 1000, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn (slowed down)", primary: true, id: "play" }] },
+}, () => draw());
+let th = 0.6, clock = 0;
+function draw() {
+  const type = ui.v.type, b = ui.v.b * D2R, psi = ui.v.psi * D2R, ff = getComputedStyle(document.body).fontFamily; S.clear(); scene(S.ctx, S.W, S.H, type, th, b, psi, ff, { zoom: type === "pair" ? 1.1 : 1.35, cy: 0.42 });
+  ui.els.psi.closest(".ctl").style.opacity = type === "pair" ? 1 : 0.55;
+  const xs = L.linspace(0, 360, 181), cur = (t) => xs.map((x) => out(t, x * D2R, b, psi).r), Y = { single: cur("single"), pair: cur("pair"), cv: cur("cv") }, hi = Math.max(1.1, ...Y.single, ...Y.pair), lo = Math.min(0.9, ...Y.single, ...Y.pair);
+  P.setLimits([0, 360], [lo - 0.06 * (hi - lo), hi + 0.08 * (hi - lo)]); P.clear().axes({ xlabel: "position of the input shaft (degrees)", ylabel: "output ÷ input speed", grid: true, xticks: [0, 90, 180, 270, 360], yticks: (hi - lo < 0.25 ? L.range(21).map((k) => 0.9 + k * 0.05) : L.range(12).map((k) => 0.4 + k * 0.2)).filter((v) => v > lo - 0.04 * (hi - lo) && v < hi + 0.06 * (hi - lo)), yfmt: (v) => v.toFixed(2) });
+  [["single", "s2"], ["pair", "s7"], ["cv", "s3"]].forEach(([t, k]) => P.line(xs, Y[t], { color: L.col(k), width: t === type ? 3.4 : 1.6, alpha: t === type ? 1 : 0.6, dash: t === "cv" ? [7, 4] : null }));
+  const x0 = ((th / D2R) % 360 + 360) % 360; P.vline(x0, { color: L.col("ink2"), dash: [3, 3] }); P.dot(x0, out(type, th, b, psi).r, { r: 6, color: L.col("s8") });
+  const bs = L.linspace(0, 45, 91), sw = (r) => 50 * (r.hi - r.lo), one = bs.map((x) => { const q = Math.cos(x * D2R); return 50 * (1 / q - q); }), wor = bs.map((x) => { const q = Math.cos(x * D2R) ** 2; return 50 * (1 / q - q); }), R = ripple(type, b, psi);
+  A.setLimits([0, 45], [0, 80]); A.clear().axes({ xlabel: "joint angle (degrees)", ylabel: "speed swing (± %)", grid: true }); A.rect(0, 0, 3, 80, { color: L.col("s3"), alpha: 0.14 }); A.rect(35, 0, 45, 80, { color: L.col("s4"), alpha: 0.12 });
+  A.text("propshaft", 3.6, 70, { size: 11, align: "left", color: L.col("ink2") }); A.text("steered front wheel", 34.4, 70, { size: 11, align: "right", color: L.col("ink2") });
+  A.line(bs, wor, { color: L.col("s7"), width: 1.8, dash: [5, 4] }); A.line(bs, one, { color: L.col("s2"), width: 2.4 }); A.line([0, 45], [0, 0], { color: L.col("s3"), width: 3 }); A.dot(+ui.v.b, sw(R), { r: 6, color: L.col("s8") });
+  L.legend("#leg", [{ label: "one U-joint", color: L.col("s2"), kind: "line" }, { label: "two U-joints", color: L.col("s7"), kind: "line" }, { label: "CV joint", color: L.col("s3"), kind: "dash" }, { label: "now", color: L.col("s8"), kind: "dot" }]);
+  L.legend("#leg2", [{ label: "one U-joint", color: L.col("s2"), kind: "line" }, { label: "two, 90° out of phase", color: L.col("s7"), kind: "dash" }, { label: "CV joint, or two in phase", color: L.col("s3"), kind: "line" }]);
+  const n = +ui.v.n, w = n / RPM, f0 = (x) => Math.round(x).toLocaleString("en-US");
+  L.readout("#ro", { "output speed": R.hi - R.lo < 1e-6 ? f0(n) + " rpm, even" : f0(n * R.lo) + " to " + f0(n * R.hi) + " rpm", "swing": "± " + sw(R).toFixed(sw(R) < 1 ? 2 : 1) + " %", "vibration": sw(R) < 1e-4 ? "none" : f0(2 * n / 60) + " per second", "largest acceleration": f0(w * w * R.am) + " rad/s²", "torque swing": sw(R) < 1e-4 ? "none" : (100 / R.hi).toFixed(0) + " to " + (100 / R.lo).toFixed(0) + " %" });
+}
+const RPM = 60 / (2 * Math.PI);
+S.ondraw = draw; P.ondraw = draw; A.ondraw = draw;
+const loop = L.loop((dt) => { th += dt * 1.1; clock += dt; draw(); if (clock > 40) { clock = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Turn (slowed down)", "⏸ Pause"]);
+function init() { th = 0.6; clock = 0; }
+
+// mechanism flow: one joint, its swing, the pair in and out of phase, the CV joint, the front half shaft
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, b = 30 * D2R, C = Math.cos(b), pc = (x) => (100 * x).toFixed(0), sc = (g, t, th, psi, o) => scene(g.ctx, g.W, g.H, t, th, b, psi, ff, o);
+  const wave = (g, x0, w, y0, h, type, psi, upto, k) => { const lo = 0.7, hi = 1.4, Y = (v) => y0 + h * (hi - v) / (hi - lo); g.line([[x0, Y(1)], [x0 + w, Y(1)]], { color: "axis", lw: 1, dash: [3, 3] }); g.text(x0, y0 - 6, "output speed over one turn", { size: 11, color: "ink2", align: "left" }); const pts = []; for (let i = 0; i <= 90 * upto; i++) pts.push([x0 + w * i / 90, Y(out(type, i * 4 * D2R + 0.9, b, psi).r)]); if (pts.length > 1) { g.line(pts, { color: k, lw: 2.6 }); const e = pts[pts.length - 1]; g.dot(e[0], e[1], 5, { tone: "s8" }); } };
+  const steps = [
+    { how: 0, title: "Two forks and a cross", dur: 5, text: "The blue fork holds one arm of the cross, the orange fork the other. Each fork can swing on its arm, so the shafts may meet at an angle, here 30°, and still turn each other.", draw(g, p) { sc(g, "single", p * 4, 0, { zoom: 1.1 }); } },
+    { how: 1, title: "Fast, slow, fast, slow", dur: 6.5, text: `The blue shaft turns evenly. When its fork lies in the plane of the bend, the orange shaft runs at ${pc(1 / C)} per cent; a quarter turn later at ${pc(C)} per cent. That happens twice in every turn.`, draw(g, p) { sc(g, "single", p * 2 * Math.PI + 0.9, 0, { cx: 0.38, cy: 0.42 }); wave(g, g.W * 0.7, g.W * 0.27, 26, g.H * 0.3, "single", 0, p, "s2"); } },
+    { how: 2, title: "A second joint cancels the first", dur: 6.5, text: "Now two joints, 30° each, and the two forks of the purple middle shaft lie in one plane. The middle shaft still hurries and dawdles, but the second joint does the opposite: the output is even again.", draw(g, p) { sc(g, "pair", p * 2 * Math.PI + 0.9, 0, { cx: 0.44, cy: 0.42, zoom: 0.92 }); wave(g, g.W * 0.74, g.W * 0.24, 26, g.H * 0.26, "pair", 0, p, "s7"); } },
+    { how: 3, title: "Forks out of line", dur: 6, text: `Someone has put the middle shaft together 90° wrong. Now both joints hurry at the same moment: the output swings between ${pc(C * C)} and ${pc(1 / C / C)} per cent. Mark the parts of a propshaft before taking it apart.`, draw(g, p) { sc(g, "pair", p * 2 * Math.PI + 0.9, Math.PI / 2, { cx: 0.44, cy: 0.42, zoom: 0.92 }); wave(g, g.W * 0.74, g.W * 0.24, 26, g.H * 0.26, "pair", Math.PI / 2, p, "s8"); } },
+    { how: 4, title: "Six balls in the halfway plane", dur: 6.5, text: "In a CV joint, balls carry the torque from the blue bell to the orange inner part. They always stay in the red plane, exactly halfway between the two shafts, at 15° to each. Neither shaft can run ahead.", draw(g, p) { sc(g, "cv", p * 2 * Math.PI + 0.9, 0, { cx: 0.38, cy: 0.42, zoom: 1.05 }); wave(g, g.W * 0.7, g.W * 0.27, 26, g.H * 0.3, "cv", 0, p, "s3"); } },
+    { how: 5, title: "At the front wheel", dur: 6, text: "Seen from above: gearbox, half shaft and a steered wheel. The outer joint bends by up to 45° or more for the steering. The inner joint bends less, but slides in and out as the suspension moves. Rubber boots keep the grease in.",
+      draw(g, p) { const W = g.W, H = g.H, y = H * 0.55, xg = W * 0.12, xi = W * 0.27, xo = W * 0.68, st = 40 * D2R * Math.sin(p * Math.PI * 0.5) * (p < 1 ? 1 : 1), sl = 10 * Math.sin(p * Math.PI * 2);
+        g.box(xg - W * 0.09, y - H * 0.2, W * 0.18, H * 0.4, { text: "gearbox", sub: "and differential", size: 12 }); g.line([[xg + W * 0.09, y], [xi + sl, y]], { color: "s1", lw: 10 }); g.line([[xi + sl, y], [xo, y]], { color: "s7", lw: 9 });
+        const c = g.ctx; c.save(); c.translate(xo, y); c.rotate(-st); c.fillStyle = g.a("ink", 0.75); c.fillRect(34, -H * 0.24, W * 0.075, H * 0.48); c.fillStyle = g.c("s2"); c.fillRect(0, -5, 36, 10); c.restore();
+        g.dot(xi + sl, y, 15, { tone: "s4" }); g.dot(xo, y, 17, { tone: "s4" }); [[xi + sl, 1], [xo, -1]].forEach(([x, d]) => { for (let k = 0; k < 4; k++) { const x1 = x + d * (20 + k * 9), h = 16 - k * 2.6; g.line([[x1, y - h], [x1 + d * 4.5, y - h + 4], [x1 + d * 4.5, y + h - 4], [x1, y + h]], { color: "ink", lw: 2 }); } });
+        g.text(xi, y - 34, "inner joint: slides", { size: 12, bold: true }); g.text(xo - 8, y + 40, "outer joint", { size: 12, bold: true, align: "right" }); g.text((xi + xo) / 2, y - 16, "half shaft", { size: 12, color: "s7", bold: true }); g.text((xi + xo) / 2, y + 22, "boots", { size: 11.5, color: "ink2" }); g.chip(W * 0.86, 16, `steered ${(st / D2R).toFixed(0)}°`, { tone: "s2" }); g.text(12, 14, "seen from above", { size: 11, color: "ink2", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch a shaft turn round a corner", steps, height: (w) => Math.max(290, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

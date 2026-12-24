@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-clutch transmission</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="dual-clutch-transmission" data-noterms="line pressure, brake pressure, creep">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>In a relay race the next runner is already running when the baton arrives; nobody stops. With a manual gearbox a shift is more like one runner who stops, changes shoes and starts again: for a moment nobody pushes. A dual-clutch gearbox holds two runners. One half of the gearbox has the odd gears, the other half the even ones, and each half has its own clutch. While second gear drives the car, third is already engaged on the other half and turns along empty, its clutch open. The shift itself is only the hand-over of the baton: one clutch lets go while the other takes hold.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Two clutches sit one inside the other on the engine. Clutch K1 drives an inner shaft with gears 1, 3 and 5, clutch K2 a hollow shaft around it with gears 2, 4 and 6. Both halves drive the same final drive.</li>
+    <li>The car drives in second through K2. The controller sees that you are accelerating and engages third on the other shaft with its synchro. K1 is open, so nobody feels it.</li>
+    <li>At the shift point K2 lets go while K1 takes hold. The torque moves from one path to the other within a few hundredths of a second, and the wheels are never without push.</li>
+    <li>The engine still turns too fast for third gear. For another fifth of a second or so K1 slips and pulls it down to the new speed, helped by a short cut in the engine's torque.</li>
+    <li>K1 is locked and third drives. The even shaft is free now, so the controller engages fourth there and waits. If you brake instead, it goes back to second.</li>
+    <li>For pulling away, K1 slips in first gear like the clutch of a manual car, but a computer does the footwork.</li>
+  </ol>
+</div>
+<h2>From Kégresse's idea to the Golf</h2>
+<p>The French engineer Adolphe Kégresse worked out the idea in 1939, but the money ran out before a working model was built. It takes fast, fine control of two clutches at once, and that needed electronics. Porsche tried it from 1983 in its 956 and 962 racing cars, Audi in the Sport Quattro S1 rally car of 1985. In 2003 Volkswagen brought the first one in a mass-produced car, the Golf R32. Its makers claimed a shift within "a few hundredths of a second" and 0 to 100 km/h in 6.4 seconds, against 6.6 with the manual gearbox. In 2008 a smaller seven-speed gearbox followed, with two dry clutches. Today dual-clutch gearboxes are found in small cars and in supercars alike.</p>
+<h2>The push while two clutches share the work</h2>
+$$ F = \bigl(T_{1}\, i_{\text{odd}} + T_{2}\, i_{\text{even}}\bigr)\,\frac{i_f\,\eta}{r} $$
+<span class="fx"><b>In words:</b> each clutch sends its torque through its own gear, and the wheels get the sum. If K1 takes on exactly as much as K2 gives up, the push slides from the level of the old gear to the level of the new one. It has to drop, because the taller gear multiplies less (compare <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gear ratios and road speed</a>), but there is no hole in between. If K2 lets go too early, both sides are loose: the engine revs up and the push sags. If it holds on too long, the car is in two gears at once, and the two fight each other through the engine.<span class="sym">$F$ — push at the wheels (N); $T_1$, $T_2$ — torque passed by the clutches K1 and K2 (N·m); $i_{\text{odd}}$, $i_{\text{even}}$ — ratios of the gears engaged on the two shafts; $i_f$ — final drive ratio; $\eta$ — efficiency; $r$ — tyre radius (m)</span></span>
+$$ t_{\text{sync}} = \frac{J_e\,\Delta\omega}{T_1 - T_e} $$
+<span class="fx"><b>In words:</b> after the hand-over the engine still has to lose speed. The new clutch brakes it with whatever it carries beyond the engine's own torque. To keep this short without a jolt at the wheels, the engine computer cuts the engine's torque $T_e$ for a moment, almost to nothing or even below. The big flying mass of the engine is the reason why the whole shift takes longer than the hand-over in the advertisement.<span class="sym">$t_{\text{sync}}$ — time to slow the engine (s); $J_e$ — moment of inertia of the engine and flywheel (kg·m²); $\Delta\omega$ — how much speed it must lose (rad/s; 1,000 rpm = 105 rad/s)</span></span>
+<h2>Wet or dry, and what the computer guesses</h2>
+<p>A slipping <a href="../../05-drivetrain/clutch/index.html">clutch</a> turns power into heat. Wet clutches, packs of thin discs bathed in oil, carry that heat away and suit strong engines: 350 N·m in Volkswagen's first type, 1,250 N·m in the Bugatti Veyron. Dry clutches need no oil pump running for cooling and waste less, but they take less torque (up to 250 N·m in Volkswagen's small gearbox) and dislike long crawling in traffic jams. Each half of the gearbox is otherwise a <a href="../../05-drivetrain/manual-gearbox-synchro/index.html">manual gearbox with synchros</a>, shifted by oil pressure.</p>
+<p>The trick works only if the right gear is waiting. Going up through the gears the guess is easy. If you cruise in fourth with fifth waiting and then floor the pedal, the box must first engage third, which takes a few tenths of a second. And a jump from sixth to second is not a swap at all, because both sit on the same shaft; the controller goes through an odd gear in between.</p>
+<div class="callout"><b>Common misconceptions</b>"A dual-clutch gearbox is an automatic with a torque converter." It has none (a few makers do add one): pulling away is done with a slipping friction clutch. "It cannot wear, the computer does it." It can: holding the car on a hill with the accelerator, or creeping bumper to bumper, keeps a clutch slipping all the time. Use the brake and leave a gap. If the car shudders when pulling away, or a gearbox warning appears, say so soon; and ask the mechanic whether your type needs an oil and filter change, since many wet ones do.</div>
+<p><b>About the model.</b> The 1,400 kg car with the six ratios (3.58 to 0.69, final drive 3.94) of the gear ratios page, tyre radius 0.31 m, efficiency 0.92. The engine and flywheel have an inertia of 0.17 kg·m²; the torque is constant except for the cut during the sync phase, down to −25 N·m at most. The new clutch rises to 1.1 times the engine torque. The clutches follow their commands exactly and all shafts are stiff, so real shifts are softer and less perfect. The manual shift for comparison is a brisk one: 0.1 s to release the clutch, 0.3 s without push, 0.1 s to engage. In the drawing both halves share one output shaft; Volkswagen's gearbox uses two, to be shorter.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Default: second to third at 5,000 rpm and 150 N·m. The push goes from 3.3 to 2.3 kN and never falls below 2.2 kN. The hand-over takes 80 ms, but the shift is complete only after 236 ms, when the engine has come down to 3,300 rpm. The manual car pushes with nothing at all for 0.3 s and is 2.3 km/h slower at the end.</li>
+  <li>Let the old clutch go 60 ms too early: the push sags to 0.7 kN and the engine revs up to 5,570 rpm. That flare is what a badly adapted gearbox feels like.</li>
+  <li>Now 100 ms too late: both gears are engaged at once, and the push does not just stop, it turns into 1.7 kN of braking: a hard jolt. The two clutches have to be in step within a few hundredths of a second.</li>
+  <li>In step again, choose a hand-over of 300 ms: the shift gets softer and takes 458 ms, but the slipping clutch heats up twice as much (6.8 instead of 3.5 kJ). Then try 4th to 5th: the gears are closer, and it is complete after 180 ms.</li>
+</ul></div>
+<div class="refs">References: Volkswagen AG, "Volkswagen DSG: World's first dual-clutch gearbox in a production car" (press release, 22 November 2002); Volkswagen of America, "The Direct Shift Gearbox (DSG), Design and Function", Self-Study Program 851403; H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), dual-clutch transmissions; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), transmissions for motor vehicles; A. Isenstadt and others, "Transmissions", working paper 2016-17 (International Council on Clean Transportation, 2016), wet and dry clutches; "Dual-clutch transmission" and "Direct-shift gearbox" (Wikipedia; Kégresse, racing cars, 2008 dry-clutch type).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="s"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="n"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const RATIO = [0, 3.58, 2.02, 1.35, 1.03, 0.84, 0.69], FD = 3.94, RW = 0.31, M = 1400 * 1.05, ETA = 0.92, JE = 0.17, RPM = 60 / (2 * Math.PI), TCUT = -25, T_A = 0.25, TEND = 1.2;
+const mf = (i) => 1 / (1 + JE * i * i * ETA / (RW * RW * M));   // share of the push left after spinning up the engine
+const roadF = (v) => 1400 * 9.81 * 0.012 + 0.5 * 1.2 * 0.66 * v * v;
+const ramp = (t, a, d) => L.clamp((t - a) / d, 0, 1);
+function shift(o) {   // o: { g (old gear), n (rpm), T (N·m), hand (s), late (s) }
+  const io = RATIO[o.g] * FD, iN = RATIO[o.g + 1] * FD, iP = (RATIO[o.g + 2] || RATIO[o.g]) * FD, dt = 0.0002, k = ETA / RW;
+  let we = o.n / RPM, v = we / io * RW, lo = true, ln = false, Q = 0, tLock = null, tOff = null; const dw = we * (1 - iN / io), ts = Math.max(0.1, JE * dw / (1.1 * o.T - TCUT)), tCut = 1.1 * o.T - JE * dw / ts, tr = [];
+  let vm = v; const T0 = T_A, dm = [0.1, 0.3, 0.1];
+  for (let s = 0; s * dt <= TEND; s++) {
+    const t = s * dt, cn = 1.1 * o.T * ramp(t, T0, o.hand) * (ln ? 1.3 : 1), rel = ramp(t, T0 + o.late, o.hand), co = o.T * (rel > 0 ? 1.0 - rel : 1.3);
+    const inCut = t > T0 + o.hand && !ln, Te = inCut ? tCut : o.T, wo = v / RW * io, wn = v / RW * iN; let To = 0, Tn = 0;
+    if (lo) {   // old clutch grips: engine tied to the car through the old gear
+      Tn = cn; const J2 = JE + M * RW * RW / (io * io * ETA), a = (Te - Tn + Tn * iN / io - roadF(v) * RW / (io * ETA)) / J2; To = Te - Tn - JE * a;
+      if (Math.abs(To) > co) lo = false; else { v += a / io * RW * dt; we = v / RW * io; }
+    }
+    if (!lo) {
+      To = co * Math.sign(we - wo);
+      if (ln) { const J2 = JE + M * RW * RW / (iN * iN * ETA), a = (Te - To + To * io / iN - roadF(v) * RW / (iN * ETA)) / J2; Tn = Te - To - JE * a; v += a / iN * RW * dt; we = v / RW * iN; }
+      else { Tn = cn * Math.sign(we - wn || 1); const F0 = (To * io + Tn * iN) * k; we += (Te - To - Tn) / JE * dt; v += (F0 - roadF(v)) / M * dt; if (we <= v / RW * iN && t > T0 + 0.01) { ln = true; tLock = t; we = v / RW * iN; } }
+    }
+    Q += Math.abs(Tn * (we - v / RW * iN)) * dt; const F = (To * io + Tn * iN) * k; if (co <= 0 && tOff === null) tOff = t;
+    // manual: same shift with a gap
+    const u = 1 - ramp(t, T0, dm[0]) , w = ramp(t, T0 + dm[0] + dm[1], dm[2]), Fm = o.T * (u > 0 ? u * io * mf(io) : w * iN * mf(iN)) * k; vm += (Fm - roadF(vm)) / M * dt;
+    const pre = tLock === null ? 0 : ramp(t, tLock + 0.12, 0.12); if (s % 20 === 0) tr.push({ t, F, Fm, ne: we * RPM, no: v / RW * (io + (iP - io) * pre) * RPM, nn: v / RW * iN * RPM, To, Tn, v, vm, pre, co, cn });
+  }
+  const Fend = tr[tr.length - 1].F, dur = tr.filter((r) => r.t >= T0); return { tr, Q, tLock, ts, Fmin: Math.min(...dur.map((r) => r.F)), F0: tr[0].F, Fend, nMax: Math.max(...dur.map((r) => r.ne)), dv: (tr[tr.length - 1].v - tr[tr.length - 1].vm) * 3.6, v0: tr[0].v };
+}
+// ---- picture: two clutches, two shafts, six gear pairs on one output shaft; st: { t1, t2 (0..1 load), e1, e2 (engaged odd / even gear), a1, a2 (collar position 0..1), n1, n2, ne }
+function box(c, W, H, st, font) {
+  const col = L.col, y1 = H * 0.37, y2 = H * 0.71, D = y2 - y1, xk = W * 0.17, G = [2, 4, 6, 1, 3, 5], X = {}; G.forEach((g, i) => (X[g] = W * (0.34 + 0.108 * i) + (i > 2 ? W * 0.025 : 0)));
+  const odd = "s1", even = "s2", K = (g) => (g % 2 ? odd : even), xe = X[5] + W * 0.05, f0 = (x) => Math.round(x).toLocaleString("en-US");
+  const txt = (s, x, y, q = {}) => { c.font = (q.bold ? "600 " : "") + (q.size || 11.5) + "px " + font; c.fillStyle = col(q.color || "ink"); c.textAlign = q.align || "center"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+  const line = (p, color, lw) => { c.strokeStyle = color; c.lineWidth = lw; c.lineJoin = "round"; c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
+  // clutch housing (engine) and discs
+  line([[4, y1], [W * 0.09, y1]], col("ink2"), 8); line([[W * 0.09, y1 - H * 0.24], [W * 0.09, y1 + H * 0.24]], col("ink2"), 5); [-1, 1].forEach((v) => line([[W * 0.09, y1 + v * H * 0.24], [W * 0.235, y1 + v * H * 0.24]], col("ink2"), 5)); [-1, 1].forEach((v) => line([[W * 0.09, y1 + v * H * 0.125], [W * 0.17, y1 + v * H * 0.125]], col("ink2"), 3));
+  const discs = (x0, r0, r1, k, load) => { const gp = 2 + 3 * (1 - Math.min(1, load * 1.5)); [-1, 1].forEach((v) => { for (let j = 0; j < 4; j++) { const x = x0 + j * (4 + gp); line([[x, y1 + v * r0], [x, y1 + v * r1]], j % 2 ? col("ink2") : L.rgba(col(k), 0.35 + 0.65 * Math.min(1, load)), 4); } }); };
+  discs(W * 0.185, H * 0.15, H * 0.225, odd, st.t1); discs(W * 0.108, H * 0.05, H * 0.115, even, st.t2);
+  // shafts: inner (odd), hollow (even), output
+  line([[W * 0.235, y1 - H * 0.15], [W * 0.235, y1 + H * 0.15]], L.rgba(col(odd), 0.9), 3); line([[W * 0.235, y1], [xe, y1]], L.rgba(col(odd), 0.9), 5); [-1, 1].forEach((v) => line([[W * 0.15, y1 + v * H * 0.05], [W * 0.15, y1 + v * 7], [X[6] + W * 0.045, y1 + v * 7]], L.rgba(col(even), 0.9), 4));
+  line([[X[2] - W * 0.05, y2], [W - 6, y2]], col("ink2"), 6);
+  // gear pairs
+  G.forEach((g) => { const r = RATIO[g], R1 = D / (1 + r), R2 = D - R1, on = g % 2 ? st.e1 === g : st.e2 === g, load = on ? (g % 2 ? st.t1 : st.t2) : 0, gw = W * 0.034, k = K(g), pos = on ? (g % 2 ? st.a1 : st.a2) : 0;
+    [[y1, R1], [y2, R2]].forEach(([y, R]) => { c.fillStyle = L.rgba(col(k), load > 0.02 ? 0.3 + 0.5 * Math.min(1, load) : on ? 0.28 : 0.1); c.fillRect(X[g] - gw / 2, y - R, gw, 2 * R); c.strokeStyle = on ? col(k) : L.rgba(col(k), 0.5); c.lineWidth = on ? 2 : 1; c.strokeRect(X[g] - gw / 2, y - R, gw, 2 * R); });
+    c.fillStyle = on ? col("s8") : col("ink2"); const sx = X[g] + gw / 2 + 9 - 7 * pos; c.fillRect(sx, y2 - 11, 7, 22);   // sliding sleeve
+    txt(String(g), X[g], y1 - Math.max(R1, 14) - 9, { bold: on, color: on ? k : "ink2", size: 13 }); });
+  // power path
+  const path = (g, load, k) => { if (load < 0.03 || !g) return; const xs = g % 2 ? [[4, y1], [W * 0.09, y1], [W * 0.09, y1 - H * 0.19], [W * 0.235, y1 - H * 0.19], [W * 0.235, y1], [X[g], y1], [X[g], y2], [W - 6, y2]] : [[4, y1], [W * 0.09, y1], [W * 0.09, y1 + H * 0.085], [W * 0.15, y1 + H * 0.085], [W * 0.15, y1 + 7], [X[g], y1 + 7], [X[g], y2], [W - 6, y2]]; c.globalAlpha = Math.min(0.9, 0.25 + load * 0.65); line(xs, col("s3"), 3 + 4 * Math.min(1, load)); c.globalAlpha = 1; };
+  path(st.e1, st.t1, odd); path(st.e2, st.t2, even);
+  txt("engine " + f0(st.ne) + " rpm", 4, 10, { align: "left", bold: true }); txt("K1 " + (st.t1 > 0.03 ? Math.round(st.t1 * 100) + " %" : "open"), W * 0.165, H * 0.68, { color: odd, bold: true, align: "left" }); txt("K2 " + (st.t2 > 0.03 ? Math.round(st.t2 * 100) + " %" : "open"), W * 0.03, H * 0.68, { color: even, bold: true, align: "left" });
+  txt("odd shaft " + f0(st.n1) + " rpm", X[3], 10, { color: odd, bold: true }); txt("even shaft " + f0(st.n2) + " rpm", X[4], 10, { color: even, bold: true });
+  txt("to the wheels", W - 6, H - 8, { align: "right" }); txt("% = share of the engine torque", 4, H - 8, { align: "left", size: 10.5, color: "ink2" });
+}
+const S = new L.Plot("#s", { height: 260, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 220, xlim: [0, TEND], ylim: [0, 6], pad: { l: 46, b: 34, t: 14 } });
+const N = new L.Plot("#n", { height: 200, xlim: [0, TEND], ylim: [0, 7000], pad: { l: 52, b: 34, t: 12 } });
+const ui = L.controls("#ctl", {
+  g: { type: "select", label: "shift", options: { 1: "1st → 2nd", 2: "2nd → 3rd", 3: "3rd → 4th", 4: "4th → 5th" }, value: "2" },
+  n: { label: "engine speed at the shift", min: 2000, max: 7000, step: 100, value: 5000, fmt: (v) => v + " rpm" },
+  T: { label: "engine torque", min: 40, max: 190, step: 5, value: 150, fmt: (v) => v + " N·m (" + Math.round(v * 0.7376) + " lb·ft)" },
+  hand: { label: "hand-over time", min: 20, max: 300, step: 10, value: 80, fmt: (v) => v + " ms" },
+  late: { label: "old clutch lets go", min: -120, max: 120, step: 10, value: 0, fmt: (v) => (v === 0 ? "in step" : v < 0 ? -v + " ms too early" : v + " ms too late") },
+  btns: { type: "buttons", items: [{ label: "▶ Shift (slow motion)", primary: true, id: "play" }, { label: "Timing in step", onClick: () => { ui.set("late", 0, false); res = null; tt = null; draw(); } }] },
+}, () => { res = null; tt = null; draw(); });
+let res = null, tt = null;
+const opts = () => ({ g: +ui.v.g, n: +ui.v.n, T: +ui.v.T, hand: ui.v.hand / 1000, late: ui.v.late / 1000 });
+function boxState(r, o, rr) {
+  const old = o.g, nw = o.g + 1, nx = o.g + 2, pre = rr.pre, eo = pre >= 0.5 ? nx : old, ao = pre === 0 ? 1 : pre < 0.5 ? 1 - 2 * pre : 2 * pre - 1, lo = Math.abs(rr.To) / o.T, ln = Math.abs(rr.Tn) / o.T, oddOld = old % 2 === 1;
+  return { ne: rr.ne, t1: oddOld ? lo : ln, t2: oddOld ? ln : lo, e1: oddOld ? eo : nw, e2: oddOld ? nw : eo, a1: oddOld ? ao : 1, a2: oddOld ? 1 : ao, n1: oddOld ? rr.no : rr.nn, n2: oddOld ? rr.nn : rr.no };
+}
+const rowAt = (r, t) => r.tr[Math.min(r.tr.length - 1, Math.max(0, Math.round(t / 0.004)))];
+function draw() {
+  const o = opts(), ff = getComputedStyle(document.body).fontFamily; if (!res) res = shift(o); const r = res, t = tt ?? T_A + o.hand / 2, rr = rowAt(r, t), X = r.tr.map((q) => q.t);
+  S.clear(); box(S.ctx, S.W, S.H, boxState(r, o, rr), ff);
+  const lo = Math.min(0, r.Fmin / 1000), hi = Math.max(...r.tr.map((q) => q.F)) / 1000; P.setLimits([0, TEND], [lo < -0.2 ? lo * 1.15 : 0, hi * 1.18]);
+  P.clear().axes({ xlabel: "time (s)", ylabel: "push at the wheels (kN)", grid: true, xAxisAt0: true }); P.rect(T_A, lo * 1.15, T_A + o.hand, hi * 1.18, { color: L.col("s7"), alpha: 0.12 }); if (r.tLock) P.rect(T_A + o.hand, lo * 1.15, r.tLock, hi * 1.18, { color: L.col("s4"), alpha: 0.12 });
+  P.line(X, r.tr.map((q) => q.Fm / 1000), { color: L.col("ink2"), width: 2, dash: [6, 4] }); P.line(X, r.tr.map((q) => q.F / 1000), { color: L.col("s3"), width: 3 }); P.vline(t, { color: L.col("s8"), width: 1.4 });
+  const isO = o.g % 2 === 1; N.setLimits([0, TEND], [0, Math.max(r.nMax, o.n) * 1.12]); N.clear().axes({ xlabel: "time (s)", ylabel: "speed (rpm)", grid: true });
+  N.line(X, r.tr.map((q) => (isO ? q.no : q.nn)), { color: L.col("s1"), width: 2.2 }); N.line(X, r.tr.map((q) => (isO ? q.nn : q.no)), { color: L.col("s2"), width: 2.2 }); N.line(X, r.tr.map((q) => q.ne), { color: L.col("ink"), width: 2.4, dash: [6, 3] }); N.vline(t, { color: L.col("s8"), width: 1.4 });
+  L.legend("#leg", [{ label: "dual clutch", color: L.col("s3"), kind: "line" }, { label: "manual gearbox", color: L.col("ink2"), kind: "dash" }, { label: "hand-over", color: L.rgba(L.col("s7"), 0.4), kind: "box" }, { label: "engine slows down", color: L.rgba(L.col("s4"), 0.45), kind: "box" }]);
+  L.legend("#leg2", [{ label: "engine", color: L.col("ink"), kind: "dash" }, { label: "odd shaft (K1)", color: L.col("s1"), kind: "line" }, { label: "even shaft (K2)", color: L.col("s2"), kind: "line" }]);
+  const k = (x) => (x / 1000).toFixed(1); L.readout("#ro", { "push before → after": k(r.F0) + " → " + k(r.Fend) + " kN", "lowest push, dual clutch": k(r.Fmin) + " kN", "lowest push, manual": "0 kN for 0.3 s", "shift complete after": r.tLock ? Math.round((r.tLock - T_A) * 1000) + " ms" : "–", "engine's highest speed": Math.round(r.nMax).toLocaleString("en-US") + " rpm", "heat in the new clutch": (r.Q / 1000).toFixed(1) + " kJ", "ahead of the manual car by": r.dv.toFixed(1) + " km/h", "road speed": Math.round(r.v0 * 3.6) + " km/h" });
+}
+S.ondraw = draw; P.ondraw = draw; N.ondraw = draw;
+const loop = L.loop((dt) => { if (tt === null) tt = 0; tt += dt * 0.15; draw(); if (tt >= TEND) { tt = null; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Shift (slow motion)", "⏸ Pause"]);
+function init() { res = null; tt = null; }
+
+// mechanism flow: 2nd to 3rd at 5,000 rpm, 150 N·m, then fourth waits; pulling away
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, f0 = (x) => Math.round(x).toLocaleString("en-US"), o = { g: 2, n: 5000, T: 150, hand: 0.08, late: 0 }, r = shift(o), b = (g, s) => box(g.ctx, g.W, g.H, s, ff), a0 = r.tr[0], n3 = a0.nn, kn = (x) => (x / 1000).toFixed(1), n1 = a0.v / RW * RATIO[1] * FD * RPM;
+  const drv = { ne: 2500, t1: 0, t2: 1, e1: 1, e2: 2, a1: 1, a2: 1, n1: n1 / 2, n2: 2500 };
+  const steps = [
+    { how: 0, title: "Two gearboxes in one", dur: 4.5, text: `You accelerate in second, at 2,500 rpm so far. Clutch K2 is closed; the torque runs along the hollow shaft (orange) through gear 2 to the output. The inner shaft (blue) with gears 1, 3 and 5 belongs to K1, which is open.`, draw(g, p) { b(g, { ...drv, t2: g.seg(p, 0, 0.3) }); } },
+    { how: 1, title: "Third is engaged in advance", dur: 5, text: `On the blue shaft the controller takes out first and engages third. The synchro brings the shaft from ${f0(n1 / 2)} to ${f0(n3 / 2)} rpm. K1 is still open, so the push does not change at all.`,
+      draw(g, p) { const u = g.seg(p, 0.1, 0.35), w = g.seg(p, 0.45, 0.85); b(g, { ...drv, e1: w > 0 ? 3 : 1, a1: w > 0 ? w : 1 - u, n1: g.lerp(n1, n3, w) / 2 }); g.chip(g.W * 0.5, g.H - 9, w >= 1 ? "third is ready" : "sleeve moves to third", { tone: "s1", alpha: g.seg(p, 0.1, 0.3) }); } },
+    { how: 2, title: "The swap", dur: 5.5, text: `At 5,000 rpm it is time. Within 80 milliseconds K2 opens and K1 closes. The torque moves over to third gear, and the push goes from ${kn(r.F0)} to ${kn(r.Fend)} kN (a little more while the engine is being slowed), without a gap.`,
+      draw(g, p) { const rr = rowAt(r, T_A + 0.08 * g.seg(p, 0.1, 0.85)); b(g, boxState(r, o, rr)); g.chip(g.W * 0.5, g.H - 9, `push ${kn(rr.F)} kN, ${Math.round((rr.t - T_A) * 1000)} ms`, { tone: "s3" }); } },
+    { how: 3, title: "K1 pulls the engine down", dur: 5, text: `The engine still turns about 5,100 rpm, the blue shaft only 3,400. K1 slips for about ${Math.round((r.tLock - T_A - 0.08) * 1000)} milliseconds until both are equal, while the engine's torque is cut.`,
+      draw(g, p) { const rr = rowAt(r, T_A + 0.08 + (r.tLock + 0.01 - T_A - 0.08) * g.seg(p, 0.05, 0.9)); b(g, boxState(r, o, rr)); g.chip(g.W * 0.5, g.H - 9, `K1 slips ${f0(Math.max(0, rr.ne - rr.nn))} rpm`, { tone: "s8" }); } },
+    { how: 4, title: "Fourth gets ready", dur: 5, text: "Third drives, K2 is open. Now the orange shaft is free: second comes out, fourth goes in and waits for the next shift. If you brake instead of accelerating, the controller engages second again.",
+      draw(g, p) { const rr = { ...r.tr[r.tr.length - 1], To: 0, pre: g.seg(p, 0.15, 0.8) }; rr.no = rr.v / RW * FD * RPM * g.lerp(RATIO[2], RATIO[4], rr.pre); b(g, boxState(r, o, rr)); g.chip(g.W * 0.5, g.H - 9, rr.pre >= 1 ? "fourth is ready" : "second out, fourth in", { tone: "s2" }); } },
+    { how: 5, title: "Pulling away", dur: 5, text: "At the lights first gear is engaged and K1 is open. When you press the pedal, K1 closes gently and slips until the shaft has caught up with the engine at about 1,800 rpm. Second is already waiting on the other shaft.",
+      draw(g, p) { const u = g.seg(p, 0.15, 0.95); b(g, { ne: g.lerp(900, 1800, g.seg(p, 0, 0.3)), t1: g.seg(p, 0.1, 0.4), t2: 0, e1: 1, e2: 2, a1: 1, a2: 1, n1: 1800 * u, n2: 1800 * u * RATIO[2] / RATIO[1] }); g.chip(g.W * 0.5, g.H - 9, u >= 1 ? "K1 locked" : "K1 slips", { tone: "s1" }); } },
+  ];
+  L.flow({ title: "Watch the clutches swap", steps, height: (w) => Math.max(290, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

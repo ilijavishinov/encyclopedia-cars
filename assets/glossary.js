@@ -497,5 +497,33 @@
   G("Willis's equation", "The rule for a planetary gearset (R. Willis, 1841): sun teeth × sun speed + ring teeth × ring speed = (sun + ring teeth) × carrier speed.", "planetary-gearsets");
   G("power-split device|power split", "A planetary gearset with nothing held, used in hybrids such as the Toyota Prius: the engine drives the carrier, a generator the sun and the wheels the ring, so the engine speed can be chosen freely at any road speed.", "planetary-gearsets");
 
+  G("torque converter|hydrodynamic torque converter", "A pump wheel, a turbine wheel and a stator in an oil-filled housing that connect an engine to an automatic gearbox: it lets the car stand in gear and gives up to about 2.5 times the torque while pulling away.", "torque-converter");
+  G("fluid coupling", "Two bladed wheels facing each other in oil, one driven by the engine, the other driving the gearbox; it passes torque without a solid link but cannot increase it.", "torque-converter");
+  G("impeller|pump wheel", "The bladed wheel of a torque converter that the engine turns; it flings the oil outwards towards the turbine.", "torque-converter");
+  G("turbine wheel", "The bladed wheel of a torque converter on the gearbox's input shaft, pushed round by the oil coming from the pump wheel.", "torque-converter");
+  G("lock-up clutch|converter clutch", "A clutch inside a torque converter that joins engine and gearbox directly at cruise, so no power is lost to slip in the oil.", "torque-converter");
+  G("speed ratio", "In a torque converter, the turbine's speed divided by the engine's: 0 at standstill, 1 with no slip.", "torque-converter");
+  G("stall speed", "The highest engine speed a torque converter allows at full throttle while the car is held still, roughly 1,500 to 2,300 rpm in ordinary cars.", "torque-converter");
+  G("coupling point", "The speed ratio (about 0.85 to 0.9) from which a torque converter no longer multiplies torque and its stator starts to turn freely.", "torque-converter");
+  G("one-way clutch|overrunning clutch|freewheel clutch", "A clutch that locks in one turning direction and turns freely in the other.", "torque-converter");
+  G("automatic transmission|automatic gearbox", "A gearbox that chooses and changes gears by itself, usually planetary gearsets switched by oil-pressed clutches and brakes behind a torque converter.", "automatic-transmission");
+  G("shift map|shift schedule", "The table a gearbox controller uses: for every road speed and pedal position it holds the lines at which the gearbox shifts up or down.", "automatic-transmission");
+  G("shift element|shift elements", "A clutch or brake inside an automatic gearbox that ties two members of its planetary sets together or holds one still.", "automatic-transmission");
+  G("hysteresis", "A deliberate gap between the switching points up and down, so that a controller does not flip back and forth around one value.", "automatic-transmission");
+  G("kickdown", "A downshift by one or more gears that an automatic makes when the driver floors the accelerator.", "automatic-transmission");
+  G("CVT|continuously variable transmission", "A gearbox without steps: a steel belt between two pulleys of variable width changes its ratio smoothly.", "cvt");
+  G("push belt|pushbelt", "The steel belt of a CVT: hundreds of thin plates on two packs of steel rings, passing force on by pressing against each other.", "cvt");
+  G("Variomatic", "DAF's belt drive of 1958, the first commercially successful CVT, with rubber belts and cone pulleys moved by engine vacuum and flyweights.", "cvt");
+  G("dual-clutch transmission|dual-clutch gearbox|DCT|DSG", "A gearbox with two clutches, one for the odd and one for the even gears; the next gear is engaged in advance and a shift only swaps the clutches.", "dual-clutch-transmission");
+  G("wet clutch|wet clutches", "A clutch whose discs run in oil, which carries off the heat of slipping.", "dual-clutch-transmission");
+  G("dry clutch|dry clutches", "A clutch whose discs run in air: less drag than one in oil, but it can take less heat.", "dual-clutch-transmission");
+  G("universal joint|U-joint|cardan joint|Hooke's joint", "Two forks linked by a cross that let two shafts turn each other at an angle; the driven one speeds up and slows down twice per turn.", "driveshaft-cv-joint");
+  G("constant-velocity joint|CV joint", "A shaft joint, usually with six balls in curved grooves, whose two sides turn at exactly the same speed at any angle.", "driveshaft-cv-joint");
+  G("half shaft|halfshaft", "The shaft that carries the drive from the differential to one wheel.", "driveshaft-cv-joint");
+  G("propeller shaft|propshaft|driveshaft", "The shaft that carries the drive along the car, usually from the gearbox to the rear axle; in American usage driveshaft, a word also used for the shafts to the wheels.", "driveshaft-cv-joint");
+  G("Rzeppa joint|Birfield joint", "The usual outer CV joint: six balls in curved grooves, kept by a cage in the plane halfway between the two shafts.", "driveshaft-cv-joint");
+  G("tripod joint|plunging joint", "An inner CV joint with three rollers in straight tracks, which can bend by about 26° and also slide in and out.", "driveshaft-cv-joint");
+  G("CV boot", "The folded rubber gaiter that keeps grease in and dirt out of a CV joint.", "driveshaft-cv-joint");
+
   window.GLOSSARY = out;
 })();

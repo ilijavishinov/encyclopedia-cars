@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic transmission &amp; shift logic</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="automatic-transmission" data-noterms="line pressure, brake pressure, hunting, map">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A manual gearbox is like a rack of ready-made tools: you put one down before you pick up the next. An automatic is more like one mechanism with five handles. All its gears are always in mesh; what changes the ratio is which parts are held still and which are tied together. Change your grip on one handle while you let go of another, and the ratio changes without the push ever stopping. The second half of the job is deciding when. The controller looks at how fast the car goes and how far you press the pedal, and reads the gear from a map. The lines for shifting up and for shifting down lie apart on purpose, like a heating thermostat that switches on at 19 degrees and off at 21: otherwise it would flip back and forth all the time.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The controller reads road speed and accelerator pedal many times a second and looks up the point in its shift map. When the point crosses an upshift line, it orders the next gear.</li>
+    <li>To make a gear, oil pressure closes three of the five shift elements: brakes hold a member of a <a href="../../05-drivetrain/planetary-gearsets/index.html">planetary set</a> still, clutches tie two members together. In first gear that leaves a single set at work, with its ring held: 4.71 to 1.</li>
+    <li>For the next gear only one element is swapped. Second gear opens clutch C and closes clutch E: now two other sets spin the sun of the last set 1.5 times faster than the input, and the ratio drops to 3.14.</li>
+    <li>The swap overlaps: pressure in the old clutch falls while it rises in the new one. The new clutch takes over the torque while it still slips, then pulls the engine down to the new speed, so the wheels never lose their push.</li>
+    <li>In sixth gear three clutches lock everything into one block, 1 to 1. In seventh and eighth a brake holds the first sun and the output turns faster than the engine: overdrive.</li>
+    <li>To shift down, the point has to cross another line, at a clearly lower speed. The gap (hysteresis) keeps the gearbox from hunting between two gears on a rolling road.</li>
+  </ol>
+</div>
+<h2>From Hydra-Matic to eight speeds</h2>
+<p>General Motors showed the Hydra-Matic in 1939 for the 1940 Oldsmobile: a fluid coupling and planetary sets with four forward gears (3.82, 2.63, 1.45 and 1), the first fully automatic gearbox built in large numbers. By 1949 a million had been sold. For decades the "computer" was made of oil: one valve felt the road speed, another the throttle, and spring-loaded pistons weighed the two pressures against each other. Now an electronic controller works the valves. The gearbox in this lab has the layout of ZF's 8HP, first used in the BMW 760Li in 2008 and since then in cars of many makers: four simple planetary sets, two brakes and three clutches. In every gear three elements are closed and only two are open, and that matters, because open wet clutches drag in the oil and waste energy.</p>
+<h2>Eight ratios from four gearsets</h2>
+<p>Every set obeys <a href="../../05-drivetrain/planetary-gearsets/index.html">Willis's equation</a>, $z_s\omega_s + z_r\omega_r = (z_s + z_r)\,\omega_c$. In first gear only the fourth set carries power: clutch C ties its sun to the input, brakes A and B together hold its ring, and its carrier is the output.</p>
+$$ i_1 = 1 + \frac{z_{r4}}{z_{s4}} = 1 + \frac{104}{28} = 4.71 $$
+<span class="fx"><b>In words:</b> with the ring held, the carrier turns slower than the sun by one plus the ratio of the teeth. This is the same "ring held, sun driven" case as on the planetary gearsets page, only with a smaller sun, so the reduction is larger.<span class="sym">$i_1$ — ratio of first gear: input turns per output turn; $z_{s4}$, $z_{r4}$ — teeth of the sun and the ring of set 4</span></span>
+$$ i_2 = \frac{i_1}{1 + z_{s2}/z_{r2}} = \frac{4.71}{1.5} = 3.14 $$
+<span class="fx"><b>In words:</b> in second gear the input no longer drives the last sun directly. It turns the carrier of set 2, whose sun is held by brake A, so its ring runs 1.5 times faster (48 and 96 teeth: 1 + 48/96). Clutch E passes this faster turning on to the sun of set 4, and the output speeds up by the same 1.5. Two old tricks, a reduction and an overdrive, in series.<span class="sym">$z_{s2}$, $z_{r2}$ — teeth of the sun and the ring of set 2</span></span>
+<p>Look at the table in the lab from one row to the next: exactly one mark disappears and one appears. That is why the shift can be a clean hand-over from one clutch to another. Even large jumps can be a single swap: from eighth to second (A, D, E to A, B, E) only D and B change places.</p>
+<h2>The shift map</h2>
+$$ v_{\text{up}}(k,\alpha) = 0.377\,\frac{n_{\text{up}}(\alpha)\; r}{i_k\, i_f} \qquad v_{\text{down}}(k{+}1,\alpha) = (1-h)\; v_{\text{up}}(k,\alpha) $$
+<span class="fx"><b>In words:</b> the controller lets the engine rev to a speed $n_{\text{up}}$ that depends on the pedal: low with a light foot, for a quiet and thrifty engine, close to the redline with the pedal down, for power. Through the <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">ratios and the tyre</a>, each engine speed is a road speed, so every gear gets its own line in the map. The line for shifting back down lies a fraction $h$ lower. Flooring the pedal moves the point straight up across several downshift lines at once: that is the kickdown.<span class="sym">$v$ — road speed (km/h); $k$ — gear; $\alpha$ — pedal position (0 to 1); $n_{\text{up}}$ — engine speed for the upshift (rpm); $r$ — rolling radius of the tyre (m); $i_k$, $i_f$ — gear and final drive ratio; $h$ — size of the gap, 0.18 in the lab's default</span></span>
+<p>Real maps are adjusted all the time: for hills, a trailer, a cold engine, bends, and the driver's habits. Sport mode shifts the lines to higher engine speeds, so the gear is held longer. Under the shift logic sits the <a href="../../05-drivetrain/torque-converter/index.html">torque converter</a>, whose lock-up clutch has its own lines in the map.</p>
+<div class="callout"><b>Common misconceptions</b>"An automatic goes through N or loses drive between gears, like a manual." It does not: old and new clutch overlap. "The oil is filled for life." Makers differ, and some gearbox makers recommend a change where the car maker does not: look in the maintenance schedule. If shifts become harsh, late, or the engine flares between gears, note when it happens and ask the mechanic for the stored <a href="../../14-maintenance-diagnostics/obd2-trouble-codes/index.html">trouble codes</a> and the oil's level and condition before anyone talks about a new gearbox. Checking the level needs the right oil temperature and usually a lifted car: a workshop job.</div>
+<p><b>About the model.</b> The connections and the table of applied elements are those of the ZF 8HP. The tooth numbers (48/96, 48/96, 69/111 and 28/104) are chosen so that they give the published ratios 4.714, 3.143, 2.106, 1.667, 1.285, 1.000, 0.839 and 0.667; the lab solves the four Willis equations for each gear. Final drive 3.15, tyre radius 0.31 m, the 1,400 kg car and the 129 kW engine of the neighbouring pages. The shift map is a plausible invention, not a maker's: upshift at 1,700 to 6,400 rpm in eco and 3,000 to 6,900 rpm in sport, depending on the pedal. On the rolling road the car holds its speed over 2.5 per cent slopes, the driver's foot trembles by one and a half per cent, and the controller waits at least one second between shifts. The converter is locked throughout.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Drag the point in the map, or move the sliders. Default: 60 km/h with 20 per cent pedal in eco is sixth gear, 1,617 rpm. Look at the four diagrams: every point lies at 1, because three clutches lock the whole gearbox into one block.</li>
+  <li>Set the speed to 80 km/h: seventh gear at 1,809 rpm. Now floor the pedal (100 per cent): the point jumps up across four downshift lines, the gearbox drops to third, the engine runs at 4,542 rpm, and the push grows from 0.8 to 3.8 kN. That is the kickdown.</li>
+  <li>Go back to 20 per cent at 80 km/h and set the gap to 0: on the rolling road the gearbox now shifts 8 times in a minute, up and down at every hill. With a gap of 10 per cent or more it shifts once, and then stays where it is.</li>
+  <li>Choose sport at 80 km/h and 20 per cent: the gearbox holds fifth at 2,770 rpm instead of seventh at 1,809 rpm. Louder and thirstier, but with more push in hand when you press the pedal.</li>
+</ul></div>
+<div class="refs">References: H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), conventional automatic transmissions and shift control; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), automatic transmissions and transmission control; ZF Friedrichshafen AG, "Multi-stage transmission", patent DE 10 2005 010 210 A1 (2006), and 8HP product information; "ZF 8HP transmission" and "Hydramatic" (Wikipedia; ratios, years and production figures); H. L. Benford and M. B. Leising, "The Lever Analogy: A New Tool in Transmission Analysis", SAE paper 810102 (1981); US patent 5,035,157, "Method of shift control in an automatic transmission" (hysteresis between upshift and downshift lines).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="m"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="s"></canvas><div id="leg3"></div></div>
+  <div class="viz"><canvas id="t"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- the gearbox: four planetary sets, brakes A, B and clutches C, D, E (layout of the ZF 8HP)
+const TEETH = [[48, 96], [48, 96], [69, 111], [28, 104]], EL = ["A", "B", "C", "D", "E"];
+const APPLY = { R: "ABD", 1: "ABC", 2: "ABE", 3: "BCE", 4: "BDE", 5: "BCD", 6: "CDE", 7: "ACD", 8: "ADE" };
+// shafts: 0 suns 1+2, 1 ring 1, 2 carrier 1 + ring 4, 3 input = carrier 2, 4 ring 2 + sun 3, 5 carrier 3, 6 ring 3 + sun 4, 7 output = carrier 4
+const SET = [[0, 2, 1], [0, 3, 4], [4, 5, 6], [6, 7, 2]];   // [sun, carrier, ring] of each set
+const TIE = { A: [0], B: [1], C: [3, 6], D: [5, 7], E: [4, 6] };
+function shafts(gear) {   // speeds of the eight shafts for an input speed of 1
+  const A = [], b = []; const row = (o, v = 0) => { const r = new Array(8).fill(0); for (const k in o) r[k] += o[k]; A.push(r); b.push(v); };
+  SET.forEach(([s, c, r], k) => { const [zs, zr] = TEETH[k]; row({ [s]: zs, [r]: zr, [c]: -(zs + zr) }); });
+  row({ 3: 1 }, 1); [...APPLY[gear]].forEach((e) => row(TIE[e].length === 1 ? { [TIE[e][0]]: 1 } : { [TIE[e][0]]: 1, [TIE[e][1]]: -1 }));
+  return L.solve(A, b);
+}
+const W8 = Object.fromEntries(Object.keys(APPLY).map((g) => [g, shafts(g)])), RAT = Object.fromEntries(Object.keys(APPLY).map((g) => [g, 1 / W8[g][7]]));
+// ---- car and engine of the neighbouring pages
+const BAR = 1e5 * 2e-3 / (4 * Math.PI), FD = 3.15, RW = 0.31, M = 1400, ETA = 0.92, KAIR = 1200000, RPM = 60 / (2 * Math.PI), TOP = 8;
+const twot = (n) => { const u = n / 5500 - 1; return Math.max(0, 12.5 * (1 - (u < 0 ? 0.8 : 1.6) * u * u)) * BAR; }, tfric = (n) => (1.0 + 0.3 * n / 1000) * BAR;
+const torqueAt = (n, a) => Math.min(twot(n) + tfric(n), a * KAIR / Math.max(n, 300)) - tfric(n);
+const rpm = (v, g) => v / 3.6 / RW * RPM * RAT[g] * FD, speedAt = (n, g) => n / (RAT[g] * FD * RPM) * RW * 3.6;
+const nUp = (a, mode) => (mode === "sport" ? 3000 + 3900 * Math.pow(a, 1.2) : 1700 + 4700 * Math.pow(a, 1.6));
+const vUp = (g, a, mode) => speedAt(nUp(a, mode), g), vDown = (g, a, mode, h) => vUp(g - 1, a, mode) * (1 - h);   // vDown: from g to g − 1
+function pick(g, v, a, mode, h) { let n = 0; while (g < TOP && v > vUp(g, a, mode) && n++ < 9) g++; while (g > 1 && v < vDown(g, a, mode, h) && n++ < 20) g--; return g; }
+const roadF = (v, gr) => M * 9.81 * (0.012 + gr) + 0.5 * 1.2 * 0.66 * v * v;
+function hills(v, mode, h) {   // hold the speed on a rolling road for 60 s
+  const R = L.Random(4), dt = 0.05, out = [], w1 = R.u() * 6, w2 = R.u() * 6; let g = null, last = -9, shifts = 0;
+  for (let k = 0; k <= 1200; k++) {
+    const t = k * dt, gr = 0.025 * Math.sin(2 * Math.PI * t / 15), F = roadF(v / 3.6, gr);
+    const need = (gg) => { const n = rpm(v, gg), T = F * RW / (RAT[gg] * FD * ETA); return L.clamp((T + tfric(n)) * n / KAIR + 0.015 * Math.sin(4.3 * t + w1) * Math.sin(1.7 * t + w2), 0, 1); };
+    if (g === null) { g = 1; for (let i = 0; i < 12; i++) g = pick(g, v, need(g), mode, h); }
+    const a = need(g); if (t - last >= 1) { const q = pick(g, v, a, mode, h); if (q !== g) { g = q; shifts++; last = t; } } out.push({ t, a, g, gr });
+  }
+  return { out, shifts };
+}
+// ---- drawing: table of applied elements + the four Willis lines (as on the planetary gearsets page)
+const TONE = { s: "s1", c: "s7", r: "s2" };
+function table(c, x, y, w, h, on, font, o = {}) {   // on: { element: 0..1 }
+  const col = L.col, rows = o.rows || ["1", "2", "3", "4", "5", "6", "7", "8", "R"], cw = w / 6, rh = h / (rows.length + 1), tx = (s, px, py, k, b) => { c.font = (b ? "600 " : "") + "11.5px " + font; c.fillStyle = col(k); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, px, py); };
+  tx("gear", x + cw / 2, y + rh / 2, "ink2"); EL.forEach((e, j) => tx(e, x + cw * (j + 1.5), y + rh / 2, j < 2 ? "s8" : "s3", true));
+  rows.forEach((r, i) => { const yy = y + rh * (i + 1.5), cur = r === String(o.gear); if (cur) { c.fillStyle = L.rgba(col("accent"), 0.16); c.fillRect(x, yy - rh / 2, w, rh); } tx(r, x + cw / 2, yy, cur ? "ink" : "ink2", cur);
+    EL.forEach((e, j) => { const cx = x + cw * (j + 1.5), k = j < 2 ? "s8" : "s3", a = cur && on ? on[e] || 0 : APPLY[r].includes(e) ? 1 : 0; c.beginPath(); c.arc(cx, yy, Math.min(5.2, rh * 0.32), 0, 7); if (a > 0.02) { c.fillStyle = L.rgba(col(k), cur ? a : 0.35); c.fill(); } if (cur) { c.strokeStyle = col(k); c.lineWidth = 1.2; c.stroke(); } }); });
+}
+function lines(c, x, y, w, h, sp, on, font, nin, hl) {   // four sets side by side; sp: speeds for input 1; on: elements
+  const col = L.col, gap = 12, pw = (w - 3 * gap) / 4, lo = -0.2, hi = 2.35, Y = (v) => y + 18 + (h - 44) * (hi - L.clamp(v, lo, hi)) / (hi - lo);
+  const tx = (s, px, py, k, z = 11, al = "center", b) => { c.font = (b ? "600 " : "") + z + "px " + font; c.fillStyle = col(k); c.textAlign = al; c.textBaseline = "middle"; c.fillText(s, px, py); };
+  SET.forEach((m, k) => { const [zs, zr] = TEETH[k], X0 = x + k * (pw + gap) + 8, sc = (pw - 16) / (zs + zr), X = [X0, X0 + zr * sc, X0 + (zs + zr) * sc], dim = hl && !hl.includes(k) ? 0.35 : 1;
+    c.globalAlpha = dim; tx("set " + (k + 1), X0 + (pw - 16) / 2, y + 7, "ink2", 11.5, "center", true);
+    [[0, "ink2", []], [1, "ink2", [2, 3]]].forEach(([v, q, d]) => { c.strokeStyle = col(q); c.lineWidth = 1; c.setLineDash(d); c.beginPath(); c.moveTo(X0 - 6, Y(v)); c.lineTo(X[2] + 6, Y(v)); c.stroke(); c.setLineDash([]); });
+    ["s", "c", "r"].forEach((q, j) => { c.strokeStyle = L.rgba(col(TONE[q]), 0.55); c.lineWidth = 1.6; c.beginPath(); c.moveTo(X[j], y + 18); c.lineTo(X[j], y + h - 26); c.stroke(); tx(q.toUpperCase(), X[j], y + h - 15, TONE[q], 11.5, "center", true); });
+    c.strokeStyle = col("ink"); c.lineWidth = 2; c.beginPath(); c.moveTo(X[0], Y(sp[m[0]])); c.lineTo(X[2], Y(sp[m[2]])); c.stroke();
+    m.forEach((sh, j) => { const v = sp[sh], out = sh === 7, inp = sh === 3, held = Math.abs(v) < 0.004; c.beginPath(); if (held) c.rect(X[j] - 5, Y(v) - 5, 10, 10); else c.arc(X[j], Y(v), out || inp ? 6 : 4.2, 0, 7); c.fillStyle = held ? col("s8") : col(TONE[["s", "c", "r"][j]]); c.fill(); if (out || inp) { c.strokeStyle = col("ink"); c.lineWidth = 2; c.stroke(); tx(out ? "OUT" : "IN", X[j] - 9, Y(v) - (out ? -12 : 11), "ink", 10.5, "right", true); } });
+    c.globalAlpha = 1; });
+}
+const flags = (g) => Object.fromEntries(EL.map((e) => [e, APPLY[g].includes(e) ? 1 : 0]));
+const PM = new L.Plot("#m", { height: 270, xlim: [0, 200], ylim: [0, 100], pad: { l: 46, b: 34, t: 20 } });
+const S = new L.Plot("#s", { height: 236, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const Q = new L.Plot("#t", { height: 170, xlim: [0, 60], ylim: [0, 9], pad: { l: 46, b: 34, t: 12 } });
+const ui = L.controls("#ctl", {
+  a: { label: "accelerator pedal", min: 0, max: 100, step: 1, value: 20, fmt: (v) => Math.round(v) + " %" },
+  v: { label: "road speed", min: 0, max: 200, step: 1, value: 60, fmt: (v) => Math.round(v) + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  mode: { type: "select", label: "program", options: { eco: "eco (early upshifts)", sport: "sport (holds the gear)" }, value: "eco" },
+  h: { label: "gap between up and down lines", min: 0, max: 30, step: 1, value: 18, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Hold this speed on a rolling road", primary: true, id: "play" }, { label: "Reset", onClick: () => { loop.stop(); ui.set("a", 20, false); ui.set("v", 60, false); ui.set("h", 18, false); ui.set("mode", "eco", false); init(); draw(); } }] },
+}, () => { tt = null; update(); draw(); });
+let gear = 1, trail = [], sim = null, tt = null;
+function update() { const h = ui.v.h / 100, g0 = gear; gear = pick(gear, +ui.v.v, ui.v.a / 100, ui.v.mode, h); trail.push([+ui.v.v, +ui.v.a]); if (trail.length > 40) trail.shift(); sim = null; return g0; }
+function draw() {
+  const a = ui.v.a / 100, v = +ui.v.v, mode = ui.v.mode, h = ui.v.h / 100, ff = getComputedStyle(document.body).fontFamily, key = v + mode + h;
+  if (!sim || sim.key !== key) { sim = hills(Math.max(30, v), mode, h); sim.key = key; }
+  let g = gear, pa = a; if (tt !== null) { const r = sim.out[Math.min(1200, Math.floor(tt / 0.05))]; g = r.g; pa = r.a; }
+  PM.clear().axes({ xlabel: "road speed (km/h)", ylabel: "pedal (%)", grid: true }); PM.clip(true);
+  const ys = L.linspace(0, 1, 41);
+  for (let k = 1; k < TOP; k++) { const up = k === g, dn = k + 1 === g; PM.line(ys.map((y) => vUp(k, y, mode)), ys.map((y) => y * 100), { color: L.col("s1"), width: up ? 3 : 1.2, alpha: up ? 1 : 0.55 }); PM.line(ys.map((y) => vDown(k + 1, y, mode, h)), ys.map((y) => y * 100), { color: L.col("s2"), width: dn ? 3 : 1.2, alpha: dn ? 1 : 0.55, dash: [5, 4] }); }
+  if (tt === null && trail.length > 1) PM.polyline(trail, { color: L.col("ink2"), width: 1, alpha: 0.6 }); PM.clip(false);
+  for (let k = 1; k < TOP; k++) { const x = vUp(k, 1, mode); if (x < 197) PM.text(k + "→" + (k + 1), x, 100, { size: 10.5, dy: -9, color: L.col("s1"), align: "center" }); }
+  PM.dot(v, pa * 100, { r: 7, color: L.col("s8") }); PM.text("gear " + g, v, pa * 100, { size: 13, weight: "600", dx: v > 165 ? -12 : 12, dy: pa > 0.9 ? 14 : -10, align: v > 165 ? "right" : "left" });
+  const c = S.ctx, W = S.W, H = S.H; S.clear(); const tw = Math.min(190, W * 0.31); table(c, 4, 6, tw, H - 10, flags(g), ff, { gear: g }); lines(c, tw + 22, 4, W - tw - 30, H - 6, W8[g], null, ff);
+  Q.clear().axes({ xlabel: "time on a rolling road at " + Math.max(30, v) + " km/h (s)", ylabel: "gear", grid: true, yticks: [1, 2, 3, 4, 5, 6, 7, 8] });
+  Q.line(sim.out.map((r) => r.t), sim.out.map((r) => r.a * 9), { color: L.col("s4"), width: 1.4 }); Q.line(sim.out.map((r) => r.t), sim.out.map((r) => r.g), { color: L.col("s7"), width: 2.4 }); if (tt !== null) Q.vline(tt, { color: L.col("s8"), width: 1.5 });
+  L.legend("#leg", [{ label: "upshift lines", color: L.col("s1"), kind: "line" }, { label: "downshift lines", color: L.col("s2"), kind: "dash" }, { label: "now (drag it)", color: L.col("s8"), kind: "dot" }]);
+  L.legend("#leg3", [{ label: "brake closed / member held", color: L.col("s8"), kind: "dot" }, { label: "clutch closed", color: L.col("s3"), kind: "dot" }, { label: "S sun", color: L.col("s1"), kind: "dot" }, { label: "C carrier", color: L.col("s7"), kind: "dot" }, { label: "R ring; dotted: input speed", color: L.col("s2"), kind: "dot" }]);
+  L.legend("#leg2", [{ label: "gear", color: L.col("s7"), kind: "line" }, { label: "pedal (0 to 100 % = full height)", color: L.col("s4"), kind: "line" }]);
+  const n = rpm(v, g), T = torqueAt(Math.max(n, 800), pa), f0 = (x) => Math.round(x).toLocaleString("en-US");
+  L.readout("#ro", { gear: g + " of 8", ratio: RAT[g].toFixed(3) + " : 1", "closed elements": [...APPLY[g]].join(", "), "engine speed": n < 800 ? "800 rpm, converter slips" : f0(n) + " rpm",
+    "push at the wheels": (Math.max(0, T) * RAT[g] * FD * ETA / RW / 1000).toFixed(1) + " kN", "next upshift at": g < TOP ? f0(vUp(g, pa, mode)) + " km/h" : "–", "next downshift at": g > 1 ? f0(vDown(g, pa, mode, h)) + " km/h" : "–", "shifts in 60 s on the rolling road": sim.shifts });
+}
+PM.ondraw = draw; S.ondraw = draw; Q.ondraw = draw;
+const move = (x, y) => { loop.stop(); tt = null; ui.set("v", Math.round(L.clamp(x, 0, 200)), false); ui.set("a", Math.round(L.clamp(y, 0, 100)), false); update(); draw(); };
+PM.interact({ down: (x, y) => { move(x, y); return true; }, drag: move });
+const loop = L.loop((dt) => { if (tt === null) tt = 0; tt += dt * 4; draw(); if (tt >= 60) { tt = null; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Hold this speed on a rolling road", "⏸ Pause"]);
+function init() { gear = 1; trail = []; sim = null; tt = null; update(); }
+
+// mechanism flow: reading the map, first gear, swapping one element, sixth and eighth, the gap
+(() => {
+  const ff = getComputedStyle(document.body).fontFamily, mix = (a, b, u) => a.map((x, i) => x + (b[i] - x) * u), f0 = (x) => Math.round(x).toLocaleString("en-US"), NI = 2000;
+  const sets = (g, sp, on, gr, hl) => { const tw = Math.min(170, g.W * 0.28); table(g.ctx, 6, 30, tw, g.H - 36, on, ff, { gear: gr }); lines(g.ctx, tw + 20, 28, g.W - tw - 28, g.H - 34, sp, on, ff, NI, hl); };
+  const map = (g, pts, lab, down) => { const x0 = 50, x1 = g.W - 24, y0 = 26, y1 = g.H - 36, X = (v) => x0 + (x1 - x0) * v / 70, Y = (a) => y1 - (y1 - y0) * a / 0.6;
+    g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1.2 }); g.text((x0 + x1) / 2, g.H - 12, "road speed (km/h)", { size: 11.5, color: "ink2" }); g.text(x0 - 6, y0 - 12, "pedal", { size: 11.5, color: "ink2" });
+    [10, 20, 30, 40, 50, 60].forEach((v) => g.text(X(v), y1 + 10, String(v), { size: 10.5, color: "ink2" }));
+    [1, 2, 3, 4].forEach((k) => { const as = L.linspace(0, 0.6, 25), up = as.map((a) => [X(vUp(k, a, "eco")), Y(a)]).filter((q) => q[0] <= x1); g.line(up, { color: "s1", lw: 2 }); if (down) g.line(as.map((a) => [X(vDown(k + 1, a, "eco", 0.18)), Y(a)]).filter((q) => q[0] <= x1), { color: "s2", lw: 2, dash: [5, 4] }); const e = up[up.length - 1]; g.text(Math.min(e[0] + 5, x1 - 26), e[1] + 10, k + "→" + (k + 1), { size: 11, color: "s1", align: "left", bold: true }); });
+    const q = pts.map(([v, a]) => [X(v), Y(a)]); g.line(q, { color: "ink", lw: 1.6 }); const e = q[q.length - 1]; g.dot(e[0], e[1], 7, { tone: "s8" }); g.text(e[0] + 12, e[1] - 12, lab, { size: 13, bold: true, align: "left" }); };
+  const v12 = vUp(1, 0.3, "eco"), w = W8;
+  const steps = [
+    { how: 0, title: "The controller reads the map", dur: 5, text: `The driver holds the pedal at 30 per cent and the car gathers speed. At ${f0(v12)} km/h, with the engine at ${f0(nUp(0.3, "eco"))} rpm, the point crosses the 1→2 line: the controller orders second gear.`,
+      draw(g, p) { const v = 24 * g.seg(p, 0, 0.9), pts = L.linspace(0, v, 20).map((x) => [x, 0.3]); map(g, pts, v > v12 ? "order: gear 2" : "gear 1", false); } },
+    { how: 1, title: "First gear: one set does the work", dur: 4.5, text: `Brakes A and B are closed and hold the ring of set 4. Clutch C ties its sun to the input. The carrier, the output, turns 4.71 times slower: ${f0(NI)} rpm in, ${f0(NI * w[1][7])} rpm out.`,
+      draw(g, p) { const u = g.seg(p, 0, 0.4); sets(g, w[1].map((x) => x * u), { A: 1, B: 1, C: 1 }, 1, [3]); g.text(g.W * 0.64, 12, `1st gear: 4.71 : 1, ${f0(NI)} → ${f0(NI * w[1][7] * u)} rpm`, { size: 12.5, bold: true }); } },
+    { how: 2, title: "Second gear: swap C for E", dur: 5, text: `Clutch C opens, clutch E closes. Now set 2 comes into play: its sun is held by brake A, so its ring runs 1.5 times faster than the input, and E passes that on to the sun of set 4. Output: ${f0(NI * w[2][7])} rpm, 3.14 : 1.`,
+      draw(g, p) { const u = g.seg(p, 0.15, 0.7); sets(g, mix(w[1], w[2], u), { A: 1, B: 1, C: 1 - u, E: u }, 2, [1, 3]); g.text(g.W * 0.64, 12, `C opens, E closes: ${f0(NI)} → ${f0(NI * mix(w[1], w[2], u)[7])} rpm`, { size: 12.5, bold: true }); } },
+    { how: 3, title: "Hand-over without a gap", dur: 6, text: "A close-up of the swap, about a third of a second long. While C lets go, E already carries torque, slipping. Then E pulls the engine down to two thirds of its speed. The push at the wheels steps down to the new gear's level but is never interrupted.",
+      draw(g, p) { const x0 = 120, x1 = g.W - 20, X = (t) => x0 + (x1 - x0) * t, rows = [["torque in C", "s8", (t) => 1 - L.clamp((t - 0.2) / 0.2, 0, 1)], ["torque in E", "s3", (t) => L.clamp((t - 0.2) / 0.2, 0, 1)], ["engine speed", "s1", (t) => 1 - 0.333 * L.clamp((t - 0.42) / 0.36, 0, 1)], ["push at wheels", "s7", (t) => 1 - 0.333 * L.clamp((t - 0.2) / 0.2, 0, 1)]], rh = (g.H - 40) / 4;
+        rows.forEach(([nm, k, f], i) => { const yb = 14 + (i + 1) * rh - 8, hh = rh - 20; g.line([[x0, yb], [x1, yb]], { color: "axis", lw: 1 }); g.text(x0 - 10, yb - hh / 2, nm, { size: 12, align: "right", color: k, bold: true }); const pts = []; for (let t = 0; t <= p + 1e-9; t += 0.01) pts.push([X(t), yb - hh * f(t)]); if (pts.length > 1) g.line(pts, { color: k, lw: 2.6 }); });
+        [[0.2, 0.4, "torque changes hands"], [0.42, 0.78, "engine slows down"]].forEach(([a, b, s]) => { if (p > a) { g.line([[X(a), 10], [X(a), g.H - 26]], { color: "ink2", lw: 1, dash: [3, 3] }); g.line([[X(b), 10], [X(b), g.H - 26]], { color: "ink2", lw: 1, dash: [3, 3], alpha: p > b ? 1 : 0 }); g.text((X(a) + X(b)) / 2, g.H - 14, s, { size: 11, color: "ink2" }); } }); } },
+    { how: 4, title: "Sixth is direct, eighth is overdrive", dur: 6, text: `In sixth, clutches C, D and E tie everything together: the whole gearbox turns as one block at ${f0(NI)} rpm. In eighth, brake A holds the first suns again; the output takes the ring's 1.5-fold speed, ${f0(NI * w[8][7])} rpm, a ratio of 0.67.`,
+      draw(g, p) { const u = g.seg(p, 0.5, 0.75), g8 = u > 0.5; sets(g, mix(w[6], w[8], u), g8 ? { A: 1, D: 1, E: 1 } : { C: 1, D: 1, E: 1 }, g8 ? 8 : 6); g.text(g.W * 0.64, 12, g8 ? "8th gear: 0.67 : 1, overdrive" : "6th gear: 1 : 1, one block", { size: 12.5, bold: true }); } },
+    { how: 5, title: "The gap keeps it calm", dur: 6, text: `In second gear the driver's foot moves up and down a little. The point crosses the 1→2 line again and again, but the line back to first (dashed) lies 18 per cent lower: at 30 per cent pedal ${f0(vDown(2, 0.3, "eco", 0.18))} instead of ${f0(v12)} km/h. The gearbox stays in second.`,
+      draw(g, p) { const pts = []; for (let t = 0; t <= p + 1e-9; t += 0.01) pts.push([v12 + 0.3 + 1.6 * Math.sin(t * 7), 0.3 + 0.05 * Math.sin(t * 17)]); if (pts.length < 2) pts.push(pts[0]); map(g, pts, "stays in gear 2", true); } },
+  ];
+  L.flow({ title: "Watch an eight-speed automatic change gear", steps, height: (w) => Math.max(290, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>
