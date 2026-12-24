@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Otto cycle &amp; thermal efficiency</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="otto-cycle">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>An engine is a heat pump run backwards: it takes heat from burning fuel and turns part of it into motion. The trick that made Otto's engine work is to squeeze the charge before lighting it. Hot gas pushes the piston down with a force that depends on its pressure; if you start the push from a gas that is already squeezed tight, the burnt gas can expand much further before it has to be let out, so it hands over more of its heat as work on the way down. The Otto cycle is the idealised version of that story: no friction, no heat leaking to the walls and a burn that happens in an instant. It tells you the best any petrol engine of that compression ratio could ever do, and why engineers fight for every extra point of compression.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Start at bottom dead centre (state 1): the cylinder is full of fresh charge at about 1 bar and 300 K (27 °C).</li>
+    <li>Compression (1 → 2): the piston squeezes the charge so quickly that no heat escapes. At a compression ratio of 10 : 1 the pressure rises 25-fold and the temperature from 300 K to about 750 K.</li>
+    <li>Combustion (2 → 3): at top dead centre the fuel burns in an instant, before the piston can move: heat is added at constant volume and the pressure and temperature jump about fourfold.</li>
+    <li>Expansion (3 → 4): the hot gas pushes the piston back down, again without losing heat. It does far more work on the piston than the piston did on it during compression.</li>
+    <li>Heat rejection (4 → 1): at bottom dead centre the leftover heat is thrown away (in a real engine: the exhaust valve opens, the burnt gas leaves and a fresh charge comes in), and the loop closes.</li>
+    <li>The net work is the area inside the loop on the pressure–volume diagram. Divided by the heat added it gives the efficiency, $1 - 1/r^{\gamma-1}$: 60 per cent at 10 : 1 for air, set by the compression ratio alone.</li>
+  </ol>
+</div>
+<h2>From Otto's engine to a textbook cycle</h2>
+<p>The French engineer Alphonse Beau de Rochas described the four-stroke principle with compression before ignition in a patent of 1862; Nicolaus August Otto built the first working engine on it at Deutz in 1876 (see <a href="../../02-engine-basics/four-stroke-cycle/index.html">the four-stroke cycle</a>). Otto's engine compressed its gas charge only about 2.5 : 1, yet it was far more efficient than the uncompressed gas engines of the time. Later engineers explained why with the "air-standard" Otto cycle: treat the charge as air, replace the burn by heat added at constant volume, and replace the exhaust and intake strokes by heat taken away. The model ignores almost everything that makes a real engine hard, yet it predicts the one thing that matters most: efficiency rises with the compression ratio. Modern petrol engines run at 10–14 : 1, and the most efficient of them turn about 40 per cent of the fuel's energy into work at the crankshaft.</p>
+$$ p V^{\gamma} = \text{const}, \qquad T_2 = T_1\, r^{\gamma - 1}, \qquad p_2 = p_1\, r^{\gamma} $$
+<span class="fx"><b>In words:</b> a gas squeezed without exchanging heat (an adiabatic, or isentropic, compression) gets hotter, because the work done on it stays inside as heat. Its pressure therefore rises faster than the volume shrinks: ten times smaller gives 25 times the pressure for air, not 10 times. The temperature rises by the factor $r^{\gamma-1}$, 2.51 for air at 10 : 1. Expansion follows the same rule backwards.<span class="sym">$p$ — pressure (bar or Pa); $V$ — volume (m³); $\gamma$ — ratio of specific heats $c_p / c_v$ (1.4 for cold air, about 1.3 for hot burnt gas; no unit); $T_1, T_2$ — temperature before and after compression (K); $r$ — compression ratio, largest volume divided by smallest (no unit)</span></span>
+$$ T_3 = T_2 + \frac{q_{\text{in}}}{c_v}, \qquad p_3 = p_2\,\frac{T_3}{T_2} $$
+<span class="fx"><b>In words:</b> the heat of the burning fuel goes into a gas that cannot expand (the piston is at the top), so it all raises the temperature, and the pressure rises in the same proportion. With 1,800 kJ per kilogram of charge and air's heat capacity, the temperature climbs by about 2,500 K.<span class="sym">$q_{\text{in}}$ — heat added per kilogram of charge (J/kg); $c_v$ — specific heat at constant volume, $R/(\gamma - 1)$, 718 J/(kg·K) for air; $R$ — gas constant of air, 287 J/(kg·K); $T_3$, $p_3$ — peak temperature (K) and pressure (bar)</span></span>
+$$ \eta = \frac{W}{Q_{\text{in}}} = 1 - \frac{1}{r^{\gamma - 1}} $$
+<span class="fx"><b>In words:</b> the efficiency is the share of the heat that comes out as work. The gas cools by the factor $r^{\gamma-1}$ as it expands, so it leaves with $1/r^{\gamma-1}$ of the temperature rise it got from the fuel, and that heat is thrown away. Only the compression ratio and the kind of gas matter, not how much fuel you burn: 4 : 1 gives 43 per cent, 10 : 1 gives 60 per cent, 14 : 1 gives 65 per cent. Each extra point of compression helps less than the one before.<span class="sym">$\eta$ — thermal efficiency (0 to 1); $W$ — net work per cycle, the area inside the loop (J); $Q_{\text{in}}$ — heat added per cycle (J)</span></span>
+$$ \text{MEP} = \frac{W}{V_d} $$
+<span class="fx"><b>In words:</b> the mean effective pressure is the steady pressure that, pushing on the piston for one stroke, would do the same work as the whole loop. It lets you compare engines of different sizes: the lab's 0.5-litre cylinder at 10 : 1 makes about 700 J per cycle, an MEP of 14 bar. Real petrol engines without a turbo reach 10–13 bar at full load.<span class="sym">MEP — mean effective pressure (Pa; 1 bar = 10⁵ Pa); $V_d$ — displacement, the volume the piston sweeps (m³)</span></span>
+<h2>Why real engines stop at 10–14 : 1</h2>
+<p>If squeezing harder always helps, why not 20 : 1? In a petrol engine the fuel and air are already mixed during compression, and the hotter the charge, the sooner the unburnt end of it explodes on its own before the flame reaches it: knock, which hammers the pistons. The compression ratio is therefore set by the fuel's octane rating and by how well the chamber is cooled; direct injection (the evaporating fuel cools the charge) and a knock sensor that retards the spark let modern engines run 11–14 : 1. A diesel compresses only air, so it can go to 15–20 : 1 and ignites its fuel by that heat. Some engines (Mazda's Skyactiv-G, Toyota's Atkinson-cycle hybrid engines) close the intake valve late so the effective compression is lower than the expansion: they squeeze less to avoid knock but still expand fully.</p>
+<p>The ideal cycle also overstates the efficiency by a wide margin. Real gas is not cold air: burnt gas has a lower $\gamma$ (try 1.3 in the lab), and at 2,500 K and more some of it splits apart and stores energy instead of pushing. Heat leaks into the cylinder walls, the burn takes 40–60° of crank rotation instead of an instant, the exhaust valve opens early, and friction and pumping eat more. A real engine at 10 : 1 turns 30–40 per cent of the fuel energy into work at the crankshaft, against the ideal 60 per cent; see <a href="../../02-engine-basics/four-stroke-cycle/index.html">the four-stroke cycle</a> for a loop with a finite burn and heat loss, and <a href="../../13-aero-fuel-economy/energy-flow-sankey/index.html">where the energy goes</a> for the rest. Even the ideal Otto cycle is far below the Carnot limit $1 - T_1/T_3$ (over 90 per cent between 300 K and 3,300 K), because most of its heat is added at temperatures well below the peak.</p>
+<div class="callout"><b>Common misconception</b>"More fuel per cycle makes the engine more efficient." In the ideal cycle the efficiency does not depend on the heat added at all: more fuel makes the loop taller and gives more work, in the same proportion. In a real petrol engine full load is somewhat more efficient than light load, but for a different reason: at light load the throttle makes the piston pull against a partial vacuum (pumping work).</div>
+<p><b>About the model.</b> The air-standard Otto cycle: one 0.50-litre cylinder (86 mm bore and stroke, as on <a href="../../02-engine-basics/four-stroke-cycle/index.html">the four-stroke page</a>) filled with air at 1 bar and 300 K; constant specific heats with $c_v = R/(\gamma-1)$ and $R$ = 287 J/(kg·K); compression and expansion with no heat loss; heat added and rejected instantly at the dead centres. The intake and exhaust strokes run along the 1 bar line and cancel. No knock, no dissociation, no friction: the numbers are an upper limit, not a prediction of a real engine. The piston in the animation follows the real crank-slider motion (rod 143.5 mm), and the animation pauses briefly at the dead centres to show the instant heat steps.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (10 : 1, 1,800 kJ/kg, $\gamma$ = 1.4): compression takes the charge to 25.1 bar and 754 K, the burn to 109 bar and 3,260 K, and the efficiency is 60.2 per cent: 698 J of work per cycle, an MEP of 14.0 bar. Press ▶ Run to watch the loop draw itself.</li>
+  <li>Halve the heat added to 900 kJ/kg: the loop gets shorter (peak 66.9 bar) and the work halves to 349 J, but the efficiency stays exactly 60.2 per cent.</li>
+  <li>Slide the compression ratio from 6 to 12: the efficiency climbs from 51.2 to 63.0 per cent; going on to 16 adds only 4.0 points more (67.0 per cent). Watch the dot ride up the flattening curve on the lower chart.</li>
+  <li>Set $\gamma$ = 1.3, closer to hot burnt gas: at 10 : 1 the efficiency falls to 49.9 per cent and the peak pressure to 82.7 bar, nearer to what real engines see.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on ideal models of engine cycles; Y. A. Çengel and M. A. Boles, "Thermodynamics: An Engineering Approach" (McGraw-Hill), chapter on gas power cycles (the Otto cycle); C. F. Taylor, "The Internal-Combustion Engine in Theory and Practice", vol. 1 (MIT Press, 1985); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), thermodynamic cycles of reciprocating engines; N. A. Otto, German patent DRP 532 (1877); Toyota Motor Corporation, "Dynamic Force Engine" announcement (2017: 40 per cent thermal efficiency, 41 per cent in the hybrid version).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="pv"></canvas></div>
+<div class="viz"><canvas id="eta"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const RG = 287, P1 = 1.0, T1 = 300, BORE = 0.086, STROKE = 0.086, ROD = 0.1435, VD = Math.PI / 4 * BORE * BORE * STROKE;
+function cycle(r, q, g) {   // q in kJ/kg; returns the four states, work and efficiency
+  const cv = RG / (g - 1), V1 = VD * r / (r - 1), V2 = V1 / r, m = P1 * 1e5 * V1 / (RG * T1);
+  const T2 = T1 * Math.pow(r, g - 1), p2 = P1 * Math.pow(r, g), T3 = T2 + q * 1000 / cv, p3 = p2 * T3 / T2;
+  const T4 = T3 / Math.pow(r, g - 1), p4 = p3 / Math.pow(r, g), eta = 1 - 1 / Math.pow(r, g - 1);
+  const Qin = m * q * 1000, W = Qin * eta;
+  return { r, q, g, cv, V1, V2, m, T2, p2, T3, p3, T4, p4, eta, Qin, W, mep: W / VD / 1e5 };
+}
+const cc = (V) => V * 1e6;   // m³ -> cm³
+function vol(th, c) {   // crank angle in degrees (0 = TDC), real crank-slider
+  const a = STROKE / 2, t = th * Math.PI / 180, x = a * Math.cos(t) + Math.sqrt(ROD * ROD - Math.pow(a * Math.sin(t), 2));
+  return c.V2 + Math.PI / 4 * BORE * BORE * (ROD + a - x);
+}
+function pAt(V, c, leg) { return leg === "c" ? P1 * Math.pow(c.V1 / V, c.g) : c.p3 * Math.pow(c.V2 / V, c.g); }
+const PV = new L.Plot("#pv", { height: 290, xlim: [0, 600], ylim: [0, 120], pad: { l: 52, b: 34 } });
+const ETA = new L.Plot("#eta", { height: 190, xlim: [2, 20], ylim: [0, 0.8], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  r: { label: "compression ratio r", min: 4, max: 18, step: 0.5, value: 10, fmt: (v) => v.toFixed(1) + " : 1" },
+  q: { label: "heat added per kg of charge", min: 300, max: 3000, step: 50, value: 1800, fmt: (v) => v.toLocaleString("en-US") + " kJ/kg" },
+  g: { label: "ratio of specific heats γ", min: 1.2, max: 1.4, step: 0.01, value: 1.4, fmt: (v) => v.toFixed(2) },
+  log: { type: "check", label: "logarithmic pressure scale", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Run", primary: true, id: "play" }] },
+}, () => { anim = null; draw(); });
+let anim = null;   // { th: crank angle 0..720 from BDC at the start of compression, hold }
+// position along the cycle for the animation: returns {V, p, phase}
+function animState(c, a) {
+  const th = a.th;
+  if (th < 180) { const V = vol(180 + th, c); return { V, p: pAt(V, c, "c"), ph: 1, th: 180 + th }; }   // compression
+  if (th < 200) { const u = (th - 180) / 20; return { V: c.V2, p: c.p2 + (c.p3 - c.p2) * u, ph: 2, th: 360, burn: u }; }   // heat added at TDC (crank held)
+  if (th < 380) { const V = vol(360 + th - 200, c); return { V, p: pAt(V, c, "e"), ph: 3, th: 360 + th - 200 }; }   // expansion
+  if (th < 400) { const u = (th - 380) / 20; return { V: c.V1, p: c.p4 + (P1 - c.p4) * u, ph: 4, th: 540 }; }   // heat rejected at BDC
+  const t2 = 540 + (th - 400); return { V: vol(t2, c), p: P1, ph: 5, th: t2 };   // exhaust and intake strokes on the 1 bar line
+}
+function loopPts(c, n) {
+  const up = [], dn = [];
+  for (let k = 0; k <= n; k++) { const V = c.V1 + (c.V2 - c.V1) * k / n; up.push([cc(V), pAt(V, c, "c")]); }
+  for (let k = 0; k <= n; k++) { const V = c.V2 + (c.V1 - c.V2) * k / n; dn.push([cc(V), pAt(V, c, "e")]); }
+  return { up, dn };
+}
+const tempCol = (T, a) => L.rgbStr(L.mix(L.hex2rgb(L.col("s1")), L.hex2rgb(L.col("s8")), L.clamp((T - 300) / 2500, 0, 1)), a * (0.35 + 0.5 * L.clamp((T - 300) / 2500, 0, 1)));
+function drawCyl(P, c, V, T, x0, y0, w, h, flame) {   // small cylinder in pixel coordinates
+  const cx = P.ctx, hh = h * 0.9, frac = (V - c.V2) / (c.V1 - c.V2), top = y0 + 6, clear = hh * (c.V2 / c.V1), py = top + clear + (hh - clear) * frac;
+  cx.save(); cx.fillStyle = tempCol(T, 0.85); cx.fillRect(x0, top, w, py - top);
+  if (flame) { cx.globalAlpha = 0.6 * flame; cx.fillStyle = L.col("s4"); cx.beginPath(); cx.arc(x0 + w / 2, top + 4, w * 0.45 * flame, 0, Math.PI); cx.fill(); cx.globalAlpha = 1; }
+  cx.fillStyle = L.col("ink2"); cx.fillRect(x0 - 2, py, w + 4, 12); cx.fillRect(x0 + w / 2 - 3, py + 12, 6, 14);
+  cx.strokeStyle = L.col("ink"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x0, top + hh + 30); cx.lineTo(x0, top); cx.lineTo(x0 + w, top); cx.lineTo(x0 + w, top + hh + 30); cx.stroke();
+  cx.restore();
+}
+function draw() {
+  const o = ui.v, c = cycle(o.r, o.q, o.g), lg = o.log, Y = (p) => lg ? Math.log10(p) : p;
+  const pmax = cycle(18, 3000, 1.4).p3;
+  PV.setLimits([0, 600], lg ? [-0.2, Math.log10(pmax) + 0.15] : [0, Math.max(30, c.p3 * 1.12)]);
+  const ticks = lg ? [0, Math.log10(2), Math.log10(5), 1, Math.log10(20), Math.log10(50), 2, Math.log10(200)] : undefined;
+  PV.clear().axes({ xlabel: "cylinder volume (cm³)", ylabel: "pressure (bar)", yticks: ticks, yfmt: lg ? (v) => String(Math.round(Math.pow(10, v))) : undefined });
+  const { up, dn } = loopPts(c, 120), Yp = (a) => a.map(([x, p]) => [x, Y(p)]);
+  const poly = Yp(up.concat(dn));
+  const cx = PV.ctx; cx.save(); cx.beginPath(); poly.forEach(([x, y], k) => k ? cx.lineTo(PV.X(x), PV.Y(y)) : cx.moveTo(PV.X(x), PV.Y(y))); cx.closePath(); cx.fillStyle = L.rgba(L.col("s3"), 0.22); cx.fill(); cx.restore();
+  PV.polyline(Yp(up), { color: L.col("s1"), width: 2.5 });
+  PV.line([cc(c.V2), cc(c.V2)], [Y(c.p2), Y(c.p3)], { color: L.col("s8"), width: 2.5 });
+  PV.polyline(Yp(dn), { color: L.col("s2"), width: 2.5 });
+  PV.line([cc(c.V1), cc(c.V1)], [Y(c.p4), Y(P1)], { color: L.col("s7"), width: 2.5 });
+  PV.line([cc(c.V2), cc(c.V1)], [Y(P1), Y(P1)], { color: L.col("ink2"), width: 1, dash: [4, 3] });
+  [[1, c.V1, P1, -12, 10], [2, c.V2, c.p2, -12, 0], [3, c.V2, c.p3, 12, -4], [4, c.V1, c.p4, 12, -8]].forEach(([k, V, p, dx, dy]) => {
+    PV.dot(cc(V), Y(p), { r: 3.5, color: L.col("ink") }); PV.text(String(k), cc(V), Y(p), { dx, dy, size: 12, weight: 700, color: L.col("ink") }); });
+  { const Vm = c.V2 + (c.V1 - c.V2) * 0.12, pm = Math.sqrt(pAt(Vm, c, "e") * pAt(Vm, c, "c")), yl = lg ? Y(c.p3) - 0.35 : c.p3 * 0.55;
+    PV.arrow(300, yl, cc(Vm), Y(pm), { color: L.col("s6"), width: 1.5, head: 7 });
+    PV.text("net work = " + Math.round(c.W) + " J", 305, yl, { size: 12, weight: 600, color: L.col("s6"), align: "left" }); }
+  // animation dot + cylinder
+  let V = c.V1, T = T1, fl = 0, ph = 0;
+  if (anim) { const s = animState(c, anim); V = s.V; ph = s.ph; fl = s.burn || 0; T = (s.p * 1e5) * V / (c.m * RG); if (s.ph === 5) T = s.th < 720 ? c.T4 * 0.5 + 300 * 0.5 : T1;
+    PV.dot(cc(V), Y(s.p), { r: 7, color: L.col("s4") }); }
+  drawCyl(PV, c, V, T, PV.W - 64, 8, 34, 100, fl);
+  PV.text(["at rest", "compression", "heat added", "expansion", "heat rejected", "exhaust + intake"][ph], PV.W - 47, 148, { px: true, size: 11, align: "center", color: L.col("ink2") });
+  // efficiency curve
+  ETA.clear().axes({ xlabel: "compression ratio r", ylabel: "efficiency", yfmt: (v) => Math.round(v * 100) + " %" });
+  ETA.rect(10, 0, 14, 0.8, { color: L.col("s4"), alpha: 0.13 }); ETA.text("petrol (knock-limited)", 12, 0.05, { size: 10.5, align: "center", color: L.col("ink2") });
+  ETA.rect(15, 0, 20, 0.8, { color: L.col("s7"), alpha: 0.1 }); ETA.text("diesel", 17.5, 0.05, { size: 10.5, align: "center", color: L.col("ink2") });
+  ETA.fn((r) => 1 - Math.pow(r, -0.4), { from: 2, to: 20, color: L.col("s1"), width: 1.5, dash: [5, 4] });
+  ETA.fn((r) => 1 - Math.pow(r, -0.3), { from: 2, to: 20, color: L.col("s2"), width: 1.5, dash: [5, 4] });
+  ETA.fn((r) => 1 - Math.pow(r, 1 - o.g), { from: 2, to: 20, color: L.col("s3"), width: 2.5 });
+  ETA.dot(o.r, c.eta, { r: 6, color: L.col("s3") });
+  L.readout("#ro", {
+    "efficiency η": L.pct(c.eta, 1), "work per cycle": L.fmt(c.W, 0) + " J", "mean effective pressure": c.mep.toFixed(1) + " bar",
+    "after compression (2)": L.fmt(c.p2, 1) + " bar, " + L.fmt(c.T2, 0) + " K", "peak (3)": L.fmt(c.p3, 1) + " bar, " + L.fmt(c.T3, 0) + " K",
+    "before exhaust (4)": L.fmt(c.p4, 2) + " bar, " + L.fmt(c.T4, 0) + " K",
+  });
+}
+PV.ondraw = draw; ETA.ondraw = draw;
+L.legend("#leg", [{ label: "compression 1→2", color: L.col("s1"), kind: "line" }, { label: "heat added 2→3", color: L.col("s8"), kind: "line" }, { label: "expansion 3→4", color: L.col("s2"), kind: "line" }, { label: "heat rejected 4→1", color: L.col("s7"), kind: "line" }, { label: "net work (area)", color: L.col("s3"), kind: "box" }, { label: "efficiency at your γ", color: L.col("s3"), kind: "line" }, { label: "γ = 1.4 / 1.3", color: L.col("s1"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (!anim) anim = { th: 0 }; anim.th += 90 * dt; if (anim.th >= 760) { anim = null; draw(); return false; } draw(); });
+L.playButton(ui.els.play, loop, ["▶ Run", "⏸ Pause"]);
+function init() { anim = null; }
+
+// mechanism flow: one ideal cycle at 10 : 1, 1,800 kJ/kg, γ = 1.4
+(() => {
+  const c = cycle(10, 1800, 1.4), f0 = (x) => Math.round(x).toLocaleString("en-US"), f1 = (x) => x.toFixed(1);
+  const { up, dn } = loopPts(c, 60);
+  const frame = (g, hl, opt) => {
+    opt = opt || {};
+    const x0 = 56, x1 = g.W * 0.66, y0 = 26, y1 = g.H - 40, X = (v) => x0 + (x1 - x0) * v / 600, Y = (p) => y1 - (y1 - y0) * p / 120;
+    g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1 });
+    g.text(x0 - 6, y0 - 12, "p (bar)", { size: 11, color: "ink2", align: "left" }); g.text(x1, y1 + 16, "V (cm³)", { size: 11, color: "ink2", align: "right" });
+    [0, 50, 100].forEach((p) => g.text(x0 - 6, Y(p), String(p), { size: 10.5, color: "ink2", align: "right" }));
+    [0, 200, 400].forEach((v) => g.text(X(v), y1 + 14, String(v), { size: 10.5, color: "ink2" }));
+    const P = (a) => a.map(([v, p]) => [X(v), Y(p)]);
+    if (opt.area) g.line(P(up.concat(dn)), { fill: g.a("s3", 0.25 * opt.area), close: true, color: "s3", lw: 0.5 });
+    const segs = [[P(up), "s1"], [[[X(cc(c.V2)), Y(c.p2)], [X(cc(c.V2)), Y(c.p3)]], "s8"], [P(dn), "s2"], [[[X(cc(c.V1)), Y(c.p4)], [X(cc(c.V1)), Y(P1)]], "s7"]];
+    segs.forEach(([pts, tone], k) => { const on = hl === k + 1 || hl === 9; g.line(pts, { color: on ? g.a(tone, 0.3) : g.a(tone, 0.22), lw: 2 }); if (on) g.line(opt.partial && hl === k + 1 ? pts.slice(0, Math.max(2, Math.ceil(pts.length * opt.partial))) : pts, { color: tone, lw: 3.5 }); });
+    [[1, c.V1, P1, -12, 10], [2, c.V2, c.p2, -12, 0], [3, c.V2, c.p3, 12, 0], [4, c.V1, c.p4, 12, -8]].forEach(([k, V, p, dx, dy]) => { g.dot(X(cc(V)), Y(p), 3.5, { tone: "ink" }); g.text(X(cc(V)) + dx, Y(p) + dy, String(k), { size: 12, bold: true }); });
+    return { X, Y, P };
+  };
+  const cyl = (g, V, T, fl) => { const x = g.W * 0.78, w = Math.min(70, g.W * 0.1), top = 30, hh = g.H * 0.5, clear = hh * c.V2 / c.V1, py = top + clear + (hh - clear) * (V - c.V2) / (c.V1 - c.V2);
+    g.ctx.fillStyle = tempCol(T, 0.85); g.ctx.fillRect(x, top, w, py - top);
+    if (fl) g.dot(x + w / 2, top + 8, w * 0.4 * fl, { tone: "s4", alpha: 0.6 });
+    g.ctx.fillStyle = g.c("ink2"); g.ctx.fillRect(x - 2, py, w + 4, 14); g.ctx.fillRect(x + w / 2 - 4, py + 14, 8, 24);
+    g.line([[x, top + hh + 40], [x, top], [x + w, top], [x + w, top + hh + 40]], { color: "ink", lw: 2 });
+    g.text(x + w / 2, top + hh + 56, Math.round(T) + " K", { size: 12, bold: true, color: "ink" }); };
+  const comp = (u) => c.V1 + (c.V2 - c.V1) * u, expn = (u) => c.V2 + (c.V1 - c.V2) * u;
+  const steps = [
+    { how: 0, title: "State 1: a full cylinder", dur: 3, text: "The piston is at bottom dead centre: " + f0(cc(c.V1)) + " cm³ of fresh charge (0.65 g of air) at 1 bar and 300 K.",
+      draw(g, p) { const F = frame(g, 0); g.dot(F.X(cc(c.V1)), F.Y(P1), 7, { tone: "s4" }); cyl(g, c.V1, T1, 0); } },
+    { how: 1, title: "Compression 1 → 2", dur: 4, text: "The piston squeezes the charge ten times smaller, too fast for heat to escape: the pressure rises to " + f1(c.p2) + " bar (25-fold) and the temperature to " + f0(c.T2) + " K.",
+      draw(g, p) { const F = frame(g, 1, { partial: p }); const V = comp(p), pp = pAt(V, c, "c"); g.dot(F.X(cc(V)), F.Y(pp), 7, { tone: "s4" }); cyl(g, V, pp * 1e5 * V / (c.m * RG), 0); g.chip(F.X(300), F.Y(60), "p × " + f1(c.p2), { tone: "s1", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 2, title: "Heat added 2 → 3", dur: 3.5, text: "At top dead centre the fuel burns at once, 1,800 kJ per kg of charge. The piston cannot move, so it all heats the gas: " + f0(c.T3) + " K and " + f0(c.p3) + " bar.",
+      draw(g, p) { const F = frame(g, 2, { partial: p }); const pp = c.p2 + (c.p3 - c.p2) * p; g.dot(F.X(cc(c.V2)), F.Y(pp), 7, { tone: "s4" }); cyl(g, c.V2, c.T2 + (c.T3 - c.T2) * p, Math.sin(Math.PI * Math.min(1, p * 1.3)) + 0.3); g.chip(F.X(150), F.Y(105), "+ " + f0(c.Qin) + " J of heat", { tone: "s8", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 3, title: "Expansion 3 → 4", dur: 4, text: "The hot gas drives the piston down to bottom dead centre and cools as it works: back at full volume it is at " + f1(c.p4) + " bar and " + f0(c.T4) + " K.",
+      draw(g, p) { const F = frame(g, 3, { partial: p }); const V = expn(p), pp = pAt(V, c, "e"); g.dot(F.X(cc(V)), F.Y(pp), 7, { tone: "s4" }); cyl(g, V, pp * 1e5 * V / (c.m * RG), 0); } },
+    { how: 4, title: "Heat rejected 4 → 1", dur: 3.5, text: "The leftover heat, " + f0(c.Qin - c.W) + " J, is thrown away at bottom dead centre: in a real engine the exhaust leaves and a fresh charge at 300 K comes in. The loop is closed.",
+      draw(g, p) { const F = frame(g, 4, { partial: p }); const pp = c.p4 + (P1 - c.p4) * p; g.dot(F.X(cc(c.V1)), F.Y(pp), 7, { tone: "s4" }); cyl(g, c.V1, c.T4 + (T1 - c.T4) * p, 0); g.chip(F.X(430), F.Y(30), "− " + f0(c.Qin - c.W) + " J to the exhaust", { tone: "s7", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 5, title: "Work = area of the loop", dur: 4, text: "Expansion gave more work than compression took: the difference, " + f0(c.W) + " J, is the green area. " + f0(c.W) + " J out of " + f0(c.Qin) + " J of heat is $\\eta = 1 - 1/10^{0.4} = $ " + (c.eta * 100).toFixed(1) + " per cent.",
+      draw(g, p) { const F = frame(g, 9, { area: p }); g.chip(F.X(330), F.Y(55), "W = " + f0(c.W) + " J  ·  η = " + (c.eta * 100).toFixed(1) + " %", { tone: "s3", alpha: g.seg(p, 0.3, 0.8) }); cyl(g, c.V1, T1, 0); } },
+  ];
+  L.flow({ title: "Watch one ideal Otto cycle", steps, height: (w) => Math.max(300, Math.min(380, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -142,6 +142,21 @@ window.TOPICS = [
   { slug: "energy-flow-sankey", cat: "aero", year: null, title: "Where the fuel energy goes",
     who: "Matthew H. P. R. Sankey (energy-flow diagram, 1898)", paper: "",
     blurb: "Only about 12–30 per cent of a petrol car's fuel energy moves it down the road; a Sankey diagram shows where the rest goes, and why hybrids and electric cars waste less." },
+  { slug: "otto-cycle", cat: "engine", year: 1876, title: "The Otto cycle & thermal efficiency",
+    who: "Nicolaus August Otto (1876); Alphonse Beau de Rochas (1862)", paper: "",
+    blurb: "The ideal petrol-engine cycle: squeeze, burn at the top, expand, and the efficiency depends only on how hard you squeeze." },
+  { slug: "limited-slip-differential", cat: "drive", year: null, title: "Limited-slip & locking differentials",
+    who: "ZF and Ferdinand Porsche (1930s); Vernon Gleasman (Torsen, 1958)", paper: "",
+    blurb: "A limited-slip differential stops one slippery wheel from wasting all the engine's push, by handing torque to the wheel that grips, up to its bias ratio." },
+  { slug: "inverter", cat: "ev", year: null, title: "Inverters: DC to three-phase AC",
+    who: "", paper: "",
+    blurb: "Six fast switches chop the battery's direct current into pulses whose average traces three sine waves, and the motor's windings smooth them into three alternating currents." },
+  { slug: "automotive-radar", cat: "adas", year: 1999, title: "Automotive radar",
+    who: "Christian Hülsmeyer (radar, 1904); Mercedes-Benz Distronic (first radar ACC, 1998–99)", paper: "",
+    blurb: "A car radar sweeps its frequency up and down; how far the echo lags behind gives the distance, and how much it is shifted gives the closing speed." },
+  { slug: "variable-valve-timing", cat: "engine", year: 1980, title: "Variable valve timing & lift",
+    who: "Alfa Romeo (1980); Honda VTEC (1989); BMW VANOS (1992)", paper: "",
+    blurb: "Cam phasers turn the camshafts while the engine runs and switchable lobes change the lift, so one engine breathes well both at idle and at the redline." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

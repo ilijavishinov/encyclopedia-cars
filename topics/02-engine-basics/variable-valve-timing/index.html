@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variable valve timing &amp; lift</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="variable-valve-timing">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A fixed camshaft is a compromise. At low speed the air in the intake moves slowly, so the intake valve should close soon after the piston passes the bottom; left open longer, the rising piston simply pushes some of the fresh charge back out. At high speed the air column rushes in so fast that it keeps ramming into the cylinder even after the piston has started back up, so the valve should close late, and open wider. A cam fixed for the redline makes the engine feeble at low rpm; one fixed for town driving runs out of breath at the top. Variable valve timing turns the camshaft a little relative to the crankshaft while the engine runs, and variable lift switches to a different cam lobe, so the engine can have the right cam at every speed.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A cam phaser sits on the end of the camshaft: a rotor with vanes, fixed to the camshaft, inside a housing driven by the timing chain. The engine computer sends oil to one side of the vanes or the other and turns the camshaft up to about 40–60 crank degrees against its sprocket.</li>
+    <li>At low rpm it advances the intake cam: the valve closes soon after bottom dead centre, before the rising piston can push fresh charge back into the intake. At 1,500 rpm this fills the cylinder about 6 per cent better.</li>
+    <li>At high rpm it retards the intake cam: the air column is moving so fast that it keeps flowing in after bottom dead centre, and the late close traps the extra. At 6,500 rpm the late setting fills about 9 per cent better than the early one.</li>
+    <li>Retarding the exhaust cam (or advancing the intake) lengthens the overlap, when both valves are open: burnt gas flows back and stays in the cylinder (internal exhaust-gas recirculation), which lowers NOx and, at part load, the throttling loss.</li>
+    <li>Variable lift switches lobes: at high rpm an oil-pressure pin locks the valve's rocker arm to a taller, longer lobe (Honda's VTEC). More lift and duration let more air in at high rpm, where the low cam would choke.</li>
+  </ol>
+</div>
+<h2>From a two-position variator to valves without a throttle</h2>
+<p>The idea is as old as the car, but the first production engine to shift its cam timing while running was Alfa Romeo's 2.0-litre twin-cam of 1980 (in the Spider for the US market): a mechanical-hydraulic "variator" with just two positions, normal and advanced. Honda's VTEC, in the 1989 Integra, was the first widely successful system to switch between two sets of lobes, giving a small engine a high-rpm cam without spoiling its low-speed manners; BMW's VANOS (1992) shifted the intake cam continuously, and in the mid-1990s cam phasers spread to most makers. Today almost every petrol engine has phasers on both camshafts. BMW's Valvetronic (2001) and Fiat's MultiAir (2009) go further: they vary the intake lift continuously, so the valves rather than a throttle control the engine's load, which cuts the pumping loss at light load. The same tools let engines run the Atkinson-like cycle of many hybrids, closing the intake very late on purpose (see <a href="../../02-engine-basics/otto-cycle/index.html">the Otto cycle</a>).</p>
+$$ \theta_{\text{IVC}} = \theta_{c} + \tfrac12 D - \Delta\theta_{\text{adv}} $$
+<span class="fx"><b>In words:</b> the intake valve closes half a duration after the lobe's centre; advancing the phaser moves the whole lift curve earlier, so the valve opens and closes earlier by the same angle. With a 230° low cam centred 120° after top dead centre, the valve closes 235° after top dead centre (55° after bottom dead centre) with the phaser at rest, and only 15° after bottom dead centre at 40° of advance.<span class="sym">$\theta_{\text{IVC}}$ — intake valve closing (crank degrees after top dead centre); $\theta_c$ — lobe centre with the phaser at rest (120° in the lab); $D$ — duration (crank degrees); $\Delta\theta_{\text{adv}}$ — phaser advance (crank degrees)</span></span>
+$$ \lambda_v = \frac{m_{\text{trapped}}}{\rho_{\text{ref}}\, V_d} $$
+<span class="fx"><b>In words:</b> the volumetric efficiency, or filling, is the fresh charge trapped in the cylinder when the intake closes, compared with the charge that would fill the swept volume at ambient pressure and temperature. A naturally aspirated engine reaches roughly 85–100 per cent at full throttle, more at the rpm where its intake is tuned. The torque at full throttle follows the filling closely, because the fuel added is matched to the air.<span class="sym">$\lambda_v$ — volumetric efficiency (no unit, often in per cent); $m_{\text{trapped}}$ — fresh charge trapped at intake closing (kg); $\rho_{\text{ref}}$ — density of air at 1.013 bar and 25 °C, 1.18 kg/m³; $V_d$ — swept volume of one cylinder (m³)</span></span>
+$$ \frac{d\dot m}{dt} = \frac{A_r}{L_r}\left(p_{\text{plenum}} - p_{\text{cyl}} - \Delta p_{\text{valve}}\right) $$
+<span class="fx"><b>In words:</b> the air in the intake runner is a heavy plug that must be pushed to speed it up and that keeps going once it moves. The pressure difference between the intake plenum and the cylinder accelerates it; the narrow gap around the valve holds it back, more so at small lift. At high rpm the plug is still moving inwards when the piston turns at the bottom, which is why a late-closing valve pays off only at speed.<span class="sym">$\dot m$ — mass flow into the cylinder (kg/s); $A_r$, $L_r$ — runner cross-section (m²) and length (m); $p_{\text{plenum}}$ — intake plenum pressure (Pa); $p_{\text{cyl}}$ — cylinder pressure (Pa); $\Delta p_{\text{valve}}$ — pressure drop across the valve gap, growing with the flow squared and shrinking with the lift (Pa)</span></span>
+<h2>What the engine computer does with it</h2>
+<p>The phasers are moved by oil pressure through a solenoid valve the engine computer pulses, and a sensor on each camshaft reports where it actually is. The computer follows maps: at idle, little overlap for a steady idle; at part load, a lot of overlap or a late intake closing to keep some exhaust in the cylinder and to need less throttling (both save fuel and lower NOx); at full load, the timing that gives the best filling at that rpm, as in the lab. Moving the timing also shifts the torque curve: a phaser can raise the torque at low rpm by 5–10 per cent and the peak power at the same time, so the engine feels both stronger off idle and more willing at the top (see <a href="../../02-engine-basics/torque-power-curves/index.html">torque and power curves</a>).</p>
+<p>The cost is complication. Phasers depend on clean oil at the right pressure and level; sludge, the wrong grade or a low level makes them stick or rattle, especially on a cold start before the oil pressure builds up and the locking pin releases. Cam-timing trouble codes (such as P0011 or P0014, "camshaft position timing over-advanced or system performance") often come from a dirty solenoid screen or tired oil before anything is broken.</p>
+<div class="callout"><b>What to ask your mechanic</b>Change the oil at the interval in the handbook with the grade it specifies: variable valve timing is the system that suffers first from old or wrong oil. A rattle for a second or two after a cold start, a rough idle or a cam-timing trouble code are worth a check: often the oil, the solenoid or its filter screen, sometimes a stretched timing chain or a worn phaser. Phaser and chain work requires setting the cam timing exactly and is a job for a mechanic.</div>
+<p><b>About the model.</b> One cylinder of a 2.0-litre four (86 × 86 mm, rod 143.5 mm, 10.5 : 1) breathing at full throttle, followed from bottom dead centre before the exhaust stroke to the moment the intake closes in steps of 0.25°. Valves are harmonic lift curves (as on the <a href="../../02-engine-basics/camshaft-valvetrain/index.html">camshaft page</a>): two 33 mm intake valves, low cam 230° and 7.5 mm, high cam 270° and 10.5 mm, centred 120° after top dead centre minus the phaser advance; two 28 mm exhaust valves, 240° and 9 mm, centred 105° before top dead centre plus the exhaust retard. The valve gaps are orifices (discharge coefficient 0.6); the intake runner is a 0.40 m column of air with inertia and some friction fed from a plenum at 0.96 bar; the exhaust is a constant 1.08 bar. Fresh charge stays at 325 K and burnt gas at 900 K (no heat exchange between them), and pressure waves in the manifolds are left out, so the tuned peaks of a real engine are missing. Torque is estimated as 186 N·m times the filling (33 per cent brake efficiency, fuel matched to the air). The numbers show the trends, not one particular engine.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (low cam, no phaser shift, 1,500 rpm): the intake closes 55° after bottom dead centre and the red area under the lift chart is fresh charge pushed back into the intake; the filling is 82.1 per cent, with 4.2 per cent of a cylinder's charge pushed back. Advance the intake cam 30°: the backflow almost disappears (0.3 per cent) and the filling rises to 86.9 per cent.</li>
+  <li>Now go to 6,500 rpm: with 30° of advance the filling is only 80.9 per cent, with no advance 88.0 per cent. The fast air keeps ramming in after bottom dead centre, and the late close catches it.</li>
+  <li>Switch to the high cam at 6,500 rpm (no advance): 94.5 per cent, the best yet; at 1,500 rpm the same high cam gives only 77.2 per cent. Press ▶ Sweep rpm and compare the curve with the dashed "best setting at every rpm" line, which is what a phaser and two lobes together can reach.</li>
+  <li>Back on the low cam at 1,500 rpm, retard the exhaust cam 40°: the overlap grows from 10° to 50° and the burnt gas left in the cylinder rises from 4.2 to 9.2 per cent. That is the internal exhaust recirculation used at part load; at full throttle it costs filling (71.8 per cent), so the computer does it only when the torque is not needed.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapters on gas exchange, volumetric efficiency and variable valve actuation; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), valve gear and variable valve timing; R. Stone, "Introduction to Internal Combustion Engines" (4th ed., Palgrave Macmillan, 2012), chapter on induction and exhaust processes; American Honda Motor Co., "VTEC" (Honda news release on the 1989 Integra); Alfa Romeo variator: US patent 4,231,330 (1980), "Valve timing control device"; BMW Group, VANOS and Valvetronic technical descriptions.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="lift"></canvas></div>
+<div class="viz"><canvas id="ve"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const BO = 0.086, STK = 0.086, ROD = 0.1435, CR = 10.5, AP = Math.PI / 4 * BO * BO, VDC = AP * STK, VCL = VDC / (CR - 1);
+const RG = 287, TF = 325, TB = 900, P0 = 0.96e5, PE = 1.08e5, RHOREF = 1.013e5 / (RG * 298), LR = 0.40, AR = Math.PI * 0.019 * 0.019 * 2, KR = 2.5;
+const CAMS = { low: { D: 230, L: 0.0075, name: "low cam (230°, 7.5 mm)" }, high: { D: 270, L: 0.0105, name: "high cam (270°, 10.5 mm)" } }, EXD = 240, EXL = 0.009, IC0 = 120, EC0 = -105;
+const vol = (th) => { const a = STK / 2, t = th * Math.PI / 180, x = a * Math.cos(t) + Math.sqrt(ROD * ROD - Math.pow(a * Math.sin(t), 2)); return VCL + AP * (ROD + a - x); };
+const lift = (th, c, D, Lm) => { const u = (th - (c - D / 2)) / D; return u <= 0 || u >= 1 ? 0 : Lm / 2 * (1 - Math.cos(2 * Math.PI * u)); };
+const area = (Lv, d) => 2 * 0.6 * Math.min(Math.PI * d * Lv, Math.PI * Math.pow(0.9 * d, 2) / 4);
+function sim(rpm, adv, ret, cam, trace) {
+  const C = CAMS[cam], ic = IC0 - adv, ec = EC0 + ret, dth = 0.25, dt = dth / (rpm * 6), ivc = ic + C.D / 2, k = AR / LR;
+  let th = -180, mf = 0, mr = PE * vol(th) / (RG * TB), md = 0, back = 0; const tr = [];
+  while (th < ivc) {
+    const V = vol(th), p = RG * (mf * TF + mr * TB) / V, tot = mf + mr;
+    const Ae = area(lift(th, ec, EXD, EXL), 0.028);
+    let me = 0; if (Ae > 0) { if (p > PE) { const rho = p / (RG * (mf * TF + mr * TB) / tot); me = -Ae * Math.sqrt(2 * rho * (p - PE)); } else me = Ae * Math.sqrt(2 * PE / (RG * TB) * (PE - p)); }
+    const Ai = area(lift(th, ic, C.D, C.L), 0.033);
+    if (Ai > 0) { const rho = md >= 0 ? P0 / (RG * TF) : p / (RG * (mf * TF + mr * TB) / tot), bb = md + dt * k * (P0 - p), aa = dt * k / (2 * rho) * (1 / (Ai * Ai) + KR / (AR * AR)); md = Math.sign(bb) * (-1 + Math.sqrt(1 + 4 * aa * Math.abs(bb))) / (2 * aa); }
+    else md = 0;
+    let dmf = 0, dmr = 0;
+    if (me < 0) { dmf += me * mf / tot; dmr += me * mr / tot; } else dmr += me;
+    if (md >= 0) dmf += md; else { dmf += md * mf / tot; dmr += md * mr / tot; back -= md * dt * mf / tot; }
+    mf = Math.max(0, mf + dmf * dt); mr = Math.max(0, mr + dmr * dt);
+    if (trace && Math.abs(th - Math.round(th)) < 1e-6) tr.push([th, md, me]);
+    th += dth;
+  }
+  const ref = RHOREF * VDC;
+  return { ve: mf / ref, res: mr / (mf + mr), back: back / ref, ivc, ic, ec, D: C.D, tr };
+}
+const RPMS = L.range(27).map((i) => 800 + i * 240);   // 800 .. 7,040 rpm
+const curve = (adv, ret, cam) => RPMS.map((n) => sim(n, adv, ret, cam).ve);
+let ENV = null;
+function envelope() { if (ENV) return ENV; const all = []; ["low", "high"].forEach((cam) => { for (let a = 0; a <= 50; a += 10) all.push(curve(a, 0, cam)); }); ENV = { best: RPMS.map((_, i) => Math.max(...all.map((c) => c[i]))), fixed: curve(0, 0, "low") }; return ENV; }
+const TQ = 186;   // N·m per unit filling
+// valve-lift chart in pixel coordinates; st: {adv, ret, cam, rpm, s (sim with trace), hl}
+function drawLift(cx, col, x0, y0, w, h, st) {
+  const C = CAMS[st.cam], ic = IC0 - st.adv, ec = EC0 + st.ret, a0 = -180, a1 = 300, X = (t) => x0 + 38 + (w - 46) * (t - a0) / (a1 - a0), yb = y0 + h * 0.62, Y = (l) => yb - (h * 0.5) * l / 0.011;
+  const ink2 = col("ink2");
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle";
+  // axes, dead centres
+  cx.strokeStyle = col("axis"); cx.lineWidth = 1; cx.beginPath(); cx.moveTo(X(a0), yb); cx.lineTo(X(a1), yb); cx.stroke();
+  [[-180, "BDC"], [0, "TDC"], [180, "BDC"]].forEach(([t, s]) => { cx.strokeStyle = col("grid"); cx.beginPath(); cx.moveTo(X(t), y0 + 4); cx.lineTo(X(t), y0 + h - 22); cx.stroke(); cx.fillStyle = ink2; cx.textAlign = "center"; cx.fillText(s, X(t), y0 + h - 12); });
+  cx.textAlign = "center"; cx.fillText("exhaust stroke", X(-90), y0 + h - 12); cx.fillText("intake stroke", X(90), y0 + h - 12); cx.textAlign = "right"; cx.fillText("crank angle", X(a1), y0 + h - 12);
+  // overlap shading
+  const evc = ec + EXD / 2, ivo = ic - C.D / 2;
+  if (evc > ivo) { cx.fillStyle = L.rgba(col("s7"), 0.18); cx.fillRect(X(ivo), y0 + 4, X(evc) - X(ivo), yb - y0 - 4); cx.fillStyle = col("s7"); cx.textAlign = "center"; cx.fillText("overlap " + Math.round(evc - ivo) + "°", (X(ivo) + X(evc)) / 2, y0 + 10); }
+  const curveL = (c, D, Lm, tone, lw) => { cx.beginPath(); for (let t = a0; t <= a1; t += 2) { const yy = Y(lift(t, c, D, Lm)); t === a0 ? cx.moveTo(X(t), yy) : cx.lineTo(X(t), yy); } cx.strokeStyle = col(tone); cx.lineWidth = lw; cx.stroke(); cx.lineTo(X(a1), yb); cx.lineTo(X(a0), yb); cx.closePath(); cx.globalAlpha = 0.12; cx.fillStyle = col(tone); cx.fill(); cx.globalAlpha = 1; };
+  if (st.ghost) { cx.setLineDash([4, 3]); cx.beginPath(); for (let t = a0; t <= a1; t += 2) { const yy = Y(lift(t, st.ghost.ic, st.ghost.D, st.ghost.L)); t === a0 ? cx.moveTo(X(t), yy) : cx.lineTo(X(t), yy); } cx.strokeStyle = col("s1"); cx.lineWidth = 1.2; cx.stroke(); cx.setLineDash([]); }
+  curveL(ec, EXD, EXL, "s2", 2.5); curveL(ic, C.D, C.L, "s1", 2.5);
+  cx.fillStyle = col("s2"); cx.textAlign = "center"; cx.fillText("exhaust", X(ec), Y(EXL) - 9); cx.fillStyle = col("s1"); cx.fillText("intake", X(ic), Y(C.L) - 9);
+  // intake closing marker
+  const ivc = ic + C.D / 2; cx.strokeStyle = col("s1"); cx.setLineDash([3, 3]); cx.beginPath(); cx.moveTo(X(ivc), y0 + 18); cx.lineTo(X(ivc), yb + 4); cx.stroke(); cx.setLineDash([]);
+  cx.fillStyle = col("s1"); cx.textAlign = ivc > 215 ? "right" : "left"; cx.fillText("intake closes " + Math.round(ivc - 180) + "° ABDC", X(ivc) + (ivc > 215 ? -4 : 4), y0 + 24);
+  // flow into the cylinder through the intake valve (below the axis line, drawn up = in), backflow in red
+  if (st.s && st.s.tr.length) {
+    const tr = st.s.tr, mx = Math.max(0.02, ...tr.map((q) => Math.abs(q[1])));
+    const ys = h * 0.22, base = yb + ys + 6, G = (m) => base - (m / mx) * ys;
+    cx.strokeStyle = col("grid"); cx.beginPath(); cx.moveTo(X(a0), base); cx.lineTo(X(a1), base); cx.stroke();
+    for (let j = 1; j < tr.length; j++) { const [t, m] = tr[j], [tp, mp] = tr[j - 1]; cx.fillStyle = L.rgba(col(m < 0 ? "s8" : "s3"), m < 0 ? 0.6 : 0.3); cx.beginPath(); cx.moveTo(X(tp), base); cx.lineTo(X(tp), G(mp)); cx.lineTo(X(t), G(m)); cx.lineTo(X(t), base); cx.closePath(); cx.fill(); }
+    cx.fillStyle = ink2; cx.textAlign = "left"; cx.fillText("air through the intake valve:", X(a0) + 4, base - ys * 0.7); cx.fillText("up = in, red = pushed back", X(a0) + 4, base - ys * 0.7 + 13);
+  }
+  cx.fillStyle = ink2; cx.textAlign = "left"; cx.fillText("valve lift (max 11 mm)", x0 + 2, y0 + 10);
+  cx.restore();
+}
+const LP = new L.Plot("#lift", { height: 300, xlim: [0, 1], ylim: [0, 1] });
+const VP = new L.Plot("#ve", { height: 210, xlim: [800, 7040], ylim: [0.6, 1.05], pad: { l: 52, b: 32 } });
+const ui = L.controls("#ctl", {
+  adv: { label: "intake cam advance", min: 0, max: 50, step: 5, value: 0, fmt: (v) => v + "°" },
+  ret: { label: "exhaust cam retard", min: 0, max: 40, step: 5, value: 0, fmt: (v) => v + "°" },
+  rpm: { label: "engine speed (full throttle)", min: 800, max: 7000, step: 100, value: 1500, fmt: (v) => v.toLocaleString("en-US") + " rpm" },
+  cam: { type: "select", label: "intake lobe (variable lift)", options: { low: CAMS.low.name, high: CAMS.high.name }, value: "low" },
+  btns: { type: "buttons", items: [{ label: "▶ Sweep rpm", primary: true, id: "play" }] },
+}, () => draw());
+let cc = null;
+function draw() {
+  const o = ui.v, s = sim(o.rpm, o.adv, o.ret, o.cam, true), env = envelope();
+  const key = [o.adv, o.ret, o.cam].join("/"); if (!cc || cc.key !== key) cc = { key, ve: curve(o.adv, o.ret, o.cam) };
+  LP.clear(); drawLift(LP.ctx, L.col, 4, 4, LP.W - 8, LP.H - 8, { adv: o.adv, ret: o.ret, cam: o.cam, s });
+  VP.clear().axes({ xlabel: "engine speed (rpm)", ylabel: "filling (volumetric efficiency)", yfmt: (v) => Math.round(v * 100) + " %", xfmt: (v) => v.toLocaleString("en-US") });
+  VP.line(RPMS, env.fixed, { color: L.col("ink2"), width: 1.5, dash: [3, 3] });
+  VP.line(RPMS, env.best, { color: L.col("s3"), width: 2, dash: [7, 4] });
+  VP.line(RPMS, cc.ve, { color: L.col("s1"), width: 2.5 });
+  VP.dot(o.rpm, s.ve, { r: 6, color: L.col("s4") });
+  const evc = EC0 + o.ret + EXD / 2, ivo = IC0 - o.adv - CAMS[o.cam].D / 2;
+  L.readout("#ro", {
+    "filling (volumetric efficiency)": L.pct(s.ve, 1), "full-load torque (estimate)": Math.round(TQ * s.ve) + " N·m",
+    "intake closes": Math.round(s.ivc - 180) + "° after BDC", "overlap": Math.max(0, Math.round(evc - ivo)) + "°",
+    "burnt gas left in": L.pct(s.res, 1), "pushed back into the intake": L.pct(s.back, 1),
+  });
+}
+LP.ondraw = draw; VP.ondraw = draw;
+L.legend("#leg", [{ label: "intake valve", color: L.col("s1"), kind: "line" }, { label: "exhaust valve", color: L.col("s2"), kind: "line" }, { label: "overlap", color: L.col("s7"), kind: "box" }, { label: "backflow", color: L.col("s8"), kind: "box" }, { label: "your setting", color: L.col("s1"), kind: "line" }, { label: "best setting at every rpm", color: L.col("s3"), kind: "dash" }, { label: "fixed low cam, no phaser", color: L.col("ink2"), kind: "dash" }]);
+let sweep = 800;
+const loop = L.loop((dt) => { sweep += 900 * dt; if (sweep > 7000) { sweep = 800; return false; } ui.set("rpm", Math.round(sweep / 100) * 100, false); draw(); });
+L.playButton(ui.els.play, loop, ["▶ Sweep rpm", "⏸ Pause"]);
+function init() { sweep = 800; }
+
+// mechanism flow: the phaser moving with rpm, then overlap, then the high lobe
+(() => {
+  const pc = (x) => (x * 100).toFixed(1);
+  const a = sim(1500, 0, 0, "low", true), b = sim(1500, 30, 0, "low", true), c = sim(6500, 30, 0, "low", true), d = sim(6500, 0, 0, "low", true);
+  const e0 = sim(1500, 0, 0, "low"), e1 = sim(1500, 0, 40, "low", true), h1 = sim(6500, 0, 0, "high", true);
+  const pic = (g, st) => drawLift(g.ctx, (k) => g.c(k), 6, 34, g.W - 12, g.H - 40, st);
+  const steps = [
+    { how: 0, title: "The phaser turns the camshaft", dur: 4.5, text: "Oil from the engine computer's solenoid valve pushes the phaser's vanes round: the camshaft turns ahead of its chain sprocket, and the whole intake lift curve slides 30° earlier.",
+      draw(g, p) { const adv = 30 * g.seg(p, 0.15, 0.85); pic(g, { adv, ret: 0, cam: "low", ghost: { ic: IC0, D: CAMS.low.D, L: CAMS.low.L } }); g.chip(g.W / 2, 16, "intake advance " + Math.round(adv) + "°", { tone: "s1" }); } },
+    { how: 1, title: "1,500 rpm: close early", dur: 5, text: "With the cam at rest the intake closes 55° after bottom dead centre and the rising piston pushes " + pc(a.back) + " per cent of a cylinder's charge back out (red): filling " + pc(a.ve) + " per cent. Advanced 30°, it closes at 25°: filling " + pc(b.ve) + " per cent.",
+      draw(g, p) { const late = p < 0.5; pic(g, late ? { adv: 0, ret: 0, cam: "low", rpm: 1500, s: a } : { adv: 30, ret: 0, cam: "low", rpm: 1500, s: b }); g.chip(g.W / 2, 16, "1,500 rpm · " + (late ? "no advance: " + pc(a.ve) : "30° advance: " + pc(b.ve)) + " % filling", { tone: late ? "s8" : "s3" }); } },
+    { how: 2, title: "6,500 rpm: close late", dur: 5, text: "At 6,500 rpm the air column is still rushing in after bottom dead centre. Closing early (30° advance) cuts it off: " + pc(c.ve) + " per cent. With the cam back at rest it rams in until 55° after: " + pc(d.ve) + " per cent.",
+      draw(g, p) { const early = p < 0.5; pic(g, early ? { adv: 30, ret: 0, cam: "low", rpm: 6500, s: c } : { adv: 0, ret: 0, cam: "low", rpm: 6500, s: d }); g.chip(g.W / 2, 16, "6,500 rpm · " + (early ? "30° advance: " + pc(c.ve) : "no advance: " + pc(d.ve)) + " % filling", { tone: early ? "s8" : "s3" }); } },
+    { how: 3, title: "More overlap, more burnt gas kept", dur: 4.5, text: "Retarding the exhaust cam 40° stretches the overlap from 10° to 50°: exhaust flows back into the cylinder and the intake, and the burnt gas left in rises from " + pc(e0.res) + " to " + pc(e1.res) + " per cent: internal exhaust recirculation.",
+      draw(g, p) { const r = 40 * g.seg(p, 0.1, 0.7); pic(g, { adv: 0, ret: r, cam: "low", rpm: 1500, s: p > 0.7 ? e1 : null }); g.chip(g.W / 2, 16, "exhaust retard " + Math.round(r) + "°", { tone: "s2" }); } },
+    { how: 4, title: "6,500 rpm: switch to the high lobe", dur: 4.5, text: "At high rpm a pin locks the rocker to the tall lobe: 10.5 mm and 270° instead of 7.5 mm and 230°. The wider, longer opening lets the fast air in: filling " + pc(h1.ve) + " per cent instead of " + pc(d.ve) + ".",
+      draw(g, p) { const hi = p > 0.4; pic(g, { adv: 0, ret: 0, cam: hi ? "high" : "low", rpm: 6500, s: hi ? h1 : d, ghost: hi ? { ic: IC0, D: CAMS.low.D, L: CAMS.low.L } : null }); g.chip(g.W / 2, 16, hi ? "high lobe: " + pc(h1.ve) + " % filling" : "low lobe: " + pc(d.ve) + " % filling", { tone: hi ? "s3" : "s1" }); } },
+  ];
+  L.flow({ title: "Watch the cams shift with engine speed", steps, height: (w) => Math.max(300, Math.min(380, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverters: DC to three-phase AC</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="inverter">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a trained high-voltage technician</b>The inverter sits between the high-voltage battery (about 400 V, or 800 V in newer cars) and the motor, and its capacitors can stay charged for minutes after the car is switched off. A spinning motor, for example while the car is towed, can push voltage back into it. The inverter and its orange cables are never to be opened, probed or disconnected by the owner; only technicians trained for high-voltage systems may work on them, after the maker's shut-down procedure. This page explains how an inverter works, not how to work on one. Signs to report to a dealer or a certified EV workshop: a drive-system or "service high-voltage system" warning, sudden loss of power or "reduced power" mode, a new high-pitched whine or buzzing that changes with speed, or a burning smell.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A battery gives a steady push in one direction; an electric motor wants three alternating currents, each a third of a cycle behind the next, at a frequency that sets its speed. You cannot turn a battery's voltage smoothly up and down, but you can switch it on and off very fast. Flick a light switch so fast that it is on 70 per cent of the time and, through a slow enough filter, it looks like 70 per cent brightness. An inverter does that thousands of times a second with transistors, and changes the on-time smoothly so that the average voltage traces out a sine wave. The motor's coils are the filter: their inductance cannot let the current change quickly, so the current follows the average and only wiggles a little with each pulse.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The battery's direct voltage (400 V here) sits on a large capacitor, the DC link, which supplies the fast pulses of current. Three "legs", each with an upper and a lower transistor, connect it to the motor's three windings.</li>
+    <li>For each leg, the controller compares a sine-wave reference with a fast triangle wave, the carrier (10 kHz here). While the sine is above the triangle the upper switch is on and the phase sees +200 V; otherwise the lower switch is on and it sees −200 V.</li>
+    <li>Near the sine's peak the upper switch stays on for most of each carrier period, near its trough for very little. Averaged over each carrier period the leg's voltage is the sine itself: $m \times 200$ V, with $m$ the modulation depth.</li>
+    <li>The windings' inductance smooths the pulses: the current follows the average voltage as a sine wave, with a small sawtooth ripple at the switching frequency. A higher switching frequency means less ripple but more switching losses.</li>
+    <li>The three legs use references 120° apart, so the three currents make the motor's rotating field. The reference's frequency sets the motor's speed and the modulation depth sets the voltage; run the other way, the same switches feed braking energy back into the battery.</li>
+  </ol>
+</div>
+<h2>From thyristors to silicon carbide</h2>
+<p>Inverters for alternating-current motors came first to factories and trains, built in the 1960s from thyristors, switches that could be turned on electronically but not easily off. In 1964 Arnold Schönung and Herbert Stemmler of Brown Boveri described the scheme still used today, comparing sine references with a triangle carrier to set the width of each pulse (pulse-width modulation, PWM). Cars needed switches that are small, efficient and can be turned off at will thousands of times a second: the insulated-gate bipolar transistor (IGBT), developed around 1980 and on the market from the mid-1980s, made the inverters of the GM EV1 (1996) and the first Toyota Prius (1997) possible. Since the Tesla Model 3 (2017), many electric cars use silicon carbide (SiC) MOSFETs, which waste less energy at each switching edge and tolerate higher temperatures and voltages, which also suits 800 V cars. A modern traction inverter switches at roughly 5–20 kHz and turns about 97–99 per cent of its input into motor power (see <a href="../../12-hybrid-electric/electric-motors/index.html">electric motors</a> for what the currents do in the motor).</p>
+$$ \bar v_{aN}(t) = m\,\frac{V_{dc}}{2}\,\sin(2\pi f t) $$
+<span class="fx"><b>In words:</b> a leg's output can only be the top or the bottom of the DC link, $+V_{dc}/2$ or $-V_{dc}/2$ measured from its midpoint. Averaged over one carrier period it is the share of time spent at the top, and with a sine reference compared against a triangle that share follows the sine. The modulation depth $m$, from 0 to 1, scales the sine: at $m = 0.9$ with 400 V the average peaks at 180 V.<span class="sym">$\bar v_{aN}$ — leg voltage averaged over a carrier period (V); $m$ — modulation depth, the reference's amplitude relative to the carrier's (0 to 1); $V_{dc}$ — DC-link (battery) voltage (V); $f$ — output frequency (Hz); $t$ — time (s)</span></span>
+$$ V_{LL,\text{rms}} = \frac{\sqrt 3}{2\sqrt 2}\, m\, V_{dc} \approx 0.61\, m\, V_{dc} $$
+<span class="fx"><b>In words:</b> the motor sees the difference between two legs. Two sines 120° apart differ by a sine $\sqrt 3$ times larger, and its RMS value is the peak divided by $\sqrt 2$. A 400 V battery can therefore give at most about 245 V RMS between the motor's terminals with this simple scheme; adding a little third harmonic to the references (or space-vector PWM) raises that by about 15 per cent.<span class="sym">$V_{LL,\text{rms}}$ — RMS voltage between two motor terminals (V)</span></span>
+$$ \hat I = \frac{m\,V_{dc}/2}{\sqrt{R^2 + (2\pi f L)^2}}, \qquad n = \frac{60\, f}{p} $$
+<span class="fx"><b>In words:</b> the smooth part of the current is set by the average voltage and the winding's impedance; a real motor adds a back-voltage that takes most of the voltage, so the inverter's controller sets voltage and phase to get the current it wants. The ripple on top comes only from the switching: it grows with the DC voltage and shrinks with inductance and switching frequency. The frequency sets the speed: with 4 pole pairs, 100 Hz turns the motor at 1,500 rpm.<span class="sym">$\hat I$ — peak of the smooth phase current (A); $R$ — winding resistance (Ω); $L$ — winding inductance (H); $n$ — motor speed (rpm); $p$ — number of pole pairs (4 in the lab)</span></span>
+<h2>Losses, ripple and noise</h2>
+<p>Each transistor wastes energy in two ways. While it conducts, current through its small resistance (or voltage drop) heats it: conduction losses, growing with the current squared. And at each switching edge, for a fraction of a microsecond, it carries current and voltage at the same time: switching losses, proportional to the switching frequency. Designers choose the switching frequency as a compromise: higher gives smoother current (less heating and noise in the motor) and a smaller filter, lower wastes less in the transistors. Silicon carbide's faster, cleaner edges let it switch more often for the same losses. The switching frequency is often audible as the faint whine of an electric car pulling away, and some cars deliberately change it with speed.</p>
+<p>The DC-link capacitor (a few hundred microfarads to about a millifarad of film capacitor) holds the voltage steady while the transistors draw pulses of hundreds of amperes at the switching frequency. It is also why an inverter can be dangerous after shutdown: a discharge resistor or circuit drains it, but if that fails, the capacitor can stay charged at battery voltage. For braking, the controller shifts the currents so the motor works as a generator; the same switches and their diodes then carry the current back to the battery (regenerative braking).</p>
+<div class="callout"><b>Common misconception</b>"The inverter makes a smooth sine-wave voltage." It never does: each output only ever jumps between the two ends of the DC link. It is the motor's inductance that turns the fast pulses into a nearly smooth current, and the motor's magnetism responds to the current.</div>
+<p><b>About the model.</b> An ideal two-level three-phase inverter on a constant 400 V DC link, with sine-triangle PWM (one triangle carrier shared by all three legs, no third harmonic) and ideal switches with no dead time or losses. The motor is replaced by three star-connected windings of 0.5 Ω and 1.5 mH each with no back-voltage; this keeps the currents in the range of a real drive (about 40–390 A) without modelling the rest of the motor. The currents are simulated in steps of 1 per cent of a carrier period, with each switching edge placed exactly inside its step, after the start-up transient has died away, and plotted as a band from the lowest to the highest value in each pixel column so that the ripple stays visible. Motor speed assumes 4 pole pairs.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (depth 0.90, 10 kHz, 100 Hz): the leg's average voltage peaks at 180 V, the line voltage is 220 V RMS, and the currents peak at about 169 A with a ripple of about 3.5 A. The motor would turn at 1,500 rpm. Press ▶ Run and watch the pulses in the top chart widen and narrow as the sine moves.</li>
+  <li>Drop the switching frequency to 2 kHz: the ripple grows to about 17.5 A, five times as much, and the current band in the bottom chart gets visibly fuzzy. At 20 kHz it is only about 1.7 A: the ripple is inversely proportional to the switching frequency.</li>
+  <li>Halve the modulation depth to 0.45: the voltage halves and so does the smooth current (about 84 A), while the ripple shrinks only by about a third, to 2.3 A.</li>
+  <li>Raise the output frequency to 200 Hz (3,000 rpm): with the same depth the current falls to about 92 A, because the winding's inductance resists faster changes; a real controller raises the voltage with speed to keep the torque.</li>
+</ul></div>
+<div class="refs">References: N. Mohan, T. M. Undeland and W. P. Robbins, "Power Electronics: Converters, Applications, and Design" (3rd ed., Wiley, 2003), chapter on switch-mode DC–AC inverters and sinusoidal PWM; D. G. Holmes and T. A. Lipo, "Pulse Width Modulation for Power Converters" (IEEE Press/Wiley, 2003); A. Schönung and H. Stemmler, "Static frequency changers with subharmonic control in conjunction with reversible variable-speed a.c. drives", Brown Boveri Review 51 (1964); B. J. Baliga, "The IGBT Device" (Elsevier, 2015); J. G. Hayes and G. A. Goodarzi, "Electric Powertrain" (Wiley, 2018), chapters on the traction inverter; System Plus Consulting, "Tesla Model 3 inverter with SiC power module from STMicroelectronics" (teardown report, 2018).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="zoom"></canvas></div>
+<div class="viz"><canvas id="volt"></canvas></div>
+<div class="viz"><canvas id="cur"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const VDC = 400, RW = 0.5, LW = 1.5e-3, POLES = 4, NB = 600, SUB = 100;
+const carrier = (t, fs) => { const u = t * fs - Math.floor(t * fs); return 4 * Math.abs(u - 0.5) - 1; };   // triangle −1..1
+const refs = (t, m, f) => [0, 1, 2].map((k) => m * Math.sin(2 * Math.PI * f * t - k * 2 * Math.PI / 3));
+let cache = null;
+function simulate(m, fs, f) {
+  const key = [m, fs, f].join("/"); if (cache && cache.key === key) return cache;
+  const T = 1 / f, dt = 1 / (fs * SUB), nPer = Math.round(T / dt), w = 2 * Math.PI * f, Z = Math.hypot(RW, w * LW), phi = Math.atan2(w * LW, RW), I1 = m * VDC / 2 / Z, ex = Math.exp(-RW * dt / LW);
+  let i = [0, 1, 2].map((k) => I1 * Math.sin(-phi - k * 2 * Math.PI / 3));   // smooth steady state at t = 0
+  const lo = [[], [], []], hi = [[], [], []], edges = [], avg = [];
+  for (let k = 0; k < 3; k++) { lo[k] = new Float64Array(NB).fill(1e9); hi[k] = new Float64Array(NB).fill(-1e9); }
+  let prevA = null, accV = 0, accN = 0; const warm = Math.max(1, Math.ceil(0.015 / T)), ia = new Float64Array(nPer);
+  for (let per = 0; per <= warm; per++) for (let n = 0; n < nPer; n++) {
+    // exact share of this step spent with the upper switch on (the carrier is a straight line within a step)
+    const t = (n + 0.5) * dt, c0 = carrier(n * dt, fs), c1 = carrier((n + 1) * dt, fs), D = c1 - c0, r = refs(t, m, f);
+    const fr = r.map((x) => { const u = L.clamp((x - c0) / D, 0, 1); return D > 0 ? u : 1 - u; }), s = fr.map((x) => x > 0.5 ? 1 : 0);
+    const vN = fr.map((x) => (x - 0.5) * VDC), vn = (vN[0] + vN[1] + vN[2]) / 3;
+    for (let k = 0; k < 3; k++) { const v = vN[k] - vn, ss = v / RW; i[k] = ss + (i[k] - ss) * ex; }
+    if (per === warm) {
+      const b = Math.min(NB - 1, Math.floor(n / nPer * NB));
+      for (let k = 0; k < 3; k++) { if (i[k] < lo[k][b]) lo[k][b] = i[k]; if (i[k] > hi[k][b]) hi[k][b] = i[k]; }
+      ia[n] = i[0];
+      if (prevA !== null && s[0] !== prevA) edges.push([n * dt, s[0]]); prevA = s[0];
+      accV += vN[0]; accN++; if (accN === SUB) { avg.push([(n + 1 - SUB / 2) * dt, accV / SUB]); accV = 0; accN = 0; }
+      if (n === 0) edges.push([0, s[0]]);
+    }
+  }
+  // ripple: what is left after removing the simulated current's own smooth sine (and any offset)
+  let re = 0, im = 0, mean = 0; for (let n = 0; n < nPer; n++) { const a = w * (n + 1) * dt; re += ia[n] * Math.cos(a); im += ia[n] * Math.sin(a); mean += ia[n]; }
+  re *= 2 / nPer; im *= 2 / nPer; mean /= nPer;
+  let dmax = -1e9, dmin = 1e9; for (let n = 0; n < nPer; n++) { const a = w * (n + 1) * dt, d = ia[n] - mean - re * Math.cos(a) - im * Math.sin(a); if (d > dmax) dmax = d; if (d < dmin) dmin = d; }
+  cache = { key, T, I1: Math.hypot(re, im), phi, lo, hi, edges, avg, ripplePP: dmax - dmin, Z };
+  return cache;
+}
+const ZM = new L.Plot("#zoom", { height: 200, xlim: [0, 1], ylim: [-1.25, 3.9], pad: { l: 52, b: 30 } });
+const VP = new L.Plot("#volt", { height: 170, xlim: [0, 10], ylim: [-260, 260], pad: { l: 52, b: 30 } });
+const CP = new L.Plot("#cur", { height: 200, xlim: [0, 10], ylim: [-420, 420], pad: { l: 52, b: 30 } });
+const ui = L.controls("#ctl", {
+  m: { label: "modulation depth m", min: 0.1, max: 1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+  fs: { label: "switching frequency", min: 1, max: 20, step: 1, value: 10, fmt: (v) => v + " kHz" },
+  f: { label: "output frequency (sets motor speed)", min: 10, max: 200, step: 5, value: 100, fmt: (v) => v + " Hz" },
+  btns: { type: "buttons", items: [{ label: "▶ Run", primary: true, id: "play" }] },
+}, () => draw());
+let tc = 0.13;   // cursor: fraction of the output period shown in the zoom window
+const PH = ["s1", "s2", "s3"];
+function draw() {
+  const o = ui.v, fs = o.fs * 1000, sim = simulate(o.m, fs, o.f), T = sim.T, ms = T * 1000, t0 = tc * T, win = 3 / fs;
+  // zoom: carrier, the three references and the three legs' upper-switch states over three carrier periods
+  ZM.setLimits([0, win * 1e6], [-1.25, 3.9]);
+  ZM.clear().axes({ xlabel: "time in the window (µs)", yticks: [-1, 0, 1], yfmt: (v) => v === 0 ? "0" : v > 0 ? "+1" : "−1", ylabel: "" });
+  const xs = L.linspace(0, win, 361);
+  ZM.line(xs.map((x) => x * 1e6), xs.map((x) => carrier(t0 + x, fs)), { color: L.col("ink2"), width: 1.5 });
+  for (let k = 0; k < 3; k++) ZM.line(xs.map((x) => x * 1e6), xs.map((x) => refs(t0 + x, o.m, o.f)[k]), { color: L.col(PH[k]), width: 2.5 });
+  for (let k = 0; k < 3; k++) {
+    const base = 1.55 + (2 - k) * 0.78, pts = xs.map((x) => [x * 1e6, base + (refs(t0 + x, o.m, o.f)[k] > carrier(t0 + x, fs) ? 0.5 : 0)]);
+    ZM.polyline(pts, { color: L.col(PH[k]), width: 2 });
+    ZM.text("ABC"[k] + " upper", 4, ZM.Y(base + 0.25), { px: true, size: 10.5, weight: 600, color: L.col(PH[k]) });
+  }
+  ZM.text("t = " + (t0 * 1000).toFixed(2) + " ms of " + ms.toFixed(1) + " ms", win * 1e6, -1.15, { size: 10.5, align: "right", color: L.col("ink2") });
+  // phase A leg voltage pulses over one output period, with the average per carrier period
+  const X = (t) => t * 1000;
+  VP.setLimits([0, ms], [-260, 260]);
+  VP.clear().axes({ xlabel: "time (ms)", ylabel: "leg A voltage (V)", yticks: [-200, 0, 200] });
+  if (sim.edges.length < 1500) {
+    const pts = []; for (let j = 0; j < sim.edges.length; j++) { const [t, s] = sim.edges[j], tn = j + 1 < sim.edges.length ? sim.edges[j + 1][0] : T, v = (s - 0.5) * VDC; pts.push([X(t), v], [X(tn), v]); }
+    VP.polyline(pts, { color: L.rgba(L.col("s1"), 0.45), width: 1 });
+  } else VP.rect(0, -200, ms, 200, { color: L.col("s1"), alpha: 0.12 });
+  VP.polyline(sim.avg.map(([t, v]) => [X(t), v]), { color: L.col("s4"), width: 2.5 });
+  VP.vline(X(t0), { color: L.col("ink"), dash: [3, 3] });
+  // three phase currents: band from min to max in each pixel column
+  CP.setLimits([0, ms], [-420, 420]);
+  CP.clear().axes({ xlabel: "time (ms)", ylabel: "phase current (A)", yticks: [-400, -200, 0, 200, 400] });
+  for (let k = 0; k < 3; k++) {
+    const tb = L.range(NB).map((b) => X((b + 0.5) / NB * T));
+    CP.band(tb, Array.from(sim.lo[k]), Array.from(sim.hi[k]), { color: L.col(PH[k]), alpha: 0.55 });
+    CP.line(tb, L.range(NB).map((b) => (sim.lo[k][b] + sim.hi[k][b]) / 2), { color: L.col(PH[k]), width: 1.2 });
+  }
+  CP.vline(X(t0), { color: L.col("ink"), dash: [3, 3] });
+  L.readout("#ro", {
+    "leg voltage, average peak": L.fmt(o.m * VDC / 2, 0) + " V", "line voltage": L.fmt(0.6124 * o.m * VDC, 0) + " V RMS",
+    "current peak": L.fmt(sim.I1, 0) + " A", "ripple (peak to peak)": L.fmt(sim.ripplePP, 1) + " A",
+    "motor speed (4 pole pairs)": L.fmt(60 * o.f / POLES, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " rpm", "switching edges": L.fmt(6 * fs, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " per second",
+  });
+}
+ZM.ondraw = draw; VP.ondraw = draw; CP.ondraw = draw;
+L.legend("#leg", [{ label: "phase A", color: L.col("s1"), kind: "line" }, { label: "phase B", color: L.col("s2"), kind: "line" }, { label: "phase C", color: L.col("s3"), kind: "line" }, { label: "triangle carrier", color: L.col("ink2"), kind: "line" }, { label: "average over a carrier period", color: L.col("s4"), kind: "line" }]);
+const loop = L.loop((dt) => { tc = (tc + dt / 8) % 1; draw(); });
+L.playButton(ui.els.play, loop, ["▶ Run", "⏸ Pause"]);
+function init() { tc = 0.13; }
+
+// mechanism flow: one leg and three windings, 0.9 depth, 10 kHz drawn slowed, 100 Hz
+(() => {
+  const m = 0.9, f = 100, fs = 10000, sim = simulate(m, fs, f), f0 = (x) => Math.round(x).toLocaleString("en-US");
+  const legX = (g, k) => g.W * (0.36 + 0.13 * k);
+  const bridge = (g, st, hl) => {   // st: [sA, sB, sC] upper on = 1; hl: what to light
+    const top = 26, bot = g.H * 0.62, xb = 30, xr = g.W * 0.86, mid = (top + bot) / 2;
+    g.line([[xb + 40, top], [legX(g, 2) + 18, top]], { color: "s8", lw: 2.5 }); g.line([[xb + 40, bot], [legX(g, 2) + 18, bot]], { color: "ink2", lw: 2.5 });
+    g.box(xb, mid - 26, 44, 52, { tone: hl.bat ? "s4" : null, text: "400 V", sub: "battery", size: 11.5, glow: hl.bat ? 1 : 0 });
+    g.line([[xb + 66, top], [xb + 66, mid - 5]], { color: "ink", lw: 1.5 }); g.line([[xb + 56, mid - 5], [xb + 76, mid - 5]], { color: "ink", lw: 3 }); g.line([[xb + 56, mid + 5], [xb + 76, mid + 5]], { color: "ink", lw: 3 }); g.line([[xb + 66, mid + 5], [xb + 66, bot]], { color: "ink", lw: 1.5 });
+    g.text(xb + 66, bot + 14, "DC link", { size: 10.5, color: "ink2" });
+    for (let k = 0; k < 3; k++) {
+      const x = legX(g, k), on = st[k], light = hl.legs || hl.leg === k;
+      g.line([[x, top], [x, bot]], { color: "ink2", lw: 1.5 });
+      g.box(x - 17, top + 12, 34, 30, { tone: on ? PH[k] : null, text: on ? "on" : "off", size: 10.5, alpha: light ? 1 : 0.55, glow: on && light ? 1 : 0 });
+      g.box(x - 17, bot - 42, 34, 30, { tone: on ? null : PH[k], text: on ? "off" : "on", size: 10.5, alpha: light ? 1 : 0.55, glow: !on && light ? 1 : 0 });
+      const yo = mid + (k - 1) * 14; g.line([[x, mid], [x + 8, mid], [x + 8, yo], [xr - 36, yo]], { color: PH[k], lw: 2.5 });
+      g.text(x - 24, mid, "ABC"[k], { size: 12, bold: true, color: PH[k] });
+      if (hl.volts) g.chip(x, bot - 56, (on ? "+" : "−") + "200 V", { tone: PH[k], size: 10.5 });
+    }
+    g.box(xr - 36, mid - 34, 64, 68, { tone: hl.motor ? "s7" : null, text: "motor", sub: "3 windings", size: 11.5, glow: hl.motor ? 1 : 0 });
+    return { top, bot, mid };
+  };
+  const strip = (g, opt) => {   // small waveform strip at the bottom
+    const x0 = 40, x1 = g.W - 20, y0 = g.H * 0.72, y1 = g.H - 12, ym = (y0 + y1) / 2, A = (y1 - y0) / 2 * 0.9;
+    g.line([[x0, ym], [x1, ym]], { color: "grid", lw: 1 });
+    const tW = opt.win, n = 400, P = (fn) => L.range(n + 1).map((j) => { const t = opt.t0 + tW * j / n; return [x0 + (x1 - x0) * j / n, ym - A * fn(t)]; });
+    if (opt.carrier) g.line(P((t) => carrier(t, opt.fsd)), { color: "ink2", lw: 1.2 });
+    if (opt.ref) g.line(P((t) => refs(t, m, opt.fd)[0]), { color: "s1", lw: 2.5 });
+    if (opt.pulse) g.line(P((t) => refs(t, m, opt.fd)[0] > carrier(t, opt.fsd) ? 0.95 : -0.95), { color: g.a("s1", 0.6), lw: 1.2 });
+    if (opt.cur) [0, 1, 2].forEach((k) => g.line(P((t) => Math.sin(2 * Math.PI * opt.fd * t - k * 2 * Math.PI / 3 - sim.phi) + (opt.rip ? 0.06 * carrier(t + k * 1e-3, opt.fsd) : 0)), { color: PH[k], lw: 2 }));
+    if (opt.label) g.text(x0, y0 - 2, opt.label, { size: 10.5, color: "ink2", align: "left" });
+    return { x0, x1, y0, y1 };
+  };
+  const steps = [
+    { how: 0, title: "400 V on the DC link", dur: 3.5, text: "The battery holds 400 V across the DC-link capacitor. Three legs, A, B and C, each with an upper and a lower switch, connect it to the motor's three windings. In each leg exactly one of the two switches is on.",
+      draw(g, p) { bridge(g, [1, 0, 0], { bat: true }); } },
+    { how: 1, title: "Sine against triangle", dur: 5, text: "For leg A the controller compares the sine reference (depth 0.9) with a 10 kHz triangle. While the sine is above the triangle the upper switch is on: phase A sees +200 V; below it, −200 V. Drawn here with a slower carrier so the pulses are visible.",
+      draw(g, p) { const t = 0.0025 + p * 0.0015; bridge(g, [refs(t, m, f)[0] > carrier(t, 600) ? 1 : 0, 0, 1], { leg: 0, volts: true }); const S = strip(g, { t0: 0.0, win: 0.01, fd: f, fsd: 600, carrier: true, ref: true, label: "leg A: sine reference and triangle carrier (carrier slowed down)" }); g.line([[S.x0 + (S.x1 - S.x0) * (t / 0.01), S.y0], [S.x0 + (S.x1 - S.x0) * (t / 0.01), S.y1]], { color: "ink", lw: 1.5, dash: [3, 3] }); } },
+    { how: 2, title: "Wide and narrow pulses", dur: 4.5, text: "Near the sine's peak the upper switch is on for most of each period, near its trough for very little. Averaged over each carrier period, the leg's voltage is the sine itself, peaking at 0.9 × 200 = 180 V.",
+      draw(g, p) { bridge(g, [1, 0, 1], { leg: 0 }); strip(g, { t0: 0, win: 0.01 * Math.max(0.05, p), fd: f, fsd: 600, pulse: true, ref: true, label: "leg A: switched voltage and its average (the sine)" }); } },
+    { how: 3, title: "The windings smooth the current", dur: 4.5, text: "The windings' inductance (1.5 mH) cannot let the current jump: it follows the average voltage as a sine of " + f0(sim.I1) + " A peak, with a ripple of only about " + sim.ripplePP.toFixed(1) + " A at the 10 kHz switching frequency.",
+      draw(g, p) { bridge(g, [1, 0, 1], { motor: true }); strip(g, { t0: 0, win: 0.01 * Math.max(0.05, p), fd: f, fsd: 600, cur: true, rip: true, label: "phase currents (ripple exaggerated)" }); } },
+    { how: 4, title: "Three phases, a rotating field", dur: 5, text: "Legs B and C do the same with references 120° behind. The three currents make the motor's rotating field: at 100 Hz and 4 pole pairs it turns at 1,500 rpm. A higher frequency spins it faster; a larger depth gives more voltage and current.",
+      draw(g, p) { const t = 0.002 + p * 0.008; bridge(g, [0, 1, 2].map((k) => refs(t, m, f)[k] > 0 ? 1 : 0), { legs: true, motor: true }); const S = strip(g, { t0: 0, win: 0.02, fd: f, fsd: 600, cur: true, label: "three currents, 120° apart (two cycles of 100 Hz)" }); g.line([[S.x0 + (S.x1 - S.x0) * (t / 0.02), S.y0], [S.x0 + (S.x1 - S.x0) * (t / 0.02), S.y1]], { color: "ink", lw: 1.5, dash: [3, 3] }); } },
+  ];
+  L.flow({ title: "Watch the inverter build three phases from DC", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

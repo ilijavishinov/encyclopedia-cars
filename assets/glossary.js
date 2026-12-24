@@ -25,7 +25,7 @@
   G("stopping distance", "Thinking distance plus braking distance: the whole distance from seeing a hazard to standing still.", "stopping-distance");
   G("deceleration", "The rate at which speed falls, in m/s²; a hard stop on a dry road is about 8–10 m/s² (0.8–1 g).", "stopping-distance");
   G("two-second gap|two-second rule", "The minimum following gap on fast roads: let at least two seconds pass between the car ahead passing a mark and you passing it; double it in the wet.", "stopping-distance");
-  G("four-stroke cycle|four-stroke engine|Otto cycle", "The engine cycle of intake, compression, power and exhaust strokes, taking two crankshaft turns; used by almost all petrol car engines.", "four-stroke-cycle");
+  G("four-stroke cycle|four-stroke engine", "The engine cycle of intake, compression, power and exhaust strokes, taking two crankshaft turns; used by almost all petrol car engines.", "four-stroke-cycle");
   G("top dead centre|top dead center|TDC", "The piston's highest position, where it stops for an instant and reverses: the cylinder volume is smallest.", "four-stroke-cycle");
   G("bottom dead centre|bottom dead center|BDC", "The piston's lowest position, where the cylinder volume is largest.", "four-stroke-cycle");
   G("crankshaft", "The engine shaft with offset crank pins that turns the pistons' up-and-down motion into rotation.", "four-stroke-cycle");
@@ -36,7 +36,7 @@
   G("spark plug", "The part screwed into the cylinder head whose electrode gap sparks to ignite the compressed charge in a petrol engine.", "ignition-system");
   G("spark advance|ignition timing|spark timing", "How many crank degrees before top dead centre the spark fires; set so the pressure peaks shortly after top dead centre.", "four-stroke-cycle");
   G("MBT|minimum advance for best torque", "The spark timing that gives the most torque from a given charge; advancing further only raises pressure and knock risk.", "four-stroke-cycle");
-  G("compression ratio", "The cylinder volume with the piston at the bottom divided by the volume left at the top; about 10–13 : 1 for petrol engines, 15–20 : 1 for diesels.", "four-stroke-cycle");
+  G("compression ratio", "The cylinder volume with the piston at the bottom divided by the volume left at the top; about 10–13 : 1 for petrol engines, 15–20 : 1 for diesels.", "otto-cycle");
   G("swept volume|engine displacement|cubic capacity", "The volume the pistons sweep in one stroke, summed over all cylinders: bore area times stroke times number of cylinders.", "four-stroke-cycle");
   G("pressure–volume diagram|p–V diagram|indicator diagram", "A plot of cylinder pressure against cylinder volume over one engine cycle; the area of the loop is the work the cycle does.", "four-stroke-cycle");
   G("mean effective pressure|BMEP|IMEP|brake mean effective pressure|indicated mean effective pressure", "The steady pressure that, acting on the pistons for one stroke, would do the same work as one real cycle: work per cycle divided by displacement. A size-free measure of how hard an engine works.", "torque-power-curves");
@@ -131,7 +131,7 @@
   G("side gear", "The bevel gear in a differential that drives one half shaft and its wheel; the spider gears mesh with both side gears.", "differential");
   G("ring gear|crown wheel", "The large gear of the final drive, bolted to the differential's cage and driven by the pinion from the gearbox.", "differential");
   G("track width", "The distance between the centres of the left and right wheels of one axle: about 1.5 m on a car.", "differential");
-  G("limited-slip differential|LSD", "A differential that sends more torque to the wheel with more grip, using clutches, special gears or a viscous coupling, up to a set bias ratio.", "differential");
+  G("limited-slip differential|LSD", "A differential that sends more torque to the wheel with more grip, using clutches, special gears or a viscous coupling, up to a set bias ratio.", "limited-slip-differential");
   G("traction control", "An electronic system that stops a driven wheel from spinning by braking it and reducing engine torque.", "traction-control");
 
   G("slip ratio|wheel slip|brake slip", "How much slower (braking) or faster (driving) a tyre's tread moves than the road beneath it, as a share of the road speed: 0 for free rolling, 100 per cent for a locked wheel.", "tyre-slip-curve");
@@ -242,7 +242,7 @@
   G("adaptive cruise control|ACC|Distronic", "Cruise control with a radar (or camera) that also keeps a set time gap to the vehicle ahead, slowing down and speeding up with it, with limited braking.", "adaptive-cruise-control");
   G("time gap|time headway", "The distance to the vehicle ahead measured in seconds: how long it would take you to reach the spot where it is now.", "adaptive-cruise-control");
   G("feedback loop|closed loop|closed-loop control", "A control scheme that keeps measuring the result, compares it with the target and corrects the difference, again and again.", "adaptive-cruise-control");
-  G("automotive radar|radar sensor|FMCW radar", "A radio sensor, usually working at 76–77 GHz, that measures the distance, closing speed and direction of objects ahead from the echoes of its waves.", "adaptive-cruise-control");
+  G("automotive radar|radar sensor|FMCW radar", "A radio sensor, usually working at 76–77 GHz, that measures the distance, closing speed and direction of objects ahead from the echoes of its waves.", "automotive-radar");
   G("Doppler effect|Doppler shift", "The change in a wave's frequency when the source or reflector moves: an echo from something coming closer returns at a higher frequency.", "adaptive-cruise-control");
   G("take-over warning|take-over request", "An alarm from a driver-assistance system telling the driver to take control at once, because the situation needs more than the system may do.", "adaptive-cruise-control");
   G("lithium-ion cell|lithium-ion battery|Li-ion", "A rechargeable cell in which lithium ions move between a graphite anode and a metal-oxide cathode; the battery type of phones, laptops and electric cars.", "lithium-ion-cells");
@@ -259,7 +259,7 @@
   G("cut-off voltage|cutoff voltage", "The lowest voltage a cell may be discharged to; below it the cell can be damaged, so the battery counts as empty there.", "lithium-ion-cells");
   G("Arrhenius law|Arrhenius equation", "The rule that chemical reactions speed up exponentially with temperature; it explains why batteries lose power in the cold.", "lithium-ion-cells");
   G("battery management system|BMS|battery management", "The electronics that watch every cell's voltage and temperature in a battery pack, estimate its charge and set how much current it may take or give.", "lithium-ion-cells");
-  G("inverter", "Power electronics that turn a battery's direct current into alternating current of any frequency and strength (and back), to drive an electric motor.", "electric-motors");
+  G("inverter", "Power electronics that turn a battery's direct current into alternating current of any frequency and strength (and back), to drive an electric motor.", "inverter");
   G("permanent-magnet synchronous motor|PMSM|permanent-magnet motor|magnet motor", "An AC motor whose rotor carries permanent magnets, so it turns exactly in step with the stator's rotating field; the most common EV drive motor.", "electric-motors");
   G("induction motor|asynchronous motor", "An AC motor whose rotor is a cage of metal bars: the rotating field induces currents in them, which make the rotor follow, always turning slightly slower than the field.", "electric-motors");
   G("rotating magnetic field|rotating field", "The magnetic field of three alternating currents fed into windings set 120° apart: it keeps a constant strength and turns at a speed set by the frequency.", "electric-motors");
@@ -323,6 +323,38 @@
   G("heating value|lower heating value", "The heat released by burning a fuel completely, without counting the heat in the water vapour: about 43 MJ per kg of petrol or diesel, 32 MJ per litre of petrol and 36 MJ per litre of diesel.", "energy-flow-sankey");
   G("drive cycle|driving cycle|test cycle", "A fixed speed-versus-time schedule driven on a test bench to measure consumption and emissions, such as the EPA city (FTP-75) and highway tests or Europe's WLTP.", "energy-flow-sankey");
   G("parasitic losses", "Energy an engine spends driving its own helpers, such as the water, oil and fuel pumps and the alternator.", "energy-flow-sankey");
+
+  G("Otto cycle|air-standard Otto cycle|ideal Otto cycle", "The idealised petrol-engine cycle: compression and expansion with no heat loss and heat added and removed at constant volume; its efficiency, 1 − 1/r^(γ−1), depends only on the compression ratio.", "otto-cycle");
+  G("thermal efficiency", "The share of the heat from the fuel that an engine turns into work; about 60 per cent for the ideal Otto cycle at 10 : 1, 30–40 per cent for real car engines.", "otto-cycle");
+  G("adiabatic|isentropic", "Describes a compression or expansion so quick (or so well insulated) that no heat flows in or out; the gas heats up when squeezed and cools when it expands.", "otto-cycle");
+  G("ratio of specific heats|heat capacity ratio|adiabatic index", "The gas property γ = cp / cv: 1.4 for cold air, about 1.3 for hot burnt gas; it sets how much a gas heats up when squeezed without losing heat.", "otto-cycle");
+  G("Carnot efficiency|Carnot limit", "The highest efficiency any heat engine could reach between a hot and a cold temperature, 1 − T_cold / T_hot (temperatures in kelvin).", "otto-cycle");
+
+  G("torque bias ratio|bias ratio|TBR", "How many times more torque a limited-slip differential can give the gripping wheel than the slipping one; typically about 2.5–4 : 1 for a Torsen.", "limited-slip-differential");
+  G("Torsen|Torsen differential", "A gear-type limited-slip differential whose worm gears rub against their housing in proportion to the torque they carry, giving a nearly constant torque bias ratio.", "limited-slip-differential");
+  G("locking differential|differential lock|diff lock", "A differential that can join both wheels so they turn together, letting the wheel with grip take all the torque its tyre can hold; for slow off-road use.", "limited-slip-differential");
+  G("viscous coupling", "Interleaved plates in thick silicone fluid that drag harder the faster one set turns against the other; used as a simple limited-slip device, mostly between the axles of 4WD cars.", "limited-slip-differential");
+  G("torque vectoring", "Sending more drive torque on purpose to the outer wheel in a bend, with controlled clutches or brakes, to help the car turn.", "limited-slip-differential");
+
+  G("pulse-width modulation|PWM", "Controlling an average voltage by switching fully on and off very fast and varying the share of time spent on; an inverter shapes its pulses so the average traces a sine wave.", "inverter");
+  G("IGBT|insulated-gate bipolar transistor", "A power transistor that can switch hundreds of amperes at hundreds of volts on and off thousands of times a second; the classic switch of EV and hybrid inverters.", "inverter");
+  G("silicon carbide|SiC|SiC MOSFET", "A semiconductor material for power transistors that switch faster and waste less energy than silicon ones, and tolerate higher temperatures and voltages; used in many newer EV inverters.", "inverter");
+  G("DC link|DC-link capacitor", "The large capacitor across the battery terminals inside an inverter, which supplies the fast current pulses; it can stay charged after shutdown.", "inverter");
+  G("switching frequency", "How many times per second an inverter's transistors switch on and off (about 5–20 kHz in cars); higher gives smoother current but more switching losses.", "inverter");
+  G("modulation depth|modulation index", "How large the inverter's sine reference is compared with its triangle carrier, from 0 to 1; it sets the output voltage as a share of what the battery allows.", "inverter");
+  G("current ripple|ripple current", "The small sawtooth wiggle on a current made by switching, at the switching frequency; it shrinks with higher inductance and faster switching.", "inverter");
+
+  G("chirp|frequency chirp", "A radio signal whose frequency rises (or falls) steadily over a short time; car radars send chirps sweeping a few hundred megahertz to a few gigahertz around 77 GHz.", "automotive-radar");
+  G("beat frequency", "The difference frequency that comes out when two signals of slightly different frequency are mixed; in an FMCW radar it is proportional to the target's distance.", "automotive-radar");
+  G("range resolution", "The smallest difference in distance at which a radar still sees two objects as separate, c / 2B: 0.5 m with 300 MHz of sweep, 15 cm with 1 GHz.", "automotive-radar");
+  G("sweep bandwidth", "How far a radar's chirp sweeps in frequency; the wider the sweep, the finer the range resolution.", "automotive-radar");
+  G("Fourier transform|fast Fourier transform|FFT", "A calculation that splits a signal into the frequencies it contains; a radar uses it to turn its beat signal into one peak per object.", "automotive-radar");
+  G("sensor fusion", "Combining what several sensors (radar, camera, sometimes lidar) report into one picture of the road, using each sensor's strengths.", "automotive-radar");
+
+  G("variable valve timing|VVT|cam phaser|camshaft phaser", "Turning a camshaft a little against its drive sprocket while the engine runs, usually with an oil-driven vane phaser, so the valves open and close earlier or later to suit the engine speed and load.", "variable-valve-timing");
+  G("variable valve lift|VTEC|lobe switching", "Changing how far and how long a valve opens, for example by locking its rocker arm onto a taller cam lobe at high rpm (Honda's VTEC) or by a continuously variable linkage (BMW's Valvetronic).", "variable-valve-timing");
+  G("internal EGR|internal exhaust-gas recirculation", "Burnt gas deliberately kept in the cylinder, or drawn back into it, by longer valve overlap; it lowers combustion temperature and NOx and reduces throttling at part load.", "variable-valve-timing");
+  G("intake valve closing|IVC", "The crank angle at which the intake valve shuts, usually 30–70° after bottom dead centre; it decides how much of the charge is trapped at each engine speed.", "variable-valve-timing");
 
   window.GLOSSARY = out;
 })();

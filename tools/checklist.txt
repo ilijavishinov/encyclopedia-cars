@@ -19,13 +19,13 @@ Magnetism & induction | a current makes a magnetic field and a changing field in
 The four-stroke cycle | intake, compression, power and exhaust take two crankshaft turns, and only one stroke in four pushes on the crank | four-stroke-cycle
 Pistons, connecting rods & crankshaft | the crank-slider turns the piston's back-and-forth motion into rotation; the piston moves fastest near mid-stroke and gas force becomes torque through the crank's changing lever arm
 Bore, stroke, displacement & compression ratio | displacement is the volume all pistons sweep, and the compression ratio, (swept + clearance volume) ÷ clearance volume, is how hard the mixture is squeezed
-The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at constant volume, and its efficiency 1 − 1/r^(γ−1) rises with compression ratio r until knock sets the limit
+The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at constant volume, and its efficiency 1 − 1/r^(γ−1) rises with compression ratio r until knock sets the limit | otto-cycle
 Diesel engines & the Diesel cycle | a diesel squeezes air alone until it is hot enough to ignite injected fuel, runs without a throttle and uses a high compression ratio, which makes it more efficient
 Atkinson & Miller cycles | closing the intake valve late (or early, with boost) makes expansion longer than compression, gaining efficiency at the cost of power per litre; most hybrids use this
 Combustion, knock & octane | the flame needs time to cross the chamber so the spark fires early, and if the unburnt end gas self-ignites first it knocks; higher-octane fuel resists that
 Camshafts & the valvetrain | cam lobes push the valves open at the right crank angles; lift, duration and overlap shape how the engine breathes, and the cam turns at half crank speed | camshaft-valvetrain
 Timing belts, chains & valve timing | the belt or chain keeps the camshafts in step with the crankshaft; if it slips or snaps on an interference engine, valves hit pistons
-Variable valve timing & lift | cam phasers shift valve timing and switchable lobes change lift with rpm and load, widening the torque curve and cutting fuel use and emissions
+Variable valve timing & lift | cam phasers shift valve timing and switchable lobes change lift with rpm and load, widening the torque curve and cutting fuel use and emissions | variable-valve-timing
 Torque & power curves | an engine's torque varies with rpm and power is torque × rpm (kW = N·m × rpm ÷ 9549), so peak power arrives above peak torque | torque-power-curves
 Engine layouts, firing order & balance | inline, V and flat engines differ in smoothness because their pistons' shaking forces cancel differently; firing order and balance shafts deal with the rest
 
@@ -66,7 +66,7 @@ CVT: belt & pulleys | two variable-width pulleys change the belt's working diame
 Dual-clutch transmission | two clutches feed the odd and even gears on separate shafts; the next gear is preselected, so a shift is just a swap from one clutch to the other
 Driveshafts, U-joints & CV joints | a single universal joint at an angle speeds the output up and slows it down twice per turn; phased pairs or constant-velocity joints cancel that, which front-wheel drive needs
 The differential | an open differential lets the outer wheel turn faster in a bend while splitting torque equally, so if one wheel is on ice the other gets almost nothing | differential
-Limited-slip & locking differentials | clutch, gear (Torsen) and viscous differentials send more torque to the wheel with grip, up to a bias ratio, while a locker makes both wheels turn together
+Limited-slip & locking differentials | clutch, gear (Torsen) and viscous differentials send more torque to the wheel with grip, up to a bias ratio, while a locker makes both wheels turn together | limited-slip-differential
 Front-, rear- & all-wheel drive | where the driven wheels are decides how much traction you get, because accelerating moves weight off the front axle and onto the rear
 4WD, AWD & transfer cases | a centre differential or clutch shares torque between the axles; part-time 4WD locks them, which winds up the driveline in grippy turns, and low range multiplies torque
 
@@ -125,7 +125,7 @@ Electronic stability control (ESC) | ESC compares the yaw the driver asks for (f
 Rollover & vehicle stability | a vehicle tips when the cornering force times CG height beats its weight times half its track, so tall narrow vehicles have a lower threshold
 
 ## Driver assistance
-Automotive radar | a radar sends a frequency-swept chirp; the frequency offset of the echo gives the distance and its Doppler shift the closing speed, even in rain or fog
+Automotive radar | a radar sends a frequency-swept chirp; the frequency offset of the echo gives the distance and its Doppler shift the closing speed, even in rain or fog | automotive-radar
 Cruise & adaptive cruise control | cruise control is a feedback loop on speed, and adaptive cruise adds radar to hold a time gap to the car ahead, braking and accelerating with it | adaptive-cruise-control
 Automatic emergency braking | the car estimates the time to collision, warns, then brakes partly and fully; detection delay, speed and road grip decide whether it avoids the crash or only softens it
 Cameras & lane detection | a camera finds lane lines by looking for bright edges in the image and fitting lines through them; glare, rain and worn paint make that harder
@@ -141,7 +141,7 @@ Battery packs: series & parallel | cells in series add voltage and in parallel a
 Battery management system (BMS) | the BMS watches every cell's voltage and temperature, estimates the state of charge, balances the cells and opens the contactors if anything leaves its safe limits
 Battery temperature, ageing & health | batteries like mild conditions: cold cuts power and charging speed, heat and long spells at full charge speed up ageing, and capacity fades slowly over years
 Electric motors | stator currents make a rotating magnetic field that drags the rotor round, giving full torque from standstill until power levels off at higher speed | electric-motors
-Inverters: DC to three-phase AC | transistors switch the battery's DC thousands of times a second (PWM) to build three sine-wave currents whose frequency sets the motor's speed
+Inverters: DC to three-phase AC | transistors switch the battery's DC thousands of times a second (PWM) to build three sine-wave currents whose frequency sets the motor's speed | inverter
 Charging: AC, DC & charging curves | home AC charging goes through the car's on-board charger at a few kW, DC fast chargers feed the pack directly, and the power tapers as the battery fills | ev-charging
 EV range & efficiency | range depends on energy per km: aero drag rises with speed squared, cabin heating can take a big share in winter, and regen wins some back
 Hybrid architectures | mild, full and plug-in hybrids, and series, parallel and power-split layouts, route power between engine, motors, battery and wheels in different ways

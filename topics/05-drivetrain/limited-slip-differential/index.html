@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limited-slip &amp; locking differentials</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="limited-slip-differential">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>An open differential is fair to a fault: it always gives both wheels the same torque. Put one wheel on ice and the ice decides for both, because the ice wheel can only resist a little torque before it spins, and the wheel on dry tarmac gets no more than that. A limited-slip differential adds a brake between the two wheels. As soon as one wheel starts to run away from the other, friction inside the differential holds it back, and the torque it holds back goes to the slower wheel, the one with grip. The "limited" part is how much: a limited-slip differential can give the gripping wheel a few times the slipping wheel's torque (its bias ratio), while a locking differential ties both wheels together so the gripping wheel can take everything its own tyre can hold.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>An open differential splits the drive torque equally. With one wheel on ice (μ = 0.1) both wheels get only the 96 N·m the ice wheel can hold: about 620 N of push, too little to climb a 6 per cent slope.</li>
+    <li>The slippery wheel starts to turn faster than the other. In a limited-slip differential that speed difference rubs something: a pack of clutch plates, worm gears pressed against their housing, or a thick fluid between plates.</li>
+    <li>The friction holds the fast wheel back and passes the torque it takes to the slow wheel, up to the bias ratio: with 3 : 1 the dry wheel gets 288 N·m, and the push doubles to about 1,240 N. The car climbs.</li>
+    <li>If one wheel has no grip at all (lifted in the air), three times zero is zero: a gear-type differential gives nothing. A clutch type's spring preload still passes a little, and traction control can brake the free wheel to give the differential something to push against.</li>
+    <li>A locking differential joins both wheels to turn as one. The gripping wheel can then take everything up to its own grip, about 860 N·m here, but in a bend the wheels can no longer turn at different speeds, so lockers are only for slow going off road.</li>
+  </ol>
+</div>
+<h2>From Grand Prix cars to every hot hatch</h2>
+<p>The trouble of the <a href="../../05-drivetrain/differential/index.html">open differential</a> showed first in racing. Ferdinand Porsche's mid-engined Auto Union Grand Prix cars of the 1930s had so much power that the inside rear wheel spun away out of every slow corner; in the mid-1930s the gear maker ZF built them a limited-slip differential, and ZF still supplies Porsche's. Clutch-pack units (Salisbury and "Powr-Lok" types) spread to American cars in the 1950s, often under trade names such as Positraction. In 1958 the American inventor Vernon Gleasman patented a differential with worm gears whose friction depends on the torque passing through them; the Gleason company made it from the early 1980s as the Torsen (from "torque sensing"), and Audi used it as the centre differential of its quattro cars. Viscous couplings, sealed packs of plates in thick silicone fluid, came in the 1980s for four-wheel-drive cars. Today many cars do the job with the brakes instead (an "electronic differential lock", part of <a href="../../10-safety-systems/traction-control/index.html">traction control</a>), and some use computer-controlled clutches that can push torque to either wheel on purpose (torque vectoring).</p>
+$$ \text{TBR} = \frac{T_{\text{high}}}{T_{\text{low}}} \le B $$
+<span class="fx"><b>In words:</b> the torque bias ratio is how many times more torque the slower, gripping wheel can get than the faster, slipping one. An open differential is 1 : 1 (apart from a little internal friction). Torsen units are typically made between about 2.5 : 1 and 4 : 1; with 3 : 1 one wheel can take three quarters of the total and the other a quarter.<span class="sym">TBR — torque bias ratio (no unit); $T_{\text{high}}$, $T_{\text{low}}$ — torque on the gripping and on the slipping half shaft (N·m); $B$ — the largest ratio the differential's internal friction allows</span></span>
+$$ T_{\text{low}} = \mu_{\text{low}}\, N\, r, \qquad F = \frac{T_{\text{low}} + \min(B\,T_{\text{low}} + T_{\text{pre}},\; T_{\text{high,max}})}{r} $$
+<span class="fx"><b>In words:</b> the slipping wheel can only pass the torque its grip allows; the other wheel gets the bias ratio times that, plus any preload, but never more than its own tyre can hold. The car's push is the sum of the two torques divided by the wheel radius. Everything is proportional to the weaker grip: on ice, three times not very much is still not very much, but it can be the difference between climbing a driveway and not.<span class="sym">$\mu_{\text{low}}$ — friction coefficient under the slipping wheel; $N$ — load on each driven wheel (N; 3,090 N in the lab); $r$ — wheel radius (m; 0.31 m); $T_{\text{pre}}$ — preload torque from springs in a clutch-type unit (N·m; 80 N·m in the lab, 0 for a Torsen); $T_{\text{high,max}} = \mu_{\text{high}} N r$ — the most the gripping wheel can hold (N·m); $F$ — total push of the axle on the road (N)</span></span>
+$$ F_{\text{need}} = m\,g\,(\sin\theta + C_{rr}\cos\theta) $$
+<span class="fx"><b>In words:</b> to pull away up a slope the axle must push harder than gravity pulls the car back down plus the tyres' rolling resistance. A 1,400 kg car on a 6 per cent slope (6 m of rise per 100 m) needs about 990 N; on the level, only about 165 N.<span class="sym">$F_{\text{need}}$ — push needed to start moving (N); $m$ — car mass (kg); $g$ — 9.81 m/s²; $\theta$ — slope angle (a slope of $s$ per cent has $\tan\theta = s/100$); $C_{rr}$ — rolling-resistance coefficient (0.012)</span></span>
+<h2>Four ways to share the torque</h2>
+<p><b>Clutch pack.</b> Friction plates sit between each side gear and the differential case, splined alternately to each. Springs press them together a little all the time (the preload), and in "ramp" types the drive torque itself pushes the side gears apart and squeezes the plates harder, so the locking grows with the throttle. The ramp angles can differ for accelerating and for coasting ("1.5-way" and "2-way" units). The plates wear and need the right oil with friction modifiers; a worn unit chatters in tight turns or behaves like an open differential.</p>
+<p><b>Torsen and other gear types.</b> Worm or helical gears in pockets of the case are pressed against their housing by the forces of the torque they carry: the friction is proportional to the torque, so the bias ratio stays roughly constant. They react instantly, do not wear like clutches and are smooth on the road, but with zero torque on one side they pass zero torque: a lifted wheel defeats them, which is why such cars rely on brake-based traction control as a backup.</p>
+<p><b>Viscous coupling.</b> Interleaved plates in silicone fluid: the faster one set turns against the other, the harder the fluid drags. It works only after a wheel has started to slip, and gently; it is cheap and was common between the axles of four-wheel-drive cars. <b>Locker.</b> A dog clutch, worked by air, a cable, an electric solenoid or a ratchet mechanism, joins one side gear to the case so both wheels turn together. It gives the most traction but fights every bend (in a 10 m turn the outer wheel wants to go 17 per cent faster), so it is switched in only at low speed on loose ground.</p>
+<div class="callout"><b>Common misconception</b>"A limited-slip differential sends the power to the wheel with grip." It sends more torque to it, but only a multiple of what the slipping wheel can hold. With one wheel on wet ice or in the air, a gear-type limited-slip differential is no better than an open one, and a clutch type gives only its preload.</div>
+<div class="callout"><b>What to ask your mechanic</b>Clutch-type differentials need a specific oil, often with a friction-modifier additive; the wrong oil makes them judder in slow turns or stop working. A whine that changes with speed, a clunk when you get on and off the throttle, or chatter on full lock in a car park are worth having checked. Never let one wheel spin for long in snow or mud with any differential: the parts inside overheat.</div>
+<p><b>About the model.</b> A rear-wheel-drive car of 1,400 kg with 45 per cent of its weight on the rear axle (3,090 N on each rear wheel), 0.31 m wheels and a fixed 1,500 N·m on the ring gear (first gear, a firm push on the throttle). Each wheel can pass at most $\mu N r$; the differential gives the gripping wheel at most $B$ times the slipping wheel's torque, plus an 80 N·m preload for the clutch type; when neither wheel slips, both get half. The viscous coupling is left out because its torque depends on how fast the wheels slip, not only on grip. Weight transfer onto the rear axle as the car climbs and pulls away, and rolling back on the slope, are left out; a wheel spinning on ice is drawn with fast-moving tread marks.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (open differential, left wheel on ice μ = 0.10, right on dry μ = 0.90, 6 per cent slope): both wheels get 96 N·m, the push is 618 N against the 987 N needed, and the car stays put while the ice wheel spins. Press ▶ Pull away.</li>
+  <li>Switch to the Torsen (bias ratio 3 : 1): the dry wheel now gets 287 N·m, the push doubles to 1,236 N and the car climbs. The clutch type with its preload gives 1,494 N.</li>
+  <li>Set the left grip to 0 (wheel in the air): the open and the Torsen both give 0 N, the clutch type 258 N (only on level ground, which needs 165 N, would it creep away), and the locker 2,781 N.</li>
+  <li>Set both grips to 0.30 (even snow): all four give the same 1,854 N. A limited-slip differential only helps when the grip under the two wheels is different.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), final drives, differential locks and limited-slip differentials; H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions: Fundamentals, Selection, Design and Application" (2nd ed., Springer, 2011), chapter on differentials and locking differentials; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter on acceleration performance; V. Gleasman, US patent 2,859,641 (1958), "Differential gear mechanism"; JTEKT Torsen North America, "Torsen traction: how it works" (torque bias ratio); ZF Friedrichshafen AG, heritage pages on limited-slip differentials for Porsche.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="axle"></canvas></div>
+<div class="viz"><canvas id="bars"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const M = 1400, G = 9.81, NW = M * G * 0.45 / 2, RW = 0.31, TIN = 1500, PRE = 80, CRR = 0.012;
+const TYPES = { open: "open differential", clutch: "clutch-pack LSD", torsen: "Torsen (gear LSD)", locked: "locked (locker)" };
+const need = (s) => { const th = Math.atan(s / 100); return M * G * (Math.sin(th) + CRR * Math.cos(th)); };
+function split(type, muL, muR, B) {   // torque on each wheel, who spins, total push
+  const cL = muL * NW * RW, cR = muR * NW * RW, lo = Math.min(cL, cR), hi = Math.max(cL, cR), loIsL = cL <= cR;
+  let tLo, tHi, spinLo = false, spinHi = false;
+  if (TIN / 2 <= lo + 1e-9) { tLo = tHi = TIN / 2; }
+  else {
+    const allow = type === "open" ? lo : type === "clutch" ? B * lo + PRE : type === "torsen" ? B * lo : Infinity;
+    tLo = lo; tHi = Math.min(TIN - lo, allow, hi); spinLo = true; spinHi = tHi >= hi - 1e-9 && hi < TIN - lo;
+  }
+  const TL = loIsL ? tLo : tHi, TR = loIsL ? tHi : tLo;
+  return { cL, cR, TL, TR, spinL: loIsL ? spinLo : spinHi, spinR: loIsL ? spinHi : spinLo, push: (tLo + tHi) / RW, tbr: tLo > 0 ? tHi / tLo : (tHi > 0 ? Infinity : 1) };
+}
+const surf = (mu) => mu < 0.05 ? "in the air" : mu < 0.2 ? "ice" : mu < 0.45 ? "snow" : mu < 0.75 ? "wet" : "dry";
+// top view of the rear axle with the differential; st: {TL, TR, spinL, spinR, muL, muR, type, pos, rotL, rotR}
+function drawAxle(cx, col, x0, y0, w, h, st) {
+  const ink = col("ink"), ink2 = col("ink2"), mid = x0 + w / 2, ay = y0 + h * 0.56, tw = Math.min(w * 0.5, 300), ww = Math.min(30, w * 0.06), wl = Math.min(h * 0.34, 74);
+  cx.save(); cx.font = "11px sans-serif"; cx.textBaseline = "middle"; cx.textAlign = "center";
+  // road: two surface strips, moving marks show the car's progress
+  [[-1, st.muL], [1, st.muR]].forEach(([sg, mu]) => {
+    const xs = mid + sg * tw / 2 - 45, wd = 90;
+    cx.globalAlpha = mu < 0.05 ? 0.06 : 0.12 + 0.45 * (1 - mu); cx.fillStyle = col("s1"); cx.fillRect(xs, y0, wd, h); cx.globalAlpha = 1;
+    cx.strokeStyle = ink2; cx.lineWidth = 1; cx.setLineDash([10, 14]); cx.lineDashOffset = -(st.pos || 0) * 40;
+    cx.beginPath(); cx.moveTo(xs + 4, y0 + h); cx.lineTo(xs + 4, y0); cx.moveTo(xs + wd - 4, y0 + h); cx.lineTo(xs + wd - 4, y0); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle = ink2; cx.fillText(surf(mu) + ", μ " + mu.toFixed(2), mid + sg * tw / 2, y0 + h - 10);
+  });
+  // half shafts and the differential case
+  const sh = (x1, x2, tone) => { cx.strokeStyle = col(tone); cx.lineWidth = 6; cx.beginPath(); cx.moveTo(x1, ay); cx.lineTo(x2, ay); cx.stroke(); };
+  sh(mid - tw / 2 + ww / 2, mid - 34, "s1"); sh(mid + 34, mid + tw / 2 - ww / 2, "s2");
+  cx.strokeStyle = col("s4"); cx.lineWidth = 5; cx.beginPath(); cx.moveTo(mid, ay + 30); cx.lineTo(mid, y0 + h); cx.stroke();
+  cx.fillStyle = L.rgba(col("s3"), 0.25); cx.strokeStyle = col("s3"); cx.lineWidth = 2; cx.beginPath(); cx.roundRect(mid - 34, ay - 30, 68, 60, 8); cx.fill(); cx.stroke();
+  // what is inside, by type
+  cx.strokeStyle = ink; cx.lineWidth = 1.5;
+  if (st.type === "clutch") for (let k = 0; k < 4; k++) [-1, 1].forEach((sg) => { const x = mid + sg * (12 + k * 4.5); cx.beginPath(); cx.moveTo(x, ay - 18); cx.lineTo(x, ay + 18); cx.stroke(); });
+  else if (st.type === "torsen") for (let k = -2; k <= 2; k++) { cx.beginPath(); cx.moveTo(mid - 22 + k * 9, ay - 16); cx.lineTo(mid - 14 + k * 9, ay + 16); cx.stroke(); }
+  else if (st.type === "locked") { cx.fillStyle = ink; for (let k = -2; k <= 2; k++) cx.fillRect(mid - 3, ay + k * 7 - 2, 6, 4); cx.beginPath(); cx.moveTo(mid - 22, ay); cx.lineTo(mid + 22, ay); cx.stroke(); }
+  else { cx.beginPath(); cx.arc(mid, ay - 12, 7, 0, 7); cx.arc(mid, ay + 12, 7, 0, 7); cx.stroke(); cx.beginPath(); cx.moveTo(mid - 18, ay - 14); cx.lineTo(mid - 18, ay + 14); cx.moveTo(mid + 18, ay - 14); cx.lineTo(mid + 18, ay + 14); cx.stroke(); }
+  cx.fillStyle = ink; cx.font = "600 11px sans-serif"; cx.fillText(TYPES[st.type], mid, ay - 40); cx.font = "11px sans-serif";
+  cx.fillStyle = ink2; cx.textAlign = "left"; cx.fillText("gearbox: " + TIN.toLocaleString("en-US") + " N·m", mid + 8, y0 + h - 26); cx.textAlign = "center";
+  // wheels with tread marks moving with the wheel's own rotation
+  [[-1, st.spinL, "s1", st.rotL || 0, st.TL], [1, st.spinR, "s2", st.rotR || 0, st.TR]].forEach(([sg, spin, tone, rot, T]) => {
+    const x = mid + sg * tw / 2;
+    cx.fillStyle = col(spin ? "s8" : tone); cx.fillRect(x - ww / 2, ay - wl / 2, ww, wl);
+    cx.strokeStyle = col("surface"); cx.lineWidth = 2; const sp = 12, off = ((rot % sp) + sp) % sp;
+    for (let yy = ay - wl / 2 + off; yy < ay + wl / 2; yy += sp) { cx.beginPath(); cx.moveTo(x - ww / 2 + 3, yy); cx.lineTo(x + ww / 2 - 3, yy); cx.stroke(); }
+    // push arrow forward from the contact patch, length proportional to the torque
+    const len = Math.min(h * 0.4, (T / 900) * h * 0.42), ax = x + sg * (ww / 2 + 12);
+    if (len > 2) { cx.strokeStyle = col(tone); cx.fillStyle = col(tone); cx.lineWidth = 3; cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(ax, ay - len); cx.stroke(); cx.beginPath(); cx.moveTo(ax - 6, ay - len + 8); cx.lineTo(ax, ay - len); cx.lineTo(ax + 6, ay - len + 8); cx.fill(); }
+    cx.textAlign = sg < 0 ? "right" : "left"; cx.fillStyle = col(spin ? "s8" : tone); cx.font = "600 12px sans-serif";
+    cx.fillText(Math.round(T) + " N·m" + (spin ? " · spins" : ""), x + sg * (ww / 2 + 22), ay + wl / 2 + 2); cx.font = "11px sans-serif";
+    cx.fillStyle = ink2; cx.fillText("grip limit " + Math.round(sg < 0 ? st.cL : st.cR) + " N·m", x + sg * (ww / 2 + 22), ay + wl / 2 + 16);
+  });
+  cx.restore();
+}
+const AX = new L.Plot("#axle", { height: 270, xlim: [0, 1], ylim: [0, 1] });
+const BR = new L.Plot("#bars", { height: 200, xlim: [-0.5, 3.5], ylim: [0, 3500], pad: { l: 56, b: 30 } });
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "differential", options: TYPES, value: "open" },
+  muL: { label: "grip under the left wheel μ", min: 0, max: 1, step: 0.05, value: 0.1, fmt: (v) => v.toFixed(2) + " (" + surf(v) + ")" },
+  muR: { label: "grip under the right wheel μ", min: 0, max: 1, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) + " (" + surf(v) + ")" },
+  B: { label: "bias ratio (limited-slip types)", min: 1.5, max: 5, step: 0.5, value: 3, fmt: (v) => v.toFixed(1) + " : 1" },
+  slope: { label: "slope", min: 0, max: 20, step: 1, value: 6, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Pull away", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { init(); draw(); });
+let pos = 0, vel = 0, rotL = 0, rotR = 0, tt = 0;
+function draw() {
+  const o = ui.v, s = split(o.type, o.muL, o.muR, o.B), Fn = need(o.slope), moves = s.push > Fn;
+  AX.clear(); drawAxle(AX.ctx, L.col, 6, 6, AX.W - 12, AX.H - 12, Object.assign({ muL: o.muL, muR: o.muR, type: o.type, pos, rotL, rotR }, s));
+  AX.text(moves ? (vel > 0.05 ? "climbing: " + (vel * 3.6).toFixed(1) + " km/h, " + pos.toFixed(1) + " m" : "push is enough: it will climb") : "stuck: the push is less than the slope needs", 10, 14, { px: true, size: 12, weight: 600, color: L.col(moves ? "s3" : "s8") });
+  // bars: total push of each differential type at the same grips, with the push needed
+  const keys = Object.keys(TYPES), vals = keys.map((k) => split(k, o.muL, o.muR, o.B).push);
+  BR.clear().axes({ xticks: [], ylabel: "push (N)", yfmt: (v) => Math.round(v).toLocaleString("en-US") });
+  keys.forEach((k, i) => { const on = k === o.type; BR.rect(i - 0.32, 0, i + 0.32, vals[i], { color: L.col(vals[i] > Fn ? "s3" : "s8"), alpha: on ? 0.85 : 0.3, stroke: on ? L.col("ink") : null, width: on ? 2 : 0 });
+    BR.text(Math.round(vals[i]).toLocaleString("en-US") + " N", i, Math.min(3350, vals[i]) + 120, { size: 11, align: "center", color: L.col("ink"), weight: on ? 700 : 400 });
+    BR.text(TYPES[k].replace(" (gear LSD)", "").replace(" (locker)", ""), i, -1, { size: 10.5, align: "center", color: L.col("ink2"), dy: 12 }); });
+  BR.hline(Fn, { color: L.col("ink"), dash: [6, 4], width: 1.5 }); BR.text("needed on " + o.slope + " %: " + Math.round(Fn) + " N", 3.48, Fn, { size: 11, align: "right", dy: -9, color: L.col("ink") });
+  L.readout("#ro", {
+    "left wheel": Math.round(s.TL) + " N·m" + (s.spinL ? " (spins)" : ""), "right wheel": Math.round(s.TR) + " N·m" + (s.spinR ? " (spins)" : ""),
+    "torque ratio": s.tbr === Infinity ? "all to one side" : s.tbr.toFixed(2) + " : 1", "total push": Math.round(s.push).toLocaleString("en-US") + " N",
+    "needed to climb": Math.round(Fn).toLocaleString("en-US") + " N", "result": moves ? "moves off" : "stuck",
+  });
+}
+AX.ondraw = draw; BR.ondraw = draw;
+L.legend("#leg", [{ label: "left wheel", color: L.col("s1"), kind: "box" }, { label: "right wheel", color: L.col("s2"), kind: "box" }, { label: "spinning wheel", color: L.col("s8"), kind: "box" }, { label: "enough push", color: L.col("s3"), kind: "box" }, { label: "push needed", color: L.col("ink"), kind: "dash" }]);
+const loop = L.loop((dt) => {
+  const o = ui.v, s = split(o.type, o.muL, o.muR, o.B), a = (s.push - need(o.slope)) / (M * 1.05);
+  tt += dt; if (a > 0) { vel = Math.min(vel + a * dt, 4); pos += vel * dt; }
+  const wv = vel / RW * 6;   // drawn tread speed
+  rotL += (s.spinL ? 260 : wv) * dt; rotR += (s.spinR ? 260 : wv) * dt;
+  draw(); if (tt > 8) { tt = 0; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Pull away", "⏸ Pause"]);
+function init() { pos = 0; vel = 0; rotL = 0; rotR = 0; tt = 0; }
+
+// mechanism flow: left wheel on ice, 6 per cent slope
+(() => {
+  const Fn = need(6), f0 = (x) => Math.round(x).toLocaleString("en-US");
+  const sc = (type, muL, B) => Object.assign({ muL, muR: 0.9, type }, split(type, muL, 0.9, B));
+  const op = sc("open", 0.1, 3), ts = sc("torsen", 0.1, 3), air = sc("torsen", 0, 3), aircl = sc("clutch", 0, 3), lk = sc("locked", 0.1, 3);
+  const pic = (g, st, p, extra) => { const e = extra || {}; drawAxle(g.ctx, (c) => g.c(c), 6, 30, g.W - 12, g.H - 40, Object.assign({ pos: e.pos || 0, rotL: e.rotL || 0, rotR: e.rotR || 0 }, st)); };
+  const verdict = (g, push, p) => g.chip(g.W / 2, 16, "push " + f0(push) + " N · needed " + f0(Fn) + " N · " + (push > Fn ? "climbs" : "stuck"), { tone: push > Fn ? "s3" : "s8", alpha: g.seg(p, 0.4, 0.8) });
+  const steps = [
+    { how: 0, title: "Open: the ice wheel sets the limit", dur: 4, text: "The ice wheel (μ = 0.1) can hold only " + f0(op.TL) + " N·m, so the open differential gives the dry wheel the same " + f0(op.TR) + " N·m. Push: " + f0(op.push) + " N; the 6 per cent slope needs " + f0(Fn) + " N.",
+      draw(g, p) { pic(g, op, p, { rotL: p * 200 }); verdict(g, op.push, p); } },
+    { how: 1, title: "A speed difference appears", dur: 3.5, text: "The ice wheel speeds up while the dry one stands still. In a limited-slip differential that difference turns the worm gears against their housing (or rubs the clutch plates), and the friction resists it.",
+      draw(g, p) { pic(g, Object.assign({}, op, { type: "torsen" }), p, { rotL: p * 200 }); g.chip(g.W / 2, 16, "friction inside resists the speed difference", { tone: "s7", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 2, title: "Torque goes to the gripping wheel", dur: 4.5, text: "With a 3 : 1 bias ratio the dry wheel now gets " + f0(ts.TR) + " N·m, three times the ice wheel's " + f0(ts.TL) + " N·m. The push is " + f0(ts.push) + " N, enough to climb.",
+      draw(g, p) { const k = g.seg(p, 0, 0.5); pic(g, Object.assign({}, ts, { TR: op.TR + (ts.TR - op.TR) * k }), p, { rotL: p * 40, rotR: g.seg(p, 0.5, 1) * 20, pos: g.seg(p, 0.5, 1) * 0.6 }); verdict(g, ts.push, p); } },
+    { how: 3, title: "A wheel in the air", dur: 4, text: "Lift the left wheel off the ground (μ = 0): three times zero is zero, so the Torsen gives no push at all. A clutch type passes its " + PRE + " N·m preload (" + f0(aircl.push) + " N); traction control would brake the free wheel instead.",
+      draw(g, p) { pic(g, air, p, { rotL: p * 260 }); verdict(g, air.push, p); } },
+    { how: 4, title: "Locked: both wheels as one", dur: 4.5, text: "The locker joins both side gears. The dry wheel can take up to its own grip, " + f0(lk.TR) + " N·m, and the push is " + f0(lk.push) + " N. In a bend the wheels could no longer turn at different speeds: lockers are for slow off-road going.",
+      draw(g, p) { pic(g, lk, p, { rotL: g.seg(p, 0.3, 1) * 30, rotR: g.seg(p, 0.3, 1) * 30, pos: g.seg(p, 0.3, 1) }); verdict(g, lk.push, p); } },
+  ];
+  L.flow({ title: "Watch torque move to the wheel with grip", steps, height: (w) => Math.max(290, Math.min(360, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

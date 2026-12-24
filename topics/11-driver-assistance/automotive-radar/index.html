@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automotive radar</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="automotive-radar">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a trained technician</b>The radar behind the badge or bumper must point exactly straight ahead: an error of only 1° aims it 1.75 m to the side at 100 m, half a lane, so it may brake for the wrong car or miss the right one. After any bumper or windscreen repair, a knock to the front of the car, or a wheel-alignment change, the radar and camera must be recalibrated by a workshop with the maker's targets and software. This page explains how the radar works, not how to set it up. What you can do: keep the area in front of the sensor clear of snow, ice, mud and stickers, and have the car checked if a "radar blocked" or "driver assistance unavailable" message keeps coming back on a clean car.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A bat shouts and listens for the echo; a radar does the same with radio waves at 77 GHz, a wavelength of about 4 mm. Timing an echo that comes back from 50 m in a third of a microsecond is hard, so a car radar uses a trick instead: it sings a rising note, a "chirp" whose frequency climbs steadily. By the time the echo comes back, the radar is already sending a slightly higher note, and the difference between the two notes, the beat, is proportional to how long the echo was away. A beat of 100 kHz is easy to measure. If the car ahead is moving, the Doppler effect shifts the echo's note as well; sweeping down as well as up separates the two effects. Radio waves pass through rain, fog, darkness and low sun, which is why radar is the main distance sensor of adaptive cruise control and emergency braking.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The radar sends a chirp: its frequency rises steadily from 76.0 GHz by the bandwidth $B$ (here 300 MHz) in 1 ms, then falls back again.</li>
+    <li>The echo from a car 50 m ahead returns after the round trip, 2 × 50 m at the speed of light: 334 ns. At every moment it carries the frequency the radar sent 334 ns earlier, so during the rising ramp it lies 100 kHz below the frequency being sent.</li>
+    <li>The radar mixes the echo with what it is sending now. Out comes the beat, the difference frequency, 100 kHz for 50 m; a fast Fourier transform turns the beat into a peak, and the peak's position is the distance.</li>
+    <li>If the gap is closing, the Doppler effect raises the echo by $2v/\lambda$, 4.25 kHz at 30 km/h. That lowers the beat on the rising ramp and raises it on the falling one: the average of the two gives the distance, their difference the closing speed.</li>
+    <li>Two cars closer together than $c/2B$, 0.5 m at 300 MHz, give peaks that merge into one: more bandwidth means finer range resolution. Several receiving antennas compare the echo's phase to find its direction.</li>
+  </ol>
+</div>
+<h2>From a ship's collision warner to every new car</h2>
+<p>In 1904 the German inventor Christian Hülsmeyer patented the "Telemobiloskop", which rang a bell when a ship was ahead in fog: the first radar, built for collision avoidance. Radar grew up in the Second World War; frequency-modulated continuous-wave (FMCW) radar, the kind used in cars, was first used in aircraft radio altimeters. Car radars were tried from the 1970s, but only cheap millimetre-wave electronics made them practical: Mercedes-Benz presented the first radar-based adaptive cruise control, Distronic, on the S-Class in 1998 (on sale from 1999), with a 77 GHz radar developed with Continental's predecessors. Today a radar the size of a matchbox, with the transmitter, receivers and processor on one or two chips, sits behind the badge of most new cars, and more look sideways and backwards for blind-spot and cross-traffic warnings. Long-range radars use the 76–77 GHz band (up to 1 GHz of bandwidth); short-range ones use 77–81 GHz, where up to 4 GHz allows centimetre resolution. Most of them now send many short chirps instead of one long triangle and measure speed from the phase change between chirps, but the principle is the one in the lab.</p>
+$$ f_R = S\,\tau = \frac{B}{T}\cdot\frac{2R}{c} $$
+<span class="fx"><b>In words:</b> the chirp's frequency climbs at a steady rate $S$, so an echo that is $\tau$ seconds late is $S\tau$ lower than the frequency being sent at that moment. With 300 MHz in 1 ms the frequency climbs 300 kHz per microsecond, and a car 50 m away (334 ns) gives a beat of 100 kHz. The beat is directly proportional to the distance.<span class="sym">$f_R$ — beat frequency from the distance (Hz); $S = B/T$ — chirp slope (Hz/s); $\tau = 2R/c$ — round-trip time (s); $B$ — sweep bandwidth (Hz); $T$ — ramp duration (s; 1 ms in the lab); $R$ — distance (m); $c$ — speed of light, 3.0 × 10⁸ m/s</span></span>
+$$ f_D = \frac{2v}{\lambda}, \qquad f_{\text{up}} = f_R - f_D, \qquad f_{\text{down}} = f_R + f_D $$
+<span class="fx"><b>In words:</b> an echo from a car coming closer returns at a higher frequency: twice the ordinary Doppler shift, because the wave travels out and back. At 76.5 GHz each m/s of closing speed adds 510 Hz. On the rising ramp the delay makes the echo lower and the Doppler shift makes it higher, so the beat shrinks; on the falling ramp the delay leaves the echo above the frequency being sent and the Doppler shift adds to that, so the beat grows. Average and difference untangle them: $R \propto (f_{\text{up}} + f_{\text{down}})/2$ and $v = \lambda\,(f_{\text{down}} - f_{\text{up}})/4$.<span class="sym">$f_D$ — Doppler shift (Hz); $v$ — closing speed (m/s, positive when the gap shrinks); $\lambda = c/f_0$ — wavelength, 3.9 mm at 76.5 GHz; $f_{\text{up}}$, $f_{\text{down}}$ — beat frequencies on the rising and falling ramp (Hz)</span></span>
+$$ \Delta R = \frac{c}{2B} $$
+<span class="fx"><b>In words:</b> during one ramp the radar can only tell two beat frequencies apart if they differ by at least about one cycle over the ramp, $1/T$. That corresponds to a distance difference of $c/2B$, whatever the ramp's length: 0.5 m with 300 MHz, 15 cm with 1 GHz, under 4 cm with 4 GHz. Bandwidth, not the carrier frequency, sets how sharply a radar sees in depth.<span class="sym">$\Delta R$ — range resolution, the smallest distance between two objects that still gives two peaks (m)</span></span>
+<h2>What a radar sees, and what it does not</h2>
+<p>A radar measures distance and closing speed directly and precisely, in any light and most weather, which a camera cannot. Its weaknesses are elsewhere. Its angle resolution is coarse (a few degrees), so it can struggle to tell a car in your lane from one in the next on a bend; metal objects such as bridges, signs, manhole covers and parked cars all reflect strongly, so many systems ignore echoes that were never seen moving, which is why adaptive cruise control may not brake for a car already stopped at the end of a queue. Plastic bumpers are nearly transparent at 77 GHz, but paint with metal flakes, a thick layer of wet snow or a dent in the cover can blind it. Car makers therefore combine the radar with a camera that recognises what the objects are (sensor fusion).</p>
+<p>With a single triangle, two targets give four peaks, and the radar must pair each rising-ramp peak with the right falling-ramp one; with several cars, wrong pairings create "ghost" targets. That is one reason modern radars switched to fast chirp sequences: a range FFT over each chirp and a second FFT across chirps give a two-dimensional map of distance against speed directly. See <a href="../../11-driver-assistance/adaptive-cruise-control/index.html">adaptive cruise control</a> for how the measured gap and speed are used.</p>
+<div class="callout"><b>Common misconception</b>"The radar times the echo." It never times anything directly: the echo's delay of a few hundred nanoseconds is turned into a frequency of a few hundred kilohertz, which ordinary electronics measure easily and precisely.</div>
+<p><b>About the model.</b> A triangle FMCW radar at 76.0 GHz plus the sweep (λ taken at 76.5 GHz), with 1 ms rising and 1 ms falling ramps, looking at point targets. The spectrum of each ramp is computed exactly for a beat signal of one ramp's length with a Hann window (which tames side lobes at the cost of slightly wider peaks), with echo strength falling as 1/R². The second car's echo is given a fixed 90° phase lag behind the first: in reality the phase changes with every 2 mm of distance, so two close echoes can add up or partly cancel, and real peaks flicker. Noise, clutter, antenna patterns and angle are left out, and the distance and speed readouts come from the strongest peak of each ramp. In the upper chart the echo's delay and Doppler shift are drawn far larger than they really are; the numbers are true.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (50 m, closing at 30 km/h, 300 MHz): the rising-ramp beat is 95.8 kHz and the falling one 104.3 kHz. Their average gives 50.0 m and their difference 30.0 km/h. The echo returns after 334 ns.</li>
+  <li>Set the closing speed to 0: both peaks fall on the same 100.1 kHz, 50.0 m. Make it −60 km/h (the car ahead pulling away): now the rising-ramp peak is the higher one.</li>
+  <li>Switch on the second car 0.5 m behind the first: with 300 MHz the two echoes make a single blurred peak. Raise the bandwidth to 1 GHz (resolution 15 cm) and two separate peaks appear.</li>
+  <li>Press ▶ Drive: the car ahead comes closer at the closing speed, and both beat frequencies fall in proportion to the distance. At 4 GHz the peaks are so narrow (resolution 3.7 cm) that the distance reads to the centimetre.</li>
+</ul></div>
+<div class="refs">References: M. I. Skolnik, "Introduction to Radar Systems" (3rd ed., McGraw-Hill, 2001), chapter on FM-CW radar; H. Winner, S. Hakuli, F. Lotz and C. Singer (eds.), "Handbook of Driver Assistance Systems" (Springer, 2016), chapter on automotive radar; S. M. Patole, M. Torlak, D. Wang and M. Ali, "Automotive radars: a review of signal processing techniques", IEEE Signal Processing Magazine 34(2), 2017; Texas Instruments, "The fundamentals of millimeter wave radar sensors" (white paper, 2017); ETSI EN 301 091 (76–77 GHz) and EN 302 264 (77–81 GHz) radio standards; C. Hülsmeyer, German patent DRP 165546 (1904); Continental AG, "20 years of Continental long-range radar in series production" (press release, 2019).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="chirp"></canvas></div>
+<div class="viz"><canvas id="spec"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const C0 = 2.998e8, F0 = 76.5e9, LAM = C0 / F0, TR = 1e-3;
+const sinc = (x) => Math.abs(x) < 1e-9 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x);
+// complex spectrum of a Hann-windowed tone of frequency fk over one ramp, at frequency f: returns [re, im] for unit amplitude and phase ph
+function tone(f, fk, ph) {
+  let re = 0, im = 0;
+  [[0, 0.5], [1, -0.25], [-1, -0.25]].forEach(([s, a]) => { const d = (f - fk - s / TR) * TR, mag = a * TR * sinc(d), ang = -Math.PI * d + ph; re += mag * Math.cos(ang); im += mag * Math.sin(ang); });
+  return [re, im];
+}
+function targets(o) {   // o: R (m), v (km/h), B (GHz), gap (m, 0 = none)
+  const B = o.B * 1e9, S = B / TR, vs = o.v / 3.6, fD = 2 * vs / LAM, list = [o.R].concat(o.gap > 0 ? [o.R + o.gap] : []);
+  return list.map((R, k) => { const fR = S * 2 * R / C0; return { R, fR, fUp: fR - fD, fDn: fR + fD, amp: Math.pow(20 / R, 2), ph: 4 * Math.PI * list[0] / LAM + k * Math.PI / 2 }; });
+}
+function spectrum(o, ramp, f0, f1, n) {   // magnitude over [f0, f1]
+  const tg = targets(o), xs = L.linspace(f0, f1, n), ys = xs.map((f) => { let re = 0, im = 0; tg.forEach((t) => { const [a, b] = tone(f, ramp === "up" ? t.fUp : t.fDn, t.ph); re += t.amp * a; im += t.amp * b; }); return Math.hypot(re, im); });
+  return { xs, ys };
+}
+function measure(o) {   // what the radar reports: strongest peak of each ramp, refined on a fine grid
+  const B = o.B * 1e9, S = B / TR, t0 = targets(o)[0], span = 6 / TR + (o.gap > 0 ? S * 2 * o.gap / C0 : 0);
+  const pk = (ramp, fc) => { let best = -1, fb = fc; const n = 1200; const sp = spectrum(o, ramp, Math.max(1, fc - span), fc + span, n); sp.ys.forEach((y, k) => { if (y > best) { best = y; fb = sp.xs[k]; } }); return fb; };
+  const fu = pk("up", t0.fUp), fd = pk("down", t0.fDn);
+  return { fu, fd, R: (fu + fd) / 2 * C0 / (2 * S), v: LAM * (fd - fu) / 4 * 3.6, tau: 2 * o.R / C0, dR: C0 / (2 * B), fD: 2 * o.v / 3.6 / LAM };
+}
+const CH = new L.Plot("#chirp", { height: 250, xlim: [0, 2], ylim: [-0.35, 1.25], pad: { l: 58, b: 32 } });
+const SP = new L.Plot("#spec", { height: 220, xlim: [0, 1], ylim: [0, 1.1], pad: { l: 58, b: 34 } });
+const ui = L.controls("#ctl", {
+  R: { label: "distance to the car ahead", min: 2, max: 200, step: 0.5, value: 50, fmt: (v) => v.toFixed(1) + " m" },
+  v: { label: "closing speed (negative: pulling away)", min: -100, max: 100, step: 5, value: 30, fmt: (v) => v + " km/h" },
+  B: { label: "sweep bandwidth B", min: 0.15, max: 4, step: 0.05, value: 0.3, fmt: (v) => v < 1 ? Math.round(v * 1000) + " MHz" : v.toFixed(2) + " GHz" },
+  gap: { label: "second car behind the first", min: 0, max: 3, step: 0.05, value: 0, fmt: (v) => v === 0 ? "none" : v.toFixed(2) + " m further" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive", primary: true, id: "play" }, { label: "Reset distance", onClick: () => { ui.set("R", 50, false); init(); draw(); } }] },
+}, () => draw());
+let cur = 0.3;   // cursor on the chirp chart (ms)
+function draw() {
+  const o = ui.v, m = measure(o), B = o.B * 1e9, tg = targets(o);
+  // chirp chart: frequency above 76.0 GHz (as a share of B) against time; echo delay and Doppler exaggerated
+  const dly = 0.04 + 0.16 * o.R / 200, dop = 0.12 * (o.v / 100);   // drawn delay (ms) and drawn shift (share of B)
+  const tx = (t) => t <= 1 ? t : 2 - t, rx = (t) => (t < dly ? NaN : tx(t - dly)) + dop;
+  CH.clear().axes({ xlabel: "time (ms)", ylabel: "frequency", yticks: [0, 1], yfmt: (v) => v === 0 ? "76.0 GHz" : "+ " + (o.B < 1 ? Math.round(o.B * 1000) + " MHz" : o.B.toFixed(2) + " GHz") });
+  const ts = L.linspace(0, 2, 401);
+  CH.line(ts, ts.map(tx), { color: L.col("s1"), width: 2.5 });
+  CH.line(ts, ts.map(rx), { color: L.col("s2"), width: 2.5, dash: [6, 3] });
+  const tc = Math.max(dly + 0.02, cur), a = tx(tc), b = rx(tc);
+  CH.line([tc, tc], [a, b], { color: L.col("s3"), width: 3 });
+  CH.text("beat " + L.fmt((tc <= 1 ? m.fu : m.fd) / 1000, 1) + " kHz", tc, (a + b) / 2, { dx: 8, size: 11.5, weight: 600, color: L.col("s3") });
+  CH.text("not to scale: delay and Doppler shift drawn about " + Math.round(dly * 1e-3 / Math.max(1e-12, m.tau)).toLocaleString("en-US") + " times larger", 0.02, -0.25, { size: 10.5, color: L.col("ink2") });
+  // a tiny road scene at the top right: your car, the car(s) ahead
+  const sx = (R) => CH.W * 0.52 + (CH.W * 0.44) * R / 200, sy = 16, cx = CH.ctx;
+  cx.save(); cx.fillStyle = L.col("s1"); cx.fillRect(CH.W * 0.52 - 22, sy - 6, 20, 12);
+  tg.forEach((t, k) => { cx.fillStyle = L.col(k ? "s7" : "s2"); cx.fillRect(sx(t.R), sy - 6, 18, 12); });
+  cx.strokeStyle = L.col("ink2"); cx.setLineDash([3, 3]); cx.beginPath(); cx.moveTo(CH.W * 0.52, sy); cx.lineTo(sx(o.R), sy); cx.stroke(); cx.restore();
+  CH.text(o.R.toFixed(1) + " m", (CH.W * 0.52 + sx(o.R)) / 2, sy + 14, { px: true, size: 10.5, align: "center", color: L.col("ink2") });
+  // spectra of both ramps, x axis converted to apparent distance
+  const S = B / TR, toR = (f) => f * C0 / (2 * S), shift = Math.abs(m.fD), span = shift + 8 / TR + (o.gap > 0 ? S * 2 * o.gap / C0 : 0);
+  const fc = tg[0].fR, f0 = Math.max(0, fc - span), f1 = fc + span;
+  const up = spectrum(o, "up", f0, f1, 500), dn = spectrum(o, "down", f0, f1, 500), top = Math.max(...up.ys, ...dn.ys) || 1;
+  SP.setLimits([toR(f0), toR(f1)], [0, 1.15]);
+  SP.clear().axes({ xlabel: "apparent distance from the beat (m)", ylabel: "echo strength", yticks: [] });
+  SP.area(up.xs.map(toR), up.ys.map((y) => y / top), { color: L.col("s1"), alpha: 0.12 }); SP.line(up.xs.map(toR), up.ys.map((y) => y / top), { color: L.col("s1"), width: 2 });
+  SP.area(dn.xs.map(toR), dn.ys.map((y) => y / top), { color: L.col("s2"), alpha: 0.12 }); SP.line(dn.xs.map(toR), dn.ys.map((y) => y / top), { color: L.col("s2"), width: 2 });
+  tg.forEach((t, k) => SP.vline(t.R, { color: L.col(k ? "s7" : "ink"), dash: [4, 3], width: 1.2 }));
+  SP.text("true distance", o.R, 1.1, { size: 10.5, align: "center", color: L.col("ink") });
+  L.readout("#ro", {
+    "beat, rising ramp": L.fmt(m.fu / 1000, 1) + " kHz", "beat, falling ramp": L.fmt(m.fd / 1000, 1) + " kHz",
+    "measured distance": m.R.toFixed(o.B >= 1 ? 2 : 1) + " m", "measured closing speed": m.v.toFixed(1) + " km/h",
+    "echo delay": L.fmt(m.tau * 1e9, 0) + " ns", "range resolution c/2B": m.dR < 1 ? L.fmt(m.dR * 100, 1) + " cm" : L.fmt(m.dR, 2) + " m",
+  });
+}
+CH.ondraw = draw; SP.ondraw = draw;
+L.legend("#leg", [{ label: "sent chirp", color: L.col("s1"), kind: "line" }, { label: "echo", color: L.col("s2"), kind: "dash" }, { label: "beat (difference)", color: L.col("s3"), kind: "line" }, { label: "spectrum, rising ramp", color: L.col("s1"), kind: "box" }, { label: "spectrum, falling ramp", color: L.col("s2"), kind: "box" }, { label: "second car", color: L.col("s7"), kind: "dash" }]);
+const loop = L.loop((dt) => {
+  cur = (cur + dt * 0.5) % 2;
+  const R = ui.v.R - ui.v.v / 3.6 * dt; if (R < 2 || R > 200) { ui.set("R", L.clamp(R, 2, 200), false); draw(); return false; }
+  ui.set("R", Math.round(R * 100) / 100, false); draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Drive", "⏸ Pause"]);
+function init() { cur = 0.3; }
+
+// mechanism flow: 50 m, closing at 30 km/h, 300 MHz
+(() => {
+  const o = { R: 50, v: 30, B: 0.3, gap: 0 }, m = measure(o), f1 = (x) => x.toFixed(1), f0 = (x) => Math.round(x).toLocaleString("en-US");
+  const o2 = { R: 50, v: 30, B: 0.3, gap: 0.5 }, o3 = { R: 50, v: 30, B: 1, gap: 0.5 };
+  const dly = 0.04 + 0.16 * 50 / 200, dop = 0.12 * 0.3;
+  const chart = (g, opt) => {   // chirp chart in the left 60 %, returns mapping
+    const x0 = 50, x1 = g.W * 0.58, y0 = 52, y1 = g.H - 48, X = (t) => x0 + (x1 - x0) * t / 2, Y = (f) => y1 - (y1 - y0) * f;
+    g.line([[x0, y0 - 6], [x0, y1], [x1, y1]], { color: "axis", lw: 1 });
+    g.text(x0 + 8, y0, "frequency", { size: 10.5, color: "ink2", align: "left" }); g.text(x1, y1 + 28, "time (ms)", { size: 10.5, color: "ink2", align: "right" });
+    [0, 1, 2].forEach((t) => g.text(X(t), y1 + 14, String(t), { size: 10.5, color: "ink2" }));
+    const tx = (t) => t <= 1 ? t : 2 - t, P = (fn, a, b) => L.linspace(a, b, 120).map((t) => [X(t), Y(fn(t))]);
+    const end = opt.until === undefined ? 2 : opt.until;
+    g.line(P(tx, 0, Math.max(0.01, end)), { color: "s1", lw: 2.5 });
+    if (opt.echo) { const dp = opt.dop ? dop : 0; g.line(P((t) => tx(t - dly) + dp, dly, Math.max(dly + 0.01, opt.echoUntil === undefined ? 2 : opt.echoUntil)), { color: "s2", lw: 2.5, dash: [6, 3] }); }
+    return { X, Y, tx };
+  };
+  const scene = (g, p, opt) => {   // radar car and the car ahead, with waves, along the top
+    const xa = g.W * 0.08, xb = g.W * 0.5, y = 20;
+    g.box(xa - 24, y - 9, 30, 18, { tone: "s1", text: "", r: 4 }); g.box(xb, y - 9, 30, 18, { tone: "s2", text: "", r: 4 });
+    if (opt && opt.second) g.box(xb + 34, y - 9, 30, 18, { tone: "s7", text: "", r: 4 });
+    g.text((xa + xb) / 2, y, "50 m", { size: 10.5, color: "ink2" });
+    if (opt && opt.wave) { const u = (p * 2) % 1, xw = u < 0.5 ? xa + 6 + (xb - xa - 6) * u * 2 : xb - (xb - xa - 6) * (u - 0.5) * 2; g.dot(xw, y, 4, { tone: u < 0.5 ? "s1" : "s2" }); }
+  };
+  const specBox = (g, opt) => {   // spectrum panel on the right 38 %
+    const x0 = g.W * 0.63, x1 = g.W - 12, y0 = 46, y1 = g.H - 44, oo = opt.o, sp = (r) => spectrum(oo, r, opt.fa, opt.fb, 160), u = sp("up"), d = sp("down");
+    const top = Math.max(...u.ys, ...d.ys), X = (f) => x0 + (x1 - x0) * (f - opt.fa) / (opt.fb - opt.fa), Y = (v) => y1 - (y1 - y0) * v / top * 0.9;
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1 });
+    if (opt.up !== false) g.line(u.xs.map((f, k) => [X(f), Y(u.ys[k])]), { color: "s1", lw: 2 });
+    if (opt.down) g.line(d.xs.map((f, k) => [X(f), Y(d.ys[k])]), { color: "s2", lw: 2 });
+    g.text((x0 + x1) / 2, y1 + 14, opt.label, { size: 10.5, color: "ink2" });
+    return { X, Y };
+  };
+  const S = 0.3e9 / TR, fR = S * 2 * 50 / C0;
+  const steps = [
+    { how: 0, title: "Send a chirp", dur: 4, text: "The radar's frequency climbs steadily by 300 MHz from 76.0 GHz in 1 ms, then falls back in the next millisecond: a triangle.",
+      draw(g, p) { scene(g, p, {}); chart(g, { until: 2 * p }); } },
+    { how: 1, title: "The echo comes back late", dur: 4, text: "The echo from the car 50 m ahead returns after 2 × 50 m ÷ c = " + f0(m.tau * 1e9) + " ns. It is a copy of the chirp, shifted later in time (drawn much larger here).",
+      draw(g, p) { scene(g, p, { wave: true }); chart(g, { echo: true, echoUntil: dly + (2 - dly) * p }); } },
+    { how: 2, title: "Mix: the beat gives the distance", dur: 4.5, text: "During the rising ramp the echo is always " + f1(fR / 1000) + " kHz below what is being sent: 300 kHz per µs times 334 ns. The Fourier transform turns that beat into a peak at 50 m.",
+      draw(g, p) { scene(g, 1, {}); const c = chart(g, { echo: true }); const t = 0.3 + 0.5 * p; g.line([[c.X(t), c.Y(c.tx(t))], [c.X(t), c.Y(c.tx(t - dly))]], { color: "s3", lw: 3 }); g.chip(c.X(t) + 40, c.Y(c.tx(t)) + 14, "beat " + f1(fR / 1000) + " kHz", { tone: "s3" });
+        specBox(g, { o: { R: 50, v: 0, B: 0.3, gap: 0 }, fa: fR - 12e3, fb: fR + 12e3, label: "beat spectrum: peak at 100 kHz = 50 m" }); } },
+    { how: 3, title: "Doppler splits the two ramps", dur: 5, text: "Closing at 30 km/h adds a Doppler shift of " + f1(m.fD / 1000) + " kHz: the beat is " + f1(m.fu / 1000) + " kHz on the rising ramp and " + f1(m.fd / 1000) + " kHz on the falling one. Average: 50.0 m. Difference: " + f1(m.v) + " km/h.",
+      draw(g, p) { scene(g, 1, {}); chart(g, { echo: true, dop: true }); specBox(g, { o, fa: fR - 12e3, fb: fR + 12e3, down: g.seg(p, 0.2, 0.5) > 0, label: "rising ramp (blue), falling ramp (orange)" }); } },
+    { how: 4, title: "Two cars 0.5 m apart", dur: 5, text: "A second car 0.5 m behind the first: with 300 MHz the range resolution is c/2B = 0.5 m and the echoes blur into one peak. With 1 GHz (15 cm) they come out as two.",
+      draw(g, p) { scene(g, 1, { second: true }); chart(g, { echo: true, dop: true });
+        const big = p > 0.5, oo = big ? o3 : o2, Sx = oo.B * 1e9 / TR, fu = Sx * 2 * 50.25 / C0 - m.fD, half = Sx * 2 * 2.2 / C0;
+        specBox(g, { o: oo, fa: fu - half, fb: fu + half, label: big ? "1 GHz: two peaks" : "300 MHz: one blurred peak" }); } },
+  ];
+  L.flow({ title: "Watch the radar measure distance and speed", steps, height: (w) => Math.max(300, Math.min(380, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>
