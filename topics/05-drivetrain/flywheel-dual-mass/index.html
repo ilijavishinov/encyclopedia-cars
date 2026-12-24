@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flywheels &amp; dual-mass flywheels</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="flywheel-dual-mass">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A piston engine does not push steadily: each cylinder gives one hard shove every two turns and spends the rest of the cycle being dragged through its other strokes. A potter's wheel shows the cure. Give a heavy wheel a kick now and then and it keeps turning almost evenly, because a heavy spinning mass soaks up energy when the push is strong and hands it back when the push stops. The flywheel on the back of the crankshaft is that heavy wheel. It cannot make the shoves vanish, though: what is left still shakes the gearbox, and gears that are shaken against each other rattle. A dual-mass flywheel cuts the wheel in two and joins the halves with long, soft springs, like hanging a heavy picture on rubber bands instead of nailing it to a vibrating wall: the engine's half still jerks, the gearbox's half barely notices.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Each cylinder fires once every two crank turns, so a four-cylinder engine gets a power pulse every 180°: the torque at the crank swings from below zero (while a cylinder is compressing) to several times its average.</li>
+    <li>While the torque is above average the surplus speeds up the flywheel and is stored as its kinetic energy, $\tfrac12 J\omega^2$; while it is below, the flywheel slows a little and gives the energy back.</li>
+    <li>The heavier the flywheel and the faster it spins, the less a given surplus changes its speed; more cylinders give smaller, more frequent pulses. That is why the ripple is worst at idle on engines with few cylinders.</li>
+    <li>With a single-mass flywheel the remaining ripple goes straight on through the clutch to the gearbox. Where the pulses fall in step with the drivetrain's own twisting frequency, the ripple is amplified: gear rattle and boom.</li>
+    <li>A dual-mass flywheel bolts only its primary half to the crank; the secondary half carries the clutch and is joined to it by soft arc springs. Their resonance lies below idle, so at every driving speed the springs filter the pulses and the gearbox turns almost evenly.</li>
+    <li>The price: each time the engine starts or stops it passes briefly through that resonance, and worn springs or bearings let the halves knock. A worn dual-mass flywheel rattles at idle and clunks when you switch off.</li>
+  </ol>
+</div>
+<h2>From steam-engine wheels to two masses and a spring</h2>
+<p>Flywheels are older than engines: potter's wheels and spinning wheels used them for thousands of years. When James Pickard patented the crank for steam engines in 1780 (see <a href="../../02-engine-basics/crank-slider/index.html">pistons, rods and crankshaft</a>), he combined it with a flywheel, because a single-cylinder steam engine pushes unevenly too. Car engines have carried a cast-iron or steel flywheel on the end of the crankshaft from the start; it also carries the starter's ring gear and the friction face of the <a href="../../05-drivetrain/clutch/index.html">clutch</a>. Through the 1980s engines became more efficient at low rpm, gearboxes lighter and car bodies quieter, and gear rattle became a real complaint. The dual-mass flywheel, developed by the clutch maker LuK, went into series production in 1985 in a BMW 5 Series; today many manual cars have one, especially those with diesel and turbocharged petrol engines.</p>
+$$ E = \tfrac12 J \omega^2, \qquad \Delta\omega \approx \frac{\Delta E}{J \, \bar\omega} $$
+<span class="fx"><b>In words:</b> a spinning wheel holds energy that grows with its inertia and with the square of its speed. Between two firing pulses the torque surplus puts an energy $\Delta E$ into it and then takes it out again; the speed changes by that energy divided by the inertia times the speed. Double the flywheel inertia and the ripple halves; double the rpm and the same surplus moves the speed only half as far (in fact the pulses also change with rpm, because the pistons' own inertia adds a pulse that grows with the speed squared).<span class="sym">$E$ — kinetic energy (J); $J$ — moment of inertia of flywheel and crankshaft (kg·m²; a plain steel disc of 300 mm and 10 kg has about 0.11 kg·m²); $\omega$ — angular speed (rad/s) = rpm × 2π / 60; $\Delta E$ — energy the torque surplus stores between pulses (J); $\Delta\omega$ — peak-to-peak speed ripple (rad/s)</span></span>
+$$ f_{\text{fire}} = \frac{n_{\text{cyl}}}{2} \cdot \frac{n}{60}, \qquad f_{\text{res}} = \frac{1}{2\pi}\sqrt{\frac{k}{J_{\text{eff}}}} $$
+<span class="fx"><b>In words:</b> a four-stroke engine fires half its cylinders on each turn, so a four-cylinder at 1,500 rpm shakes its drivetrain 50 times a second. The drivetrain is a chain of masses and springs (the clutch damper, the shafts, the tyres) with its own twisting frequency, set by the stiffness and the inertia that moves. When the firing frequency matches it, every pulse adds to the last and the gearbox shakes far more than the crank. Well above it, the spring filters: the mass behind it cannot follow fast pulses. A dual-mass flywheel uses a soft spring and a heavy secondary mass to put that resonance below idle, where the engine only passes it while starting and stopping.<span class="sym">$f_{\text{fire}}$ — firing frequency (Hz); $n_{\text{cyl}}$ — number of cylinders; $n$ — engine speed (rpm); $f_{\text{res}}$ — resonant frequency of one mass on a twisting spring (Hz); $k$ — torsional stiffness (N·m/rad); $J_{\text{eff}}$ — inertia that twists against it (kg·m²)</span></span>
+<div class="callout"><b>Warning signs and what to ask the mechanic</b>A failing dual-mass flywheel knocks or rattles at idle (often going quiet when you press the clutch), clunks when the engine starts or stops, or makes the car judder when pulling away. Some makers specify a check of how far the two halves turn against each other (free play and rock): ask for it rather than replacing it by guesswork, and ask whether a clutch replacement should include the flywheel, since both come out with the gearbox. Converting to a single-mass flywheel with a sprung clutch disc is cheaper, but brings back some of the rattle and vibration the car was designed without.</div>
+<div class="callout"><b>Common misconception</b>"A lighter flywheel adds power." It adds no power at a steady speed; it only lets the engine rev up and down faster, because less energy goes into spinning the flywheel itself. The cost is more speed ripple, rougher idle and more rattle, which is why road cars use flywheels heavier than racing engines.</div>
+<p><b>About the model.</b> Each cylinder is the 0.5-litre, 86 × 86 mm cylinder of the <a href="../../02-engine-basics/four-stroke-cycle/index.html">four-stroke cycle</a> page computed at 10 bar indicated mean effective pressure (compression ratio 10.5, burn starting 15° before top dead centre); for other loads its gas torque is scaled in proportion (about 2 bar is idle, 10 bar a firm pull, 12–14 bar full throttle). The torque needed to move its 0.6 kg piston is added, and cylinders fire at even intervals. The drivetrain is three masses joined by springs: crankshaft and flywheel (or the primary half), gearbox input (with the secondary half), and the car in third gear (1,400 kg reflected through a 5.5 : 1 overall ratio, 4.4 kg·m²). Single mass: clutch disc damper 20 N·m/°, gearbox input 0.012 kg·m². Dual mass: 60 % of the flywheel inertia on the crank, 40 % on the gearbox side, arc springs 5 N·m/°; shafts and tyres 400 N·m/rad (as seen at the gearbox input). The lower plot divides the gearbox input's ripple by the crank's: above 1 the drivetrain amplifies, below 1 it filters. The engine runs at a steady average speed, all springs are linear with light damping, and the response is computed order by order (24 half-orders). Real arc springs rub in grease and stiffen as they compress, so real flywheels behave less cleanly than these lines.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (four cylinders, 1,500 rpm, a firm 10 bar load, 0.12 kg·m², single mass) the crank speed ripples by 91 rpm peak to peak and the gearbox input by 131 rpm: 1.43 times more than the crank, because the drivetrain resonance in the lower plot peaks at about 1,600 rpm.</li>
+  <li>Tick "dual-mass flywheel": the crank ripple grows to 132 rpm (less inertia is bolted to it), but the gearbox input ripples by only 10 rpm, 7 % of the crank's. The dual-mass curve peaks at about 500 rpm, below idle.</li>
+  <li>Untick it and set an idle: 800 rpm and a 2 bar load. The crank ripples by 32 rpm. Double the flywheel to 0.24 kg·m²: 18 rpm. Back at 0.12 kg·m², pick six cylinders: 20 rpm, because smaller pulses come three times per turn.</li>
+  <li>Pick one cylinder at the same idle: the speed swings by 225 rpm in every cycle, over a quarter of the idle speed. That is why single-cylinder engines need big flywheels and still idle with a thump.</li>
+</ul></div>
+<div class="refs">References: W. Reik, R. Seebacher and A. Kooy, "Dual Mass Flywheel", LuK Symposium proceedings (LuK GmbH, 1998); H. Naunheimer, B. Bertsche, J. Ryborz and W. Novak, "Automotive Transmissions" (2nd ed., Springer, 2011), chapter on torsional vibration and starting elements; J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapters 2 and 9; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), crankshaft drive and torsional vibration; Schaeffler Automotive Aftermarket, "Dual Mass Flywheel: technology, failure diagnosis" (service information).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="pic"></canvas></div>
+<div class="viz"><canvas id="tq"></canvas></div>
+<div class="viz"><canvas id="sp"></canvas></div>
+<div class="viz"><canvas id="c"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- one 0.5 L cylinder: crank-slider kinematics and a single-zone pressure model ----
+const BORE = 0.086, STK = 0.086, RCR = STK / 2, ROD = 0.1435, AP = Math.PI / 4 * BORE * BORE, VD = AP * STK, CRAT = 10.5, VCL = VD / (CRAT - 1);
+const GAM = 1.3, MREC = 0.6, IMEP = 10e5, P0 = 1e5, DEG = Math.PI / 180, NH = 24;
+function kinD(deg) { const t = deg * DEG, lam = RCR / ROD, s = Math.sin(t), c = Math.cos(t), q = Math.sqrt(1 - lam * lam * s * s);
+  return { x: RCR * (1 - c) + ROD * (1 - q), dx: RCR * (s + lam * s * c / q), d2: RCR * (c + (lam * (c * c - s * s) + lam ** 3 * s ** 4) / q ** 3) }; }
+function pressure(Q) {   // Pa at each whole degree 0..719 (0 = TDC of the intake stroke, firing TDC at 360)
+  const p = new Float64Array(720).fill(P0), xb = (a) => (a <= 345 ? 0 : 1 - Math.exp(-5 * ((a - 345) / 50) ** 3)), V = (a) => VCL + AP * kinD(a).x;
+  let pp = P0; const d = 0.25;
+  for (let i = 0; i < 4 * 360; i++) { const a = 180 + i * d, V0 = V(a), V1 = V(a + d), dQ = Q * (xb(a + d) - xb(a));
+    pp += ((GAM - 1) * dQ - GAM * pp * (V1 - V0)) / ((V0 + V1) / 2); const k = 180 + (i + 1) * d; if (Number.isInteger(k) && k < 540) p[k] = pp; }
+  return p;
+}
+const KX = Array.from({ length: 720 }, (_, d) => kinD(d));
+const imepOf = (p) => { let W = 0; for (let d = 0; d < 720; d++) W += (p[d] - P0) * AP * KX[d].dx * DEG; return W / VD; };
+let QH = 800; for (let it = 0; it < 4; it++) QH *= IMEP / imepOf(pressure(QH));
+const PCYL = pressure(QH);
+const TGAS = Float64Array.from(KX, (k, d) => (PCYL[d] - P0) * AP * k.dx);   // gas torque of one cylinder (N·m)
+const TINR = Float64Array.from(KX, (k) => -MREC * k.d2 * k.dx);           // piston-inertia torque per (rad/s)² of crank speed
+function engine(n, load = 10) {   // torque of n evenly firing cylinders: gas part and inertia part, and their Fourier coefficients (half-orders)
+  const g = new Float64Array(720), h = new Float64Array(720), off = 720 / n;
+  for (let i = 0; i < n; i++) { const o = Math.round(i * off); for (let d = 0; d < 720; d++) { g[d] += TGAS[(d + o) % 720] * load / 10; h[d] += TINR[(d + o) % 720]; } }
+  const four = (f) => { const out = []; for (let m = 0; m <= NH; m++) { let re = 0, im = 0; for (let d = 0; d < 720; d++) { const a = m * d * DEG / 2; re += f[d] * Math.cos(a); im -= f[d] * Math.sin(a); } out.push([re / 720, im / 720]); } return out; };
+  return { n, g, h, G: four(g), H: four(h), mean: four(g)[0][0] };
+}
+// ---- drivetrain: three masses on two springs, solved order by order ----
+const JG = 0.012, JV = 4.4, KC = 20 / DEG, KDMF = 5 / DEG, KD = 400, CC = 0.5, CDMF = 1.0, CD = 1.6, CV = 0.5;
+const JE = (n) => 0.02 + 0.006 * n;
+function system(n, jfw, dmf) {
+  return dmf ? { J: [JE(n) + 0.6 * jfw, 0.4 * jfw + JG, JV], k: [KDMF, KD], c: [CDMF, CD] } : { J: [JE(n) + jfw, JG, JV], k: [KC, KD], c: [CC, CD] };
+}
+const cm = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], cdv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+function solve3(Z, F) {   // complex tridiagonal 3×3 (Thomas algorithm)
+  const a = [null, Z[1][0], Z[2][1]], b = [Z[0][0], Z[1][1], Z[2][2]], c = [Z[0][1], Z[1][2], null], d = F.slice();
+  for (let i = 1; i < 3; i++) { const w = cdv(a[i], b[i - 1]); b[i] = csub(b[i], cm(w, c[i - 1])); d[i] = csub(d[i], cm(w, d[i - 1])); }
+  const x = [null, null, null]; x[2] = cdv(d[2], b[2]); for (let i = 1; i >= 0; i--) x[i] = cdv(csub(d[i], cm(c[i], x[i + 1])), b[i]); return x;
+}
+function response(E, sys, rpm, nPts = 144) {   // speed (rpm) of crank and gearbox input over one cycle, plus torque
+  const w0 = rpm * 2 * Math.PI / 60, { J, k, c } = sys, V = [];
+  for (let m = 1; m <= NH; m++) {
+    const W = m / 2 * w0, F = [[2 * (E.G[m][0] + w0 * w0 * E.H[m][0]), 2 * (E.G[m][1] + w0 * w0 * E.H[m][1])], [0, 0], [0, 0]];
+    const z = (kk, cc) => [kk, W * cc], Z = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    const s01 = z(k[0], c[0]), s12 = z(k[1], c[1]);
+    Z[0][0] = [s01[0] - W * W * J[0], s01[1]]; Z[0][1] = [-s01[0], -s01[1]]; Z[1][0] = Z[0][1];
+    Z[1][1] = [s01[0] + s12[0] - W * W * J[1], s01[1] + s12[1]]; Z[1][2] = [-s12[0], -s12[1]]; Z[2][1] = Z[1][2];
+    Z[2][2] = [s12[0] - W * W * J[2], s12[1] + W * CV];
+    const X = solve3(Z, F); V.push(X.map((x) => [-W * x[1], W * x[0]]));   // speed amplitude = iW X
+  }
+  const out = { th: [], n1: [], n2: [], a2max: 0 };
+  for (let i = 0; i <= nPts; i++) { const th = 720 * i / nPts; let s1 = 0, s2 = 0, a2 = 0;
+    for (let m = 1; m <= NH; m++) { const a = m * th * DEG / 2, ca = Math.cos(a), sa = Math.sin(a), v = V[m - 1], W = m / 2 * w0;
+      s1 += v[0][0] * ca - v[0][1] * sa; s2 += v[1][0] * ca - v[1][1] * sa; a2 += -W * (v[1][0] * sa + v[1][1] * ca); }
+    out.th.push(th); out.n1.push(rpm + s1 * 60 / (2 * Math.PI)); out.n2.push(rpm + s2 * 60 / (2 * Math.PI)); out.a2max = Math.max(out.a2max, Math.abs(a2)); }
+  const pp = (a) => Math.max(...a) - Math.min(...a);
+  out.r1 = pp(out.n1); out.r2 = pp(out.n2); return out;
+}
+const torqueAt = (E, rpm, d) => { const w0 = rpm * 2 * Math.PI / 60, i = Math.round(((d % 720) + 720) % 720) % 720; return E.g[i] + w0 * w0 * E.h[i]; };
+function sweep(E, sys) { const rs = [], a = [], b = []; for (let rpm = 300; rpm <= 6000; rpm += 50) { const R = response(E, sys, rpm, 96); rs.push(rpm); a.push(R.r1); b.push(R.r2); } return { rs, a, b, c: b.map((v, i) => v / a[i]) }; }
+const resRpm = (S) => { let best = 0, at = 0; S.c.forEach((v, i) => { if (S.rs[i] >= 350 && v > best) { best = v; at = S.rs[i]; } }); return at; };
+
+// ---- lab ----
+const PIC = new L.Plot("#pic", { height: 170, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const PT = new L.Plot("#tq", { height: 190, xlim: [0, 720], ylim: [-200, 800], pad: { l: 56, b: 34 } });
+const PS = new L.Plot("#sp", { height: 190, xlim: [0, 720], ylim: [1400, 1600], pad: { l: 56, b: 34 } });
+const PR = new L.Plot("#c", { height: 210, xlim: [300, 6000], ylim: [0, 100], pad: { l: 56, b: 36 } });
+const ui = L.controls("#ctl", {
+  n: { type: "select", label: "number of cylinders", options: { 1: "1", 2: "2", 3: "3", 4: "4", 6: "6", 8: "8" }, value: "4" },
+  rpm: { label: "engine speed", min: 600, max: 6000, step: 50, value: 1500, fmt: (v) => v + " rpm" },
+  load: { label: "load (indicated mean effective pressure)", min: 1, max: 14, step: 0.5, value: 10, fmt: (v) => v + " bar" + (v <= 2.5 ? " (idle-like)" : v >= 12 ? " (full throttle)" : "") },
+  jfw: { label: "flywheel inertia", min: 0.04, max: 0.4, step: 0.01, value: 0.12, fmt: (v) => v.toFixed(2) + " kg·m²" },
+  dmf: { type: "check", label: "dual-mass flywheel", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Run one cycle", primary: true, id: "play" }] },
+}, () => { cache = null; draw(); });
+let cache = null, cur = 0;   // cur: crank angle of the cursor (°)
+function state() {
+  if (cache) return cache;
+  const n = +ui.v.n, E = engine(n, ui.v.load), sys = system(n, ui.v.jfw, ui.v.dmf), R = response(E, sys, ui.v.rpm), S = sweep(E, sys);
+  const alt = sweep(E, system(n, ui.v.jfw, !ui.v.dmf));
+  return (cache = { n, E, sys, R, S, alt, res: resRpm(S) });
+}
+function drawWheel(c, col, cx, cy, rad, ang1, ang2, dmf, twist) {
+  c.save(); c.lineWidth = 2;
+  c.strokeStyle = col("ink"); c.fillStyle = L.rgba(col("ink2"), 0.18); c.beginPath(); c.arc(cx, cy, rad, 0, 2 * Math.PI); c.fill(); c.stroke();
+  for (let i = 0; i < 48; i++) { const a = ang1 + i * Math.PI / 24; c.beginPath(); c.moveTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a)); c.lineTo(cx + (rad + 4) * Math.cos(a), cy + (rad + 4) * Math.sin(a)); c.stroke(); }
+  const mark = (a, rr, tone) => { c.strokeStyle = col(tone); c.lineWidth = 4; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); c.stroke(); };
+  if (dmf) {
+    const r2 = rad * 0.62; c.fillStyle = L.rgba(col("s1"), 0.25); c.strokeStyle = col("s1"); c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, r2, 0, 2 * Math.PI); c.fill(); c.stroke();
+    for (let s = 0; s < 2; s++) {   // two arc springs, compressed by the twist between the halves
+      const a0 = ang1 + s * Math.PI + 0.25, a1 = ang2 + s * Math.PI + Math.PI - 0.25, rs = (rad + r2) / 2, N = 14; c.strokeStyle = col("s2"); c.lineWidth = 2; c.beginPath();
+      for (let i = 0; i <= N * 2; i++) { const a = a0 + (a1 - a0) * i / (N * 2), rr = rs + (i % 2 ? 6 : -6); i ? c.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)) : c.moveTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } c.stroke(); }
+    mark(ang1, rad - 4, "ink"); mark(ang2, r2 - 4, "s1");
+  } else mark(ang1, rad - 4, "ink");
+  c.fillStyle = col("ink"); c.beginPath(); c.arc(cx, cy, 5, 0, 2 * Math.PI); c.fill(); c.restore();
+}
+function draw() {
+  const s = state(), o = ui.v, R = s.R, E = s.E, w0 = o.rpm * 2 * Math.PI / 60, idx = Math.round(cur / 5) % 145;
+  // picture: the flywheel turning at a slowed-down rate, the halves' twist exaggerated
+  PIC.clear(); const c = PIC.ctx, col = L.col, rad = Math.min(PIC.H / 2 - 12, 70);
+  const d1 = R.n1[idx] - o.rpm, d2 = R.n2[idx] - o.rpm;
+  const ang = cur * DEG / 4 - Math.PI / 2;
+  // relative twist of the springs: torque through them ÷ stiffness, drawn 4× larger
+  const tw = o.dmf ? L.clamp((E.mean) / s.sys.k[0] * 4, -0.6, 0.6) + L.clamp((d1 - d2) / 400, -0.3, 0.3) : 0;
+  drawWheel(c, col, 20 + rad + 8, PIC.H / 2, rad, ang, ang - tw, o.dmf, tw);
+  c.save(); c.font = "12px sans-serif"; c.textBaseline = "middle"; c.textAlign = "left"; const tx = 2 * rad + 60; let y = 26;
+  const line = (t, tone, b) => { c.font = (b ? "bold " : "") + "12px sans-serif"; c.fillStyle = col(tone); c.fillText(t, tx, y); y += 21; };
+  line(o.dmf ? "dual-mass flywheel: primary (grey) + secondary (blue), arc springs (orange)" : "single-mass flywheel bolted to the crank", "ink", true);
+  line("crank angle " + Math.round(cur) + "° of 720° (one four-stroke cycle)", "ink2");
+  line("engine torque now " + Math.round(torqueAt(E, o.rpm, cur)) + " N·m (mean " + Math.round(E.mean) + " N·m)", "s8");
+  line("crank " + Math.round(R.n1[idx]) + " rpm · gearbox input " + Math.round(R.n2[idx]) + " rpm", "ink");
+  line("flywheel energy at " + o.rpm + " rpm: " + (0.5 * (s.sys.J[0] + (o.dmf ? s.sys.J[1] - JG : 0)) * w0 * w0 / 1000).toFixed(1) + " kJ", "ink2");
+  c.restore();
+  // torque over the cycle
+  const tq = Array.from({ length: 721 }, (_, d) => torqueAt(E, o.rpm, d));
+  const lo = Math.min(...tq), hi = Math.max(...tq); PT.setLimits([0, 720], [lo - 0.08 * (hi - lo), hi + 0.08 * (hi - lo)]);
+  PT.clear().axes({ xlabel: "crank angle (°)", ylabel: "engine torque (N·m)", xticks: [0, 180, 360, 540, 720] });
+  PT.hline(0, { color: L.col("ink2"), width: 1 });
+  PT.area(L.range(721), tq, { base: E.mean, alpha: 0.18, color: L.col("s8") });
+  PT.line(L.range(721), tq, { color: L.col("s8"), width: 2 }); PT.hline(E.mean, { color: L.col("ink"), dash: [5, 4], width: 1.2 });
+  PT.vline(cur, { color: L.col("s2"), dash: [3, 3] });
+  // speeds over the cycle
+  const all = R.n1.concat(R.n2), lo2 = Math.min(...all), hi2 = Math.max(...all), pad2 = Math.max(2, 0.1 * (hi2 - lo2));
+  PS.setLimits([0, 720], [lo2 - pad2, hi2 + pad2]);
+  PS.clear().axes({ xlabel: "crank angle (°)", ylabel: "speed (rpm)", xticks: [0, 180, 360, 540, 720] });
+  PS.line(R.th, R.n1, { color: L.col("ink"), width: 2 }); PS.line(R.th, R.n2, { color: L.col("s1"), width: 2.5 });
+  PS.vline(cur, { color: L.col("s2"), dash: [3, 3] });
+  // share of the crank's ripple that reaches the gearbox, against rpm, both flywheels
+  const S = s.S, A = s.alt, sm = o.dmf ? A : S, dm = o.dmf ? S : A, top = Math.min(4, Math.max(1.2, ...sm.c, ...dm.c) * 1.1);
+  PR.setLimits([300, 6000], [0, top]);
+  PR.clear().axes({ xlabel: "engine speed (rpm)", ylabel: "gearbox ÷ crank ripple" });
+  PR.rect(300, 0, 800, top, { fill: L.col("neutral"), alpha: 0.5 }); PR.text("below idle", 550, top * 0.92, { size: 10.5, color: L.col("ink2") });
+  PR.hline(1, { color: L.col("ink2"), dash: [3, 3], width: 1 }); PR.text("1 = passes it all", 5900, 1, { size: 10.5, color: L.col("ink2"), align: "right", dy: -8 });
+  PR.line(sm.rs, sm.c, { color: L.col("s8"), width: o.dmf ? 1.5 : 2.5, dash: o.dmf ? [5, 4] : null });
+  PR.line(dm.rs, dm.c, { color: L.col("s1"), width: o.dmf ? 2.5 : 1.5, dash: o.dmf ? null : [5, 4] });
+  PR.dot(o.rpm, Math.min(R.r2 / R.r1, top), { r: 6, color: L.col("s2") });
+  L.readout("#ro", { "crank speed ripple": R.r1.toFixed(0) + " rpm p-p", "gearbox input ripple": R.r2.toFixed(0) + " rpm p-p",
+    "gearbox ÷ crank": (R.r2 / R.r1).toFixed(2), "firing frequency": (s.n / 2 * o.rpm / 60).toFixed(1) + " Hz", "drivetrain resonance (peak)": "≈ " + s.res + " rpm",
+    "mean engine torque": Math.round(E.mean) + " N·m" });
+}
+PIC.ondraw = draw; PT.ondraw = draw; PS.ondraw = draw; PR.ondraw = draw;
+L.legend("#leg", [{ label: "engine torque", color: L.col("s8"), kind: "line" }, { label: "mean torque", color: L.col("ink"), kind: "dash" }, { label: "crank speed", color: L.col("ink"), kind: "line" },
+  { label: "gearbox input speed", color: L.col("s1"), kind: "line" }, { label: "gearbox ÷ crank: single mass", color: L.col("s8"), kind: "line" }, { label: "gearbox ÷ crank: dual mass", color: L.col("s1"), kind: "line" }, { label: "now", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { cur += dt * 180; if (cur >= 720) { cur = 0; draw(); return false; } draw(); });
+L.playButton(ui.els.play, loop, ["▶ Run one cycle", "⏸ Pause"]);
+function init() { cur = 0; cache = null; }
+
+// ---- mechanism flow: a four-cylinder at 1,500 rpm, single mass and then dual mass ----
+(() => {
+  const E = engine(4), rpm = 1500, SM = response(E, system(4, 0.12, false), rpm), DM = response(E, system(4, 0.12, true), rpm);
+  const tq = Array.from({ length: 181 }, (_, d) => torqueAt(E, rpm, 360 + d)), tmax = Math.max(...tq), tmin = Math.min(...tq);
+  let dE = 0, run = 0; for (let d = 0; d < 180; d++) { run += (tq[d] - E.mean) * DEG; dE = Math.max(dE, run); }
+  let dE2 = 0, r2 = 0, mn = 0; for (let d = 0; d < 180; d++) { r2 += (tq[d] - E.mean) * DEG; mn = Math.min(mn, r2); } dE2 = dE - mn;
+  const big = response(E, system(4, 0.24, false), rpm), six = response(engine(6), system(6, 0.12, false), rpm), sweepS = sweep(E, system(4, 0.12, false)), sweepD = sweep(E, system(4, 0.12, true));
+  const plotT = (g, x0, y0, w, h, upto, shade) => {
+    const X = (d) => x0 + w * d / 180, Y = (t) => y0 + h - h * (t - tmin) / (tmax - tmin);
+    g.line([[x0, Y(0)], [x0 + w, Y(0)]], { color: "axis", lw: 1 }); g.line([[x0, Y(E.mean)], [x0 + w, Y(E.mean)]], { color: "ink2", lw: 1, dash: [5, 4] });
+    const pts = tq.slice(0, Math.max(2, Math.round(upto) + 1)).map((t, d) => [X(d), Y(t)]);
+    if (shade) { const ctx = g.ctx; ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = g.c("s8"); ctx.beginPath(); ctx.moveTo(pts[0][0], Y(E.mean)); pts.forEach(([a, b]) => ctx.lineTo(a, Math.min(b, Y(E.mean)))); ctx.lineTo(pts[pts.length - 1][0], Y(E.mean)); ctx.fill(); ctx.restore(); }
+    g.line(pts, { color: "s8", lw: 2.5 });
+    g.text(x0, y0 + h + 14, "firing TDC", { size: 10.5, color: "ink2", align: "left" }); g.text(x0 + w, y0 + h + 14, "+180°", { size: 10.5, color: "ink2", align: "right" });
+    g.text(x0 + w + 4, Y(E.mean), "mean " + Math.round(E.mean), { size: 10.5, color: "ink2", align: "left" });
+  };
+  const plotN = (g, x0, y0, w, h, Rs, tones, upto) => {
+    const vals = []; Rs.forEach((R, j) => R.th.forEach((th, i) => { if (th <= 180) vals.push(R[tones[j][1]][i]); }));
+    const lo = Math.min(...vals) - 4, hi = Math.max(...vals) + 4;
+    const X = (th) => x0 + w * th / 180, Y = (n) => y0 + h - h * (n - lo) / (hi - lo);
+    Rs.forEach((R, j) => { const pts = []; R.th.forEach((th, i) => { if (th <= Math.min(180, upto)) pts.push([X(th), Y(R[tones[j][1]][i])]); }); g.line(pts, { color: tones[j][0], lw: 2.5 }); });
+    g.line([[x0, Y(rpm)], [x0 + w, Y(rpm)]], { color: "ink2", lw: 1, dash: [5, 4] }); g.text(x0 + w + 4, Y(rpm), "1,500 rpm", { size: 10.5, color: "ink2", align: "left" });
+  };
+  const wheel = (g, x, y, r, a, dmf, tw) => drawWheel(g.ctx, g.c, x, y, r, a, a - tw, dmf, tw);
+  const steps = [
+    { how: 0, title: "A firing pulse", dur: 4.5, text: "At 1,500 rpm a four-cylinder fires every 180°. Right after firing top dead centre the torque leaps to " + Math.round(tmax) + " N·m; while the next cylinder compresses it dips to " + Math.round(tmin) + " N·m. The average is only " + Math.round(E.mean) + " N·m.",
+      draw(g, p) { plotT(g, g.W * 0.08, 30, g.W * 0.72, g.H - 80, 180 * p, false); g.chip(g.W * 0.08 + 8, 18, "engine torque, one 180° firing interval", { tone: "s8", align: "left" }); } },
+    { how: 1, title: "The flywheel stores the surplus", dur: 5, text: "The shaded surplus above the average, " + Math.round(dE2) + " J, goes into the spinning flywheel and comes back out before the next pulse. With 0.12 kg·m² on the crank the speed swings by " + Math.round(SM.r1) + " rpm.",
+      draw(g, p) { plotT(g, g.W * 0.06, 26, g.W * 0.5, g.H * 0.42, 180, true);
+        plotN(g, g.W * 0.06, g.H * 0.6, g.W * 0.5, g.H * 0.3, [SM], [["ink", "n1"]], 180 * p);
+        wheel(g, g.W * 0.82, g.H * 0.45, Math.min(60, g.W * 0.1), p * 4 * Math.PI, false, 0);
+        g.text(g.W * 0.82, g.H * 0.45 + Math.min(60, g.W * 0.1) + 20, "crank ±" + Math.round(SM.r1 / 2) + " rpm", { size: 12.5, color: "ink", bold: true }); } },
+    { how: 2, title: "Heavier wheel, more cylinders", dur: 4, text: "Twice the flywheel (0.24 kg·m²) cuts the crank ripple at 1,500 rpm from " + Math.round(SM.r1) + " to " + Math.round(big.r1) + " rpm; six cylinders instead of four give " + Math.round(six.r1) + " rpm with the same flywheel.",
+      draw(g, p) { g.bars(g.W * 0.12, 70, g.W * 0.7, g.H - 130, [SM.r1, big.r1, six.r1].map((v, i) => v * g.seg(p, i * 0.2, i * 0.2 + 0.4)), { tone: "ink2", hl: 0, labels: ["4 cyl, 0.12", "4 cyl, 0.24", "6 cyl, 0.12"] });
+        g.text(g.W * 0.12, 26, "crank speed ripple (rpm peak to peak)", { size: 12.5, color: "ink", align: "left" });
+        [SM.r1, big.r1, six.r1].forEach((v, i) => g.text(g.W * 0.12 + g.W * 0.7 * (i + 0.5) / 3, 56, Math.round(v) + " rpm", { size: 12.5, bold: true, color: "ink", alpha: g.seg(p, i * 0.2 + 0.3, i * 0.2 + 0.5) })); } },
+    { how: 3, title: "Single mass: the gearbox shakes", dur: 5, text: "With a single-mass flywheel the clutch damper is too stiff to filter: near the drivetrain's resonance (about " + resRpm(sweepS) + " rpm) the gearbox input ripples by " + Math.round(SM.r2) + " rpm, even more than the crank's " + Math.round(SM.r1) + ".",
+      draw(g, p) { plotN(g, g.W * 0.06, 40, g.W * 0.55, g.H - 100, [SM, SM], [["ink", "n1"], ["s1", "n2"]], 180 * p);
+        g.chip(g.W * 0.06 + 6, 24, "crank (black) and gearbox input (blue)", { tone: "s1", align: "left" });
+        g.text(g.W * 0.82, g.H * 0.4, "gearbox ±" + Math.round(SM.r2 / 2) + " rpm", { size: 14, bold: true, color: "s8" }); g.text(g.W * 0.82, g.H * 0.4 + 24, "rattle", { size: 12.5, color: "s8", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 4, title: "Dual mass: the springs filter", dur: 5, text: "Split the same 0.12 kg·m² into two halves on 5 N·m/° arc springs: the crank now ripples by " + Math.round(DM.r1) + " rpm, but the gearbox input by only " + Math.round(DM.r2) + " rpm. The secondary mass cannot follow pulses 50 times a second.",
+      draw(g, p) { plotN(g, g.W * 0.06, 40, g.W * 0.5, g.H - 100, [DM, DM], [["ink", "n1"], ["s1", "n2"]], 180 * p);
+        const i = Math.min(DM.th.length - 1, Math.round(p * 36)), tw = 0.35 + (DM.n1[i] - DM.n2[i]) / 80;
+        wheel(g, g.W * 0.8, g.H * 0.45, Math.min(62, g.W * 0.1), p * 4 * Math.PI, true, tw);
+        g.text(g.W * 0.8, g.H * 0.45 + Math.min(62, g.W * 0.1) + 20, "gearbox ±" + Math.round(DM.r2 / 2) + " rpm", { size: 13, bold: true, color: "s1" }); } },
+    { how: 5, title: "The price: a resonance below idle", dur: 5, text: "The dual-mass resonance sits near " + resRpm(sweepD) + " rpm, below the 800 rpm idle: the engine passes it in a moment while starting and stopping. Worn springs let the halves knock there, which is the clunk of a tired dual-mass flywheel.",
+      draw(g, p) { const x0 = g.W * 0.1, w = g.W * 0.8, y0 = 34, h = g.H - 90, top = 2, X = (r) => x0 + w * (r - 300) / 5700, Y = (v) => y0 + h - h * Math.min(v, top) / top;
+        g.ctx.save(); g.ctx.fillStyle = g.a("ink2", 0.12); g.ctx.fillRect(X(300), y0, X(800) - X(300), h); g.ctx.restore();
+        g.line(sweepS.rs.map((r, i) => [X(r), Y(sweepS.c[i])]), { color: "s8", lw: 1.5, dash: [5, 4] });
+        g.line(sweepD.rs.map((r, i) => [X(r), Y(sweepD.c[i])]), { color: "s1", lw: 2.5 });
+        g.line([[x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1 });
+        [1000, 2000, 3000, 4000, 5000, 6000].forEach((r) => g.text(X(r), y0 + h + 14, r + "", { size: 10.5, color: "ink2" }));
+        g.text(X(550), y0 + 12, "below idle", { size: 10.5, color: "ink2" });
+        const r = 300 + 1200 * p, i = Math.round((r - 300) / 50); g.dot(X(r), Y(sweepD.c[Math.min(i, sweepD.c.length - 1)]), 6, { tone: "s2" });
+        g.text(x0 + w, y0 + 12, "gearbox ÷ crank ripple · blue: dual mass · red dashed: single mass", { size: 11, color: "ink", align: "right", max: w * 0.8 }); g.line([[x0, Y(1)], [x0 + w, Y(1)]], { color: "ink2", lw: 1, dash: [3, 3] }); g.text(x0 - 4, Y(1), "1", { size: 10.5, color: "ink2", align: "right" }); } },
+  ];
+  L.flow({ title: "Watch the flywheel smooth the pulses", steps, height: (w) => Math.max(320, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

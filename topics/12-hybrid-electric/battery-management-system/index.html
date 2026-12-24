@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery management system (BMS)</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="battery-management-system">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a trained high-voltage technician</b>An EV battery pack and its BMS sit at several hundred volts DC, enough to kill, and the pack stays live even with the car switched off and the contactors open. Only technicians trained and certified for high-voltage vehicle work, with insulated tools and protective equipment, may open a pack, unplug its modules or work on its wiring; orange cables must never be cut, probed or disconnected. This page explains how a BMS works and how its warnings show up, not how to work on one. If the car warns of a battery fault, reduced power or "stop safely", stop where it is safe, keep everyone away from a pack that smokes, hisses or smells sweet, and call the maker's service or the emergency services.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>An EV pack is about a hundred cells in series, and a chain is only as strong as its weakest link. Every cell must stay inside a narrow window: above about 4.2 V a lithium-ion cell starts to damage itself and can overheat, below about 3 V it is harmed too, and it dislikes being charged when cold or worked hard when hot. The cells are never quite equal: some hold a little more charge, some leak a little faster. The battery management system is the pack's caretaker. It watches every cell, works out how full the pack is, tells the car how much power it may draw or put back, keeps the cells level with each other, and if anything goes wrong it disconnects the pack with heavy switches called contactors. Because the cells are in series, the same current flows through all of them, so the first cell to reach "full" ends the charge and the first to reach "empty" ends the drive.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Measure: monitoring chips on every module read each cell's voltage to within a few millivolts, and the temperatures at several points, many times a second, and report to the BMS controller over an isolated link.</li>
+    <li>Estimate: the controller counts the charge going in and out (current × time) and corrects the count with the cells' resting voltage, to give the state of charge and the power the pack can take or give right now.</li>
+    <li>Charging stops when the first cell reaches its upper limit; the others may not be full yet.</li>
+    <li>Balancing: small resistors bleed a little charge off the fullest cells, about 0.1 A, so that next time all cells reach the top together.</li>
+    <li>Driving ends when the first cell reaches its lower limit: a balanced pack can use almost all of its smallest cell's capacity, an unbalanced one loses whatever the cells are out of step.</li>
+    <li>Protect: if a cell's voltage, temperature or current leaves its safe window, or the insulation to the car body fails, the BMS first cuts the allowed power and then opens the contactors. Closing them again, it first charges the inverter's capacitors through a resistor (pre-charge).</li>
+  </ol>
+</div>
+<h2>From a few nickel cells to thousands of lithium ones</h2>
+<p>Lead-acid and nickel–metal hydride batteries tolerate a little overcharging, so early electric and hybrid cars could manage them by watching groups of cells. Lithium-ion cells do not forgive it: an overcharged cell can go into <a href="../../12-hybrid-electric/lithium-ion-cells/index.html">thermal runaway</a>. When carmakers moved to lithium-ion in the late 2000s, packs needed electronics that watch every cell: the Tesla Roadster of 2008 carried 6,831 small cylindrical cells, monitored group by group. Today's BMS is designed under the ISO 26262 functional-safety standard, measures each of about 100 to 200 series cell groups (400 V and 800 V packs), and talks with the motor controller, the charger and the thermal system many times a second.</p>
+$$ \text{SoC}(t) = \text{SoC}(0) - \frac{1}{C} \int_0^t I \, dt $$
+<span class="fx"><b>In words:</b> the state of charge goes down by the charge taken out divided by the capacity: 18 Ah out of a 180 Ah cell group is 10 per cent. Counting this way is precise from second to second, but any small error in the current sensor adds up over hours, so the BMS corrects it whenever the pack rests, by reading the open-circuit voltage, which depends on the charge in a known way (better estimators such as Kalman filters blend both all the time). Lithium iron phosphate cells make this harder: their voltage barely changes between about 20 and 90 per cent.<span class="sym">SoC — state of charge (per cent of the cell's capacity); $C$ — capacity of the cell group (Ah); $I$ — current, positive when discharging (A); $t$ — time (h)</span></span>
+$$ Q_{\text{usable}} = \min_i \, q_i^{\text{full}} \;\le\; \min_i \, C_i $$
+<span class="fx"><b>In words:</b> because the same current flows through every cell of a series string, the pack can deliver only as much charge as the least-filled cell holds when charging stops: that cell runs empty first. The best case, equality, needs the smallest cell to be full when the charge ends, which happens only when the cells are in step. Two things eat into the capacity: the smallest cell (manufacturing spread), and any offset between cells' charge (imbalance). Balancing removes the offset, never the spread: a pack is always limited by its weakest cell.<span class="sym">$Q_{\text{usable}}$ — charge the pack can deliver from full to empty (Ah); $q_i^{\text{full}}$ — charge held by cell group $i$ when charging stops (Ah); $C_i$ — capacity of cell group $i$ (Ah)</span></span>
+<h2>Warnings you may see, and what to ask</h2>
+<p>The BMS shows itself mostly through limits: less power in the cold until the pack warms up, slower fast-charging when the pack is cold, hot or nearly full (see <a href="../../12-hybrid-electric/ev-charging/index.html">EV charging</a>), and a range that drops if the cells drift out of balance. Many makers recommend charging to 100 % now and then, or leaving the car plugged in, because balancing often runs only near the top of charge or while the car is parked. A battery warning, a turtle symbol or "reduced power" means the BMS has found something outside its limits: have the car read out by the maker's service, and ask for the cell-voltage spread and the insulation resistance from the diagnostic report.</p>
+<div class="callout"><b>Common misconception</b>"Balancing adds capacity to the pack." It only stops capacity being lost. Passive balancing burns the surplus of the fullest cells as heat, so that all cells reach full together; the pack's capacity is still set by its smallest cell. Active balancing, which moves charge from strong cells to weak ones, can recover a little more but is costlier and rarer in cars.</div>
+<p><b>About the model.</b> The pack has 96 cell groups in series, each a nominal 180 Ah (63 kWh at 3.65 V on average), drawn as one bar each. Their capacities vary randomly (seeded) with the spread you set. Each cycle is one week: one charge until the first group is full, one drive until the first group is empty, and five days parked, during which each group loses between 1 and 1.5 % of its capacity per month to self-discharge (each group its own rate, fixed). Balancing, when on, is passive: after each charge, resistors bleed up to 100 mA for up to 10 hours from the groups that would otherwise fill first, while the charger tops the pack up. Voltage, resistance, temperature and ageing are left out: "full" and "empty" are the BMS's upper and lower limits.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (1 % capacity spread, balancing on, week 100) the pack delivers 175.5 Ah, 61.5 kWh, 97.5 % of nominal: exactly the capacity of its smallest group. When charging stops every group is full; balancing bleeds about 70 mAh per group each week to keep it so.</li>
+  <li>Switch balancing off: by week 100 the groups are 9.6 % of capacity apart when the charge stops, and the pack delivers only 165.2 Ah (91.8 %, 57.9 kWh); by week 200, 83.4 %. Switch between the two views to see one group ending the charge and another ending the drive.</li>
+  <li>Set the spread to 0 with balancing off: the cells are identical, but they still drift to 91.9 % by week 100, because they leak at different rates. Imbalance comes from use, not only from the factory.</li>
+  <li>Set the spread to 3 % with balancing on: the pack delivers 92.5 % from the first week to the last. Balancing keeps the cells in step but cannot make the weakest group bigger.</li>
+</ul></div>
+<div class="refs">References: G. L. Plett, "Battery Management Systems", vol. 1 (Battery Modeling) and vol. 2 (Equivalent-Circuit Methods) (Artech House, 2015); D. Andrea, "Battery Management Systems for Large Lithium-Ion Battery Packs" (Artech House, 2010); ISO 26262, road vehicles: functional safety (2011, 2nd ed. 2018); UN ECE Regulation No. 100, safety of electric power trains (insulation resistance and protection against electric shock); Tesla Motors, Roadster battery system description (2008).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="pic"></canvas></div>
+<div class="viz"><canvas id="c"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NS = 96, CNOM = 180, VAVG = 3.65, DAYS = 5, BLEED = 0.1 * 10, NCYC = 200;   // BLEED: Ah per balancing session (100 mA × 10 h)
+function makePack(spread, seed = 7) {   // capacities (Ah) and self-discharge rates (fraction of capacity per day)
+  const R = L.Random(seed), C = [], sd = [];
+  for (let i = 0; i < NS; i++) { C.push(CNOM * (1 + spread / 100 * L.clamp(R.n(), -2.8, 2.8))); sd.push((0.01 + 0.005 * R.u()) / 30); }
+  return { C, sd };
+}
+function simulate(spread, balance) {   // one record per weekly cycle: state after charging and after driving
+  const { C, sd } = makePack(spread), q = C.map((c) => 0.5 * c), hist = [];
+  for (let n = 0; n <= NCYC; n++) {
+    // charge until the first group is full
+    let head = Math.min(...C.map((c, i) => c - q[i])); for (let i = 0; i < NS; i++) q[i] += head;
+    let bled = 0;
+    if (balance) {   // bleed the groups with the least headroom, let the charger top up, repeat within the time budget
+      for (let k = 0; k < 4; k++) {
+        const h = C.map((c, i) => c - q[i]), hmax = Math.max(...h);
+        for (let i = 0; i < NS; i++) { const b = Math.min(BLEED / 4, hmax - h[i]); q[i] -= b; bled += b; }
+        head = Math.min(...C.map((c, i) => c - q[i])); for (let i = 0; i < NS; i++) q[i] += head;
+      }
+    }
+    const full = q.slice();
+    // drive until the first group is empty
+    const use = Math.min(...q); for (let i = 0; i < NS; i++) q[i] -= use;
+    const empty = q.slice();
+    hist.push({ n, full, empty, use, bled: bled / NS });
+    // parked: each group leaks at its own rate
+    for (let i = 0; i < NS; i++) q[i] -= sd[i] * C[i] * DAYS;   // below zero = under the BMS's lower limit, still a real charge
+  }
+  return { C, sd, hist, cmin: Math.min(...C) };
+}
+const PIC = new L.Plot("#pic", { height: 260, pad: { l: 44, r: 10, t: 22, b: 30 } });
+const P = new L.Plot("#c", { height: 220, xlim: [0, NCYC], ylim: [70, 101], pad: { l: 52, b: 36 } });
+const ui = L.controls("#ctl", {
+  spread: { label: "cell-to-cell capacity spread (standard deviation)", min: 0, max: 3, step: 0.1, value: 1, fmt: (v) => v.toFixed(1) + " %" },
+  bal: { type: "check", label: "balancing on", value: true },
+  n: { label: "cycles (weeks of use)", min: 0, max: NCYC, step: 1, value: 100, fmt: (v) => v },
+  view: { type: "select", label: "show the cells", options: { full: "when charging has stopped", empty: "when driving has stopped" }, value: "full" },
+  btns: { type: "buttons", items: [{ label: "▶ Run the weeks", primary: true, id: "play" }] },
+}, (k) => { if (k !== "n" && k !== "view") sims = null; draw(); });
+let sims = null;
+const get = () => sims || (sims = { on: simulate(ui.v.spread, true), off: simulate(ui.v.spread, false) });
+function draw() {
+  const S = get(), sim = ui.v.bal ? S.on : S.off, h = sim.hist[ui.v.n], view = ui.v.view, q = view === "full" ? h.full : h.empty;
+  // one bar per cell group: outline = capacity, fill = charge held
+  const lo = view === "full" ? Math.max(0, Math.floor((Math.min(...q, ...sim.C) - 8) / 10) * 10) : Math.floor(Math.min(...q) - 2), hi = view === "full" ? 190 : Math.max(10, Math.ceil(Math.max(...q) + 6));
+  PIC.setLimits([0, NS], [lo, hi]);
+  PIC.clear().axes({ xlabel: "cell group (96 in series)", ylabel: "charge (Ah)", xticks: [0, 24, 48, 72, 96] });
+  const iMin = sim.C.indexOf(sim.cmin), lim = view === "full" ? q.map((v, i) => sim.C[i] - v) : q, first = lim.indexOf(Math.min(...lim));
+  for (let i = 0; i < NS; i++) {
+    PIC.rect(i + 0.1, Math.max(lo, Math.min(0, q[i])), i + 0.9, q[i], { fill: L.col(view === "full" ? "s1" : "s2"), alpha: 0.85 });
+    if (view === "full" || i === first) PIC.rect(i + 0.1, lo, i + 0.9, view === "full" ? sim.C[i] : q[i], { fill: L.col("ink2"), alpha: 0.0, stroke: L.col(i === first ? "s8" : "ink2"), width: i === first ? 2.5 : 0.6 });
+  }
+  if (view === "full") { PIC.hline(CNOM, { color: L.col("ink"), dash: [5, 4], width: 1 }); PIC.text("nominal 180 Ah", NS - 0.5, CNOM, { align: "right", dy: 10, size: 11, color: L.col("ink") }); }
+  else PIC.hline(0, { color: L.col("ink"), dash: [5, 4], width: 1 });
+  PIC.text(view === "full" ? "outlines: each group's capacity · red: the group that filled first and stopped the charge" : "charge left · red: the group that ran empty first and ended the drive", PIC.pl, 11, { px: true, align: "left", size: 11.5, color: L.col("s8") });
+  // usable capacity over the weeks, with and without balancing
+  const pct = (s) => s.hist.map((r) => 100 * r.use / CNOM), xs = S.on.hist.map((r) => r.n), a = pct(S.on), b = pct(S.off), lo2 = Math.min(...a, ...b);
+  P.setLimits([0, NCYC], [Math.max(0, Math.floor(lo2 / 5) * 5 - 5), 101]);
+  P.clear().axes({ xlabel: "cycle (weeks)", ylabel: "usable capacity (% of nominal)" });
+  P.hline(100 * sim.cmin / CNOM, { color: L.col("ink2"), dash: [3, 3], width: 1 }); P.text("smallest group " + (100 * sim.cmin / CNOM).toFixed(1) + " %", NCYC - 2, 100 * sim.cmin / CNOM, { align: "right", dy: -8, size: 11, color: L.col("ink2") });
+  P.line(xs, a, { color: L.col("s3"), width: ui.v.bal ? 2.5 : 1.5 }); P.line(xs, b, { color: L.col("s8"), width: ui.v.bal ? 1.5 : 2.5, dash: [6, 4] });
+  P.dot(ui.v.n, 100 * h.use / CNOM, { r: 6, color: L.col("s2") });
+  const socs = h.full.map((v, i) => v / sim.C[i]);
+  L.readout("#ro", { "usable this week": h.use.toFixed(1) + " Ah = " + (h.use * NS * VAVG / 1000).toFixed(1) + " kWh", "of nominal": (100 * h.use / CNOM).toFixed(1) + " %",
+    "smallest group": sim.cmin.toFixed(1) + " Ah", "charge spread when full": (100 * (Math.max(...socs) - Math.min(...socs))).toFixed(1) + " % of capacity",
+    "bled by balancing this week": (h.bled * 1000).toFixed(0) + " mAh per group (average)", "pack voltage window (96 groups)": "about 290–400 V" });
+}
+PIC.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "charge held in each group", color: L.col("s1"), kind: "box" }, { label: "usable, balancing on", color: L.col("s3"), kind: "line" }, { label: "usable, balancing off", color: L.col("s8"), kind: "dash" }, { label: "this week", color: L.col("s2"), kind: "dot" }]);
+let acc = 0;
+const loop = L.loop((dt) => { acc += dt * 40; const k = Math.floor(acc); if (k > 0) { acc -= k; const n = Math.min(NCYC, ui.v.n + k); ui.set("n", n, false); draw(); if (n >= NCYC) return false; } });
+L.playButton(ui.els.play, loop, ["▶ Run the weeks", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (ui.v.n >= NCYC) { ui.set("n", 0, false); draw(); } }, true);
+function init() { sims = null; acc = 0; }
+
+// ---- mechanism flow: measure, estimate, stop the charge, balance, stop the drive, protect ----
+(() => {
+  const S = { off: simulate(1, false), on: simulate(1, true) }, show = [0, 12, 24, 36, 48, 60, 72, 84];   // eight of the 96 groups
+  const offF = S.off.hist[100], onF = S.on.hist[100];
+  const cells = (g, x0, y0, w, h, sim, q, o = {}) => {
+    const n = show.length, cw = w / n;
+    show.forEach((i, k) => { const x = x0 + k * cw + 4, ww = cw - 8, cap = sim.C[i], hh = h * cap / 190, fh = h * q[i] / 190;
+      g.ctx.save(); g.ctx.fillStyle = L.rgbStr(L.seq(L.clamp(q[i] / cap, 0, 1))); g.ctx.globalAlpha = 0.9; g.ctx.fillRect(x, y0 + h - fh, ww, fh);
+      g.ctx.globalAlpha = 1; g.ctx.strokeStyle = g.c(o.hl === k ? "s8" : "ink2"); g.ctx.lineWidth = o.hl === k ? 3 : 1.2; g.ctx.strokeRect(x, y0 + h - hh, ww, hh); g.ctx.restore();
+      if (o.bleed && o.bleed[k]) g.chip(x + ww / 2, y0 + h - hh - 12, "bleed", { tone: "s4" });
+      if (o.labels) g.text(x + ww / 2, y0 + h + 14, Math.round(100 * q[i] / cap) + "%", { size: 10.5, color: "ink" }); });
+  };
+  const steps = [
+    { how: 0, title: "Measure every cell", dur: 4.5, text: "Monitoring chips on each module read every cell group's voltage to a few millivolts and the module temperatures, many times a second, and pass them over an isolated link to the BMS controller.",
+      draw(g, p) { const x0 = g.W * 0.06, w = g.W * 0.6, y0 = g.H * 0.18, h = g.H * 0.5; cells(g, x0, y0, w, h, S.on, onF.full.map((v) => v * 0.8 + 0), {});
+        [0, 1].forEach((m) => { const bx = x0 + m * w / 2 + 6, bw = w / 2 - 12; g.box(bx, y0 + h + 26, bw, 30, { tone: "s1", text: "monitor chip, module " + (m + 1), size: 10.5 }); g.arrow(bx + bw, y0 + h + 41, g.W * 0.76, g.H * 0.5, { p: g.seg(p, 0.2 + m * 0.2, 0.6 + m * 0.2), color: "s1" }); });
+        g.box(g.W * 0.76, g.H * 0.38, g.W * 0.2, 50, { tone: "s7", text: "BMS controller", sub: "voltages, temperatures", glow: g.seg(p, 0.6, 1) }); } },
+    { how: 1, title: "Count the charge, correct by voltage", dur: 4.5, text: "Driving at 90 A for 12 minutes takes 18 Ah, 10 % of a 180 Ah group: the controller counts it. When the car rests, the open-circuit voltage confirms the count and corrects any drift.",
+      draw(g, p) { const soc = 80 - 10 * g.seg(p, 0.1, 0.8); g.text(g.W * 0.08, g.H * 0.22, "current 90 A × 0.2 h = 18 Ah", { size: 14, color: "ink", align: "left", max: g.W * 0.5 });
+        g.text(g.W * 0.08, g.H * 0.22 + 30, "18 Ah ÷ 180 Ah = 10 %", { size: 14, color: "ink2", align: "left", max: g.W * 0.5 });
+        g.box(g.W * 0.6, g.H * 0.15, g.W * 0.32, g.H * 0.5, { tone: "s3", text: "", alpha: 0.5 }); g.text(g.W * 0.76, g.H * 0.3, "state of charge", { size: 13, color: "ink" }); g.text(g.W * 0.76, g.H * 0.42, soc.toFixed(0) + " %", { size: 24, bold: true, color: "ink" });
+        g.chip(g.W * 0.76, g.H * 0.75, "power limits sent to the car", { tone: "s7", alpha: g.seg(p, 0.7, 0.95) }); } },
+    { how: 2, title: "The first full cell ends the charge", dur: 4.5, text: "After 100 weeks without balancing the cells have drifted apart: when the first group reaches its upper limit, others are still well short of full, and the charge has to stop.",
+      draw(g, p) { const q = offF.full.map((v) => v * (0.7 + 0.3 * g.seg(p, 0, 0.8))), lim = show.map((i) => S.off.C[i] - offF.full[i]), hl = lim.indexOf(Math.min(...lim));
+        cells(g, g.W * 0.08, g.H * 0.12, g.W * 0.84, g.H * 0.6, S.off, q, { labels: p > 0.8, hl: p > 0.8 ? hl : -1 }); g.chip(g.W * 0.5, g.H * 0.08, "no balancing, week 100", { tone: "s8" }); } },
+    { how: 3, title: "Balancing bleeds the fullest cells", dur: 5, text: "With balancing, resistors take about 0.1 A from the groups that would fill first, for a few hours, while the charger tops up the rest. After 100 weeks all groups still reach full together.",
+      draw(g, p) { const u = g.seg(p, 0, 0.8), qq = offF.full.map((v, i) => v + (onF.full[i] - v) * u), lim = show.map((i) => S.off.C[i] - offF.full[i]);
+        const bleed = show.map((i, k) => lim[k] < Math.max(...lim) - 1 && u < 1); cells(g, g.W * 0.08, g.H * 0.16, g.W * 0.84, g.H * 0.56, S.on, qq, { labels: true, bleed });
+        g.chip(g.W * 0.5, g.H * 0.08, "balancing on", { tone: "s3" }); } },
+    { how: 4, title: "The first empty cell ends the drive", dur: 4.5, text: "On the drive, the pack stops when its first group is empty. Balanced, after 100 weeks it delivered " + onF.use.toFixed(0) + " Ah (" + (100 * onF.use / 180).toFixed(1) + " %); unbalanced only " + offF.use.toFixed(0) + " Ah (" + (100 * offF.use / 180).toFixed(1) + " %).",
+      draw(g, p) { const u = g.seg(p, 0, 0.8), qa = onF.full.map((v, i) => v - onF.use * u), qb = offF.full.map((v, i) => v - offF.use * u);
+        g.text(g.W * 0.27, g.H * 0.08, "balanced", { size: 12.5, bold: true, color: "s3" }); g.text(g.W * 0.73, g.H * 0.08, "unbalanced", { size: 12.5, bold: true, color: "s8" });
+        cells(g, g.W * 0.04, g.H * 0.14, g.W * 0.44, g.H * 0.56, S.on, qa, { labels: false }); cells(g, g.W * 0.52, g.H * 0.14, g.W * 0.44, g.H * 0.56, S.off, qb, { labels: false });
+        g.text(g.W * 0.27, g.H * 0.82, (onF.use * u).toFixed(0) + " Ah used", { size: 14, bold: true, color: "s3" }); g.text(g.W * 0.73, g.H * 0.82, (offF.use * u).toFixed(0) + " Ah used", { size: 14, bold: true, color: "s8" }); } },
+    { how: 5, title: "Protect: limit, then disconnect", dur: 5.5, text: "If a cell leaves its window (too high, too low, too hot) or the insulation fails, the BMS first lowers the power limit, then opens both main contactors. To reconnect, a pre-charge contactor and resistor first fill the inverter's capacitors, so the main contacts do not weld.",
+      draw(g, p) { const x0 = g.W * 0.08, y = g.H * 0.45, open = g.seg(p, 0.35, 0.5), pre = g.seg(p, 0.65, 0.9);
+        g.box(x0, y - 40, g.W * 0.2, 80, { tone: "s4", text: "pack", sub: "≈ 350 V", glow: p < 0.35 ? 1 : 0 });
+        g.box(g.W * 0.72, y - 40, g.W * 0.2, 80, { tone: "s1", text: "inverter", sub: "DC-link capacitors" });
+        const sw = (x, yy, lab, isOpen) => { g.line([[x - 30, yy], [x - 10, yy]], { color: "ink", lw: 2.5 }); g.line([[x - 10, yy], [x + 12, yy - 14 * isOpen]], { color: isOpen > 0.5 ? "s8" : "s3", lw: 3 }); g.line([[x + 14, yy], [x + 30, yy]], { color: "ink", lw: 2.5 }); g.text(x, yy + 18, lab, { size: 10.5, color: "ink2" }); };
+        const xs = g.W * 0.5; g.line([[x0 + g.W * 0.2, y - 20], [xs - 30, y - 20]], { color: "ink", lw: 2 }); g.line([[xs + 30, y - 20], [g.W * 0.72, y - 20]], { color: "ink", lw: 2 });
+        g.line([[x0 + g.W * 0.2, y + 30], [xs - 30, y + 30]], { color: "ink", lw: 2 }); g.line([[xs + 30, y + 30], [g.W * 0.72, y + 30]], { color: "ink", lw: 2 });
+        sw(xs, y - 20, "main +", p < 0.9 ? open : 0); sw(xs, y + 30, "main −", p < 0.9 ? open : 0);
+        g.chip(g.W * 0.5, g.H * 0.12, p < 0.35 ? "cell at 62 °C: power limited" : p < 0.65 ? "contactors open" : "reconnect: pre-charge first", { tone: p < 0.65 ? "s8" : "s3" });
+        if (p > 0.65) g.text(xs, y - 50, "pre-charge resistor " + Math.round(100 * pre) + " %", { size: 11, color: "s3" }); } },
+  ];
+  L.flow({ title: "Watch the BMS look after a pack", steps, height: (w) => Math.max(300, Math.min(380, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

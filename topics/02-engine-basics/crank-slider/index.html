@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pistons, connecting rods &amp; crankshaft</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="crank-slider">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Pedalling a bicycle is a crank mechanism: your leg pushes up and down, the pedal goes round in a circle. In an engine the piston is the leg, the crank pin on the crankshaft is the pedal, and the connecting rod is the shin that joins them. Push hard with the pedal at the very top and nothing turns: the push points straight at the axle. Push with the pedal sticking out forwards and the same push turns the crank best. The piston has the same problem twice per turn: it stops dead at the top and the bottom, moves fastest in between, and its push only becomes turning effort when the crank is out to the side. The rod being only three or four times the crank's length makes all of this a little lopsided, and that lopsidedness is what engine designers fight with when they balance an engine.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The crank pin circles the crankshaft's main bearing at a radius of half the stroke (43 mm for an 86 mm stroke).</li>
+    <li>The connecting rod joins the pin to the piston's gudgeon pin. As the crank turns, the rod swings to each side by up to 17.4° (for a 143.5 mm rod), and pushes the piston against the cylinder wall.</li>
+    <li>The piston stops at top and bottom dead centre and moves fastest where rod and crank are about at right angles, at 74.5° after top dead centre: 28.2 m/s at 6,000 rpm, 1.64 times its mean speed.</li>
+    <li>Gas pressure pushes on the piston; through the rod it becomes a push on the crank pin. Only the part at right angles to the crank turns it: the torque is zero at the dead centres and largest when the crank points out to the side.</li>
+    <li>Stopping and reversing the piston takes force too: at 6,000 rpm its 0.6 kg must be braked at 2,250 g at top dead centre, a 13 kN pull on the rod, more than a 10 kN gas push.</li>
+  </ol>
+</div>
+<h2>From water pumps to every piston engine</h2>
+<p>The crank and connecting rod is old: the engineer al-Jazari described it in 1206, driving the pistons of a water-raising pump from a turning wheel. Steam engines first ran the other way round: Newcomen's and Watt's early engines worked pumps directly with a rocking beam. To turn mill machinery, engines needed rotation, and in 1780 James Pickard patented a crank combined with a flywheel for the job. James Watt, blocked by the patent, used a sun-and-planet gear instead until it expired. Every reciprocating car engine since has used the crank-slider: a forged or cast crankshaft running in oil-film bearings, forged connecting rods, and light aluminium pistons with steel or iron rings. For most car engines the rod is three to four times as long as the crank radius.</p>
+$$ x(\theta) = r(1 - \cos\theta) + l\left(1 - \sqrt{1 - \lambda^2 \sin^2\theta}\right), \qquad \lambda = \frac{r}{l} $$
+<span class="fx"><b>In words:</b> the piston's distance from top dead centre has two parts. The first is what a piston with an endlessly long rod would do: it would just follow the crank pin's height, a pure cosine. The second is a correction because the rod tilts: a tilted rod reaches less far up, so the piston sits a little lower whenever the crank is out to the side. The correction makes the piston cover more than half the stroke in the first 90° of crank turn (here 49.6 of 86 mm), which is why its motion is lopsided.<span class="sym">$x$ — piston travel from top dead centre (m); $\theta$ — crank angle after top dead centre (rad or °); $r$ — crank radius, half the stroke (m); $l$ — connecting-rod length between the pin centres (m); $\lambda$ — crank-to-rod ratio (0.30 in the lab)</span></span>
+$$ v = \frac{dx}{dt} = r\omega\left(\sin\theta + \frac{\lambda \sin\theta\cos\theta}{\sqrt{1 - \lambda^2\sin^2\theta}}\right), \qquad a \approx r\omega^2\left(\cos\theta + \lambda\cos 2\theta\right) $$
+<span class="fx"><b>In words:</b> the piston speed is the crank pin's speed $r\omega$ times a shape factor that is zero at the dead centres and a little more than 1 near 74°. Its acceleration is largest at top dead centre, $r\omega^2 (1 + \lambda)$, and smaller at bottom dead centre, $r\omega^2 (1 - \lambda)$; the $\lambda\cos 2\theta$ part repeats twice per crank turn. It is the cause of the "second-order" shaking of inline four-cylinder engines, which is why some of them carry two balance shafts spinning at twice crank speed. Both grow with $\omega^2$: double the rpm and the forces are four times larger.<span class="sym">$v$ — piston speed (m/s); $a$ — piston acceleration (m/s²; the lab gives it in g, 9.81 m/s²); $\omega$ — crank angular speed (rad/s) = rpm × 2π / 60</span></span>
+$$ T = F \, \frac{dx}{d\theta} = F \, r\left(\sin\theta + \frac{\lambda \sin\theta\cos\theta}{\sqrt{1 - \lambda^2 \sin^2\theta}}\right), \qquad F_{\text{side}} = F \tan\beta, \quad \sin\beta = \lambda\sin\theta $$
+<span class="fx"><b>In words:</b> work in equals work out (friction aside): the force on the piston times how far the piston moves equals the torque times how far the crank turns. So the torque is the force times the piston's travel per radian of crank, an effective lever arm that is zero at the dead centres and about 1.04 crank radii at its largest. That is why combustion is timed so the pressure peaks a little after top dead centre (see the <a href="../../02-engine-basics/four-stroke-cycle/index.html">four-stroke cycle</a>): at top dead centre itself all that pressure would only squeeze the bearings. The tilted rod also pushes the piston sideways against the wall, which is why pistons have a "thrust side" and wear their skirts there.<span class="sym">$T$ — torque on the crankshaft (N·m); $F$ — net force on the piston along the cylinder (N): gas pressure × piston area, minus the force needed to accelerate the piston; $F_{\text{side}}$ — side force of the piston on the cylinder wall (N); $\beta$ — rod angle from the cylinder axis</span></span>
+<div class="callout"><b>Common misconception</b>"The piston moves fastest at 90°, half-way down." Only with an endless rod. A real piston reaches its top speed earlier (74.5° with this rod), has already passed the middle of the stroke by 90° (49.6 of 86 mm), and spends longer near bottom dead centre than near top dead centre. A shorter rod makes this worse and adds side force; a longer one makes the engine taller and heavier.</div>
+<div class="callout"><b>Why rpm is limited</b>The forces that stop and reverse the piston grow with the square of the rpm, and the top of the stroke is the worst place: there the rod is pulled, not pushed, and the gas force that would oppose the pull is small on the exhaust stroke. That pull, together with valve-train speed, is what sets a redline. Racing engines use short strokes, light pistons and titanium rods so they can rev higher.</div>
+<p><b>About the model.</b> The mechanism is exact: real crank-slider geometry with the cylinder axis through the crank centre (no offset pin). The gas force is held constant all the way round so that you see the lever-arm effect on its own; in a running engine the gas force is large only in the first part of the power stroke (see the four-stroke page for a real pressure trace). The reciprocating mass is the piston with rings and gudgeon pin plus about a third of the rod, 0.6 kg in total; friction, the crank's own rotating mass and the rod's swinging inertia are left out. ▶ turns the drawing slowly, but all speeds and forces are computed at the rpm you set.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (86 mm stroke, 143.5 mm rod, 6,000 rpm) the piston peaks at 28.2 m/s at 74.5° after top dead centre, while its mean speed is 17.2 m/s. At 90° it has already travelled 49.6 mm, 58 % of the 86 mm stroke.</li>
+  <li>Show the acceleration: at top dead centre it is 2,250 g, at bottom dead centre only 1,210 g. The reciprocating mass needs a 13.2 kN pull at top dead centre. Drop the speed to 3,000 rpm: a quarter of that, 3.3 kN.</li>
+  <li>Show the torque with a 10 kN gas force: it peaks at 449 N·m at 74.5° (a lever arm of 44.9 mm) and is zero at the dead centres. Shorten the rod to 110 mm: the peak moves to 71°, the rod swings to 23.0° and the side force at the torque peak grows from 3.0 to 4.0 kN.</li>
+  <li>Stretch the rod to its longest (220 mm, ratio 5.1): the speed curve gets close to the dashed sine of an endless rod, peaking at 27.5 m/s at 79.5°; with an endless rod it would be 27.0 m/s at 90°.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter 2 (geometrical properties of reciprocating engines); C. F. Taylor, "The Internal-Combustion Engine in Theory and Practice", vol. 2 (MIT Press, 1985), chapter on engine balance; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), crankshaft drive; D. R. Hill, "Studies in Medieval Islamic Technology" (Variorum, 1998), on al-Jazari; Science Museum Group collection, model of sun and planet gearing (Watt, 1781).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="pic"></canvas></div>
+<div class="viz"><canvas id="c"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const MREC = 0.6, G0 = 9.81, DEG = Math.PI / 180;
+// exact crank-slider kinematics; r, l in m, th in rad from top dead centre
+function kin(th, r, l, w) {
+  const lam = r / l, s = Math.sin(th), c = Math.cos(th), q = Math.sqrt(1 - lam * lam * s * s);
+  const x = r * (1 - c) + l * (1 - q), dx = r * (s + lam * s * c / q);
+  const d2 = r * (c + (lam * (c * c - s * s) + lam * lam * lam * s ** 4) / (q * q * q));
+  return { x, dx, v: dx * w, a: d2 * w * w, beta: Math.asin(lam * s) };
+}
+function curves(o) {   // o: { S mm, l mm, rpm, F kN }
+  const r = o.S / 2000, l = o.l / 1000, w = o.rpm * 2 * Math.PI / 60, F = o.F * 1000, pts = [];
+  let vmax = 0, thv = 0, tmax = 0, tht = 0, bmax = 0;
+  for (let d = 0; d <= 360; d += 0.5) { const k = kin(d * DEG, r, l, w); const T = F * k.dx;
+    pts.push({ d, x: k.x * 1000, v: k.v, a: k.a / G0, T, xs: r * (1 - Math.cos(d * DEG)) * 1000, vs: r * w * Math.sin(d * DEG), as: r * w * w * Math.cos(d * DEG) / G0, Ts: F * r * Math.sin(d * DEG), side: F * Math.tan(k.beta) });
+    if (d <= 180 && k.v > vmax) { vmax = k.v; thv = d; } if (d <= 180 && T > tmax) { tmax = T; tht = d; } bmax = Math.max(bmax, k.beta); }
+  const at = (d) => pts[Math.round(((d % 360) + 360) % 360 * 2)];
+  return { r, l, w, F, pts, vmax, thv, tmax, tht, bmax: bmax / DEG, mean: 4 * r * o.rpm / 60, aT: at(0).a, aB: at(180).a, FT: MREC * at(0).a * G0, at };
+}
+function drawMech(c, col, cx, top, k, r, l, th, o = {}) {   // k: px per m
+  const kk = kin(th, r, l, 1), bore = 0.086 * k, half = bore / 2, crankY = top + (l + r) * k + 0.03 * k;
+  const pinX = cx + r * k * Math.sin(th), pinY = crankY - r * k * Math.cos(th), gpY = crankY - (r * Math.cos(th) + Math.sqrt(l * l - (r * Math.sin(th)) ** 2)) * k;
+  const crown = gpY - 0.025 * k, skirt = 0.055 * k;
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 2.5; c.beginPath();
+  c.moveTo(cx - half - 2, top - 4); c.lineTo(cx - half - 2, top + (2 * r + 0.06) * k); c.moveTo(cx + half + 2, top - 4); c.lineTo(cx + half + 2, top + (2 * r + 0.06) * k); c.stroke();
+  c.lineWidth = 3; c.beginPath(); c.moveTo(cx - half - 10, top - 4); c.lineTo(cx + half + 10, top - 4); c.stroke(); c.restore();
+  c.save(); c.globalAlpha = 0.22; c.fillStyle = col("s2"); c.fillRect(cx - half, top - 3, bore, crown - top + 3); c.restore();
+  c.save(); c.globalAlpha = 0.9; c.fillStyle = col("ink2"); c.fillRect(cx - half, crown, bore, skirt); c.restore();
+  c.save(); c.lineCap = "round"; c.strokeStyle = col(o.hl === "rod" ? "s7" : "ink"); c.lineWidth = 5; c.beginPath(); c.moveTo(cx, gpY); c.lineTo(pinX, pinY); c.stroke();
+  c.lineWidth = 1.2; c.strokeStyle = col(o.hl === "crank" ? "s1" : "ink2"); c.setLineDash(o.hl === "crank" ? [] : [3, 3]); c.beginPath(); c.arc(cx, crankY, r * k, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+  c.lineWidth = 8; c.strokeStyle = col(o.hl === "crank" ? "s1" : "ink"); c.beginPath(); c.moveTo(cx - 0.5 * r * k * Math.sin(th), crankY + 0.5 * r * k * Math.cos(th)); c.lineTo(pinX, pinY); c.stroke();
+  c.fillStyle = col("s4"); c.beginPath(); c.arc(pinX, pinY, 4.5, 0, 2 * Math.PI); c.fill();
+  c.fillStyle = col("ink"); c.beginPath(); c.arc(cx, crankY, 4, 0, 2 * Math.PI); c.fill(); c.beginPath(); c.arc(cx, gpY, 3.5, 0, 2 * Math.PI); c.fill(); c.restore();
+  return { pinX, pinY, gpY, crown, crankY, half, beta: kk.beta, x: kk.x };
+}
+const arrow = (c, x0, y0, x1, y1, color, lw = 2.5) => { const a = Math.atan2(y1 - y0, x1 - x0), h = 8; c.save(); c.strokeStyle = color; c.fillStyle = color; c.lineWidth = lw; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - h * Math.cos(a - 0.4), y1 - h * Math.sin(a - 0.4)); c.lineTo(x1 - h * Math.cos(a + 0.4), y1 - h * Math.sin(a + 0.4)); c.closePath(); c.fill(); c.restore(); };
+const PIC = new L.Plot("#pic", { height: 330, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 240, xlim: [0, 360], ylim: [0, 1], pad: { l: 56, b: 36 } });
+const SHOW = { x: "piston position", v: "piston speed", a: "piston acceleration", T: "torque from the gas force" };
+const ui = L.controls("#ctl", {
+  S: { label: "stroke", min: 60, max: 110, step: 1, value: 86, fmt: (v) => v + " mm" },
+  l: { label: "connecting-rod length", min: 100, max: 220, step: 0.5, value: 143.5, fmt: (v) => v + " mm" },
+  rpm: { label: "engine speed", min: 1000, max: 8000, step: 100, value: 6000, fmt: (v) => v + " rpm" },
+  F: { label: "gas force on the piston (held constant)", min: 0, max: 40, step: 0.5, value: 10, fmt: (v) => v + " kN (" + (v * 1000 / (Math.PI / 4 * 0.086 ** 2) / 1e5).toFixed(0) + " bar on an 86 mm bore)" },
+  show: { type: "select", label: "plot against crank angle", options: SHOW, value: "v" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn the crank", primary: true, id: "play" }, { label: "Top dead centre", onClick: () => { loop.stop(); th = 0; draw(); } }] },
+}, () => { cur = null; draw(); });
+let th = 73 * DEG, cur = null;
+const get = () => cur || (cur = curves(ui.v));
+function draw() {
+  const C = get(), o = ui.v, c = PIC.ctx, col = L.col, W = PIC.W, H = PIC.H, deg = ((th / DEG) % 360 + 360) % 360, now = C.at(deg);
+  PIC.clear();
+  const k = Math.min((H - 36) / (C.l + 2 * C.r + 0.06), W * 0.4 / 0.26), cx = W * 0.2, top = 18;
+  const m = drawMech(c, col, cx, top, k, C.r, C.l, deg * DEG);
+  // forces: gas push, side thrust, torque-making push at the pin
+  const sc = 26 / 10000, Fg = C.F, side = Fg * Math.tan(m.beta), tang = now.T / C.r;
+  if (Fg > 0) { arrow(c, cx, m.crown - 6 - Fg * sc, cx, m.crown - 4, col("s8")); }
+  if (Math.abs(side) > 50) { const sx = side > 0 ? 1 : -1; arrow(c, cx + sx * (m.half - 2), m.gpY - 8, cx + sx * (m.half + 4 + Math.abs(side) * sc * 2), m.gpY - 8, col("s7")); }
+  if (Math.abs(tang) > 50) { const t = deg * DEG, ux = Math.cos(t), uy = Math.sin(t), L0 = tang * sc; arrow(c, m.pinX, m.pinY, m.pinX + ux * L0, m.pinY + uy * L0, col("s1")); }
+  c.save(); c.font = "11.5px sans-serif"; c.textBaseline = "middle"; c.textAlign = "left"; const rx = W * 0.44; let y = 30;
+  const line = (s, cc, b) => { c.font = (b ? "bold " : "") + "12px sans-serif"; c.fillStyle = col(cc); c.fillText(s, rx, y); y += 21; };
+  line("crank " + Math.round(deg) + "° after top dead centre", "ink", true);
+  line("piston " + now.x.toFixed(1) + " mm down, " + now.v.toFixed(1) + " m/s", "ink");
+  line("acceleration " + Math.round(now.a).toLocaleString("en-US") + " g", "ink");
+  line("rod angle " + (Math.asin(C.r / C.l * Math.sin(deg * DEG)) / DEG).toFixed(1) + "°", "ink2");
+  y += 6; line("red: gas force " + o.F + " kN on the piston", "s8");
+  line("purple: side force on the wall " + (Math.abs(side) / 1000).toFixed(2) + " kN", "s7");
+  line("blue: turning push at the pin " + (tang / 1000).toFixed(2) + " kN", "s1");
+  line("torque " + Math.round(now.T) + " N·m", "s1", true);
+  c.restore();
+  // plot
+  const key = o.show, sel = { x: ["x", "xs", "piston travel from TDC (mm)"], v: ["v", "vs", "piston speed (m/s)"], a: ["a", "as", "acceleration (g)"], T: ["T", "Ts", "torque (N·m)"] }[key];
+  const ys = C.pts.map((p) => p[sel[0]]), ys2 = C.pts.map((p) => p[sel[1]]), lo = Math.min(0, ...ys, ...ys2), hi = Math.max(...ys, ...ys2);
+  P.setLimits([0, 360], [lo - 0.05 * (hi - lo + 1e-9), hi + 0.08 * (hi - lo + 1e-9)]);
+  P.clear().axes({ xlabel: "crank angle after top dead centre (°)", ylabel: sel[2], xticks: [0, 90, 180, 270, 360] });
+  P.hline(0, { color: L.col("ink2"), width: 1 });
+  P.line(C.pts.map((p) => p.d), ys2, { color: L.col("ink2"), width: 1.5, dash: [5, 4] });
+  P.line(C.pts.map((p) => p.d), ys, { color: L.col("s1"), width: 2.5 });
+  P.vline(deg, { color: L.col("s2"), dash: [3, 3] }); P.dot(deg, now[sel[0]], { r: 5, color: L.col("s2") });
+  if (key === "v") P.dot(C.thv, C.vmax, { r: 4, color: L.col("s8") });
+  if (key === "T" && C.F > 0) P.dot(C.tht, C.tmax, { r: 4, color: L.col("s8") });
+  L.readout("#ro", { "peak piston speed": C.vmax.toFixed(1) + " m/s at " + C.thv.toFixed(1) + "°", "mean piston speed": C.mean.toFixed(1) + " m/s",
+    "acceleration at TDC / BDC": Math.round(C.aT).toLocaleString("en-US") + " / " + Math.round(-C.aB).toLocaleString("en-US") + " g",
+    "pull to stop 0.6 kg at TDC": (C.FT / 1000).toFixed(1) + " kN", "peak gas torque": Math.round(C.tmax) + " N·m at " + C.tht.toFixed(1) + "°", "largest rod angle": C.bmax.toFixed(1) + "°" });
+}
+PIC.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "real crank-slider", color: L.col("s1"), kind: "line" }, { label: "endless rod (pure sine)", color: L.col("ink2"), kind: "dash" }, { label: "crank now", color: L.col("s2"), kind: "dot" }, { label: "peak", color: L.col("s8"), kind: "dot" }]);
+let turned = 0;
+const loop = L.loop((dt) => { const d = dt * 2 * Math.PI / 4; th += d; turned += d; draw(); if (turned >= 2 * Math.PI) { turned = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Turn the crank", "⏸ Pause"]);
+function init() { th = 73 * DEG; turned = 0; cur = null; }
+
+// mechanism flow: one crank turn of the default engine at 6,000 rpm with a 10 kN gas force
+(() => {
+  const C = curves({ S: 86, l: 143.5, rpm: 6000, F: 10 }), r = C.r, l = C.l;
+  const mech = (g, deg, hl) => { const k = Math.min((g.H - 34) / (l + 2 * r + 0.06), g.W * 0.36 / 0.26); return drawMech(g.ctx, g.c, g.W * 0.2, 16, k, r, l, deg * DEG, { hl }); };
+  const info = (g, lines, p) => { let y = 34; lines.forEach(([s, tone, big], i) => { g.text(g.W * 0.42, y, s, { size: big ? 15 : 12.5, bold: !!big, color: tone || "ink", align: "left", alpha: g.seg(p, 0.1 + i * 0.12, 0.35 + i * 0.12), max: g.W * 0.56 }); y += big ? 30 : 24; }); };
+  const steps = [
+    { how: 0, title: "The crank pin goes round", dur: 4, text: "The crank pin circles the main bearing at 43 mm, half the 86 mm stroke. At 6,000 rpm it turns 100 times a second and moves at " + (C.r * C.w).toFixed(1) + " m/s.",
+      draw(g, p) { const d = 360 * p; mech(g, d, "crank"); info(g, [["crank radius 43 mm", "s1"], ["6,000 rpm = 628 rad/s", "ink2"], ["pin speed " + (C.r * C.w).toFixed(1) + " m/s", "s1", 1]], p); } },
+    { how: 1, title: "The rod swings and pushes sideways", dur: 4, text: "The 143.5 mm rod joins the crank pin to the piston. It tilts up to " + C.bmax.toFixed(1) + "° each way, so part of its push presses the piston against the cylinder wall.",
+      draw(g, p) { const d = 90 * g.seg(p, 0, 0.7); const m = mech(g, d, "rod"); const side = 10000 * Math.tan(m.beta); if (side > 50) arrowG(g, g.W * 0.2 + m.half, m.gpY - 8, g.W * 0.2 + m.half + 6 + side * 0.006, m.gpY - 8, "s7");
+        info(g, [["rod angle " + (m.beta / DEG).toFixed(1) + "°", "s7", 1], ["side force with 10 kN: " + (side / 1000).toFixed(1) + " kN", "s7"]], 1); } },
+    { how: 2, title: "Stop, sprint, stop", dur: 5, text: "The piston stops at top dead centre, reaches " + C.vmax.toFixed(1) + " m/s at " + C.thv.toFixed(1) + "° and stops again at bottom dead centre: 1.64 times its mean speed of " + C.mean.toFixed(1) + " m/s.",
+      draw(g, p) { const d = 180 * p, now = C.at(d); mech(g, d, null);
+        const x0 = g.W * 0.44, x1 = g.W * 0.96, y0 = g.H * 0.78, y1 = g.H * 0.36, X = (dd) => x0 + (x1 - x0) * dd / 180, Y = (v) => y0 + (y1 - y0) * v / 30;
+        g.line(C.pts.filter((q) => q.d <= d).map((q) => [X(q.d), Y(q.v)]), { color: "s1", lw: 2.5 }); g.line([[x0, y0], [x1, y0]], { color: "axis", lw: 1 });
+        g.text(x0, y0 + 14, "0°", { size: 11, color: "ink2" }); g.text(x1, y0 + 14, "180°", { size: 11, color: "ink2", align: "right" });
+        if (d >= C.thv) g.chip(X(C.thv), Y(C.vmax) - 14, "peak " + C.vmax.toFixed(1) + " m/s at " + C.thv.toFixed(1) + "°", { tone: "s8" });
+        g.text(x0, 30, "piston " + now.v.toFixed(1) + " m/s at " + Math.round(d) + "°", { size: 15, bold: true, color: "s1", align: "left", max: g.W * 0.55 }); } },
+    { how: 3, title: "Gas force becomes torque", dur: 5, text: "A 10 kN push on the piston gives no torque at top dead centre and " + Math.round(C.tmax) + " N·m at " + C.tht.toFixed(1) + "°, where the crank points out to the side: torque = force × the piston's travel per radian of crank.",
+      draw(g, p) { const d = C.tht * g.seg(p, 0, 0.85), now = C.at(d), m = mech(g, d, "crank"), sc = 0.0028;
+        arrowG(g, g.W * 0.2, m.crown - 34, g.W * 0.2, m.crown - 4, "s8"); const tg = now.T / r; if (tg > 50) arrowG(g, m.pinX, m.pinY, m.pinX + Math.cos(d * DEG) * tg * sc, m.pinY + Math.sin(d * DEG) * tg * sc, "s1");
+        info(g, [["gas force 10 kN", "s8"], ["lever arm " + (1000 * now.T / 10000).toFixed(1) + " mm", "ink2"], ["torque " + Math.round(now.T) + " N·m", "s1", 1]], 1); } },
+    { how: 4, title: "Reversing the piston", dur: 4.5, text: "At top dead centre the 0.6 kg piston must be braked at " + Math.round(C.aT).toLocaleString("en-US") + " g: a " + (C.FT / 1000).toFixed(1) + " kN pull on the rod at 6,000 rpm. At bottom dead centre it is only " + Math.round(-C.aB).toLocaleString("en-US") + " g.",
+      draw(g, p) { const d = 330 + 60 * g.seg(p, 0, 0.6), m = mech(g, d % 360, "rod"); const u = g.seg(p, 0.5, 0.9);
+        if (u > 0) arrowG(g, g.W * 0.2, m.gpY, g.W * 0.2, m.gpY + 40 * u, "s8");
+        info(g, [["at TDC: " + Math.round(C.aT).toLocaleString("en-US") + " g", "s8", 1], ["0.6 kg × " + Math.round(C.aT * 9.81).toLocaleString("en-US") + " m/s²", "ink2"], ["= " + (C.FT / 1000).toFixed(1) + " kN pull on the rod", "s8", 1], ["4× less at 3,000 rpm", "ink2"]], p); } },
+  ];
+  function arrowG(g, x0, y0, x1, y1, tone) { arrow(g.ctx, x0, y0, x1, y1, g.c(tone)); }
+  L.flow({ title: "Watch the crank-slider turn", steps, height: (w) => Math.max(300, Math.min(380, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

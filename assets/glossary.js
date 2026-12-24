@@ -16,7 +16,7 @@
   G("torque|moment of force", "The turning effect of a force: the force times its lever arm, measured in newton metres (N·m; 1 N·m = 0.738 lb·ft).", "torque-levers");
   G("lever arm|moment arm", "The perpendicular distance from the pivot to the line along which a force acts; torque is force times lever arm.", "torque-levers");
   G("wheel brace|lug wrench", "The L- or cross-shaped spanner supplied with a car for loosening and tightening its wheel nuts.", "torque-levers");
-  G("torque wrench", "A wrench that shows or limits the torque applied, used to tighten wheel nuts and engine bolts to the value in the manual.", "torque-levers");
+  G("torque wrench", "A wrench that shows or limits the torque applied, used to tighten wheel nuts and engine bolts to the value in the manual.", "wheel-change-torque");
   G("final drive|final drive ratio", "The last fixed gear reduction in a car's drivetrain, usually inside the differential, multiplying torque (and dividing speed) by about 3 to 4.5 on the way to the wheels.", "gear-ratios-road-speed");
   G("gear ratio", "How many turns the input of a gear pair makes for one turn of its output; torque is multiplied by the same factor (minus small losses).", "gear-ratios-road-speed");
   G("reaction time|brake reaction time", "The time between a hazard appearing and the driver's foot starting to brake: about 0.7 s when expected, 1.25–1.5 s when it is a surprise.", "stopping-distance");
@@ -28,16 +28,16 @@
   G("four-stroke cycle|four-stroke engine", "The engine cycle of intake, compression, power and exhaust strokes, taking two crankshaft turns; used by almost all petrol car engines.", "four-stroke-cycle");
   G("top dead centre|top dead center|TDC", "The piston's highest position, where it stops for an instant and reverses: the cylinder volume is smallest.", "four-stroke-cycle");
   G("bottom dead centre|bottom dead center|BDC", "The piston's lowest position, where the cylinder volume is largest.", "four-stroke-cycle");
-  G("crankshaft", "The engine shaft with offset crank pins that turns the pistons' up-and-down motion into rotation.", "four-stroke-cycle");
-  G("connecting rod|con rod", "The rod that links a piston (at the gudgeon pin) to the crankshaft's crank pin.", "four-stroke-cycle");
+  G("crankshaft", "The engine shaft with offset crank pins that turns the pistons' up-and-down motion into rotation.", "crank-slider");
+  G("connecting rod|con rod", "The rod that links a piston (at the gudgeon pin) to the crankshaft's crank pin.", "crank-slider");
   G("piston", "The sliding plug in a cylinder that the gas pressure pushes on; its motion is passed to the crankshaft by the connecting rod.", "four-stroke-cycle");
   G("intake valve|inlet valve", "The valve in the cylinder head that opens to let air (and fuel) into the cylinder during the intake stroke.", "four-stroke-cycle");
   G("exhaust valve", "The valve in the cylinder head that opens to let burnt gas out of the cylinder during the exhaust stroke.", "four-stroke-cycle");
   G("spark plug", "The part screwed into the cylinder head whose electrode gap sparks to ignite the compressed charge in a petrol engine.", "ignition-system");
   G("spark advance|ignition timing|spark timing", "How many crank degrees before top dead centre the spark fires; set so the pressure peaks shortly after top dead centre.", "four-stroke-cycle");
   G("MBT|minimum advance for best torque", "The spark timing that gives the most torque from a given charge; advancing further only raises pressure and knock risk.", "four-stroke-cycle");
-  G("compression ratio", "The cylinder volume with the piston at the bottom divided by the volume left at the top; about 10–13 : 1 for petrol engines, 15–20 : 1 for diesels.", "otto-cycle");
-  G("swept volume|engine displacement|cubic capacity", "The volume the pistons sweep in one stroke, summed over all cylinders: bore area times stroke times number of cylinders.", "four-stroke-cycle");
+  G("compression ratio", "The cylinder volume with the piston at the bottom divided by the volume left at the top; about 10–13 : 1 for petrol engines, 15–20 : 1 for diesels.", "displacement-compression-ratio");
+  G("swept volume|engine displacement|cubic capacity", "The volume the pistons sweep in one stroke, summed over all cylinders: bore area times stroke times number of cylinders.", "displacement-compression-ratio");
   G("pressure–volume diagram|p–V diagram|indicator diagram", "A plot of cylinder pressure against cylinder volume over one engine cycle; the area of the loop is the work the cycle does.", "four-stroke-cycle");
   G("mean effective pressure|BMEP|IMEP|brake mean effective pressure|indicated mean effective pressure", "The steady pressure that, acting on the pistons for one stroke, would do the same work as one real cycle: work per cycle divided by displacement. A size-free measure of how hard an engine works.", "torque-power-curves");
   G("pumping work|pumping loss", "The work a piston spends pulling air in past a part-closed throttle and pushing exhaust out; it is why petrol engines are least efficient at light load.", "four-stroke-cycle");
@@ -122,8 +122,8 @@
   G("pressure plate", "The heavy ring in a clutch that the spring pushes against the friction disc, clamping it to the flywheel.", "clutch");
   G("release bearing|throw-out bearing", "The bearing that the clutch pedal pushes against the turning fingers of the diaphragm spring to release the clutch.", "clutch");
   G("friction disc|clutch disc|clutch plate", "The disc with friction facings on both sides, splined to the gearbox shaft, that the clutch clamps between flywheel and pressure plate.", "clutch");
-  G("flywheel", "A heavy disc on the end of the crankshaft that smooths the engine's pulses and carries the friction face of the clutch.", "clutch");
-  G("dual-mass flywheel", "A flywheel split into two masses joined by springs, which filter the engine's torque pulses before they reach the gearbox.", "clutch");
+  G("flywheel", "A heavy disc on the end of the crankshaft that smooths the engine's pulses and carries the friction face of the clutch.", "flywheel-dual-mass");
+  G("dual-mass flywheel", "A flywheel split into two masses joined by springs, which filter the engine's torque pulses before they reach the gearbox.", "flywheel-dual-mass");
   G("moment of inertia", "How hard it is to change something's turning speed: the rotating counterpart of mass, in kg·m².", "clutch");
 
   G("differential|open differential", "The gear set in the middle of a driven axle that lets the two wheels turn at different speeds in a bend while giving each the same torque.", "differential");
@@ -258,7 +258,7 @@
   G("thermal runaway", "A self-feeding overheating of a battery cell: heat starts reactions that make more heat, until the cell vents gas and can catch fire.", "lithium-ion-cells");
   G("cut-off voltage|cutoff voltage", "The lowest voltage a cell may be discharged to; below it the cell can be damaged, so the battery counts as empty there.", "lithium-ion-cells");
   G("Arrhenius law|Arrhenius equation", "The rule that chemical reactions speed up exponentially with temperature; it explains why batteries lose power in the cold.", "lithium-ion-cells");
-  G("battery management system|BMS|battery management", "The electronics that watch every cell's voltage and temperature in a battery pack, estimate its charge and set how much current it may take or give.", "lithium-ion-cells");
+  G("battery management system|BMS|battery management", "The electronics that watch every cell's voltage and temperature in a battery pack, estimate its charge and set how much current it may take or give.", "battery-management-system");
   G("inverter", "Power electronics that turn a battery's direct current into alternating current of any frequency and strength (and back), to drive an electric motor.", "inverter");
   G("permanent-magnet synchronous motor|PMSM|permanent-magnet motor|magnet motor", "An AC motor whose rotor carries permanent magnets, so it turns exactly in step with the stator's rotating field; the most common EV drive motor.", "electric-motors");
   G("induction motor|asynchronous motor", "An AC motor whose rotor is a cage of metal bars: the rotating field induces currents in them, which make the rotor follow, always turning slightly slower than the field.", "electric-motors");
@@ -355,6 +355,33 @@
   G("variable valve lift|VTEC|lobe switching", "Changing how far and how long a valve opens, for example by locking its rocker arm onto a taller cam lobe at high rpm (Honda's VTEC) or by a continuously variable linkage (BMW's Valvetronic).", "variable-valve-timing");
   G("internal EGR|internal exhaust-gas recirculation", "Burnt gas deliberately kept in the cylinder, or drawn back into it, by longer valve overlap; it lowers combustion temperature and NOx and reduces throttling at part load.", "variable-valve-timing");
   G("intake valve closing|IVC", "The crank angle at which the intake valve shuts, usually 30–70° after bottom dead centre; it decides how much of the charge is trapped at each engine speed.", "variable-valve-timing");
+
+  G("clearance volume|combustion-chamber volume", "The space left above the piston at top dead centre: combustion chamber, piston-crown recess and head-gasket gap; it sets the compression ratio.", "displacement-compression-ratio");
+  G("mean piston speed", "The piston's average speed, twice the stroke times the revolutions per second; road engines reach about 15–20 m/s at their redline.", "displacement-compression-ratio");
+  G("oversquare|undersquare|square engine", "Oversquare: bore larger than stroke (short stroke, suits high rpm); undersquare: stroke longer than bore; square: both equal.", "displacement-compression-ratio");
+  G("crank pin|crankpin", "The offset journal of the crankshaft on which the connecting rod's big end turns; it circles the main bearing at half the stroke.", "crank-slider");
+  G("gudgeon pin|wrist pin|piston pin", "The short steel pin through the piston that the connecting rod's small end swings on.", "crank-slider");
+  G("rod ratio|connecting-rod ratio", "The connecting rod's length divided by the crank radius (half the stroke); about 3 to 4 for car engines. A short rod makes the piston's motion more lopsided and pushes it harder against the wall.", "crank-slider");
+  G("balance shaft|balance shafts", "A shaft with offset weights, often in pairs turning at twice crank speed, that cancels the second-order shaking of inline four-cylinder engines.", "crank-slider");
+  G("piston side thrust|thrust side", "The sideways push of a piston against the cylinder wall caused by the tilted connecting rod; it is largest on the power stroke, on one side of the cylinder.", "crank-slider");
+  G("arc spring|arc springs", "The long curved coil springs inside a dual-mass flywheel that join its two halves and filter the engine's torque pulses.", "flywheel-dual-mass");
+  G("gear rattle", "The rattling noise of loose gears in a gearbox knocking against each other when the engine's torque pulses shake the input shaft.", "flywheel-dual-mass");
+  G("torsional vibration", "Twisting oscillation of a shaft line, such as the crankshaft and drivetrain, excited by the engine's firing pulses.", "flywheel-dual-mass");
+  G("firing frequency", "How often cylinders fire: half the number of cylinders times the revolutions per second in a four-stroke engine (50 Hz for a four-cylinder at 1,500 rpm).", "flywheel-dual-mass");
+  G("tightening torque|wheel-nut torque", "The torque, given in the handbook, to which a nut or bolt is tightened; with the stated thread condition it sets the clamp force.", "wheel-change-torque");
+  G("nut factor", "The number K in T = K F d that lumps together all the friction in a bolted joint: about 0.2 for clean dry steel, lower oiled, higher rusty.", "wheel-change-torque");
+  G("bolt preload", "The tension a tightened bolt or stud carries, which clamps the parts together; for a car wheel stud about 40 kN.", "wheel-change-torque");
+  G("jacking point|jacking points", "A reinforced point on the sill or floor, shown in the handbook, where a jack may lift the car without damaging it.", "wheel-change-torque");
+  G("axle stand|axle stands|jack stand|jack stands", "A fixed-height steel stand placed under a lifted car's support points so that nobody relies on the jack; needed before any work under a car.", "wheel-change-torque");
+  G("star pattern|criss-cross pattern", "Tightening nuts in an order that skips round the circle (1-3-5-2-4 for five), so the part is pulled down evenly.", "wheel-change-torque");
+  G("proof load", "The largest force a bolt can carry without stretching permanently; about 104 kN for an M14 × 1.5 stud of strength class 10.9.", "wheel-change-torque");
+  G("elastic interaction", "In a bolted joint, the loss of tension in nuts already tightened when the next ones pull the parts further together; it is why bolts are tightened in several passes.", "wheel-change-torque");
+  G("cell balancing|passive balancing|balancing resistors", "Bleeding a little charge from the fullest cells of a battery string through small resistors, so that all cells reach full charge together.", "battery-management-system");
+  G("active balancing", "Moving charge from stronger to weaker cells of a battery string with small converters, instead of burning it in resistors.", "battery-management-system");
+  G("pre-charge|precharge|pre-charge resistor", "Charging an inverter's capacitors slowly through a resistor before the main contactors close, so the inrush current does not weld their contacts.", "battery-management-system");
+  G("coulomb counting", "Estimating a battery's state of charge by adding up the current that flows in and out over time.", "battery-management-system");
+  G("insulation resistance|insulation monitoring", "The electrical resistance between an EV's high-voltage system and the car body; the BMS or a monitor checks it continuously and reports a fault if it drops.", "battery-management-system");
+  G("cell-monitoring chip|cell monitoring unit", "An integrated circuit on each battery module that measures every cell's voltage and the temperatures and passes them to the BMS controller.", "battery-management-system");
 
   window.GLOSSARY = out;
 })();

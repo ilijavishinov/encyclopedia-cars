@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifting a car &amp; changing a wheel</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="wheel-change-torque">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Never put any part of your body under a car held only by a jack: a jack can tip, sink or slip. For a wheel change you never need to go under the car. For any job under it, lower the car onto axle stands at the points the handbook shows, on firm level ground, with the wheels chocked. Change a wheel at the roadside only well away from traffic, with the hazard lights on, everyone out of the car and behind the barrier, and a warning triangle out where the law asks for one; on a motorway or a busy road, call for help instead.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A wheel is not held on by the nuts' threads alone: it is clamped. Each nut stretches its stud like a very stiff spring, by a few hundredths of a millimetre, and the five stretched studs press the wheel against the hub with a force of about 200 kN, the weight of 20 tonnes. Friction between wheel and hub then carries the braking and cornering loads. So what matters is the clamp, and you cannot see it: you set it by the torque on the wrench. Tighten unevenly, and the first nut pulls the wheel down on one side, then the others pull it down again and relax the first. That is why nuts go on in a star pattern, in steps, to the torque in the handbook. Getting the car up safely is the other half: the jack lifts only at the reinforced points made for it, and the car is never trusted to the jack alone.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>With the wheel still on the ground, break each nut loose by half a turn: the tyre's grip on the road holds the wheel while you lean on the brace. 120 N·m needs a 300 N push at the end of a 40 cm brace.</li>
+    <li>On firm level ground, with the parking brake on, a gear or P engaged and the diagonally opposite wheel chocked, jack up at the jacking point the handbook marks on the sill, just until the tyre clears the ground. The jack only lifts; nobody goes under.</li>
+    <li>Swap the wheel and run the nuts on by hand until they just seat, in a star pattern, so the tapered seats centre the wheel. Lower the car until the tyre carries some weight.</li>
+    <li>The torque wrench turns torque into clamp force: about 90 % of the torque goes into friction under the nut and in the thread, and the rest stretches the stud. With dry threads, 120 N·m on an M14 stud gives about 43 kN of clamp.</li>
+    <li>Tighten in a star pattern and in steps (half torque, then full torque, then a check pass at full torque), so the wheel is pulled down flat and every nut ends up close to the same clamp force.</li>
+    <li>Lower the car fully, check the torque once more, and have it checked again after a short drive (makers and tyre fitters usually say 50–100 km, 30–60 miles), as the seats settle.</li>
+  </ol>
+</div>
+<h2>Torque in, clamp out</h2>
+<p>Bolted joints have been tightened by feel for as long as there have been bolts (torque itself, force times lever arm, is explained on the <a href="../../01-physics-for-drivers/torque-levers/index.html">torque and levers</a> page). The torque wrench appeared in the early twentieth century; John H. Sharp of Chicago is usually credited with the first patent, filed in 1931, and Conrad Bahr and George Pfefferle filed one for a ratcheting wrench that signalled the set torque in 1935. Today every car's handbook gives a wheel-nut torque, usually 80 to 140 N·m (60–100 lb·ft) for passenger cars, and tyre fitters are expected to use a calibrated torque wrench, or at least a torque-limiting extension on the impact gun, for the final tightening.</p>
+$$ F = \frac{T}{K \, d} $$
+<span class="fx"><b>In words:</b> the clamp force a nut gives is its torque divided by the thread size and a "nut factor" that sums up all the friction. Because most of the torque is lost to friction, $K$ matters enormously: the same 120 N·m gives a third more clamp on oiled threads and a third less on rusty ones. That is why handbooks say clean, dry threads unless they say otherwise, and why a wheel nut torque is only meaningful with the thread condition it was written for.<span class="sym">$F$ — clamp force (preload) from one nut (N); $T$ — tightening torque (N·m); $d$ — nominal thread diameter (m; 0.014 for M14, 0.012 for M12, 1/2 in = 0.0127); $K$ — nut factor, about 0.20 for clean dry steel, about 0.15 lightly oiled, up to about 0.30 rusty or dirty</span></span>
+$$ T \approx \underbrace{0.5\,T}_{\text{under the nut}} + \underbrace{0.4\,T}_{\text{in the thread}} + \underbrace{0.1\,T}_{\text{stretching the stud}} $$
+<span class="fx"><b>In words:</b> of every 10 N·m you put on the wrench, roughly 5 go into rubbing the nut's seat against the wheel, 4 into rubbing the threads and only 1 into stretching the stud, which is what makes the clamp. That is why a dab of oil, grit, rust or paint on the seats changes the clamp so much, and why a nut tightened against a dirty seat can feel tight while clamping poorly.<span class="sym">$T$ — tightening torque (N·m); the split is typical for steel fasteners and varies with the surfaces</span></span>
+<p>The stud is designed for this: an M14 × 1.5 stud of strength class 10.9 can take about 104 kN (its proof load, the force it carries without stretching permanently), so 43 kN uses about 40 % of it. Over-tightening with an impact gun, or the same torque on oiled threads, eats into that margin; a stretched stud is weakened and can snap later. Too little clamp is the other danger: the wheel can then shuffle on the hub under braking and cornering, the nuts work loose, and in the worst case the wheel comes off.</p>
+<div class="callout"><b>Jacking points and axle stands</b>A car's floor is thin sheet metal; the sill seam and a few reinforced pads are built to carry a jack, and the handbook shows where (often notches or arrows on the sill). The scissor jack in the boot (trunk) is made for one job, lifting one corner long enough to change a wheel on firm level ground. For anything that needs you under the car, use a trolley jack at the lifting points and then axle stands at the points the handbook gives for them, and check the car is steady before you go near it.</div>
+<div class="callout"><b>Common misconception</b>"Tighter is safer." A nut far past its torque does not hold better: it stretches the stud toward its yield point, can crack an alloy wheel's seat and makes the nut very hard to undo at the roadside. And a space-saver spare is only for getting home: most are limited to 80 km/h (50 mph), as marked on the wheel.</div>
+<p><b>About the model.</b> Five M14 × 1.5 studs on a 112 mm pitch circle hold a wheel that is treated as a rigid disc on a hub face that compresses a little, like stiff springs that can push but not pull (two rings of 36 contact points). Each stud is a spring that can pull but not push, with a sixth of the stiffness of the joint as a whole; a nut is turned until its stud reaches the force $T/(Kd)$ and then stays where it is while the others are tightened, so each nut you tighten relaxes the ones already done a little (bolting engineers call this elastic interaction). The check pass turns each nut again, in the same star order, until it reaches full torque. The nuts start finger-tight (0.5 kN each). The nut factors are typical values from bolting textbooks; real ones scatter by ±20 % or more. Wheel weight, the tapered seats' centring and settling of the surfaces are left out, and the wheel's tilt is drawn hugely exaggerated.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (120 N·m, dry threads, star pattern at half torque, then full torque, then a check pass) all five studs end between 42.5 and 43.0 kN against a target of 42.9 kN, 41 % of their proof load and 214 kN in all, and the wheel is never pulled more than 0.05 mm out of flat at the rim.</li>
+  <li>Choose "star pattern, one pass": the nut tightened second ends at only 28.5 kN, a third below target, because the nuts after it pulled the wheel further down and relaxed its stud; another ends at 45.9 kN.</li>
+  <li>Choose "round the circle, one pass": while the first nuts pull one side down, the wheel is pulled 0.15 mm out of flat, three times as much as with the star, and the first nut ends at 32.4 kN. With two passes round the circle the lowest is still 35.7 kN: the passes even out the clamp, the star keeps the wheel flat.</li>
+  <li>Back to the default order, choose oiled threads: the same 120 N·m now clamps 57 kN per stud, 55 % of its proof load; at 180 N·m with oil it is 86 kN, 83 %. Rusty, dirty threads at 120 N·m give only 28.6 kN, a third less than intended, although the wrench clicked at the same torque.</li>
+</ul></div>
+<div class="refs">References: J. H. Bickford, "Introduction to the Design and Behavior of Bolted Joints" (4th ed., CRC Press, 2007), torque–preload relation, nut factors and elastic interaction; R. G. Budynas and J. K. Nisbett, "Shigley's Mechanical Engineering Design" (McGraw-Hill), chapter on screws and fasteners (nut factors K); ISO 898-1, mechanical properties of steel fasteners (proof loads); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), threaded fasteners and wheels; car owner's handbooks (changing a wheel, jacking points, wheel-nut torque).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="pic"></canvas></div>
+<div class="viz"><canvas id="c"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- bolted wheel joint: rigid wheel on a compression-only hub face, five tension-only studs ----
+const KJR = 6; const NB = 5, PCR = 0.056, DTH = 0.014, PROOF = 103.8e3, KB = 5e8, KJOINT = KJR * KB, RIM = 0.2, SNUG = 500;
+const BOLTS = L.range(NB).map((i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / NB; return [PCR * Math.cos(a), PCR * Math.sin(a)]; });
+const CONT = []; [0.042, 0.07].forEach((rr) => { for (let j = 0; j < 36; j++) { const a = j * Math.PI / 18; CONT.push([rr * Math.cos(a), rr * Math.sin(a)]); } });
+const KC = KJOINT / CONT.length;
+const KFAC = { dry: 0.20, oil: 0.15, rust: 0.30 }, KNAME = { dry: "clean and dry (K ≈ 0.20)", oil: "lightly oiled (K ≈ 0.15)", rust: "rusty or dirty (K ≈ 0.30)" };
+const ORDERS = { star3: "star: half torque, full torque, then a check pass", star1: "star pattern, one pass", ring2: "round the circle, two passes", ring1: "round the circle, one pass" };
+const STAR = [0, 2, 4, 1, 3], RING = [0, 1, 2, 3, 4];
+const dAt = (u, p) => u[0] + u[1] * p[0] + u[2] * p[1];   // how far the wheel has moved toward the hub at point p (m)
+function equil(s, u0) {   // s: nut positions; returns wheel displacement u = [w, tilt about y, tilt about x]
+  let u = u0 ? u0.slice() : [0, 0, 0];
+  for (let it = 0; it < 40; it++) {
+    const R = [0, 0, 0], K = [[1e3, 0, 0], [0, 1e-3, 0], [0, 0, 1e-3]];
+    const add = (p, f, k) => { const v = [1, p[0], p[1]]; for (let a = 0; a < 3; a++) { R[a] += f * v[a]; for (let b = 0; b < 3; b++) K[a][b] += k * v[a] * v[b]; } };
+    BOLTS.forEach((p, i) => { const e = s[i] - dAt(u, p); if (e > 0) add(p, KB * e, KB); });
+    CONT.forEach((p) => { const c = dAt(u, p); if (c > 0) add(p, -KC * c, KC); });
+    const du = L.solve(K, R); u = u.map((x, a) => x + du[a]);
+    if (Math.abs(du[0]) < 1e-12 && Math.abs(du[1]) < 1e-10 && Math.abs(du[2]) < 1e-10) break;
+  }
+  return u;
+}
+const forces = (s, u) => BOLTS.map((p, i) => KB * Math.max(0, s[i] - dAt(u, p)));
+const rimTilt = (u) => Math.hypot(u[1], u[2]) * RIM;   // how far the rim edge moves out of plane (m)
+function tightenTo(s, u, i, F) {   // turn nut i until its stud carries F
+  let lo = s[i], hi = s[i] + 5e-4; const tryS = (x) => { const t = s.slice(); t[i] = x; const uu = equil(t, u); return [forces(t, uu)[i], t, uu]; };
+  if (tryS(lo)[0] >= F) return { s, u };
+  for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (tryS(m)[0] < F) lo = m; else hi = m; }
+  const [, t, uu] = tryS(hi); return { s: t, u: uu };
+}
+function sequence(T, kf, order) {   // the whole tightening run: one frame per nut turned
+  const F = T / (kf * DTH), w0 = NB * SNUG / KJOINT; let s = L.range(NB).map(() => w0 + SNUG / KB), u = equil(s);
+  const seq = order.startsWith("star") ? STAR : RING, two = order.endsWith("1") ? [] : seq.map((i) => [i, 0.5]);
+  const plan = two.concat(seq.map((i) => [i, 1]), order === "star3" ? STAR.map((i) => [i, 1, true]) : []);
+  const frames = [{ nut: -1, f: forces(s, u), u, tilt: rimTilt(u) }];
+  plan.forEach(([i, frac, check]) => { const r = tightenTo(s, u, i, F * frac); s = r.s; u = r.u; frames.push({ nut: i, frac, check: !!check, f: forces(s, u), u, tilt: rimTilt(u) }); });
+  const fin = frames[frames.length - 1].f;
+  return { F, frames, fin, min: Math.min(...fin), max: Math.max(...fin), maxTilt: Math.max(...frames.map((f) => f.tilt)), total: L.sum(fin) };
+}
+
+// ---- lab ----
+const PIC = new L.Plot("#pic", { height: 290, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 220, xlim: [0.4, 5.6], ylim: [0, 110], pad: { l: 52, b: 36 } });
+const ui = L.controls("#ctl", {
+  T: { label: "wheel-nut torque", min: 40, max: 200, step: 5, value: 120, fmt: (v) => v + " N·m (" + Math.round(v * 0.7376) + " lb·ft)" },
+  k: { type: "select", label: "thread condition", options: KNAME, value: "dry" },
+  order: { type: "select", label: "tightening order", options: ORDERS, value: "star3" },
+  btns: { type: "buttons", items: [{ label: "▶ Tighten the nuts", primary: true, id: "play" }, { label: "Show the result", onClick: () => { loop.stop(); fr = null; draw(); } }] },
+}, () => { run = null; fr = null; draw(); });
+let run = null, fr = null, tAcc = 0;   // fr: index of the frame shown while playing (null = finished)
+const get = () => run || (run = sequence(ui.v.T, KFAC[ui.v.k], ui.v.order));
+function draw() {
+  const R = get(), f = R.frames[fr === null ? R.frames.length - 1 : fr], c = PIC.ctx, col = L.col, W = PIC.W, H = PIC.H;
+  PIC.clear();
+  // front view: hub, wheel centre, five studs coloured by their force
+  const cx = Math.min(W * 0.25, 150), cy = H / 2 + 4, sc = Math.min(H * 0.33, W * 0.2) / 0.075;
+  c.save(); c.fillStyle = L.rgba(col("ink2"), 0.15); c.strokeStyle = col("ink"); c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 0.075 * sc, 0, 2 * Math.PI); c.fill(); c.stroke();
+  c.beginPath(); c.arc(cx, cy, 0.029 * sc, 0, 2 * Math.PI); c.stroke(); c.restore();
+  const order = ui.v.order.startsWith("ring") ? RING : STAR;
+  BOLTS.forEach((p, i) => {
+    const x = cx + p[0] * sc, y = cy + p[1] * sc, t = L.clamp(f.f[i] / PROOF, 0, 1), on = f.nut === i;
+    c.save(); c.fillStyle = L.rgbStr(L.seq(0.15 + 0.85 * t)); c.strokeStyle = col(on ? "s2" : "ink"); c.lineWidth = on ? 4 : 1.5;
+    c.beginPath(); c.arc(x, y, 0.011 * sc + 3, 0, 2 * Math.PI); c.fill(); c.stroke();
+    c.fillStyle = col(t > 0.45 ? "surface" : "ink"); c.font = "bold 11px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(order.indexOf(i) + 1, x, y);
+    c.fillStyle = col("ink"); c.font = "11px sans-serif"; const ox = p[0] / PCR, oy = p[1] / PCR; c.fillText((f.f[i] / 1000).toFixed(1) + " kN", x + ox * (0.011 * sc + 30), y + oy * (0.011 * sc + 14)); c.restore();
+  });
+  // side view: hub face and the wheel's disc, tilt drawn 400 times larger
+  const sx = W * 0.8, hh = H * 0.3, EX = 400, ang = L.clamp((f.u[2] < 0 ? -1 : 1) * Math.hypot(f.u[1], f.u[2]) * EX, -0.3, 0.3), gap = f.tilt;
+  c.save(); c.fillStyle = L.rgba(col("ink2"), 0.3); c.fillRect(sx - 30, cy + 18 - hh * 0.45, 24, hh * 0.9); c.restore();
+  c.save(); c.translate(sx - 4 + Math.abs(Math.sin(ang)) * hh * 0.45, cy + 18); c.rotate(-ang); c.strokeStyle = col("s1"); c.lineWidth = 6; c.beginPath(); c.moveTo(0, -hh); c.lineTo(0, hh); c.stroke();
+  c.lineWidth = 3; c.beginPath(); c.moveTo(0, -hh); c.lineTo(46, -hh); c.moveTo(0, hh); c.lineTo(46, hh); c.stroke(); c.restore();
+  c.save(); c.font = "11.5px sans-serif"; c.fillStyle = col("ink2"); c.textAlign = "center"; c.fillText("hub", sx - 18, cy + 18 + hh * 0.45 + 14); c.fillStyle = col("s1"); c.fillText("wheel", sx + 24, cy + 18 + hh + 16);
+  c.textAlign = "left"; c.font = "12px sans-serif"; c.fillStyle = col("ink"); const tx = W * 0.5;
+  const step = fr === null ? R.frames.length - 1 : fr, tot = R.frames.length - 1;
+  c.fillText(step === 0 ? "all nuts finger-tight" : "step " + step + " of " + tot + ": nut " + (order.indexOf(f.nut) + 1) + (f.check ? " checked at " : " to ") + Math.round(f.frac * 100) + " %", tx, 30);
+  c.fillStyle = col(gap > 1e-4 ? "s8" : "s3"); c.fillText("out of flat at the rim: " + (gap * 1000).toFixed(3) + " mm", tx, 50);
+  c.fillStyle = col("ink2"); c.fillText("side view, tilt drawn 400× larger", tx, 68); c.restore();
+  // bars: clamp per stud, target and proof load
+  P.clear().axes({ xlabel: "stud (numbered in the order they are tightened)", ylabel: "clamp force (kN)", xticks: [1, 2, 3, 4, 5] });
+  const xs = [1, 2, 3, 4, 5], hs = xs.map((k) => f.f[order[k - 1]] / 1000);
+  P.bars(xs, hs, 0.6, { colors: xs.map((k) => (f.nut === order[k - 1] ? L.col("s2") : L.col("s1"))) });
+  P.hline(R.F / 1000, { color: L.col("ink"), dash: [6, 4], width: 1.5 }); P.text("target " + (R.F / 1000).toFixed(1) + " kN", 5.55, R.F / 1000, { size: 11, align: "right", dy: -9, color: L.col("ink") });
+  P.hline(PROOF / 1000, { color: L.col("s8"), width: 1.5 }); P.text("proof load 104 kN", 5.55, PROOF / 1000, { size: 11, align: "right", dy: -9, color: L.col("s8") });
+  L.readout("#ro", { "target clamp per stud": (R.F / 1000).toFixed(1) + " kN (" + Math.round(100 * R.F / PROOF) + " % of proof)", "final spread": (R.min / 1000).toFixed(1) + " – " + (R.max / 1000).toFixed(1) + " kN",
+    "lowest ÷ target": Math.round(100 * R.min / R.F) + " %", "total clamp": Math.round(R.total / 1000) + " kN", "largest tilt during the run": (R.maxTilt * 1000).toFixed(2) + " mm at the rim" });
+}
+PIC.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "clamp force of each stud", color: L.col("s1"), kind: "box" }, { label: "nut being turned", color: L.col("s2"), kind: "box" }, { label: "target T ÷ (K d)", color: L.col("ink"), kind: "dash" }, { label: "stud proof load (M14, class 10.9)", color: L.col("s8"), kind: "line" }]);
+const loop = L.loop((dt) => { const R = get(); if (fr === null) { fr = 0; tAcc = 0; } tAcc += dt; if (tAcc > 0.8) { tAcc = 0; fr++; } if (fr >= R.frames.length - 1) { fr = null; draw(); return false; } draw(); });
+L.playButton(ui.els.play, loop, ["▶ Tighten the nuts", "⏸ Pause"]);
+function init() { run = null; fr = null; }
+
+// ---- mechanism flow: changing a wheel, then the tightening run of the defaults ----
+(() => {
+  const R = sequence(120, 0.2, "star3"), F = R.F;
+  const wheelFront = (g, x, y, r, vals, hl, labels) => {
+    g.ring(x, y, r, { tone: "ink", lw: 2 }); g.ring(x, y, r * 0.38, { tone: "ink2", lw: 1.5 });
+    BOLTS.forEach((p, i) => { const bx = x + p[0] / 0.075 * r, by = y + p[1] / 0.075 * r; g.dot(bx, by, Math.max(9, r * 0.17), { tone: hl === i ? "s2" : (vals && vals[i] > 1000 ? "s1" : "ink2"), alpha: 1, label: labels ? labels[i] : "" }); });
+  };
+  const car = (g, lift, jack) => { const y0 = g.H * 0.72 - lift, x0 = g.W * 0.1, w = g.W * 0.62, ctx = g.ctx;
+    g.line([[0, g.H * 0.72 + 28], [g.W, g.H * 0.72 + 28]], { color: "ink2", lw: 2 });
+    g.line([[x0, y0], [x0 + w * 0.05, y0 - 40], [x0 + w * 0.28, y0 - 46], [x0 + w * 0.42, y0 - 86], [x0 + w * 0.75, y0 - 86], [x0 + w * 0.88, y0 - 46], [x0 + w, y0 - 40], [x0 + w, y0]], { color: "ink", lw: 2.5, fill: g.a("ink2", 0.12), close: true });
+    g.dot(x0 + w * 0.2, g.H * 0.72 + 6 - (lift > 22 ? lift - 22 : 0), 22, { tone: "ink", alpha: 0.9 }); g.dot(x0 + w * 0.8, g.H * 0.72 + 6, 22, { tone: "ink", alpha: 0.9 });
+    if (jack) { const jx = x0 + w * 0.34, top = y0 + 2; g.line([[jx - 16, g.H * 0.72 + 26], [jx + 16, g.H * 0.72 + 26]], { color: "s4", lw: 4 }); g.line([[jx - 12, g.H * 0.72 + 24], [jx, (top + g.H * 0.72 + 24) / 2], [jx - 12, top], [jx + 12, top], [jx, (top + g.H * 0.72 + 24) / 2], [jx + 12, g.H * 0.72 + 24]], { color: "s4", lw: 2.5 });
+      g.chip(jx, top - 14, "jacking point", { tone: "s4" }); }
+  };
+  const steps = [
+    { how: 0, title: "Break the nuts loose on the ground", dur: 4, text: "With the tyre on the road holding the wheel, a 300 N push at the end of a 40 cm brace gives 120 N·m: enough to start each nut. Only half a turn.",
+      draw(g, p) { const x = g.W * 0.3, y = g.H * 0.5, r = Math.min(g.H * 0.36, g.W * 0.2); wheelFront(g, x, y, r, null, 0, null);
+        const a = -Math.PI / 2 - 0.9 * g.seg(p, 0.2, 0.8), bx = x + BOLTS[0][0] / 0.075 * r, by = y + BOLTS[0][1] / 0.075 * r;
+        g.line([[bx, by], [bx + Math.cos(a + Math.PI / 2) * r * 1.3, by + Math.sin(a + Math.PI / 2) * r * 1.3]], { color: "ink", lw: 6 });
+        g.text(g.W * 0.62, g.H * 0.35, "300 N × 0.40 m", { size: 14, color: "ink", align: "left" }); g.text(g.W * 0.62, g.H * 0.35 + 26, "= 120 N·m", { size: 16, bold: true, color: "s2", align: "left" }); g.text(g.W * 0.62, g.H * 0.35 + 52, "anticlockwise to loosen", { size: 12, color: "ink2", align: "left" }); } },
+    { how: 1, title: "Lift at the jacking point", dur: 4, text: "On firm level ground, brake on, in gear or P, the diagonal wheel chocked: the jack goes under the reinforced point on the sill and lifts only until the tyre clears the ground. Nobody goes under the car.",
+      draw(g, p) { car(g, 30 * g.seg(p, 0.1, 0.8), true); g.chip(g.W * 0.62 + g.W * 0.1 * 0.8, g.H * 0.72 + 44, "chock", { tone: "ink2" }); g.text(g.W * 0.78, g.H * 0.2, "never under a car", { size: 12.5, bold: true, color: "s8", align: "left", max: g.W * 0.2 }); g.text(g.W * 0.78, g.H * 0.2 + 20, "held only by a jack", { size: 12.5, bold: true, color: "s8", align: "left", max: g.W * 0.2 }); } },
+    { how: 2, title: "Nuts on by hand, in a star", dur: 4.5, text: "With the spare on the studs, the nuts are run on until they just seat, in the order 1-3-5-2-4 (a star), so their tapered seats centre the wheel. Then the car comes down until the tyre carries some weight.",
+      draw(g, p) { const x = g.W * 0.3, y = g.H * 0.5, r = Math.min(g.H * 0.36, g.W * 0.2), lab = ["", "", "", "", ""];
+        STAR.forEach((i, k) => { if (g.seg(p, k * 0.16, k * 0.16 + 0.1) > 0.5) lab[i] = String(k + 1); }); wheelFront(g, x, y, r, null, -1, lab);
+        const pts = STAR.concat([STAR[0]]).map((i) => [x + BOLTS[i][0] / 0.075 * r, y + BOLTS[i][1] / 0.075 * r]); g.line(pts.slice(0, 1 + Math.floor(5 * g.seg(p, 0, 0.85))), { color: "s2", lw: 1.5, dash: [4, 3] });
+        g.text(g.W * 0.62, g.H * 0.4, "order: 1 → 3 → 5 → 2 → 4", { size: 14, color: "ink", align: "left", max: g.W * 0.36 }); g.text(g.W * 0.62, g.H * 0.4 + 24, "(skip one stud each time)", { size: 12, color: "ink2", align: "left", max: g.W * 0.36 }); } },
+    { how: 3, title: "Torque becomes clamp force", dur: 5, text: "Of the 120 N·m on the torque wrench about 60 go into friction under the nut, 48 into the thread and only 12 stretch the stud. With dry threads ($K$ = 0.20) that gives $120 / (0.20 \\times 0.014)$ = " + (F / 1000).toFixed(1) + " kN of clamp per stud.",
+      draw(g, p) { const parts = [[0.5, "under the nut", "s7"], [0.4, "in the thread", "s4"], [0.1, "stretching the stud", "s1"]], x0 = g.W * 0.08, w = g.W * 0.84, y = g.H * 0.3; let x = x0;
+        g.text(x0, y - 18, "where the 120 N·m goes", { size: 12.5, color: "ink", align: "left" });
+        parts.forEach(([f, nm, tone], i) => { const ww = w * f * g.seg(p, i * 0.2, i * 0.2 + 0.25); g.box(x, y, Math.max(1, ww), 44, { tone, text: ww > 60 ? Math.round(120 * f) + " N·m" : "", alpha: 0.9 }); g.text(x + 2, y + 62, nm, { size: 11, color: "ink2", align: "left", alpha: g.seg(p, i * 0.2 + 0.15, i * 0.2 + 0.3) }); x += w * f; });
+        g.text(g.W * 0.5, g.H * 0.75, "clamp per stud " + (F / 1000).toFixed(1) + " kN", { size: 17, bold: true, color: "s1", alpha: g.seg(p, 0.7, 0.9) }); } },
+    { how: 4, title: "Star pattern, in steps", dur: 6, text: "Half torque in the star order, then full torque, then a check pass at full torque. Each nut relaxes the ones already done a little, but after the check pass all five sit between " + (R.min / 1000).toFixed(1) + " and " + (R.max / 1000).toFixed(1) + " kN.",
+      draw(g, p) { const k = Math.min(R.frames.length - 1, Math.floor(p * R.frames.length)), f = R.frames[k], x = g.W * 0.2, y = g.H * 0.5, r = Math.min(g.H * 0.34, g.W * 0.16);
+        wheelFront(g, x, y, r, f.f, f.nut, STAR.map((_, i) => String(STAR.indexOf(i) + 1)));
+        g.bars(g.W * 0.42, g.H * 0.16, g.W * 0.52, g.H * 0.62, STAR.map((i) => f.f[i] / 1000), { tone: "s1", hl: STAR.indexOf(f.nut), labels: STAR.map((i, j) => "nut " + (j + 1) + ": " + (f.f[i] / 1000).toFixed(0)) });
+        g.text(g.W * 0.42, g.H * 0.1, k === 0 ? "finger-tight" : (k <= 5 ? "half torque" : k <= 10 ? "full torque" : "check pass") + ", nut " + (STAR.indexOf(f.nut) + 1) + " (kN)", { size: 12.5, color: "ink", align: "left" }); } },
+    { how: 5, title: "Lower, check, recheck", dur: 4, text: "With the car back on all four wheels, go round once more with the torque wrench at 120 N·m. The seats settle a little in use, so have the torque checked again after 50–100 km.",
+      draw(g, p) { car(g, 30 * (1 - g.seg(p, 0, 0.5)), p < 0.5); g.chip(g.W * 0.82, g.H * 0.3, "recheck after 50–100 km", { tone: "s3", alpha: g.seg(p, 0.6, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch a wheel go on", steps, height: (w) => Math.max(300, Math.min(380, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

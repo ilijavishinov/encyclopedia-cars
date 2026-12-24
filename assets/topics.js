@@ -157,6 +157,21 @@ window.TOPICS = [
   { slug: "variable-valve-timing", cat: "engine", year: 1980, title: "Variable valve timing & lift",
     who: "Alfa Romeo (1980); Honda VTEC (1989); BMW VANOS (1992)", paper: "",
     blurb: "Cam phasers turn the camshafts while the engine runs and switchable lobes change the lift, so one engine breathes well both at idle and at the redline." },
+  { slug: "displacement-compression-ratio", cat: "engine", year: 1876, title: "Bore, stroke, displacement & compression ratio",
+    who: "", paper: "",
+    blurb: "Displacement is the volume the pistons sweep; the compression ratio is how hard each cylinder squeezes its charge, and it sets the efficiency an engine can reach." },
+  { slug: "crank-slider", cat: "engine", year: 1780, title: "Pistons, connecting rods & crankshaft",
+    who: "James Pickard (crank patent, 1780)", paper: "",
+    blurb: "The crank and connecting rod turn the piston's up-and-down motion into rotation; the piston moves fastest near mid-stroke, and gas force becomes torque through a lever arm that changes all the way round." },
+  { slug: "flywheel-dual-mass", cat: "drive", year: 1985, title: "Flywheels & dual-mass flywheels",
+    who: "LuK and BMW (first series dual-mass flywheel, 1985)", paper: "",
+    blurb: "A heavy spinning disc stores energy to smooth the engine's power pulses, and a dual-mass flywheel adds soft springs so far fewer of the pulses reach the gearbox." },
+  { slug: "wheel-change-torque", cat: "diag", year: null, title: "Lifting a car & changing a wheel",
+    who: "", paper: "",
+    blurb: "Jacks lift at the strong points and axle stands hold the car; wheel nuts go on in a star pattern to a set torque, because the torque is what sets the clamp force that holds the wheel on." },
+  { slug: "battery-management-system", cat: "ev", year: null, title: "Battery management system (BMS)",
+    who: "", paper: "",
+    blurb: "The BMS watches every cell's voltage and temperature, estimates the state of charge, balances the cells and opens the contactors if anything leaves its safe limits." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

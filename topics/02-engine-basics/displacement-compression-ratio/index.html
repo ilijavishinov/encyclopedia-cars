@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bore, stroke, displacement &amp; compression ratio</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="displacement-compression-ratio">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Picture a bicycle pump with its outlet blocked. Pull the handle out and the barrel fills with air; push it in and the air is squeezed into the little space left at the bottom. An engine cylinder is the same barrel. Its <b>bore</b> is the width of the barrel and its <b>stroke</b> how far the piston travels. The volume the piston sweeps on one stroke, added up over all the cylinders, is the engine's size, its displacement: "a 2.0-litre engine". The space that is left above the piston at the top of its travel, the combustion chamber, decides how hard the charge is squeezed: the compression ratio compares the whole cylinder with that small leftover space. Squeezing harder lets the burnt gas expand further afterwards, and that is why the compression ratio sets how much of the fuel's heat an engine can turn into work.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>At bottom dead centre the cylinder holds the swept volume plus the combustion chamber: for an 86 mm bore and 86 mm stroke with a 50 cc chamber, 499.6 + 50 = 549.6 cc.</li>
+    <li>The piston rises one stroke and sweeps the bore's circle area times the stroke: 58.1 cm² × 8.6 cm = 499.6 cc.</li>
+    <li>At top dead centre the same charge is squeezed into the 50 cc chamber: the compression ratio is 549.6 ÷ 50 = 11.0 : 1.</li>
+    <li>Squeezed so fast that no heat escapes, the charge's pressure rises 29-fold and its temperature from 300 K to about 780 K (ideal air).</li>
+    <li>Four such cylinders sweep 4 × 499.6 = 1,998 cc every two crank turns: that is the displacement. The compression ratio alone sets the ideal efficiency, $1 - 1/r^{\gamma-1}$ = 62 per cent at 11 : 1.</li>
+  </ol>
+</div>
+<h2>Litres, cubic inches and the tax office</h2>
+<p>Engine size has been quoted as swept volume since the early days, in litres or cubic centimetres in most of the world and in cubic inches in the United States (1 cu in = 16.39 cc, so a "350" V8 is 5.7 litres). Because it is easy to measure and roughly tracks how much air, and so how much fuel, an engine can burn, governments have long taxed it. Britain taxed cars from 1910 to 1947 by the RAC horsepower rating, which counted only the bore and the number of cylinders; that pushed British makers to small-bore, long-stroke engines for decades. Japan's kei cars are capped at 660 cc, and many countries still set road tax or import duty by displacement bands.</p>
+$$ V_d = n_{\text{cyl}} \cdot \frac{\pi}{4} B^2 S $$
+<span class="fx"><b>In words:</b> each piston sweeps a disc of the bore's diameter along the length of the stroke, a short cylinder of volume (circle area × stroke). Add that up for all cylinders and you have the displacement. The bore enters squared, so a 10 per cent wider bore adds 21 per cent of volume, while a 10 per cent longer stroke adds only 10 per cent.<span class="sym">$V_d$ — displacement (cc or litres; 1 L = 1,000 cc); $n_{\text{cyl}}$ — number of cylinders; $B$ — bore, the cylinder's diameter (cm for cc); $S$ — stroke, the piston's travel from top to bottom dead centre (cm)</span></span>
+<p>Engines whose bore and stroke are equal, like the 86 × 86 mm engine in the lab, are called square. A bigger bore than stroke (oversquare, short stroke) leaves room for larger valves and keeps the piston speed down at high rpm, so it suits revvy engines; a longer stroke than bore (undersquare) gives a compact combustion chamber with less surface for the heat to leak through, which helps efficiency and emissions. Most car engines have bore-to-stroke ratios between about 0.8 and 1.2.</p>
+$$ r_c = \frac{V_s + V_c}{V_c}, \qquad V_c = \frac{V_s}{r_c - 1} $$
+<span class="fx"><b>In words:</b> the compression ratio is the biggest volume of one cylinder (piston at the bottom: swept volume plus chamber) divided by the smallest (piston at the top: chamber only). It is a ratio of volumes of one cylinder, so it does not depend on how many cylinders there are. Turned around, it tells you how small the chamber must be: for 499.6 cc swept and 11 : 1, the chamber holds 50 cc. Every cubic centimetre counts: a 5 cc thicker head gasket brings the same engine down to about 10 : 1.<span class="sym">$r_c$ — compression ratio (written 11 : 1, no unit); $V_s$ — swept volume of one cylinder (cc); $V_c$ — clearance volume: combustion chamber, piston-crown recess and head-gasket gap above the piston at top dead centre (cc)</span></span>
+<h2>Why engineers fight for every point of compression</h2>
+<p>Nicolaus Otto's engine of 1876 compressed its charge only about 2.5 : 1. Compressing harder gives the hot gas a longer expansion, so more of the fuel's heat becomes work (see the <a href="../../02-engine-basics/otto-cycle/index.html">Otto cycle</a> page for the whole loop). What stops a petrol engine from going further is knock: squeeze a fuel–air mixture too hard and the end of the charge ignites by itself before the flame reaches it. Better fuels moved the limit. After lead additives arrived in the 1920s, compression ratios crept up, and many American V8s ran 10 to 11 : 1 by the late 1960s; when low-lead and unleaded fuel came in the early 1970s, they had to drop back to about 8 to 8.5 : 1. Today direct injection, which cools the charge, and knock sensors that retard the spark let petrol engines run 10 to 14 : 1; Mazda's Skyactiv-G of 2011 reached 14 : 1. Diesels squeeze air alone, which cannot knock, and use 15 to 20 : 1 to make it hot enough to light the fuel.</p>
+$$ \eta_{\text{Otto}} = 1 - \frac{1}{r_c^{\,\gamma - 1}} $$
+<span class="fx"><b>In words:</b> in the ideal cycle, the share of the heat that becomes work depends only on how hard the charge is squeezed. The gains shrink as the ratio grows: going from 8 to 10 : 1 adds 3.7 points of efficiency, from 12 to 14 : 1 only 2.3. Real engines reach about half to two-thirds of this ideal, because of heat loss to the walls, a burn that takes time, friction and pumping.<span class="sym">$\eta_{\text{Otto}}$ — ideal (air-standard) thermal efficiency, as a fraction; $\gamma$ — ratio of the specific heats of the gas (1.4 for cold air; about 1.3 for a real burning charge)</span></span>
+$$ \bar{U}_p = \frac{2 \, S \, n}{60} $$
+<span class="fx"><b>In words:</b> on each crank turn the piston travels the stroke twice, up and down, so its average speed is twice the stroke times the turns per second. The stroke therefore limits how fast an engine may rev: the piston, rings and connecting rod are loaded by its speed. Road engines reach about 15 to 20 m/s at their redline, Formula 1 engines about 25 m/s.<span class="sym">$\bar{U}_p$ — mean piston speed (m/s); $S$ — stroke (m); $n$ — engine speed (rpm)</span></span>
+<div class="callout"><b>Common misconception</b>"A bigger engine is a more powerful engine." Displacement sets how much air one cycle can hold, not how often the engine breathes or how densely it is filled. Power is roughly displacement × mean effective pressure × rpm: a turbocharged 1.0-litre three-cylinder can make as much power as an unboosted 1.6-litre four. See the <a href="../../02-engine-basics/torque-power-curves/index.html">torque and power curves</a> page.</div>
+<div class="callout"><b>Pitfall: changing the compression ratio by accident</b>Machining (skimming) a warped cylinder head, fitting a thinner head gasket, or a thick layer of carbon on the pistons all make the chamber smaller and raise the compression ratio, which can make an engine knock on its usual fuel. That is why head gaskets come in thicknesses matched to how far the piston stands out of the block; the engine shop measures this.</div>
+<p><b>About the model.</b> The cylinder drawing is to scale, with the piston driven by a 143.5 mm connecting rod (see <a href="../../02-engine-basics/crank-slider/index.html">pistons, rods and crankshaft</a>), with the chamber drawn as if it were a straight continuation of the bore (real chambers are dome-, wedge- or bowl-shaped, but only the volume counts). The ideal efficiency and the end-of-compression pressure and temperature are for air with $\gamma$ = 1.4, starting at 1 bar and 300 K, with no heat loss and the valves shut for the whole stroke; real engines close the intake valve after bottom dead centre and lose heat, so they reach lower values. The mean piston speed is quoted at 6,500 rpm.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the defaults (86 × 86 mm, four cylinders, 50 cc chamber) the engine displaces 1,998 cc (121.9 cu in), its compression ratio is 11.0 : 1 and the ideal efficiency is 61.7 %.</li>
+  <li>Lengthen the stroke to 100 mm and leave the chamber alone: the displacement grows to 2,324 cc and the compression ratio climbs to 12.6 : 1 by itself, because the same chamber now has to take a bigger swept volume.</li>
+  <li>Back at 86 mm, make the chamber 55 cc (a thicker head gasket): the ratio falls to 10.1 : 1 and the ideal efficiency to 60.3 %. Now 38 cc: 14.1 : 1 and 65.3 %. Four points of compression gained only five points of ideal efficiency.</li>
+  <li>Build a kei-car engine: three cylinders, 64 mm bore, 68 mm stroke. It displaces 656 cc, just under Japan's 660 cc limit, and its mean piston speed at 6,500 rpm drops from 18.6 to 14.7 m/s.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter 2 (engine design and operating parameters) and chapter 5 (ideal cycles); W. W. Pulkrabek, "Engineering Fundamentals of the Internal Combustion Engine" (2nd ed., Pearson, 2004), chapter 2; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), reciprocating-piston engines; Mazda Motor Corporation, SKYACTIV-G technical release (2010–2011).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="pic"></canvas></div>
+<div class="viz"><canvas id="c"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const ROD = 0.1435, G14 = 1.4, P1 = 1, T1 = 300, NREF = 6500;
+function calc(b, s, n, vc) {   // b, s in mm; vc in cc per cylinder
+  const area = Math.PI / 4 * (b / 10) ** 2, vs = area * s / 10, r = (vs + vc) / vc;
+  return { area, vs, vd: n * vs, r, eta: 1 - Math.pow(r, 1 - G14), p2: P1 * Math.pow(r, G14), T2: T1 * Math.pow(r, G14 - 1),
+    bs: b / s, up: 2 * s / 1000 * NREF / 60, cuin: n * vs / 16.387 };
+}
+// piston travel from top dead centre (m) for crank angle th (rad, 0 = TDC)
+const travel = (th, s, rod) => { const a = s / 2; return a + rod - (a * Math.cos(th) + Math.sqrt(rod * rod - (a * Math.sin(th)) ** 2)); };
+// one cylinder to scale in pixels: walls, head, chamber, gas, piston, rod and crank. col(name) gives a theme colour
+function drawCyl(c, col, cx, top, k, o) {   // k = px per mm; o = {b, s, vc, th, hl, labels}
+  const half = o.b / 2 * k, hc = o.vc / (Math.PI / 4 * (o.b / 10) ** 2) * 10 * k;   // chamber height as a straight bore extension
+  const x = travel(o.th, o.s / 1000, ROD) * 1000 * k, head = top, crown = top + hc + x, rodPx = ROD * 1000 * k, a = o.s / 2 * k;
+  const crankY = top + hc + a + rodPx, pinX = cx + a * Math.sin(o.th), pinY = crankY - a * Math.cos(o.th), skirt = Math.min(0.55 * o.b, 45) * k;
+  const fill = (x0, y0, w, h, cc, al) => { c.save(); c.globalAlpha = al; c.fillStyle = cc; c.fillRect(x0, y0, w, h); c.restore(); };
+  fill(cx - half, head, 2 * half, hc, col("s2"), o.hl === "vc" ? 0.6 : 0.35);                        // chamber
+  fill(cx - half, head + hc, 2 * half, x, col("s1"), o.hl === "vs" ? 0.45 : 0.22);                  // swept part above the piston
+  if (o.ghost) { c.save(); c.setLineDash([4, 3]); c.strokeStyle = col("ink2"); c.lineWidth = 1; c.strokeRect(cx - half, head + hc, 2 * half, o.s * k); c.restore(); }
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 2.5; c.beginPath();
+  c.moveTo(cx - half, head - 1); c.lineTo(cx - half, top + hc + o.s * k + skirt + 4); c.moveTo(cx + half, head - 1); c.lineTo(cx + half, top + hc + o.s * k + skirt + 4); c.stroke();
+  c.lineWidth = 3; c.beginPath(); c.moveTo(cx - half - 8, head); c.lineTo(cx + half + 8, head); c.stroke(); c.restore();
+  fill(cx - half + 1.5, crown, 2 * half - 3, skirt, col("ink2"), 0.85);                              // piston
+  c.save(); c.strokeStyle = col("ink"); c.lineCap = "round"; c.lineWidth = 4; c.beginPath(); c.moveTo(cx, crown + skirt * 0.55); c.lineTo(pinX, pinY); c.stroke();
+  c.lineWidth = 1.2; c.strokeStyle = col("ink2"); c.beginPath(); c.arc(cx, crankY, a, 0, 2 * Math.PI); c.stroke();
+  c.lineWidth = 6; c.strokeStyle = col("ink"); c.beginPath(); c.moveTo(cx, crankY); c.lineTo(pinX, pinY); c.stroke();
+  c.fillStyle = col("s4"); c.beginPath(); c.arc(pinX, pinY, 3.5, 0, 2 * Math.PI); c.fill(); c.fillStyle = col("ink"); c.beginPath(); c.arc(cx, crankY, 3, 0, 2 * Math.PI); c.fill(); c.restore();
+  return { half, hc, crown, head, crankY, bottom: crankY + a + 4 };
+}
+const totalMM = (b, s, vc) => vc / (Math.PI / 4 * (b / 10) ** 2) * 10 + s + ROD * 1000 + s / 2 + 8;
+const PIC = new L.Plot("#pic", { height: 320, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P = new L.Plot("#c", { height: 230, xlim: [4, 22], ylim: [0, 75], pad: { l: 48, b: 36 } });
+const ui = L.controls("#ctl", {
+  b: { label: "bore (cylinder diameter)", min: 60, max: 110, step: 0.5, value: 86, fmt: (v) => v + " mm" },
+  s: { label: "stroke (piston travel)", min: 60, max: 110, step: 0.5, value: 86, fmt: (v) => v + " mm" },
+  n: { label: "number of cylinders", min: 1, max: 8, step: 1, value: 4, fmt: (v) => v },
+  vc: { label: "combustion-chamber (clearance) volume", min: 20, max: 120, step: 0.5, value: 50, fmt: (v) => v + " cc" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn the crank", primary: true, id: "play" }, { label: "Bottom dead centre", onClick: () => { loop.stop(); th = Math.PI; draw(); } }] },
+}, () => draw());
+let th = Math.PI;   // crank angle, 0 = top dead centre
+function draw() {
+  const o = ui.v, R = calc(o.b, o.s, o.n, o.vc), c = PIC.ctx, col = L.col, W = PIC.W, H = PIC.H;
+  PIC.clear();
+  const k = Math.min((H - 40) / totalMM(o.b, o.s, o.vc), (W * 0.42) / (o.b + 40)), cx = W * 0.24, top = 26;
+  const g = drawCyl(c, col, cx, top, k, { b: o.b, s: o.s, vc: o.vc, th, ghost: true });
+  const x = travel(th, o.s / 1000, ROD) * 1000, V = o.vc + Math.PI / 4 * (o.b / 10) ** 2 * x / 10, rNow = (R.vs + o.vc) / V;
+  c.save(); c.font = "11.5px sans-serif"; c.textBaseline = "middle"; c.fillStyle = col("ink");
+  c.textAlign = "center"; c.fillText("bore " + o.b + " mm", cx, top - 12);
+  c.strokeStyle = col("ink2"); c.lineWidth = 1; const sx = cx + g.half + 14;
+  c.beginPath(); c.moveTo(sx, top + g.hc); c.lineTo(sx, top + g.hc + o.s * k); c.moveTo(sx - 4, top + g.hc); c.lineTo(sx + 4, top + g.hc); c.moveTo(sx - 4, top + g.hc + o.s * k); c.lineTo(sx + 4, top + g.hc + o.s * k); c.stroke();
+  c.textAlign = "left"; c.fillText("stroke " + o.s + " mm", sx + 6, top + g.hc + o.s * k / 2);
+  c.fillStyle = col("s2"); c.fillText("chamber " + o.vc + " cc", sx + 6, top + Math.max(6, g.hc / 2));
+  // right side: numbers of this cylinder and the whole engine
+  const rx = W * 0.5; let y = 34; const line = (s, cc, sz, bold) => { c.font = (bold ? "bold " : "") + (sz || 12) + "px sans-serif"; c.fillStyle = col(cc || "ink"); c.fillText(s, rx, y); y += (sz || 12) + 9; };
+  c.textAlign = "left";
+  line("now: crank " + Math.round((th * 180 / Math.PI) % 360) + "° after TDC", "ink2", 11.5);
+  line("gas volume " + L.fmt(V, 1) + " cc  (squeezed " + rNow.toFixed(2) + "×)", "s1");
+  line("ideal pressure if squeezed: " + L.fmt(P1 * Math.pow(rNow, G14), 1) + " bar", "ink2", 11.5);
+  y += 4; line("one cylinder", "ink", 12.5, true);
+  line("swept " + L.fmt(R.vs, 1) + " cc + chamber " + o.vc + " cc", "ink");
+  line("compression ratio " + R.r.toFixed(1) + " : 1", "s2", 13, true);
+  y += 4; line(o.n + " cylinder" + (o.n > 1 ? "s" : ""), "ink", 12.5, true);
+  // small cylinders, one per cylinder
+  const w1 = Math.min(22, (W - rx - 10) / o.n - 5);
+  for (let i = 0; i < o.n; i++) { c.save(); c.globalAlpha = 0.35; c.fillStyle = col("s1"); c.fillRect(rx + i * (w1 + 5), y - 6, w1, 22); c.restore(); c.strokeStyle = col("ink"); c.lineWidth = 1.5; c.strokeRect(rx + i * (w1 + 5), y - 6, w1, 22); }
+  y += 30; line("displacement " + Math.round(R.vd).toLocaleString("en-US") + " cc = " + (R.vd / 1000).toFixed(2) + " L", "s1", 13, true);
+  c.restore();
+  // efficiency curve
+  P.clear().axes({ xlabel: "compression ratio r (: 1)", ylabel: "ideal efficiency (%)" });
+  P.rect(9.5, 0, 14, 75, { fill: L.col("s3"), alpha: 0.12 }); P.rect(15, 0, 20, 75, { fill: L.col("s7"), alpha: 0.12 });
+  P.text("petrol today", 11.75, 6, { size: 11, color: L.col("ink2") }); P.text("diesel", 17.5, 6, { size: 11, color: L.col("ink2") });
+  P.fn((r) => 100 * (1 - Math.pow(r, 1 - G14)), { from: 4, to: 22, color: L.col("s1"), width: 2.5 });
+  P.fn((r) => 100 * (1 - Math.pow(r, -0.3)), { from: 4, to: 22, color: L.col("s1"), width: 1.5, dash: [5, 4] });
+  P.dot(Math.min(22, R.r), 100 * R.eta, { r: 6, color: L.col("s2") });
+  L.readout("#ro", { displacement: Math.round(R.vd).toLocaleString("en-US") + " cc (" + R.cuin.toFixed(1) + " cu in)", "swept per cylinder": L.fmt(R.vs, 1) + " cc",
+    "compression ratio": R.r.toFixed(1) + " : 1", "ideal efficiency": (100 * R.eta).toFixed(1) + " %", "end of compression (ideal)": L.fmt(R.p2, 1) + " bar, " + Math.round(R.T2) + " K",
+    "bore ÷ stroke": R.bs.toFixed(2), "mean piston speed at 6,500 rpm": L.fmt(R.up, 1) + " m/s" });
+}
+PIC.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "ideal efficiency, air (γ = 1.4)", color: L.col("s1"), kind: "line" }, { label: "with γ = 1.3 (closer to a burning charge)", color: L.col("s1"), kind: "dash" }, { label: "this engine", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { th += dt * Math.PI * 0.6; draw(); if (th >= 3 * Math.PI) { th = Math.PI; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Turn the crank", "⏸ Pause"]);
+function init() { th = Math.PI; }
+
+// mechanism flow: one compression stroke of the default cylinder, then the whole engine
+(() => {
+  const B = 86, S = 86, VC = 50, R = calc(B, S, 4, VC);
+  const pic = (g, th, hl) => { const k = Math.min((g.H - 30) / totalMM(B, S, VC), g.W * 0.36 / (B + 40)); return drawCyl(g.ctx, g.c, g.W * 0.2, 18, k, { b: B, s: S, vc: VC, th, hl, ghost: true }); };
+  const panel = (g, lines, p) => { let y = 30; lines.forEach(([s, tone, big], i) => { g.text(g.W * 0.42, y, s, { size: big ? 15 : 12.5, bold: !!big, color: tone || "ink", align: "left", alpha: g.seg(p, i * 0.15, i * 0.15 + 0.3), max: g.W * 0.56 }); y += big ? 30 : 24; }); };
+  const steps = [
+    { how: 0, title: "Piston at the bottom", dur: 3.5, text: "At bottom dead centre the cylinder holds the swept volume plus the combustion chamber: 499.6 + 50 = 549.6 cc of fresh charge at 1 bar and 300 K.",
+      draw(g, p) { pic(g, Math.PI, "vs"); panel(g, [["bottom dead centre", "ink2"], ["swept volume 499.6 cc", "s1"], ["+ chamber 50 cc", "s2"], ["= 549.6 cc in the cylinder", "ink", 1]], p); } },
+    { how: 1, title: "One stroke sweeps the bore", dur: 4, text: "The piston rises 86 mm. It sweeps a disc of the bore's area, $\\pi/4 \\times 8.6^2 = 58.1$ cm², along the stroke: $58.1 \\times 8.6 = 499.6$ cc.",
+      draw(g, p) { pic(g, Math.PI * (1 - g.seg(p, 0.05, 0.8)), "vs"); panel(g, [["bore area 58.1 cm²", "ink2"], ["× stroke 8.6 cm", "ink2"], ["= swept 499.6 cc", "s1", 1]], p); } },
+    { how: 2, title: "Squeezed into the chamber", dur: 3.5, text: "At top dead centre the same charge fits into the 50 cc chamber: $549.6 / 50 = 11.0$, a compression ratio of 11 : 1.",
+      draw(g, p) { pic(g, 0, "vc"); panel(g, [["top dead centre", "ink2"], ["549.6 cc → 50 cc", "s2"], ["compression ratio 11.0 : 1", "s2", 1]], p); } },
+    { how: 3, title: "Pressure and temperature climb", dur: 4, text: "Squeezed with no time to lose heat, ideal air rises $11^{1.4} = 28.7$-fold in pressure and $11^{0.4} = 2.6$-fold in temperature: 1 bar and 300 K become " + R.p2.toFixed(1) + " bar and " + Math.round(R.T2) + " K.",
+      draw(g, p) { pic(g, 0, "vc"); const u = g.seg(p, 0.1, 0.8);
+        panel(g, [["pressure " + (1 + (R.p2 - 1) * u).toFixed(1) + " bar", "s8", 1], ["temperature " + Math.round(300 + (R.T2 - 300) * u) + " K", "s2", 1], ["(ideal air, no heat loss)", "ink2"]], 1);
+        g.bars(g.W * 0.44, g.H * 0.55, g.W * 0.4, g.H * 0.35, [1 / R.p2, u], { tone: "s8", labels: ["1 bar", R.p2.toFixed(0) + " bar"] }); } },
+    { how: 4, title: "The whole engine", dur: 4.5, text: "Four cylinders each sweep 499.6 cc every two crank turns: 1,998 cc, a 2.0-litre engine. At 11 : 1 the ideal efficiency is $1 - 1/11^{0.4} = 61.7$ per cent.",
+      draw(g, p) { const w = Math.min(60, g.W * 0.12), x0 = g.W * 0.08;
+        for (let i = 0; i < 4; i++) { const on = g.seg(p, i * 0.15, i * 0.15 + 0.2); g.box(x0 + i * (w + 10), g.H * 0.2, w, g.H * 0.45, { tone: on > 0.5 ? "s1" : null, text: "499.6", sub: "cc", alpha: 0.4 + 0.6 * on }); }
+        g.chip(x0 + 2 * (w + 10) - 5, g.H * 0.78, "displacement 1,998 cc", { tone: "s1", alpha: g.seg(p, 0.6, 0.8) });
+        g.text(g.W * 0.62, g.H * 0.35, "ideal efficiency", { size: 13, color: "ink2", alpha: g.seg(p, 0.7, 0.9) });
+        g.text(g.W * 0.62, g.H * 0.35 + 28, "61.7 %", { size: 22, bold: true, color: "s2", alpha: g.seg(p, 0.75, 0.95) }); } },
+  ];
+  L.flow({ title: "Watch one cylinder squeeze its charge", steps, height: (w) => Math.max(300, Math.min(380, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -17,8 +17,8 @@ Magnetism & induction | a current makes a magnetic field and a changing field in
 
 ## How an engine makes power
 The four-stroke cycle | intake, compression, power and exhaust take two crankshaft turns, and only one stroke in four pushes on the crank | four-stroke-cycle
-Pistons, connecting rods & crankshaft | the crank-slider turns the piston's back-and-forth motion into rotation; the piston moves fastest near mid-stroke and gas force becomes torque through the crank's changing lever arm
-Bore, stroke, displacement & compression ratio | displacement is the volume all pistons sweep, and the compression ratio, (swept + clearance volume) ÷ clearance volume, is how hard the mixture is squeezed
+Pistons, connecting rods & crankshaft | the crank-slider turns the piston's back-and-forth motion into rotation; the piston moves fastest near mid-stroke and gas force becomes torque through the crank's changing lever arm | crank-slider
+Bore, stroke, displacement & compression ratio | displacement is the volume all pistons sweep, and the compression ratio, (swept + clearance volume) ÷ clearance volume, is how hard the mixture is squeezed | displacement-compression-ratio
 The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at constant volume, and its efficiency 1 − 1/r^(γ−1) rises with compression ratio r until knock sets the limit | otto-cycle
 Diesel engines & the Diesel cycle | a diesel squeezes air alone until it is hot enough to ignite injected fuel, runs without a throttle and uses a high compression ratio, which makes it more efficient
 Atkinson & Miller cycles | closing the intake valve late (or early, with boost) makes expansion longer than compression, gaining efficiency at the cost of power per litre; most hybrids use this
@@ -56,7 +56,7 @@ Electronic throttle & idle control | in drive-by-wire cars the pedal is a sensor
 
 ## Drivetrain: clutches, gearboxes & differentials
 Gearing a car: ratios & road speed | each gear times the final drive sets how engine rpm becomes road speed and how engine torque becomes push at the wheels | gear-ratios-road-speed
-Flywheels & dual-mass flywheels | a heavy spinning disc stores energy to smooth the engine's power pulses, and a dual-mass flywheel adds springs so fewer pulses reach the gearbox
+Flywheels & dual-mass flywheels | a heavy spinning disc stores energy to smooth the engine's power pulses, and a dual-mass flywheel adds springs so fewer pulses reach the gearbox | flywheel-dual-mass
 The clutch | a spring-loaded friction plate locks engine to gearbox, and slipping it lets the car start from rest; its torque capacity is friction × clamp force × mean radius × number of faces | clutch
 Manual gearbox & synchromesh | the gears are always in mesh; a sliding collar locks the chosen one to its shaft after a synchro cone has matched their speeds, so shifts don't crunch
 Planetary gearsets | a sun, planets and a ring give different ratios depending on which part is held, driven or used as the output; automatics and hybrids are built from them
@@ -138,7 +138,7 @@ Levels of driving automation | SAE levels 0–5 say who drives, who watches the 
 ## Hybrid & electric vehicles
 Lithium-ion cells | lithium ions shuttle between a graphite anode and a metal-oxide cathode; the cell's voltage falls as it empties and sags more at high current or in the cold | lithium-ion-cells
 Battery packs: series & parallel | cells in series add voltage and in parallel add capacity; pack energy is volts × amp-hours, and higher voltage means less current and heat for the same power
-Battery management system (BMS) | the BMS watches every cell's voltage and temperature, estimates the state of charge, balances the cells and opens the contactors if anything leaves its safe limits
+Battery management system (BMS) | the BMS watches every cell's voltage and temperature, estimates the state of charge, balances the cells and opens the contactors if anything leaves its safe limits | battery-management-system
 Battery temperature, ageing & health | batteries like mild conditions: cold cuts power and charging speed, heat and long spells at full charge speed up ageing, and capacity fades slowly over years
 Electric motors | stator currents make a rotating magnetic field that drags the rotor round, giving full torque from standstill until power levels off at higher speed | electric-motors
 Inverters: DC to three-phase AC | transistors switch the battery's DC thousands of times a second (PWM) to build three sine-wave currents whose frequency sets the motor's speed | inverter
@@ -162,7 +162,7 @@ Official tests: WLTP & EPA cycles | the lab figures come from fixed speed traces
 Dashboard warning lights | red means stop soon and amber means check soon; the oil-pressure, temperature, charging and brake lights each point to a physical problem with its own time limit
 Fluids & service intervals | oil, coolant, brake fluid and transmission fluid wear out in different ways (oxidation, water uptake, additive loss), which sets their change intervals
 Jump-starting & battery testing | a healthy battery reads about 12.6 V at rest and stays above about 9.6 V while cranking, and a jump start borrows current through heavy cables connected in an order that keeps sparks away from the battery
-Lifting a car & changing a wheel | jacks lift at the strong points, axle stands hold the car, and wheel nuts go on in a star pattern to a set torque so the clamp force is even
+Lifting a car & changing a wheel | jacks lift at the strong points, axle stands hold the car, and wheel nuts go on in a star pattern to a set torque so the clamp force is even | wheel-change-torque
 Reading tyre wear | where a tyre wears tells you why: both edges (under-inflation), the centre (over-inflation), one edge (camber or toe) or cupping (worn dampers or imbalance)
 Exhaust smoke: what the colour means | white vapour that clears as the exhaust warms is condensation, while persistent white smoke means coolant, blue means oil and black means too much fuel
 Noises & vibrations by frequency | a noise or vibration's frequency points to its source: tyres follow wheel speed, driveshafts follow shaft speed, valvetrain noise half engine speed and engine imbalance engine speed
