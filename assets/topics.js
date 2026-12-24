@@ -127,6 +127,21 @@ window.TOPICS = [
   { slug: "ev-charging", cat: "ev", year: 2010, title: "Charging: AC, DC & charging curves",
     who: "CHAdeMO (2010), Combined Charging System (2012)", paper: "",
     blurb: "Home AC charging goes through the car's on-board charger at a few kW, DC fast chargers feed the pack directly, and the power tapers as the battery fills." },
+  { slug: "road-load", cat: "aero", year: null, title: "Road load: rolling, air & hill resistance",
+    who: "", paper: "",
+    blurb: "What holds a moving car back: the tyres' rolling resistance, the hill and the air, which grows with the speed squared; the wheels must push exactly that much to hold a steady speed." },
+  { slug: "obd2-trouble-codes", cat: "diag", year: 1996, title: "OBD-II & trouble codes",
+    who: "California Air Resources Board and US EPA (OBD-II for all 1996 cars)", paper: "",
+    blurb: "The engine computer tests its own emissions systems on every drive; a fault that shows up twice sets a five-character code like P0171 and lights the check-engine lamp." },
+  { slug: "traction-control", cat: "safety", year: 1971, title: "Traction control",
+    who: "Buick Max Trac (1971); Mercedes-Benz and Bosch ASR (1985)", paper: "",
+    blurb: "Wheel-speed sensors spot a driven wheel spinning; the system brakes that wheel or cuts engine torque until the tyre is back near its peak grip." },
+  { slug: "camshaft-valvetrain", cat: "engine", year: 1912, title: "Camshafts & the valvetrain",
+    who: "Ernest Henry, Peugeot L76 (twin overhead camshafts, 1912)", paper: "",
+    blurb: "Egg-shaped lobes on a shaft turning at half engine speed push each valve open at the right crank angle; lift, duration and overlap decide how the engine breathes." },
+  { slug: "energy-flow-sankey", cat: "aero", year: null, title: "Where the fuel energy goes",
+    who: "Matthew H. P. R. Sankey (energy-flow diagram, 1898)", paper: "",
+    blurb: "Only about 12–30 per cent of a petrol car's fuel energy moves it down the road; a Sankey diagram shows where the rest goes, and why hybrids and electric cars waste less." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

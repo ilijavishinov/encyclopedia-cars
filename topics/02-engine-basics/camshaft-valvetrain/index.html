@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camshafts &amp; the valvetrain</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="camshaft-valvetrain">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>An engine breathes through doors in the roof of each cylinder: the intake and exhaust valves. Something has to open each door at exactly the right moment, hold it open for just the right time and let a spring slam it shut again, up to a hundred times a second. That something is the camshaft: a shaft with an egg-shaped bump, the lobe, for every valve. As the shaft turns, the round part of each cam lets its valve rest on its seat; when the lobe comes round it pushes the valve open, and the shape of the lobe decides how far and for how long.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A toothed belt or chain drives the camshaft from the crankshaft at exactly half its speed: each valve opens once every two crank turns, once per four-stroke cycle.</li>
+    <li>While the cam's round base circle faces the follower, the valve stays shut, pressed onto its seat by the valve spring.</li>
+    <li>As the lobe comes round it pushes the follower and the valve down: the lift rises to a peak of about 8–12 mm, and the spring pulls the valve back up as the lobe passes.</li>
+    <li>The lobe's width sets the duration, the crank degrees the valve stays open (about 220–260° in road engines). Valves open before and close after the dead centres, to use the momentum of the moving gas.</li>
+    <li>Around top dead centre at the end of the exhaust stroke both valves are open for a moment: the overlap, set by the angle between the intake and exhaust lobes.</li>
+    <li>The faster the engine turns, the harder the spring must pull the valve back (the force grows with rpm squared); if it cannot, the valve "floats" and the engine stops revving.</li>
+  </ol>
+</div>
+<h2>From side valves to twin overhead cams</h2>
+<p>Early car engines had their valves in a side pocket next to the cylinder, worked by a camshaft low in the block. In 1912 Peugeot's Grand Prix car, the L76, drawn by Ernest Henry for the drivers Georges Boillot, Jules Goux and Paul Zuccarelli, combined three ideas that are still the pattern today: two camshafts over the cylinder head (one for the intake valves, one for the exhaust), four valves per cylinder and a domed combustion chamber. It won the 1912 French Grand Prix. For decades many mass-market engines kept a single camshaft in the block that worked the valves through pushrods and rocker arms; today almost all car engines have overhead camshafts, usually two, driven by a toothed rubber belt or a chain, and many can shift their cam timing while running (variable valve timing).</p>
+$$ n_{\text{cam}} = \tfrac12\, n_{\text{crank}} $$
+<span class="fx"><b>In words:</b> a four-stroke cycle takes two crank turns, and each valve must open once per cycle, so the camshaft turns once for every two crank turns. The cam sprocket has twice as many teeth as the crank sprocket. Every crank angle in valve timing is twice the cam angle.<span class="sym">$n_{\text{cam}}$ — camshaft speed (rpm); $n_{\text{crank}}$ — engine speed (rpm)</span></span>
+<p>The timing of each valve is given in crank degrees from the nearest dead centre: in a typical petrol engine the intake opens about 5–20° before top dead centre (BTDC) and closes 40–60° after bottom dead centre (ABDC); the exhaust opens 30–50° before bottom dead centre (BBDC) and closes 8–20° after top dead centre (ATDC). The late intake closing lets the fast-moving air column keep ramming into the cylinder after the piston has started to rise; the early exhaust opening lets the still-pressurised gas blow out on its own (blowdown), so the piston does not have to push it all out.</p>
+$$ \theta_{\text{overlap}} = \frac{D_{\text{in}} + D_{\text{ex}}}{2} - 2\,\text{LSA} $$
+<span class="fx"><b>In words:</b> the two lobes' centres are a fixed angle apart on the shaft, the lobe separation angle. Widen the lobes (longer duration) or bring them closer (smaller separation) and their open periods overlap more around top dead centre. A 240° cam on a 110° separation has 20° of overlap. Because the separation is measured in cam degrees and duration in crank degrees, it counts twice.<span class="sym">$\theta_{\text{overlap}}$ — crank degrees with both valves open; $D_{\text{in}}$, $D_{\text{ex}}$ — intake and exhaust duration (crank degrees); LSA — lobe separation angle between the intake and exhaust lobe centres (cam degrees, about 105–115°)</span></span>
+$$ t_{\text{open}} = \frac{D}{6\, n} $$
+<span class="fx"><b>In words:</b> the crankshaft turns $6n$ degrees per second, so a valve that is open for $D$ crank degrees is open for $D / 6n$ seconds. At 6,000 rpm a 240° intake valve is open for only 6.7 ms: there is very little time to fill the cylinder, which is why fast engines want longer duration and more lift.<span class="sym">$t_{\text{open}}$ — time the valve is open (s); $D$ — duration (crank degrees); $n$ — engine speed (rpm)</span></span>
+$$ a_{\max} = \frac{L}{2} \left(\frac{2\pi}{D}\right)^{2} \omega^{2} $$
+<span class="fx"><b>In words:</b> for the smooth lift curve of the lab, the valve's largest acceleration is set by the lift, the duration and the square of the crank speed. Near full lift the valve must be slowed down and reversed by the spring alone; twice the rpm needs four times the spring force. If the spring is too weak the valve leaves the cam ("valve float") and can even hit the piston, which is why engines have a rev limit.<span class="sym">$a_{\max}$ — peak valve acceleration (m/s²); $L$ — lift (m); $D$ — duration (radians of crank angle, degrees × π/180); $\omega$ — crank speed (rad/s, rpm × 2π/60)</span></span>
+<h2>Lift, duration, overlap: the trade-offs</h2>
+<p>A "mild" road cam has moderate lift, about 230–250° of duration and little overlap: the engine idles smoothly and pulls well from low rpm. A racing cam with 280° or more and lots of overlap fills the cylinder much better at 7,000 rpm, where the gas moves fast enough to use the extra time, but at idle the exhaust pushes back into the intake through the overlap: the idle becomes lumpy and the low-speed torque drops (see <a href="../../02-engine-basics/torque-power-curves/index.html">torque and power curves</a>). Variable valve timing gets around this compromise by shifting or changing the lobes as the engine speeds up.</p>
+<p>Between cam and valve sits the <i>follower</i>: a bucket tappet pressed directly by the cam, or a finger or rocker arm with a roller. Many have a hydraulic lash adjuster, a tiny oil-filled piston that takes up the clearance automatically; others need their clearance checked with feeler gauges at service intervals. The cam lobes and followers slide under very high pressure, so they depend on clean oil of the right grade (see <a href="../../04-oil-cooling-engine-management/lubrication-oil/index.html">lubrication and oil</a>).</p>
+<div class="callout"><b>What to ask your mechanic</b>A timing belt has a replacement interval in the service schedule (often given in both kilometres and years, because rubber ages). In many engines the valves and pistons share the same space at different moments ("interference" engines): if the belt snaps, the pistons hit the open valves and the repair can cost more than the car is worth. Changing a belt or chain means setting the cam and crank timing marks exactly, a job for a mechanic; ask whether the water pump and tensioner are replaced at the same time. A ticking that follows engine speed can be a valve clearance or a lash adjuster short of oil.</div>
+<p><b>About the model.</b> The lift curve is a simple smooth bump (a "harmonic" profile: half a cosine wave up and down) with the same lift and duration for intake and exhaust; real cams have gentle ramps at each end and asymmetric, carefully optimised shapes, and duration is often quoted at 1 mm or 0.050 inch of lift rather than at zero. The cams are installed "straight up": the intake lobe's centre is as many crank degrees after top dead centre as the lobe separation angle. The follower is drawn as a flat bucket touching the cam at one point, and the cam outline is base circle plus lift. "Spring force at the nose" assumes 100 g of moving valve, spring and follower; the slow-motion animation turns one cycle in about 4 s whatever the rpm.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (lift 10 mm, duration 240°, separation 110°): intake opens 10° BTDC and closes 50° ABDC, exhaust opens 50° BBDC and closes 10° ATDC, with 20° of overlap. Watch the dials: when the crank has turned 360°, the cam has turned 180°.</li>
+  <li>Narrow the lobe separation to 104°: overlap grows to 32°. Widen it to 116°: only 8° remain.</li>
+  <li>Set duration 280° (a racing cam): overlap jumps to 60° and the intake now closes 70° after bottom dead centre.</li>
+  <li>Back at 240°, set 6,000 rpm: the intake is open for 6.7 ms, the valve's peak acceleration is about 4,400 m/s² (450 g), and the spring must push with about 440 N at the nose. At 3,000 rpm it is a quarter of that.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapters on gas exchange and valve timing; NPTEL (IIT Kanpur), "Engine emissions and air pollution", lecture 1, table 1.2, sequence of events in a four-stroke SI engine cycle; R. L. Norton, "Cam Design and Manufacturing Handbook" (2nd ed., Industrial Press, 2009), harmonic and polynomial cam profiles; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), valve gear; Motor Sport Magazine, "Genesis of the modern combustion engine: Peugeot's 1912–14 Grand Prix cars".</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="scene"></canvas></div>
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const RB = 17, CRK = 43, ROD = 143, CLR = 9, DECK = 40, BORE2 = 41, CAMY = 108, CAMX = 26, MASSV = 0.1;
+function lift(th, L, D, cl) {   // valve lift (mm) at crank angle th (degrees), lobe centre cl, harmonic profile
+  const d = ((((th - cl) % 720) + 1080) % 720) - 360, x = d / D + 0.5;
+  return x > 0 && x < 1 ? L * (1 - Math.cos(2 * Math.PI * x)) / 2 : 0;
+}
+const geo = (o) => ({ L: o.L, D: o.D, ci: o.lsa, ce: 720 - o.lsa });   // intake centre after the overlap TDC (0°), exhaust centre before it
+const pistonDrop = (th) => { const a = th * Math.PI / 180; return CRK * (1 - Math.cos(a)) + ROD - Math.sqrt(ROD * ROD - (CRK * Math.sin(a)) ** 2); };
+// paint the valvetrain at crank angle th; map(x, y) turns millimetres into pixels; col(name) gives a theme colour
+function paintMech(ctx, map, s, th, c, col) {
+  const poly = (pts, o) => {
+    ctx.beginPath(); pts.forEach(([x, y], i) => { const [px, py] = map(x, y); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    if (o.close) ctx.closePath();
+    if (o.fill) { ctx.globalAlpha = o.fa == null ? 1 : o.fa; ctx.fillStyle = col(o.fill); ctx.fill(); ctx.globalAlpha = 1; }
+    if (o.stroke) { ctx.strokeStyle = col(o.stroke); ctx.lineWidth = o.w || 1.5; ctx.stroke(); }
+  };
+  ctx.save(); ctx.lineJoin = "round";
+  const yp = DECK - CLR - pistonDrop(th);
+  // cylinder, piston crown and head
+  poly([[-BORE2, DECK], [-BORE2, -60]], { stroke: "ink2", w: 2 }); poly([[BORE2, DECK], [BORE2, -60]], { stroke: "ink2", w: 2 });
+  poly([[-BORE2 + 1, yp], [BORE2 - 1, yp], [BORE2 - 1, Math.max(-60, yp - 22)], [-BORE2 + 1, Math.max(-60, yp - 22)]], { close: true, fill: "ink2", fa: 0.35, stroke: "ink2" });
+  poly([[-BORE2 - 14, DECK], [-CAMX - 15, DECK]], { stroke: "ink2", w: 2 }); poly([[-CAMX + 15, DECK], [CAMX - 15, DECK]], { stroke: "ink2", w: 2 }); poly([[CAMX + 15, DECK], [BORE2 + 14, DECK]], { stroke: "ink2", w: 2 });
+  [["in", -CAMX, c.ci, "s1"], ["ex", CAMX, c.ce, "s2"]].forEach(([k, cx, cl, tone]) => {
+    const Lv = lift(th, c.L, c.D, cl), psi = th / 2;
+    // cam: base circle plus lift, rotating at half the crank angle (anticlockwise)
+    const pts = [];
+    for (let j = 0; j < 120; j++) { const al = j * 3, r = RB + lift(-180 - 2 * al, c.L, c.D, cl), w = (al + psi) * Math.PI / 180; pts.push([cx + r * Math.cos(w), CAMY + r * Math.sin(w)]); }
+    poly(pts, { close: true, fill: tone, fa: 0.3, stroke: tone, w: 1.6 });
+    const w0 = psi * Math.PI / 180; poly([[cx, CAMY], [cx + 9 * Math.cos(w0), CAMY + 9 * Math.sin(w0)]], { stroke: "ink", w: 1.2 });
+    // bucket follower, spring, stem and valve head
+    const top = CAMY - RB - Lv, bot = top - 14, seat = DECK + 18;
+    poly([[cx - 13, top], [cx + 13, top], [cx + 13, bot], [cx - 13, bot]], { close: true, fill: "neutral", stroke: "ink2" });
+    const zz = []; for (let j = 0; j <= 10; j++) zz.push([cx + (j % 2 ? 10 : -10), bot - (bot - seat) * j / 10]);
+    poly(zz, { stroke: "ink2", w: 1.2 });
+    poly([[cx, bot], [cx, DECK - Lv + 4]], { stroke: "ink", w: 3 });
+    poly([[cx - 15, DECK - Lv], [cx + 15, DECK - Lv], [cx + 5, DECK - Lv + 5], [cx - 5, DECK - Lv + 5]], { close: true, fill: tone, fa: 0.9, stroke: "ink" });
+  });
+  // dials: crank angle and cam angle (half)
+  [[-108, th, "crank"], [108, th / 2, "cam (half speed)"]].forEach(([dx, ang, lab]) => {
+    const pts = []; for (let j = 0; j <= 48; j++) { const w = j / 48 * 2 * Math.PI; pts.push([dx + 26 * Math.cos(w), 60 + 26 * Math.sin(w)]); }
+    poly(pts, { stroke: "ink2", w: 1.2 });
+    const w = Math.PI / 2 + ang * Math.PI / 180; poly([[dx, 60], [dx + 23 * Math.cos(w), 60 + 23 * Math.sin(w)]], { stroke: lab === "crank" ? "s7" : "s3", w: 3 });
+  });
+  ctx.restore();
+  return yp;
+}
+const S = new L.Plot("#scene", { height: 290, xlim: [-150, 150], ylim: [-62, 150], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const P = new L.Plot("#c", { height: 230, xlim: [0, 720], ylim: [0, 15], pad: { l: 46, b: 38, t: 22 } });
+const ui = L.controls("#ctl", {
+  L: { label: "lobe lift (mm)", min: 6, max: 14, step: 0.5, value: 10, fmt: (v) => v.toFixed(1) + " mm" },
+  D: { label: "duration (crank degrees)", min: 200, max: 300, step: 5, value: 240, fmt: (v) => v + "°" },
+  lsa: { label: "lobe separation (cam degrees)", min: 100, max: 120, step: 1, value: 110, fmt: (v) => v + "°" },
+  rpm: { label: "engine speed (rpm)", min: 800, max: 7000, step: 100, value: 3000, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn the engine (slow motion)", primary: true, id: "play" }] },
+}, () => draw());
+let th = 100;
+const STROKES = [["intake", 0], ["compression", 180], ["power", 360], ["exhaust", 540]];
+function events(c) {   // opening and closing angles in the usual notation
+  const ivo = c.ci - c.D / 2, ivc = c.ci + c.D / 2 - 180, evo = 540 - (c.ce - c.D / 2), evc = c.ce + c.D / 2 - 720;
+  return { ivo, ivc, evo, evc };
+}
+const deg = (v, before, after) => (v >= 0 ? L.fmt(v, 0) + "° " + before : L.fmt(-v, 0) + "° " + after);
+function draw() {
+  const c = geo(ui.v), e = events(c);
+  S.clear();
+  const ctx = S.ctx;
+  const yp = paintMech(ctx, (x, y) => [S.X(x), S.Y(y)], 1, th, c, L.col);
+  S.text("intake", -CAMX, 144, { size: 11.5, align: "center", color: L.col("s1"), weight: 700 });
+  S.text("exhaust", CAMX, 144, { size: 11.5, align: "center", color: L.col("s2"), weight: 700 });
+  S.text("crank " + L.fmt(th % 720, 0) + "°", -108, 24, { size: 11.5, align: "center", color: L.col("s7") });
+  S.text("cam " + L.fmt((th % 720) / 2, 0) + "°", 108, 24, { size: 11.5, align: "center", color: L.col("s3") });
+  const st = STROKES[Math.floor(((th % 720) + 720) % 720 / 180)][0];
+  S.text(st + " stroke", -108, 8, { size: 12, align: "center", weight: 700 });
+  // lift curves against crank angle
+  P.clear().axes({ xlabel: "crank angle (°)", ylabel: "valve lift (mm)", grid: true, xticks: [0, 180, 360, 540, 720] });
+  STROKES.forEach(([name, a]) => P.text(name, a + 90, 14.3, { size: 11, align: "center", color: L.col("ink2") }));
+  const xs = L.linspace(0, 720, 721), li = xs.map((t) => lift(t, c.L, c.D, c.ci)), le = xs.map((t) => lift(t, c.L, c.D, c.ce));
+  const ov = xs.map((t, i) => Math.min(li[i], le[i]));
+  P.area(xs, ov, { color: L.col("s4"), alpha: 0.6 });
+  P.line(xs, li, { color: L.col("s1"), width: 2.2 });
+  P.line(xs, le, { color: L.col("s2"), width: 2.2 });
+  [180, 360, 540].forEach((a) => P.vline(a, { color: L.col("ink2"), width: 0.8, dash: [2, 3] }));
+  const tt = ((th % 720) + 720) % 720;
+  P.vline(tt, { color: L.col("ink"), width: 1.2 });
+  P.dot(tt, lift(tt, c.L, c.D, c.ci), { r: 4.5, color: L.col("s1") }); P.dot(tt, lift(tt, c.L, c.D, c.ce), { r: 4.5, color: L.col("s2") });
+  const w = ui.v.rpm * 2 * Math.PI / 60, amax = (c.L / 1000 / 2) * (2 * Math.PI / (c.D * Math.PI / 180)) ** 2 * w * w;
+  L.readout("#ro", {
+    "intake opens / closes": deg(-e.ivo, "BTDC", "ATDC") + " / " + deg(e.ivc, "ABDC", "BBDC"),
+    "exhaust opens / closes": deg(e.evo, "BBDC", "ABDC") + " / " + deg(e.evc, "ATDC", "BTDC"),
+    "overlap": L.fmt(Math.max(0, c.D - 2 * ui.v.lsa), 0) + "° of crank",
+    "camshaft speed": L.fmt(ui.v.rpm / 2, 0) + " rpm",
+    "intake open for": L.fmt(c.D / (6 * ui.v.rpm) * 1000, 1) + " ms",
+    "peak valve acceleration": L.fmt(amax, 0) + " m/s² (" + L.fmt(amax / 9.81, 0) + " g)",
+    "spring force at the nose": L.fmt(MASSV * amax, 0) + " N (100 g moving)",
+    "lift now (in / ex)": L.fmt(lift(tt, c.L, c.D, c.ci), 1) + " / " + L.fmt(lift(tt, c.L, c.D, c.ce), 1) + " mm",
+  });
+}
+S.ondraw = draw; P.ondraw = draw;
+L.legend("#leg", [{ label: "intake valve", color: L.col("s1"), kind: "line" }, { label: "exhaust valve", color: L.col("s2"), kind: "line" }, { label: "overlap (both open)", color: L.col("s4"), kind: "box" }, { label: "now", color: L.col("ink"), kind: "line" }]);
+const loop = L.loop((dt) => { th = (th + 180 * dt) % 1440; draw(); });
+L.playButton(ui.els.play, loop, ["▶ Turn the engine (slow motion)", "⏸ Pause"]);
+function init() { th = 100; }
+// mechanism flow: one four-stroke cycle of the default cam (10 mm, 240°, 110°)
+(() => {
+  const c = geo({ L: 10, D: 240, lsa: 110 });
+  const mech = (g, t, lines) => {
+    const k = Math.min((g.H - 16) / 214, (g.W * 0.64) / 280), x0 = 8, y0 = 8;
+    paintMech(g.ctx, (x, y) => [x0 + (x + 138) * k, y0 + (150 - y) * k], 1, t, c, (n) => g.c(n));
+    g.text(x0 + (138 - 108) * k, y0 + (150 - 24) * k, "crank " + Math.round(((t % 720) + 720) % 720) + "°", { size: 11, color: "s7" });
+    g.text(x0 + (138 + 108) * k, y0 + (150 - 24) * k, "cam " + Math.round((((t % 720) + 720) % 720) / 2) + "°", { size: 11, color: "s3" });
+    const px = Math.min(g.W * 0.68, x0 + 285 * k + 14);
+    let y = 26;
+    lines.forEach(([s, tone, bold]) => { g.text(px, y, s, { size: 11.5, align: "left", color: tone || "ink", bold: !!bold, max: g.W - px - 8 }); y += 20; });
+  };
+  const L1 = (t) => lift(t, c.L, c.D, c.ci).toFixed(1), L2 = (t) => lift(t, c.L, c.D, c.ce).toFixed(1);
+  const steps = [
+    { how: 0, title: "The cam turns at half speed", dur: 4.5,
+      text: "The belt links a crank sprocket to a cam sprocket with twice as many teeth. While the crank turns once (360°), the camshaft turns half a turn (180°); a whole four-stroke cycle is one turn of the cam.",
+      draw(g, p) { const t = 360 * p; mech(g, t, [["crank turned", "ink2"], [Math.round(360 * p) + "°", "s7", true], ["cam turned", "ink2"], [Math.round(180 * p) + "°", "s3", true]]); } },
+    { how: 1, title: "Shut on the base circle", dur: 3.5,
+      text: "During compression and most of the power stroke both cams show the follower their round base circle: no lift, and the springs hold both valves firmly on their seats.",
+      draw(g, p) { const t = 380 + 80 * p; mech(g, t, [["compression stroke", "ink2"], ["intake lift " + L1(t) + " mm", "s1", true], ["exhaust lift " + L2(t) + " mm", "s2", true], ["both valves shut", "ink"]]); } },
+    { how: 2, title: "The lobe opens the intake", dur: 5,
+      text: "After top dead centre the intake lobe comes round and pushes its valve down: the lift reaches its 10 mm peak at 110° after TDC, while the piston races down and draws air in. Then the spring pulls the valve back up as the lobe passes.",
+      draw(g, p) { const t = 720 + 230 * p; mech(g, t, [["intake stroke", "ink2"], ["intake lift " + L1(t) + " mm", "s1", true], ["peak 10 mm at 110° ATDC", "ink"]]); } },
+    { how: 3, title: "Open early, close late", dur: 5,
+      text: "The intake stays open past bottom dead centre and closes only at 50° ABDC: the fast air column keeps ramming in while the piston starts to rise. Near the end of the power stroke the exhaust opens 50° before BDC, so the hot gas blows out under its own pressure.",
+      draw(g, p) { const t = p < 0.5 ? 900 + 140 * p : 1160 + 120 * (p - 0.5); mech(g, t, [[p < 0.5 ? "intake closes 50° ABDC" : "exhaust opens 50° BBDC", p < 0.5 ? "s1" : "s2", true], ["intake lift " + L1(t) + " mm", "s1"], ["exhaust lift " + L2(t) + " mm", "s2"]]); } },
+    { how: 4, title: "Overlap around top dead centre", dur: 4.5,
+      text: "At the end of the exhaust stroke the exhaust valve is still closing (until 10° ATDC) while the intake has started to open (10° BTDC): 20° of overlap, with both valves a crack open (0.2 mm each at TDC). The outgoing exhaust helps pull fresh air in.",
+      draw(g, p) { const t = 1420 + 40 * p; mech(g, t, [["both open: overlap 20°", "s4", true], ["intake lift " + L1(t) + " mm", "s1"], ["exhaust lift " + L2(t) + " mm", "s2"]]); } },
+    { how: 5, title: "The spring and the rpm", dur: 4,
+      text: "Near full lift the spring alone must slow the valve down and send it back. At 6,000 rpm that is about 4,400 m/s² (450 g): for 100 g of moving parts the spring must push with about 440 N, four times as much as at 3,000 rpm.",
+      draw(g, p) { const t = 830; mech(g, t, [["at 3,000 rpm", "ink2"], ["≈ 110 N at the nose", "ink", true], ["at 6,000 rpm", "ink2"], ["≈ 440 N at the nose", "s8", g.seg(p, 0.3, 0.6) > 0.5]]); } },
+  ];
+  L.flow({ title: "Watch the camshaft run one cycle", steps, height: (w) => Math.max(300, Math.min(380, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

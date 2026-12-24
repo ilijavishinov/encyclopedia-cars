@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the fuel energy goes</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="energy-flow-sankey">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Imagine every litre of petrol as a bucket of energy that you carry to the wheels through a row of leaky pipes. The biggest leak is the engine itself: most of the heat from burning the fuel goes out of the exhaust pipe and the radiator. Smaller leaks run the pumps and the alternator, keep the engine turning while you wait at the lights, and warm the gearbox oil. In town, only about one bucket in seven arrives at the wheels, and much of that is thrown away again as heat in the brakes at the next red light. A Sankey diagram draws these flows as arrows whose width is the amount of energy, so you can see the leaks at a glance.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Burning the fuel releases its chemical energy as heat in the cylinders: about 32 MJ per litre of petrol, 36 MJ per litre of diesel.</li>
+    <li>The engine turns only part of that heat into work at the crankshaft. Most leaves with the exhaust and through the radiator, and some goes into friction and pumping air, which hardly shrink at light load.</li>
+    <li>Part of the work drives the pumps, the alternator and the accessories, and in town the engine also burns fuel while idling at the lights.</li>
+    <li>The gearbox and the rest of the drivetrain lose a few per cent more as friction; what is left reaches the wheels.</li>
+    <li>At the wheels the energy goes into flexing the tyres, pushing the air aside and, in town, into the brakes, which turn the car's motion into heat at every stop.</li>
+    <li>Hybrids and electric cars recover part of the braking energy, with the motor working as a generator, and use it again; electric cars also lose far less between battery and wheels.</li>
+  </ol>
+</div>
+<h2>Sankey's arrows and the official numbers</h2>
+<p>In 1898 the Irish engineer Matthew Sankey drew the energy flows of a steam engine as arrows whose widths were proportional to the energy they carried; the picture made the waste so obvious that such diagrams are still named after him. For cars, the US Department of Energy and Environmental Protection Agency publish exactly this picture on fueleconomy.gov ("Where the Energy Goes"): only about 12–30 per cent of the energy in the fuel of a conventional car is used to move it down the road, depending on the drive cycle. Their diagrams give 14–20 per cent for stop-and-go city driving (the EPA FTP-75 test), 22–30 per cent on the highway (the EPA highway test, about 77 km/h or 48 mph on average, with no stops) and 18–25 per cent combined. Engine losses take 68–72 per cent in combined driving, parasitic losses (pumps, alternator and the like) 4–6 per cent, the drivetrain 3–5 per cent, and idling about 3 per cent (6 per cent in the city). The figures come from an Oak Ridge National Laboratory analysis of more than 100 vehicles using EPA test data. For hybrids the same pages give about 24–38 per cent, and an electric car turns roughly 77 per cent or more of the electricity it takes from the grid into work at the wheels.</p>
+$$ \eta_{\text{tank}\to\text{wheels}} = \frac{E_{\text{wheels}}}{E_{\text{fuel}}} $$
+<span class="fx"><b>In words:</b> the share of the fuel's energy that actually pushes the car is the energy delivered at the wheels divided by the energy in the fuel burnt. It is not a fixed property of the engine: the same car scores far better on a steady motorway run than in town.<span class="sym">$\eta$ — tank-to-wheels efficiency (no unit, often in per cent); $E_{\text{wheels}}$ — energy delivered at the wheels (J); $E_{\text{fuel}}$ — energy in the fuel (J; lower heating value)</span></span>
+$$ P_{\text{fuel}} = \frac{P_{\text{b}} + P_{\text{loss}}}{\eta_{\text{i}}} $$
+<span class="fx"><b>In words:</b> the engine must burn fuel not only for the power it delivers but also for its own friction and for pumping air past a nearly closed throttle, and only a fraction $\eta_{\text{i}}$ of the heat becomes work in the cylinders at all. The loss term hardly shrinks when you ask for little power, so at light load (town, gentle cruising) a large part of the fuel just keeps the engine turning. This straight-line relation is known as the Willans line.<span class="sym">$P_{\text{fuel}}$ — fuel energy burnt per second (W); $P_{\text{b}}$ — power delivered at the crankshaft (W); $P_{\text{loss}}$ — friction and pumping losses (W; a few kW at moderate rpm); $\eta_{\text{i}}$ — share of the fuel's heat turned into work on the pistons (about 0.38 petrol, 0.46 diesel in the lab)</span></span>
+$$ E_{\text{wheels}} = \bigl(C_r\, m g + \tfrac12 \rho\, C_d A\, \bar v^{2}\bigr)\, d \;+\; n_{\text{stop}}\, \tfrac12\, m\, v^{2} $$
+<span class="fx"><b>In words:</b> the energy the wheels must deliver is the <a href="../../13-aero-fuel-economy/road-load/index.html">road load</a> times the distance plus, for every stop, the car's whole kinetic energy, which the brakes turn into heat. At 50 km/h a 1,500 kg car carries 145 kJ; with 1.3 stops per kilometre the brakes take about as much as tyres and air together.<span class="sym">$C_r$ — rolling-resistance coefficient (0.010); $m$ — mass (1,500 kg); $\rho C_d A$ — air density times drag area (1.225 kg/m³ × 0.66 m²); $\bar v$ — typical speed while moving (m/s); $d$ — distance (m); $n_{\text{stop}}$ — number of stops; $v$ — speed before each stop (m/s)</span></span>
+<h2>What changes the picture</h2>
+<p><b>Speed and stops.</b> In town the brakes swallow half the wheel energy and idling adds to the bill; on a steady motorway run there is no braking and air drag takes most of the wheel energy. The engine also works more efficiently at the higher load of the motorway, which is why the share reaching the wheels rises from about a seventh to about a quarter. <b>Diesel.</b> A diesel burns its fuel at a higher compression with no throttle, so less heat is wasted: DOE puts diesels at about a third more efficient than petrol engines. <b>Hybrid.</b> The engine switches off when it is not needed (no idling), runs only at efficient loads, and the motor recovers braking energy. <b>Electric.</b> The battery, inverter and motor lose only about 15–20 per cent; charging loses another 10–16 per cent; and regenerative braking returns energy that a petrol car turns into brake heat.</p>
+<div class="callout"><b>Pitfall: tank-to-wheels is not the whole story</b>These diagrams start at the fuel tank or the charging plug. Making the electricity (in a power station, wind turbine or solar panel) and producing and transporting the fuel have their own losses, so a fair comparison of fuels and powertrains looks at the whole chain ("well to wheels"). And cold weather changes everything for an electric car: DOE notes that in very cold conditions heating and other auxiliary loads can take more than 40 per cent of the energy in city driving.</div>
+<p><b>About the model.</b> One 1,500 kg car with $C_d A$ = 0.66 m² and $C_r$ = 0.010 drives one kilometre. "Town" means 1.3 stops per km (about as many as in the EPA city test), 15 s of idling at each, a moving average of 65 per cent of the chosen top speed and all the kinetic energy lost in the brakes at each stop; "motorway" is a steady cruise with no braking. Petrol and diesel engines follow the Willans line above, with friction and pumping losses of 3–5 kW, idling at 5.5 kW (petrol) or 4.5 kW (diesel) of fuel, 1 kW of pumps and accessories and a drivetrain efficiency of 85 per cent in town, 90 per cent on the motorway. The hybrid's engine averages 34–36 per cent efficiency and recovers 55 per cent of the braking energy; the electric car charges at 88 per cent, drives at 82 per cent from battery to wheels and recovers 65 per cent. These values were chosen so that the results fall within the DOE/EPA ranges; there is no climate control.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (town, petrol, 50 km/h): only about 14 % of the fuel energy reaches the wheels, and the brakes take half of that; the car uses 8.3 L per 100 km. This sits inside the DOE/EPA city range of 14–20 per cent.</li>
+  <li>Switch to motorway at 100 km/h: the share reaching the wheels rises to 24 %, the car uses 6.0 L per 100 km, and air drag takes 68 % of the wheel energy. At 130 km/h the car needs 8.0 L per 100 km.</li>
+  <li>Back in town, choose the petrol hybrid: no idling, 26 % reaches the wheels plus 10 % recovered from braking, and consumption falls to 3.3 L per 100 km. A diesel in town reaches 18 %.</li>
+  <li>Choose battery electric on the motorway at 100 km/h: 71 % of the grid energy reaches the wheels, about 18 kWh per 100 km.</li>
+</ul></div>
+<div class="refs">References: US DOE and EPA, "Where the Energy Goes: Gasoline Vehicles", "Where the Energy Goes: Hybrids" and "Where the Energy Goes: Electric Cars" (fueleconomy.gov; read from 2025 archived copies while the site was down for maintenance), based on Oak Ridge National Laboratory analysis of EPA test data; M. H. P. R. Sankey, "Introductory note on the thermal efficiency of steam engines", Minutes of Proceedings of the Institution of Civil Engineers 134 (1898); J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), engine efficiency and friction; L. Guzzella and A. Sciarretta, "Vehicle Propulsion Systems" (3rd ed., Springer, 2013), Willans line and drive-cycle energy; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), fuel heating values.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, MASS = 1500, CR = 0.010, CDA = 0.66, RHO = 1.225, STOPS = 1.3, IDLE_S = 15;
+const PT = {
+  petrol: { name: "petrol", ei: 0.38, frc: 3.5, frm: 5.0, idle: 5.5, acc: 1.0, lhv: 32, unit: "L" },
+  diesel: { name: "diesel", ei: 0.46, frc: 3.0, frm: 4.5, idle: 4.5, acc: 1.0, lhv: 36, unit: "L" },
+  hybrid: { name: "petrol hybrid", eta: { city: 0.34, mway: 0.36 }, acc: 0.3, regen: 0.55, lhv: 32, unit: "L" },
+  ev: { name: "battery electric", charge: 0.88, drive: 0.82, acc: 0.2, regen: 0.65, unit: "kWh" },
+};
+const DOE = {   // fueleconomy.gov "Where the Energy Goes" (gasoline, hybrid, electric pages): share of the source energy reaching the wheels
+  petrol: { city: "14–20 %", mway: "22–30 %" }, hybrid: { city: "21–40 %", mway: "29–36 %" }, ev: { city: "54–62 % + 32 % recovered", mway: "71–73 % + 6 % recovered" },
+};
+function energy(mode, pt, kmh) {   // energies per kilometre (J)
+  const v = kmh / 3.6, p = PT[pt];
+  let tmove, tidle, aero, brake;
+  if (mode === "city") { tmove = 1000 / (0.65 * v); tidle = STOPS * IDLE_S; aero = 0.5 * RHO * CDA * (0.75 * v) ** 2 * 1000; brake = STOPS * 0.5 * MASS * v * v; }
+  else { tmove = 1000 / v; tidle = 0; aero = 0.5 * RHO * CDA * v * v * 1000; brake = 0; }
+  const roll = CR * MASS * G0 * 1000, Ew = roll + aero + brake, t = tmove + tidle;
+  let o;
+  if (pt === "petrol" || pt === "diesel") {
+    const dt = mode === "city" ? 0.85 : 0.9, fr = mode === "city" ? p.frc : p.frm * (kmh / 100) ** 1.3;
+    const Eb = Ew / dt, acc = p.acc * 1000 * t, idle = p.idle * 1000 * tidle, F = (Eb + acc + fr * 1000 * tmove) / p.ei + idle;
+    o = { src: F, engine: F - Eb - acc - idle, idle, acc, drive: Eb - Ew, rec: 0 };
+  } else if (pt === "hybrid") {
+    const rec = p.regen * brake, Eb = (Ew - rec) / 0.88, acc = p.acc * 1000 * t / 0.85, F = (Eb + acc) / p.eta[mode];
+    o = { src: F, engine: F - Eb - acc, idle: 0, acc, drive: Eb - (Ew - rec), rec };
+  } else {
+    const rec = p.regen * brake, Eb = (Ew - rec) / p.drive, acc = p.acc * 1000 * t, Ebat = Eb + acc, F = Ebat / p.charge;
+    o = { src: F, engine: F - Ebat, idle: 0, acc, drive: Eb - (Ew - rec), rec };
+  }
+  o.wheels = Ew - o.rec; o.Ew = Ew; o.roll = roll; o.aero = aero; o.brake = brake; o.t = t;
+  o.per100 = pt === "ev" ? o.src * 100 / 3.6e6 : o.src * 100 / (p.lhv * 1e6);
+  return o;
+}
+const P = new L.Plot("#c", { height: 380, xlim: [0, 1], ylim: [0, 1], pad: { l: 0, r: 0, t: 0, b: 0 } });
+const ui = L.controls("#ctl", {
+  mode: { type: "select", label: "trip", options: { city: "town: stop and go (1.3 stops per km)", mway: "motorway: steady cruise" }, value: "city" },
+  pt: { type: "select", label: "powertrain", options: { petrol: "petrol engine", diesel: "diesel engine", hybrid: "petrol hybrid (regenerative braking)", ev: "battery electric" }, value: "petrol" },
+  v: { label: "speed (km/h): top speed between stops, or cruise", min: 30, max: 140, step: 5, value: 50, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  btns: { type: "buttons", items: [{ label: "▶ Let the energy flow", primary: true, id: "play" }] },
+}, (k, val) => { if (k === "mode") ui.set("v", val === "city" ? 50 : 100, false); setTimeout(draw, 0); draw(); });
+let phase = 0;
+const LOSS = {
+  petrol: [["engine", "engine heat", "s8"], ["idle", "idling", "s5"], ["acc", "pumps, accessories", "s7"], ["drive", "drivetrain", "s6"]],
+  hybrid: [["engine", "engine heat", "s8"], ["acc", "accessories", "s7"], ["drive", "motors, battery", "s6"]],
+  ev: [["engine", "charging losses", "s8"], ["acc", "accessories", "s7"], ["drive", "battery, motor", "s6"]],
+};
+LOSS.diesel = LOSS.petrol;
+function band(ctx, xa, ya0, ya1, xb, yb0, yb1, color, alpha) {
+  const xm = (xa + xb) / 2;
+  ctx.beginPath(); ctx.moveTo(xa, ya0); ctx.bezierCurveTo(xm, ya0, xm, yb0, xb, yb0); ctx.lineTo(xb, yb1); ctx.bezierCurveTo(xm, yb1, xm, ya1, xa, ya1); ctx.closePath();
+  ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1;
+}
+function bez(xa, ya, xb, yb, u) { const xm = (xa + xb) / 2, a = 1 - u; return [a * a * a * xa + 3 * a * a * u * xm + 3 * a * u * u * xm + u * u * u * xb, a * a * a * ya + 3 * a * a * u * ya + 3 * a * u * u * yb + u * u * u * yb]; }
+function draw() {
+  const e = energy(ui.v.mode, ui.v.pt, ui.v.v), ctx = P.ctx, W = P.W, H = P.H, pct = (x) => 100 * x / e.src;
+  P.clear();
+  const top = 30, gap = 10, usable = H - top - 34, losses = LOSS[ui.v.pt].filter(([k]) => e[k] > 0);
+  const nMid = losses.length + 1, sc = (usable - gap * (nMid - 1)) / (e.src + e.rec);
+  const x0 = Math.max(100, W * 0.15), x1 = W * 0.48, x2 = W * 0.76, nw = 12;
+  const font = (s, b) => (b ? "700 " : "") + s + "px system-ui, sans-serif";
+  const label = (x, y, s, o) => { ctx.font = font(o.size || 11.5, o.bold); ctx.fillStyle = o.color || L.col("ink"); ctx.textAlign = o.align || "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); };
+  // source node
+  const srcCol = ui.v.pt === "ev" ? L.col("s1") : L.col("s4"), hs = e.src * sc;
+  ctx.fillStyle = srcCol; ctx.fillRect(x0 - nw, top, nw, hs);
+  label(x0 - nw - 6, top + 10, ui.v.pt === "ev" ? "from the grid" : "fuel", { align: "right", bold: true });
+  label(x0 - nw - 6, top + 26, "100 %", { align: "right" });
+  // middle nodes: losses, then the wheels
+  let ys = top, ym = top;
+  const parts = [];
+  losses.forEach(([k, name, tone]) => { const h = e[k] * sc; parts.push({ k, name, tone, ya: ys, yb: ym, h }); ys += h; ym += h + gap; });
+  const hw = e.wheels * sc, hr = e.rec * sc;
+  parts.push({ k: "wheels", name: "to the wheels", tone: "s3", ya: ys, yb: ym, h: hw });
+  const yw = ym;
+  parts.forEach((q) => {
+    band(ctx, x0, q.ya, q.ya + q.h, x1, q.yb, q.yb + q.h, L.col(q.tone), 0.35);
+    ctx.fillStyle = L.col(q.tone); ctx.fillRect(x1, q.yb, nw, q.h);
+    if (q.k !== "wheels") label(x1 + nw + 6, q.yb + Math.max(6, q.h / 2), q.name + "  " + L.fmt(pct(e[q.k]), 1) + " %", { size: 11 });
+  });
+  if (hr > 0.5) {   // recovered braking energy comes back in
+    const yr = top + hs + 14;
+    ctx.fillStyle = L.col("s3"); ctx.fillRect(x0 - nw, yr, nw, hr);
+    band(ctx, x0, yr, yr + hr, x1, yw + hw, yw + hw + hr, L.col("s3"), 0.2);
+    label(x0 - nw - 6, yr + hr / 2 - 7, "recovered", { align: "right", size: 11, color: L.col("s3") });
+    label(x0 - nw - 6, yr + hr / 2 + 8, "+" + L.fmt(pct(e.rec), 1) + " %", { align: "right", size: 11, color: L.col("s3") });
+    ctx.fillStyle = L.col("s3"); ctx.globalAlpha = 0.55; ctx.fillRect(x1, yw + hw, nw, hr); ctx.globalAlpha = 1;
+  }
+  label(x1 + nw / 2, yw + hw + hr + 12, "to the wheels " + L.fmt(pct(e.wheels), 1) + " %" + (e.rec > 0 ? " + " + L.fmt(pct(e.rec), 1) + " % recovered" : ""), { bold: true, align: "center", size: 11.5 });
+  // where the wheel energy goes
+  const fates = [["roll", "tyres (rolling)", "s1", e.roll], ["aero", "air drag", "s2", e.aero], ["brakeheat", "brakes (heat)", "ink2", e.brake - e.rec], ["rec", "recovered, used again", "s3", e.rec]].filter((f) => f[3] * sc > 0.5);
+  const totF = e.Ew, gapF = 6, slot = (h) => Math.max(h, 30), tot = fates.reduce((a, f) => a + slot(f[3] * sc), 0) + gapF * (fates.length - 1);
+  let yin = yw, ys0 = Math.min(H - 8 - tot, Math.max(top, yw + (hw + hr) / 2 - tot / 2));
+  fates.forEach(([k, name, tone, val]) => {
+    const h = val * sc, yout = ys0 + (slot(h) - h) / 2;
+    band(ctx, x1 + nw, yin, yin + h, x2, yout, yout + h, L.col(tone), 0.35);
+    ctx.fillStyle = L.col(tone); ctx.fillRect(x2, yout, nw, h);
+    label(x2 + nw + 6, yout + h / 2 - 7, name, { size: 11 });
+    label(x2 + nw + 6, yout + h / 2 + 7, L.fmt(100 * val / totF, 0) + " % of the wheel energy", { size: 10.5, color: L.col("ink2") });
+    parts.push({ k: "f" + k, fx: true, xa: x1 + nw, ya: yin, xb: x2, yb: yout, h, tone });
+    yin += h; ys0 += slot(h) + gapF;
+  });
+  // moving energy "packets" along the bands
+  if (loop.running) {
+    parts.forEach((q) => {
+      const xa = q.fx ? q.xa : x0, xb = q.fx ? q.xb : x1, ya = q.ya + q.h / 2, yb = q.yb + q.h / 2, n = Math.max(1, Math.round(q.h / 14));
+      for (let i = 0; i < n; i++) { const u = (phase + i / n) % 1, [px, py] = bez(xa, ya, xb, yb, u); ctx.beginPath(); ctx.arc(px, py, 2.6, 0, 2 * Math.PI); ctx.fillStyle = L.col(q.tone); ctx.fill(); }
+    });
+  }
+  label(W / 2, 14, "per kilometre: " + L.fmt(e.src / 1e6, 2) + " MJ from the " + (ui.v.pt === "ev" ? "grid" : "tank"), { align: "center", size: 12, bold: true });
+  const doe = DOE[ui.v.pt] && DOE[ui.v.pt][ui.v.mode];
+  L.readout("#ro", {
+    "energy use": ui.v.pt === "ev" ? L.fmt(e.per100, 1) + " kWh per 100 km" : L.fmt(e.per100, 1) + " L per 100 km (" + L.fmt(235.2 / e.per100, 0) + " mpg US)",
+    "reaches the wheels": L.fmt(pct(e.wheels), 1) + " %" + (e.rec > 0 ? " (+" + L.fmt(pct(e.rec), 1) + " % recovered)" : ""),
+    "wheel energy": L.fmt(e.Ew / 36000, 1) + " kWh per 100 km",
+    "biggest loss": losses.slice().sort((a, b) => e[b[0]] - e[a[0]])[0][1] + ", " + L.fmt(pct(e[losses.slice().sort((a, b) => e[b[0]] - e[a[0]])[0][0]]), 0) + " %",
+    "DOE/EPA range for wheels": doe ? doe + (ui.v.mode === "city" ? " (city test)" : " (highway test)") : "no DOE chart for diesel; DOE: about a third more efficient than petrol",
+  });
+}
+P.ondraw = draw;
+const loop = L.loop((dt) => { phase = (phase + dt * 0.35) % 1; draw(); });
+L.playButton(ui.els.play, loop, ["▶ Let the energy flow", "⏸ Pause"]);
+function init() { phase = 0; }
+L.legend("#leg", [{ label: "engine heat or charging", color: L.col("s8"), kind: "box" }, { label: "idling", color: L.col("s5"), kind: "box" }, { label: "accessories", color: L.col("s7"), kind: "box" }, { label: "drivetrain", color: L.col("s6"), kind: "box" }, { label: "wheels and recovered", color: L.col("s3"), kind: "box" }, { label: "tyres", color: L.col("s1"), kind: "box" }, { label: "air", color: L.col("s2"), kind: "box" }, { label: "brake heat", color: L.col("ink2"), kind: "box" }]);
+
+// mechanism flow: 100 units of fuel energy in town, tile by tile (the lab's own model)
+(() => {
+  const e = energy("city", "petrol", 50), h = energy("city", "hybrid", 50), pc = (x, s) => 100 * x / s.src;
+  const round100 = (vals) => { const fl = vals.map(Math.floor); let rest = 100 - fl.reduce((a, b) => a + b, 0); vals.map((v, i) => [v - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0) { fl[i]++; rest--; } }); return fl; };
+  const [nE, nI, nA, nD, nW] = round100([pc(e.engine, e), pc(e.idle, e), pc(e.acc, e), pc(e.drive, e), pc(e.wheels, e)]);
+  const wr = [e.roll, e.aero, e.brake].map((x) => x / e.Ew), nRoll = Math.round(nW * wr[0]), nAir = Math.round(nW * wr[1]), nBr = nW - nRoll - nAir;
+  const MJ = (x) => (x * 32 / 100).toFixed(1);   // per litre of petrol: share in per cent to MJ
+  const grid = (g, x0, y0, cells, o) => {
+    const cols = 20, s = Math.min((g.W - 40) / cols, (g.H * (o && o.small ? 0.3 : 0.5)) / 5) - 2;
+    cells.forEach((tone, i) => { const c = i % cols, r = Math.floor(i / cols); g.box(x0 + c * (s + 2), y0 + r * (s + 2), s, s, { fill: tone || "grid", stroke: tone || "grid", alpha: tone ? 0.9 : 0.5, r: 2 }); });
+    return { s, w: cols * (s + 2), h: Math.ceil(cells.length / cols) * (s + 2) };
+  };
+  const tiles = (k) => { const out = []; const add = (n, t) => { for (let i = 0; i < n; i++) out.push(t); };
+    if (k >= 1) add(nE, "s8"); if (k >= 2) { add(nI, "s5"); add(nA, "s7"); } if (k >= 3) add(nD, "s6");
+    if (k === 3) add(nW, "s3"); if (k >= 4) { add(nRoll, "s1"); add(nAir, "s2"); add(nBr, "ink2"); }
+    while (out.length < 100) out.push(null); return out; };
+  const legend = (g, y, items) => { let x = 20; items.forEach(([s, tone]) => { g.box(x, y - 6, 12, 12, { fill: tone, stroke: tone, r: 2 }); g.text(x + 17, y, s, { size: 11.5, align: "left" }); x += 26 + s.length * 6.2; }); };
+  const steps = [
+    { how: 0, title: "One litre of petrol: 100 units", dur: 3.5,
+      text: "A litre of petrol holds about 32 MJ. Burnt in the cylinders, all of it first becomes heat: 100 units of energy, each tile here 1 per cent (0.32 MJ).",
+      draw(g, p) { const n = Math.round(100 * p); grid(g, 20, 20, L.range(100).map((i) => (i < n ? "s4" : null))); legend(g, g.H * 0.6, [["fuel heat " + n + " %", "s4"]]); } },
+    { how: 1, title: "Most leaves as engine heat", dur: 4,
+      text: "In stop-and-go town driving the engine turns only a small part of that heat into work. " + nE + " units (" + MJ(nE) + " MJ) leave with the exhaust, through the radiator and as friction and pumping losses.",
+      draw(g, p) { const k = Math.round(nE * g.seg(p, 0, 0.8)); grid(g, 20, 20, L.range(100).map((i) => (i < k ? "s8" : "s4"))); legend(g, g.H * 0.6, [["engine heat " + k + " %", "s8"], ["still to share out", "s4"]]); } },
+    { how: 2, title: "Idling and accessories", dur: 4,
+      text: "Waiting at the lights burns " + nI + " units, and the pumps, the alternator and the accessories take " + nA + " more.",
+      draw(g, p) { const t = tiles(2).map((x, i) => (x || "s4")); grid(g, 20, 20, t.map((x, i) => (i >= nE + Math.round((nI + nA) * g.seg(p, 0, 0.8)) && i >= nE ? "s4" : x))); legend(g, g.H * 0.6, [["engine " + nE + " %", "s8"], ["idling " + nI + " %", "s5"], ["accessories " + nA + " %", "s7"]]); } },
+    { how: 3, title: "The drivetrain, then the wheels", dur: 4,
+      text: "Gearbox and drivetrain friction take " + nD + " units. What is left, " + nW + " units (" + MJ(nW) + " MJ), reaches the wheels: about one litre in seven.",
+      draw(g, p) { grid(g, 20, 20, tiles(3).map((x) => x || "s4")); legend(g, g.H * 0.6, [["drivetrain " + nD + " %", "s6"], ["to the wheels " + nW + " %", "s3"]]); } },
+    { how: 4, title: "Tyres, air and brakes", dur: 4.5,
+      text: "Of the wheels' " + nW + " units, the tyres take about " + nRoll + ", the air " + nAir + ", and the brakes " + nBr + ": in town the car keeps speeding up only to turn that motion into brake heat at the next stop.",
+      draw(g, p) { grid(g, 20, 20, tiles(4)); legend(g, g.H * 0.6, [["tyres " + nRoll, "s1"], ["air " + nAir, "s2"], ["brake heat " + nBr, "ink2"]]); } },
+    { how: 5, title: "A hybrid recovers braking energy", dur: 5,
+      text: "Same trip in a petrol hybrid: no idling, an engine that runs only at efficient loads, and a motor that recovers about half the braking energy. " + pc(h.wheels, h).toFixed(0) + " % of its fuel reaches the wheels plus " + pc(h.rec, h).toFixed(0) + " % recovered, and it needs " + h.per100.toFixed(1) + " instead of " + e.per100.toFixed(1) + " L per 100 km.",
+      draw(g, p) {
+        const W = g.W, bw = W - 60, y1 = g.H * 0.22, y2 = g.H * 0.55, u = g.seg(p, 0, 0.7);
+        g.text(20, y1 - 14, "petrol: " + e.per100.toFixed(1) + " L/100 km", { size: 12, bold: true, align: "left" });
+        g.box(20, y1, bw, 30, { fill: "s4", stroke: "s4", alpha: 0.85 });
+        g.text(20, y2 - 14, "hybrid: " + h.per100.toFixed(1) + " L/100 km", { size: 12, bold: true, align: "left" });
+        g.box(20, y2, bw * (h.src / e.src) * Math.max(0.02, u), 30, { fill: "s3", stroke: "s3", alpha: 0.85 });
+        g.text(20 + bw / 2, g.H * 0.86, "bar length = fuel energy per kilometre", { size: 11, color: "ink2" });
+      } },
+  ];
+  L.flow({ title: "Watch a litre of petrol being shared out", steps, height: (w) => Math.max(240, Math.min(300, w * 0.42)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -49,7 +49,7 @@
   G("redline", "The highest engine speed the maker allows, marked in red on the rev counter; the engine management cuts fuel above it.", "torque-power-curves");
   G("dynamometer|dyno|chassis dyno", "A test machine that loads an engine (or the car's driven wheels) and measures torque at each speed, from which power is calculated.", "torque-power-curves");
   G("horsepower|bhp|brake horsepower", "An old unit of power: 1 hp = 745.7 W (mechanical); the metric horsepower (PS) is 735.5 W. \"Brake\" means measured at the crankshaft.", "torque-power-curves");
-  G("camshaft", "A shaft with egg-shaped cams that open and close the valves at the right moments; its profile decides at which rpm the engine breathes best.", "torque-power-curves");
+  G("camshaft", "A shaft with egg-shaped cams that open and close the valves at the right moments; its profile decides at which rpm the engine breathes best.", "camshaft-valvetrain");
   G("turbocharger|turbo", "A compressor driven by a turbine in the exhaust that forces extra air into the engine, raising its torque.", "turbocharger");
 
   G("fuel injector|injector", "An electrically opened valve with a fine nozzle that sprays petrol into the intake port or the cylinder; the engine computer meters fuel by how long it holds it open.", "fuel-injection");
@@ -110,9 +110,9 @@
   G("thermosiphon", "Circulation without a pump: hot water rises and cool water sinks; used by early cars' cooling systems.", "cooling-system");
   G("overheating", "Coolant temperature rising past the normal range because more heat comes in than the radiator can remove; stop and switch off before the engine is damaged.", "cooling-system");
 
-  G("road load|driving resistance", "Everything that holds a moving car back: the tyres' rolling resistance, the slope of the road and air drag, which grows with the square of the speed.", "gear-ratios-road-speed");
-  G("rolling resistance", "The force a rolling tyre needs to keep rolling, mostly lost to the rubber flexing as it passes through the contact patch: about 1 per cent of the car's weight.", "gear-ratios-road-speed");
-  G("drag coefficient", "A number (no unit) for how slippery a body's shape is in the air: about 0.25–0.35 for modern cars. Air drag is half the air density times the drag coefficient, the frontal area and the speed squared.", "gear-ratios-road-speed");
+  G("road load|driving resistance", "Everything that holds a moving car back: the tyres' rolling resistance, the slope of the road and air drag, which grows with the square of the speed.", "road-load");
+  G("rolling resistance", "The force a rolling tyre needs to keep rolling, mostly lost to the rubber flexing as it passes through the contact patch: about 1 per cent of the car's weight.", "road-load");
+  G("drag coefficient", "A number (no unit) for how slippery a body's shape is in the air: about 0.25–0.35 for modern cars. Air drag is half the air density times the drag coefficient, the frontal area and the speed squared.", "road-load");
   G("overdrive", "A top gear so tall that the engine turns slower than the gearbox output (ratio below 1) and often cannot reach its power peak; it saves fuel when cruising.", "gear-ratios-road-speed");
   G("synchromesh|synchro ring", "Small cone clutches in a manual gearbox that match the speeds of a gear and its shaft before the teeth engage, so gears change without grating.", "gear-ratios-road-speed");
   G("mass factor|rotating-mass factor", "How much heavier a car seems when accelerating because its engine, gears and wheels must be spun up too: about 1.05 in top gear and up to 1.5 in first.", "gear-ratios-road-speed");
@@ -132,7 +132,7 @@
   G("ring gear|crown wheel", "The large gear of the final drive, bolted to the differential's cage and driven by the pinion from the gearbox.", "differential");
   G("track width", "The distance between the centres of the left and right wheels of one axle: about 1.5 m on a car.", "differential");
   G("limited-slip differential|LSD", "A differential that sends more torque to the wheel with more grip, using clutches, special gears or a viscous coupling, up to a set bias ratio.", "differential");
-  G("traction control", "An electronic system that stops a driven wheel from spinning by braking it and reducing engine torque.", "differential");
+  G("traction control", "An electronic system that stops a driven wheel from spinning by braking it and reducing engine torque.", "traction-control");
 
   G("slip ratio|wheel slip|brake slip", "How much slower (braking) or faster (driving) a tyre's tread moves than the road beneath it, as a share of the road speed: 0 for free rolling, 100 per cent for a locked wheel.", "tyre-slip-curve");
   G("Magic Formula|Pacejka formula", "The standard empirical tyre model (Bakker, Nyborg and Pacejka, 1987): a sine of an arctangent with four fitted coefficients that reproduces measured tyre force curves.", "tyre-slip-curve");
@@ -283,6 +283,46 @@
   G("charging curve", "A plot of an EV's charging power against its state of charge: high and flat when the battery is low, tapering as it fills.", "ev-charging");
   G("residual-current device|RCD|residual-current circuit breaker", "A safety switch that cuts the power within milliseconds when some current leaks away to earth, for example through a person.", "ev-charging");
   G("contactor|contactors", "A heavy-duty electrically operated switch; in an EV, contactors connect or isolate the high-voltage battery.", "ev-charging");
+
+  G("frontal area", "The area of a car's silhouette seen from straight ahead, about 2.0–2.5 m² for a family car; air drag grows in proportion to it times the drag coefficient.", "road-load");
+  G("coast-down test|coastdown test|coast-down", "A test in which a car is left to roll in neutral on a flat track while its slowing is logged; it measures the road load that the test bench must then simulate.", "road-load");
+  G("rolling-resistance coefficient", "The rolling resistance divided by the load on the tyre, about 0.007–0.012 for car tyres; the EU tyre label grades it from A (lowest) to E.", "road-load");
+
+  G("OBD-II|OBD II|OBD|on-board diagnostics|EOBD", "The self-test system every car since 1996 (US) or 2001 (EU, petrol) carries: the engine computer checks its emission-related parts while driving and stores trouble codes readable through a standard 16-pin port.", "obd2-trouble-codes");
+  G("check-engine light|check-engine lamp|malfunction indicator lamp", "The amber engine-shaped warning lamp that the on-board diagnostics light when an emission-related fault is confirmed; it blinks during a misfire bad enough to damage the catalyst.", "obd2-trouble-codes");
+  G("trouble code|diagnostic trouble code|DTC", "A five-character fault code such as P0171: a letter for the system (P, C, B, U), then whether it is generic or the maker's own, the subsystem and the specific fault.", "obd2-trouble-codes");
+  G("freeze frame", "A snapshot the engine computer stores with a trouble code: engine speed, load, coolant temperature, road speed and fuel trims at the moment the fault was found.", "obd2-trouble-codes");
+  G("pending code", "A trouble code stored after one failed self-test; it lights no lamp and is dropped if the test passes next time, or confirmed if it fails again.", "obd2-trouble-codes");
+  G("readiness monitor|readiness monitors|readiness flags", "Flags that show which on-board self-tests have run since the codes were last cleared; inspections fail a car with too many still \"not ready\".", "obd2-trouble-codes");
+  G("fuel trim|long-term fuel trim|short-term fuel trim", "The correction, in per cent, that the engine computer adds to or takes from the mapped fuel quantity to keep the mixture at λ = 1; short-term reacts at once, long-term is learnt over time.", "obd2-trouble-codes");
+  G("EVAP|evaporative emission control", "The system that catches petrol vapour from the tank in a charcoal canister and feeds it to the engine to be burnt; the on-board diagnostics test it for leaks.", "obd2-trouble-codes");
+  G("warm-up cycle|warm-up cycles", "For on-board diagnostics, a drive in which the coolant rises by at least 22.2 °C and reaches at least 71.1 °C; an old trouble code is erased after 40 of them without the fault.", "obd2-trouble-codes");
+
+  G("drive slip", "How much faster a driven tyre's tread moves than the road beneath it, as a share of the tread speed; a few per cent is needed to push, beyond the peak (about 8–18 per cent) the wheel is spinning.", "traction-control");
+  G("wheelspin|wheel spin", "A driven wheel turning much faster than the car moves, because the engine asks more of the tyre than the road can take; the tyre then pushes less and steers worse.", "traction-control");
+  G("split-mu|split-μ|split grip", "A road where the wheels on one side have much less grip than the other, for example one side on ice; hard for an open differential and for braking.", "traction-control");
+
+  G("cam lobe|lobe", "The egg-shaped bump on a camshaft that pushes a valve open as it turns; its height sets the valve lift and its width the duration.", "camshaft-valvetrain");
+  G("valve lift", "How far a valve moves off its seat, about 8–12 mm at full opening in a car engine.", "camshaft-valvetrain");
+  G("cam duration|valve duration", "How many crank degrees a valve stays open, about 220–260° for road engines and 280° or more for racing cams.", "camshaft-valvetrain");
+  G("lobe separation angle|LSA", "The angle on the camshaft between the centres of the intake and exhaust lobes, about 105–115 cam degrees; smaller means more valve overlap.", "camshaft-valvetrain");
+  G("valve overlap", "The crank degrees around top dead centre, at the end of the exhaust stroke, when the exhaust valve is still open and the intake has already opened.", "camshaft-valvetrain");
+  G("valve float", "At very high rpm, the valve spring can no longer reverse the valve fast enough, so the valve leaves the cam's profile; power drops and the valve can hit the piston.", "camshaft-valvetrain");
+  G("base circle", "The round part of a cam, during which its valve stays shut.", "camshaft-valvetrain");
+  G("cam follower|bucket tappet|tappet|rocker arm|finger follower", "The part between cam and valve that the lobe pushes: a cup-shaped bucket on the valve, or a pivoting finger or rocker arm, often with a roller.", "camshaft-valvetrain");
+  G("hydraulic lash adjuster|lash adjuster|hydraulic tappet", "A small oil-filled plunger in the valvetrain that takes up the clearance automatically, so the valves need no manual adjustment.", "camshaft-valvetrain");
+  G("valve spring", "The coil spring that closes a valve and holds it on its seat; it must decelerate the valve harder the faster the engine turns.", "camshaft-valvetrain");
+  G("timing belt|cambelt|cam belt|timing chain", "The toothed rubber belt or steel chain that drives the camshafts from the crankshaft at half its speed; a belt has a replacement interval in the service schedule.", "camshaft-valvetrain");
+  G("interference engine", "An engine in which valves and pistons use the same space at different moments, so a broken timing belt lets the pistons hit the valves.", "camshaft-valvetrain");
+
+  G("Sankey diagram", "A flow diagram in which the width of each arrow is proportional to the energy (or material) it carries, so the biggest losses stand out; named after Matthew Sankey, who drew one for a steam engine in 1898.", "energy-flow-sankey");
+  G("Willans line", "The nearly straight-line relation between an engine's fuel use and its output power: fuel is needed for the output plus a roughly fixed amount for friction and pumping, so light loads are inefficient.", "energy-flow-sankey");
+  G("tank-to-wheels efficiency|tank-to-wheels", "The share of the energy in the fuel (or taken from the charging plug) that ends up as work at the wheels; about 12–30 per cent for a petrol car depending on the drive cycle.", "energy-flow-sankey");
+  G("well-to-wheels", "A comparison that also counts the energy lost in producing and delivering the fuel or electricity, not only the losses in the car.", "energy-flow-sankey");
+  G("regenerative braking|regen", "Braking by running the electric motor as a generator, which turns part of the car's motion back into electricity stored in the battery instead of brake heat.", "energy-flow-sankey");
+  G("heating value|lower heating value", "The heat released by burning a fuel completely, without counting the heat in the water vapour: about 43 MJ per kg of petrol or diesel, 32 MJ per litre of petrol and 36 MJ per litre of diesel.", "energy-flow-sankey");
+  G("drive cycle|driving cycle|test cycle", "A fixed speed-versus-time schedule driven on a test bench to measure consumption and emissions, such as the EPA city (FTP-75) and highway tests or Europe's WLTP.", "energy-flow-sankey");
+  G("parasitic losses", "Energy an engine spends driving its own helpers, such as the water, oil and fuel pumps and the alternator.", "energy-flow-sankey");
 
   window.GLOSSARY = out;
 })();

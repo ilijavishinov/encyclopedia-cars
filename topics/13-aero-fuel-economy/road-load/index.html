@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road load: rolling, air &amp; hill resistance</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="road-load">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Take your foot off the accelerator on a level road and the car slows down by itself. Three things are pulling it back. The tyres squash a little at the bottom of every turn and spring back, and that flexing eats energy. The car has to shove a tunnel of air out of its way, and the faster it goes, the harder the air pushes back. And on a hill part of the car's own weight pulls it backwards. Together they are the <i>road load</i>: to hold a steady speed the wheels must push forward with exactly that force, and every newton beyond it accelerates the car.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The tyres flex as they roll and lose energy: the rolling resistance is about 1 per cent of the car's weight, $C_r\, m g \approx 150$ N for a 1,500 kg car, at almost any speed.</li>
+    <li>The car pushes air aside: the drag $\tfrac12 \rho\, C_d A\, v^2$ grows with the square of the speed, so twice the speed means four times the drag.</li>
+    <li>On a hill a share of the weight pulls back, $m g \sin\alpha$: about 1 per cent of the weight for every per cent of gradient.</li>
+    <li>The three add up to the road load. To hold the speed the driven wheels must push exactly that hard; the surplus accelerates the car, a shortfall slows it.</li>
+    <li>The power the wheels must deliver is force times speed, so the air's share of it grows with the cube of the speed.</li>
+  </ol>
+</div>
+<h2>Three forces, one budget</h2>
+<p>Every number about a car's thirst, range and top speed starts from its road load. Engineers measure it with a <i>coast-down test</i>: the car is brought up to speed on a long, flat test track, shifted into neutral and left to roll, and its deceleration is logged in both directions to cancel wind and slope. Since the US EPA's dynamometer tests of the 1970s, the result has been written as three numbers, the "target coefficients" A, B and C that the EPA still publishes for every tested car, and the roller test bench is set to pull back with exactly that force. Europe's WLTP test (UN GTR No. 15) works the same way.</p>
+$$ F_{\text{road}} = \underbrace{C_r\, m g \cos\alpha}_{\text{tyres}} \;+\; \underbrace{m g \sin\alpha}_{\text{hill}} \;+\; \underbrace{\tfrac12\, \rho\, C_d A\, v^2}_{\text{air}} $$
+<span class="fx"><b>In words:</b> the tyres take a fixed small share of the weight, the hill takes the share of the weight that points down the slope, and the air takes a force that grows with the square of the speed. At 50 km/h the air is a minor item; at 130 km/h it is most of the bill.<span class="sym">$F_{\text{road}}$ — road load (N); $C_r$ — rolling-resistance coefficient (about 0.007–0.012, no unit); $m$ — mass of the car with its load (kg); $g$ — 9.81 m/s²; $\alpha$ — slope angle (a gradient of $p$ per cent has $\tan\alpha = p/100$); $\rho$ — air density (1.225 kg/m³ at sea level and 15 °C); $C_d$ — drag coefficient (no unit); $A$ — frontal area (m²); $v$ — speed through the air (m/s; km/h ÷ 3.6)</span></span>
+$$ P_{\text{wheels}} = F_{\text{road}}\, v \qquad \Rightarrow \qquad P_{\text{air}} = \tfrac12\, \rho\, C_d A\, v^3 $$
+<span class="fx"><b>In words:</b> power is force times speed. The tyre and hill forces do not depend on speed, so their power grows in step with it; the air's force grows with $v^2$, so its power grows with $v^3$. Going from 100 to 130 km/h (30 per cent faster) more than doubles the air's power.<span class="sym">$P_{\text{wheels}}$ — power the driven wheels must deliver (W; 1 kW = 1.34 hp); $P_{\text{air}}$ — the part of it that goes into the air (W)</span></span>
+$$ v^{*} = \sqrt{\frac{2\, C_r\, m g}{\rho\, C_d A}} $$
+<span class="fx"><b>In words:</b> the speed at which the air's push catches up with the tyres' on a level road. Below it the tyres (and the car's mass) matter most, above it the shape and size of the car do. For a typical family car it lies near 70 km/h.<span class="sym">$v^{*}$ — crossover speed (m/s)</span></span>
+$$ F_{\text{coast}} = A + B\, v + C\, v^2 $$
+<span class="fx"><b>In words:</b> the form a coast-down test is fitted to. $A$ is mostly the tyres, $C$ mostly the air, and the small $B$ term collects what grows in step with speed (the tyres' rolling resistance creeps up a little with speed, and the wheels and drivetrain churn grease and oil). The EPA publishes them in pound-force units, with speed in mph.<span class="sym">$A$ (N), $B$ (N per m/s), $C$ (N per (m/s)²) — the three road-load coefficients</span></span>
+<h2>Numbers worth knowing</h2>
+<p><b>Tyres.</b> The EU tyre label grades a car tyre's rolling-resistance coefficient in five classes, from A (at most 6.5 N per kN of load, that is $C_r \le 0.0065$) to E (10.6 N/kN or more). The US Department of Energy estimates that for cars a 5–7 per cent cut in rolling resistance improves fuel efficiency by about 1 per cent. Under-inflated tyres flex more and raise it.</p>
+<p><b>Air.</b> Modern cars have drag coefficients of about 0.25–0.35 (the most streamlined production cars reach about 0.20) and frontal areas of 2.0–2.5 m² for a family car, more for an SUV or a van. What counts is the product $C_d A$: a slippery but tall SUV can have more drag than a boxy small car. Air is thinner when it is hot or high up (about 14 per cent less dense at 1,500 m in the standard atmosphere), and a headwind adds to the speed through the air.</p>
+<p><b>Energy per kilometre.</b> A force of one newton held over one metre is one joule, so the road load is also the energy the wheels need per metre: 459 N at 100 km/h is 459 kJ per kilometre, or 12.8 kWh per 100 km at the wheels. An engine that turns about a quarter of its fuel into work at the wheels needs about four times that from the tank (see <a href="../../13-aero-fuel-economy/energy-flow-sankey/index.html">where the fuel energy goes</a>). Where the road load curve meets the push the gearbox can deliver is the top speed (see <a href="../../05-drivetrain/gear-ratios-road-speed/index.html">gear ratios and road speed</a>).</p>
+<div class="callout"><b>Common misconception</b>"Driving twice as fast uses twice the fuel per kilometre." The air's force, and so its energy per kilometre, grows with the square of the speed: at 130 km/h the air takes 1.7 times as much energy per kilometre as at 100 km/h. Only the tyres' share stays the same per kilometre. On top of that, accelerating takes energy that is lost again in the brakes, which is why stop-and-go driving is so costly even at low speed.</div>
+<p><b>About the model.</b> The lab uses the three-term formula with a fixed rolling-resistance coefficient $C_r = 0.010$ (between label classes C and D), still air at sea level ($\rho$ = 1.225 kg/m³) and a steady speed, so it leaves out the force needed to accelerate, the small $B$ term and the losses between engine and wheels. "Coasting slows by" is the road load divided by the mass, ignoring the inertia of the spinning wheels. Gradients are in per cent (6 % = 6 m of climb per 100 m).</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (1,500 kg, $C_d$ 0.30, 2.2 m², level, 100 km/h): rolling 147 N, air 312 N, road load 459 N and 12.8 kW at the wheels. Drag equals rolling resistance at 69 km/h.</li>
+  <li>Set 130 km/h: the air's force rises to 527 N and the power nearly doubles to 24.3 kW. At 50 km/h it is only 3.1 kW.</li>
+  <li>Back at 100 km/h, set the gradient to +6 %: the hill adds 881 N, the road load jumps to 1,340 N and the wheels need 37.2 kW, nearly three times the level road.</li>
+  <li>On the level at 100 km/h, change $C_d$ from 0.30 to 0.25: the road load falls by 52 N (11 per cent). Raising the mass from 1,500 to 2,000 kg costs only 49 N here, but on the 6 % hill it would cost 343 N.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 4, road loads; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), driving resistances; W.-H. Hucho (ed.), "Aerodynamics of Road Vehicles" (4th ed., SAE, 1998); Regulation (EU) 2020/740 on the labelling of tyres, Annex I, fuel efficiency classes (2020); US DOE and EPA, "Where the Energy Goes: Gasoline Vehicles" (fueleconomy.gov), rolling resistance; US EPA, "Data on Cars Used for Testing Fuel Economy" (Test Car List, target coefficients A, B, C); SAE J2263, "Road Load Measurement Using Onboard Anemometry and Coastdown Techniques" and UN GTR No. 15 (WLTP), road load determination (both cited from secondary sources); International Standard Atmosphere, ISO 2533 (cited from secondary sources).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const G0 = 9.81, RHO = 1.225, CR = 0.010, VMAX = 200;
+const FP = new L.Plot("#c", { height: 250, xlim: [0, VMAX], ylim: [0, 1500], pad: { l: 60, b: 38 } });
+const PP = new L.Plot("#c2", { height: 200, xlim: [0, VMAX], ylim: [0, 80], pad: { l: 60, b: 38 } });
+const ui = L.controls("#ctl", {
+  v: { label: "speed (km/h)", min: 0, max: VMAX, step: 5, value: 100, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  cd: { label: "drag coefficient Cd", min: 0.2, max: 0.45, step: 0.01, value: 0.3, fmt: (v) => v.toFixed(2) },
+  A: { label: "frontal area A (m²)", min: 1.8, max: 3.2, step: 0.1, value: 2.2, fmt: (v) => v.toFixed(1) + " m² (" + Math.round(v * 10.764) + " ft²)" },
+  m: { label: "mass with load (kg)", min: 900, max: 2500, step: 50, value: 1500, fmt: (v) => v + " kg" },
+  gr: { label: "gradient (%; + uphill, − downhill)", min: -8, max: 12, step: 1, value: 0, fmt: (v) => (v > 0 ? "+" : "") + v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Sweep the speed", primary: true, id: "play" }] },
+}, () => draw());
+function loads(kmh, o) {
+  const q = o || ui.v, v = kmh / 3.6, al = Math.atan(q.gr / 100), W = q.m * G0;
+  const roll = CR * W * Math.cos(al), hill = W * Math.sin(al), aero = 0.5 * RHO * q.cd * q.A * v * v, tot = roll + hill + aero;
+  return { v, roll, hill, aero, tot, P: tot * v, Pa: aero * v, Pr: roll * v };
+}
+const niceUp = (x, s) => Math.ceil(x / s) * s;
+const XS = L.linspace(0, VMAX, 101);
+function draw() {
+  const now = loads(ui.v.v), all = XS.map((k) => loads(k));
+  const hill = now.hill, top = Math.max(1000, (all[all.length - 1].roll + all[all.length - 1].aero + Math.max(0, hill)) * 1.08);
+  const ylo = hill < 0 ? Math.min(0, niceUp(-hill * 1.15, 250) * -1, Math.min(...all.map((a) => a.tot)) * 1.15) : 0;
+  FP.setLimits([0, VMAX], [ylo, niceUp(top, 250)]);
+  FP.clear().axes({ xlabel: "speed (km/h)", ylabel: "force (N)", grid: true, xAxisAt0: true });
+  const r = all.map((a) => a.roll), ra = all.map((a) => a.roll + a.aero);
+  FP.band(XS, XS.map(() => 0), r, { color: L.col("s1"), alpha: 0.45 });
+  if (hill >= 0) {
+    const rh = all.map((a) => a.roll + a.hill);
+    FP.band(XS, r, rh, { color: L.col("s4"), alpha: 0.45 });
+    FP.band(XS, rh, all.map((a) => a.tot), { color: L.col("s2"), alpha: 0.45 });
+  } else {
+    FP.band(XS, r, ra, { color: L.col("s2"), alpha: 0.45 });
+    FP.band(XS, XS.map(() => hill), XS.map(() => 0), { color: L.col("s4"), alpha: 0.45 });
+  }
+  FP.line(XS, all.map((a) => a.tot), { color: L.col("ink"), width: 2.2 });
+  FP.vline(ui.v.v, { color: L.col("ink2"), dash: [3, 3] });
+  FP.dot(ui.v.v, now.tot, { r: 6, color: L.col("s8") });
+  // power
+  const pk = all.map((a) => a.P / 1000), pmax = Math.max(50, niceUp(Math.max(...pk, ...all.map((a) => a.Pa / 1000)) * 1.08, 25)), pmin = Math.min(0, Math.floor(Math.min(...pk) * 1.1 / 25) * 25);
+  PP.setLimits([0, VMAX], [pmin, pmax]);
+  PP.clear().axes({ xlabel: "speed (km/h)", ylabel: "power at wheels (kW)", grid: true, xAxisAt0: true });
+  PP.line(XS, all.map((a) => a.Pr / 1000), { color: L.col("s1"), width: 1.6, dash: [5, 4] });
+  PP.line(XS, all.map((a) => a.Pa / 1000), { color: L.col("s2"), width: 1.6, dash: [5, 4] });
+  PP.line(XS, pk, { color: L.col("s7"), width: 2.4 });
+  PP.vline(ui.v.v, { color: L.col("ink2"), dash: [3, 3] });
+  PP.dot(ui.v.v, now.P / 1000, { r: 6, color: L.col("s8") });
+  const vx = Math.sqrt((2 * CR * ui.v.m * G0) / (RHO * ui.v.cd * ui.v.A)) * 3.6, dec = (now.tot / ui.v.m) * 3.6;
+  L.readout("#ro", {
+    "rolling resistance": L.fmt(now.roll, 0) + " N",
+    "air drag": L.fmt(now.aero, 0) + " N",
+    "hill": L.fmt(now.hill, 0) + " N",
+    "road load": L.fmt(now.tot, 0) + " N (" + L.fmt(now.tot / 4.448, 0) + " lbf)",
+    "power at the wheels": L.fmt(now.P / 1000, 1) + " kW (" + L.fmt(now.P / 745.7, 0) + " hp)",
+    "drag = rolling at": L.fmt(vx, 0) + " km/h",
+    "energy at the wheels": ui.v.v <= 0 ? "–" : now.tot >= 0 ? L.fmt(now.tot / 36, 1) + " kWh per 100 km" : "none: the slope pushes, brakes hold the speed",
+    "coasting in neutral": ui.v.v <= 0 ? "–" : dec >= 0 ? "slows by " + L.fmt(dec, 2) + " km/h each second" : "speeds up by " + L.fmt(-dec, 2) + " km/h each second",
+  });
+}
+FP.ondraw = draw; PP.ondraw = draw;
+L.legend("#leg", [{ label: "rolling resistance", color: L.col("s1"), kind: "box" }, { label: "hill", color: L.col("s4"), kind: "box" },
+  { label: "air drag", color: L.col("s2"), kind: "box" }, { label: "road load (total)", color: L.col("ink"), kind: "line" }, { label: "your speed", color: L.col("s8"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "total power", color: L.col("s7"), kind: "line" }, { label: "power into the air", color: L.col("s2"), kind: "dash" }, { label: "power into the tyres", color: L.col("s1"), kind: "dash" }]);
+let sweep = 0;
+const loop = L.loop((dt) => { sweep = Math.min(VMAX, sweep + 40 * dt); ui.set("v", Math.round(sweep / 5) * 5, false); draw(); if (sweep >= VMAX) { sweep = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Sweep the speed", "⏸ Pause"]);
+function init() { sweep = 0; }
+
+// mechanism flow: a 1,500 kg car at 100 km/h, on the level and up a 6 % hill
+(() => {
+  const base = { m: 1500, cd: 0.3, A: 2.2, gr: 0 }, hillC = { m: 1500, cd: 0.3, A: 2.2, gr: 6 };
+  const F0 = loads(100, base), F6 = loads(100, hillC), F50 = loads(50, base), F130 = loads(130, base);
+  const car = (g, cx, gy, o) => {
+    const ctx = g.ctx, tilt = o.tilt || 0;
+    ctx.save(); ctx.translate(cx, gy); ctx.rotate(-tilt);
+    g.line([[-cx + 10, 0], [g.W * 0.56 - cx, 0]], { color: "ink2", lw: 2 });
+    g.box(-92, -58, 184, 34, { tone: o.hl === "car" ? "s7" : null, r: 8 });
+    g.box(-50, -84, 96, 28, { r: 8 });
+    [-56, 56].forEach((x) => {
+      g.dot(x, -17, 17, { tone: o.hl === "tyre" ? "s1" : "ink2", alpha: 0.9 });
+      g.dot(x, -17, 7, { tone: "surface" });
+      if (o.hl === "tyre") g.line([[x - 12, -1], [x + 12, -1]], { color: "s1", lw: 4 });
+      if (o.roll) g.arrow(x, -2, x - o.roll, -2, { color: "s1", lw: 3, head: 8 });
+    });
+    if (o.aero) g.arrow(96, -50, 96 - o.aero, -50, { color: "s2", lw: 3.5, head: 9 });
+    if (o.hill) g.arrow(0, -40, -o.hill, -40, { color: "s4", lw: 3.5, head: 9 });
+    ctx.restore();
+  };
+  const air = (g, cx, gy, p, n) => {
+    for (let k = 0; k < n; k++) {
+      const u = (k * 0.137 + p * 1.6) % 1, x = g.W * 0.62 - u * g.W * 0.32, y = gy - 30 - ((k * 37) % 70);
+      const nearCar = x < cx + 120 && x > cx + 92;
+      g.dot(nearCar ? cx + 104 : x, nearCar ? y - 14 : y, 3.2, { tone: "s2", alpha: 0.75 });
+    }
+  };
+  // stacked force budget on the right
+  const budget = (g, parts, o) => {
+    const x = g.W * 0.72, w = Math.min(90, g.W * 0.12), yb = g.H * 0.86, sc = (g.H * 0.62) / 1400;
+    let y = yb;
+    g.line([[x - 14, yb], [x + w + 14, yb]], { color: "ink2", lw: 1.5 });
+    parts.forEach(([val, tone, lab]) => {
+      const h = val * sc; if (h < 0.5) return;
+      g.box(x, y - h, w, h, { fill: tone, stroke: tone, alpha: 0.75, r: 2 });
+      g.text(x + w + 8, y - h / 2, lab, { size: 11, align: "left", base: "middle" });
+      y -= h;
+    });
+    g.text(x + w / 2, yb + 16, o && o.label ? o.label : "force budget", { size: 11, color: "ink2" });
+    return y;
+  };
+  const steps = [
+    { how: 0, title: "The tyres flex", dur: 4,
+      text: "Each tyre squashes flat where it meets the road and springs back as it leaves, losing energy every turn. For a 1,500 kg car that costs $C_r m g = 0.010 \\times 1500 \\times 9.81 = 147$ N, at almost any speed.",
+      draw(g, p) {
+        const gy = g.H * 0.72, cx = g.W * 0.3;
+        car(g, cx, gy, { hl: "tyre", roll: 10 + 24 * p });
+        budget(g, [[F0.roll * p, "s1", "tyres " + Math.round(F0.roll * p) + " N"]]);
+      } },
+    { how: 1, title: "Pushing the air aside", dur: 4.5,
+      text: "At 100 km/h (27.8 m/s) the car shoves aside a column of air 2.2 m² across and 28 m long, about 75 kg of it, every second. The drag is $\\tfrac12 \\rho C_d A v^2 = 0.5 \\times 1.225 \\times 0.30 \\times 2.2 \\times 27.8^2 = 312$ N; at 50 km/h it would be only 78 N.",
+      draw(g, p) {
+        const gy = g.H * 0.72, cx = g.W * 0.3, u = g.seg(p, 0, 0.7);
+        air(g, cx, gy, p, 16);
+        car(g, cx, gy, { roll: 34, aero: 20 + 50 * u });
+        budget(g, [[F0.roll, "s1", "tyres 147 N"], [F0.aero * u, "s2", "air " + Math.round(F0.aero * u) + " N"]]);
+      } },
+    { how: 2, title: "A hill pulls back", dur: 4,
+      text: "Up a 6 % gradient, the part of the weight that points down the slope is $m g \\sin\\alpha = 1500 \\times 9.81 \\times 0.060 = 881$ N, more than tyres and air together.",
+      draw(g, p) {
+        const gy = g.H * 0.78, cx = g.W * 0.3, u = g.seg(p, 0.1, 0.8);
+        car(g, cx, gy, { tilt: 0.06 * 2.2 * g.seg(p, 0, 0.3), roll: 34, aero: 70, hill: 18 + 95 * u });
+        g.chip(cx, g.H * 0.16, "gradient 6 % (drawn steeper)", { tone: "s4", alpha: g.seg(p, 0, 0.4) });
+        budget(g, [[F6.roll, "s1", "tyres 147 N"], [F6.aero, "s2", "air 312 N"], [F6.hill * u, "s4", "hill " + Math.round(F6.hill * u) + " N"]]);
+      } },
+    { how: 3, title: "Add them up: the road load", dur: 4.5,
+      text: "To hold 100 km/h the wheels must push exactly the road load: 147 + 312 = 459 N on the level, 1,340 N up the hill. Push more and the car speeds up; push less (or coast) and it slows, on the level by about 1.1 km/h every second.",
+      draw(g, p) {
+        const gy = g.H * 0.72, cx = g.W * 0.28;
+        car(g, cx, gy, { roll: 34, aero: 70, hl: "car" });
+        g.arrow(cx - 40, gy - 100, cx + 40 + 60 * g.seg(p, 0.2, 0.8), gy - 100, { color: "s7", lw: 4, head: 10 });
+        g.text(cx, gy - 118, "drive force = road load = 459 N", { size: 12, bold: true, color: "s7" });
+        const x0 = g.W * 0.62, w = Math.min(60, g.W * 0.08), yb = g.H * 0.86, sc = (g.H * 0.62) / 1400;
+        [[F0, "level"], [F6, "6 % hill"]].forEach(([F, lab], j) => {
+          const x = x0 + j * (w + 50), u = g.seg(p, 0.1 + 0.3 * j, 0.5 + 0.3 * j);
+          let y = yb;
+          [[F.roll, "s1"], [F.aero, "s2"], [F.hill, "s4"]].forEach(([v, t]) => { const h = v * sc * u; if (h > 0.5) { g.box(x, y - h, w, h, { fill: t, stroke: t, alpha: 0.75, r: 2 }); y -= h; } });
+          g.text(x + w / 2, y - 10, Math.round(F.tot * u) + " N", { size: 12, bold: true });
+          g.text(x + w / 2, yb + 16, lab, { size: 11, color: "ink2" });
+        });
+        g.line([[x0 - 10, yb], [x0 + 2 * w + 60, yb]], { color: "ink2", lw: 1.5 });
+      } },
+    { how: 4, title: "Power is force times speed", dur: 5,
+      text: "On the level the wheels need $459 \\times 27.8 = 12.8$ kW at 100 km/h. At 50 km/h it is 3.1 kW, at 130 km/h 24.3 kW: the air's share grows with the cube of the speed.",
+      draw(g, p) {
+        const cases = [[50, F50], [100, F0], [130, F130]], x0 = g.W * 0.14, w = Math.min(110, g.W * 0.16), gap = Math.min(70, g.W * 0.1), yb = g.H * 0.82, sc = (g.H * 0.58) / 25000;
+        g.line([[x0 - 16, yb], [x0 + 3 * w + 2 * gap + 16, yb]], { color: "ink2", lw: 1.5 });
+        cases.forEach(([kmh, F], j) => {
+          const u = g.seg(p, 0.08 + 0.25 * j, 0.33 + 0.25 * j), x = x0 + j * (w + gap);
+          const hr = F.Pr * sc * u, ha = F.Pa * sc * u;
+          if (hr > 0.5) g.box(x, yb - hr, w, hr, { fill: "s1", stroke: "s1", alpha: 0.75, r: 2 });
+          if (ha > 0.5) g.box(x, yb - hr - ha, w, ha, { fill: "s2", stroke: "s2", alpha: 0.75, r: 2 });
+          g.text(x + w / 2, yb - hr - ha - 12, (F.P / 1000 * u).toFixed(1) + " kW", { size: 12.5, bold: true });
+          g.text(x + w / 2, yb + 16, kmh + " km/h", { size: 11.5, color: "ink2" });
+        });
+        g.chip(x0 + 34, g.H * 0.12, "air: v³", { tone: "s2", alpha: g.seg(p, 0.75, 1) });
+        g.chip(x0 + 34, g.H * 0.12 + 28, "tyres: v", { tone: "s1", alpha: g.seg(p, 0.75, 1) });
+      } },
+  ];
+  L.flow({ title: "Watch the road load add up", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

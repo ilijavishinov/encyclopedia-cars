@@ -23,7 +23,7 @@ The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at
 Diesel engines & the Diesel cycle | a diesel squeezes air alone until it is hot enough to ignite injected fuel, runs without a throttle and uses a high compression ratio, which makes it more efficient
 Atkinson & Miller cycles | closing the intake valve late (or early, with boost) makes expansion longer than compression, gaining efficiency at the cost of power per litre; most hybrids use this
 Combustion, knock & octane | the flame needs time to cross the chamber so the spark fires early, and if the unburnt end gas self-ignites first it knocks; higher-octane fuel resists that
-Camshafts & the valvetrain | cam lobes push the valves open at the right crank angles; lift, duration and overlap shape how the engine breathes, and the cam turns at half crank speed
+Camshafts & the valvetrain | cam lobes push the valves open at the right crank angles; lift, duration and overlap shape how the engine breathes, and the cam turns at half crank speed | camshaft-valvetrain
 Timing belts, chains & valve timing | the belt or chain keeps the camshafts in step with the crankshaft; if it slips or snaps on an interference engine, valves hit pistons
 Variable valve timing & lift | cam phasers shift valve timing and switchable lobes change lift with rpm and load, widening the torque curve and cutting fuel use and emissions
 Torque & power curves | an engine's torque varies with rpm and power is torque × rpm (kW = N·m × rpm ÷ 9549), so peak power arrives above peak torque | torque-power-curves
@@ -120,7 +120,7 @@ Crash physics: why speed matters | a crash stops you over a short distance, so t
 Crumple zones & the safety cell | the front and rear are designed to fold progressively and absorb energy while a stiff cage around the occupants keeps its shape | crumple-zones
 Seat belts, pretensioners & load limiters | the belt ties you to the slowing car early; a pretensioner reels in slack within milliseconds and a load limiter lets the belt give a little to cap the force on your chest | seat-belts
 Airbags | crash sensors decide in roughly 15–30 ms whether to fire, a gas generator fills the bag in about 30 ms and the bag then vents to cushion you | airbags
-Traction control | the system watches wheel speeds and cuts engine torque or brakes a spinning wheel to hold slip near the tyre's peak grip
+Traction control | the system watches wheel speeds and cuts engine torque or brakes a spinning wheel to hold slip near the tyre's peak grip | traction-control
 Electronic stability control (ESC) | ESC compares the yaw the driver asks for (from steering angle and speed) with the yaw-rate sensor and brakes single wheels to stop a skid | electronic-stability-control
 Rollover & vehicle stability | a vehicle tips when the cornering force times CG height beats its weight times half its track, so tall narrow vehicles have a lower threshold
 
@@ -149,11 +149,11 @@ Power-split hybrid (e-CVT) | one planetary gearset links engine, generator and w
 Hydrogen fuel cells | a fuel cell combines hydrogen and oxygen to make electricity directly, and its voltage drops as you draw more current, which sets its efficiency
 
 ## Aerodynamics & fuel economy
-Road load: rolling, air & hill resistance | the force to keep moving is rolling resistance plus aerodynamic drag (growing with speed squared) plus the hill, and the power needed is that force times speed
+Road load: rolling, air & hill resistance | the force to keep moving is rolling resistance plus aerodynamic drag (growing with speed squared) plus the hill, and the power needed is that force times speed | road-load
 Aerodynamic drag & Cd | most drag comes from the low-pressure wake behind the car; smooth shapes and a cut-off tail shrink it, roof boxes and open windows grow it
 Lift, downforce & spoilers | air pushed upward by wings and diffusers presses the car down, adding grip without adding mass, at the price of extra drag
 Engine efficiency maps (BSFC) | an engine burns the least fuel per kWh at fairly low rpm and high load, while at light load throttling and friction waste a lot
-Where the fuel energy goes | only about 12–30 % of the fuel's energy reaches the wheels; the rest leaves as engine heat, idling, drivetrain and accessory losses, and the wheel energy goes into air, tyres and brakes
+Where the fuel energy goes | only about 12–30 % of the fuel's energy reaches the wheels; the rest leaves as engine heat, idling, drivetrain and accessory losses, and the wheel energy goes into air, tyres and brakes | energy-flow-sankey
 Driving style & fuel consumption | smooth acceleration, steady speeds, a sensible high gear and fewer stops save fuel, because braking throws energy away and drag rises with speed
 Start-stop, cylinder deactivation & other fuel savers | switching the engine off at rest and running on fewer cylinders at light load cut idling and pumping losses
 Official tests: WLTP & EPA cycles | the lab figures come from fixed speed traces, and computing the energy of each shows why real-world consumption differs from the label
@@ -166,6 +166,6 @@ Lifting a car & changing a wheel | jacks lift at the strong points, axle stands 
 Reading tyre wear | where a tyre wears tells you why: both edges (under-inflation), the centre (over-inflation), one edge (camber or toe) or cupping (worn dampers or imbalance)
 Exhaust smoke: what the colour means | white vapour that clears as the exhaust warms is condensation, while persistent white smoke means coolant, blue means oil and black means too much fuel
 Noises & vibrations by frequency | a noise or vibration's frequency points to its source: tyres follow wheel speed, driveshafts follow shaft speed, valvetrain noise half engine speed and engine imbalance engine speed
-OBD-II & trouble codes | cars self-test their emissions systems (required in the US from 1996), and a fault sets a five-character code like P0171 with freeze-frame data readable through the 16-pin port
+OBD-II & trouble codes | cars self-test their emissions systems (required in the US from 1996), and a fault sets a five-character code like P0171 with freeze-frame data readable through the 16-pin port | obd2-trouble-codes
 Misfires & how cars detect them | a cylinder that fails to fire makes the crankshaft slow for an instant, which the ECU sees on the crank sensor; the cause is spark, fuel or compression
 Compression & leak-down tests | measuring how well each cylinder holds pressure points to worn rings, leaking valves or a blown head gasket, and where the air escapes tells you which

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traction control</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="traction-control">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Press the accelerator hard on a slippery road and the driven wheels can spin: the tyre's tread races over the road instead of gripping it. A spinning tyre pushes the car forward less than one that turns just a little faster than the road, and it has almost nothing left for steering. Traction control is a watchful helper with a hand on the brakes and the engine. It compares how fast the driven wheels turn with how fast the car really moves; when one runs away, it brakes it, and when both run away, it turns the engine down, until the tyres are back near their best grip.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Sensors on all four wheels report their speeds many times a second; the wheels that are not driven tell the computer how fast the car really goes.</li>
+    <li>A driven wheel whose tread runs clearly faster than the car (here more than 18 per cent drive slip) is spinning: it is past the peak of its slip curve, pushes less and steers worse.</li>
+    <li>If only one driven wheel spins, as with one side on ice, the system brakes that wheel. The open differential then passes the same torque to the wheel that has grip.</li>
+    <li>If both driven wheels spin, it cuts the engine's torque (later spark, skipped injections, closing the throttle) until the slip comes back down.</li>
+    <li>Brake and engine torque return in small steps as the tyres grip again, so the slip stays in a narrow band near the peak and the car pulls away as hard as the road allows.</li>
+  </ol>
+</div>
+<h2>From Max Trac to every new car</h2>
+<p>The idea is older than ABS in cars. Buick offered "Max Trac" on the 1971 Riviera: a small on-board computer compared the rear wheels' speed with the front wheels' and reduced the engine's power when the rear wheels spun (SAE paper 710612). It could only act on the engine, which does not help when just one wheel is on ice. The modern design came once anti-lock brakes had put fast valves at every wheel: in autumn 1985 Mercedes-Benz, working with Bosch, offered ASR (Antriebs-Schlupf-Regelung, "acceleration skid control") on the eight-cylinder S-Class, acting on both the brakes and the engine torque. Today traction control shares the hydraulic unit and the wheel-speed sensors of <a href="../../08-brakes/abs/index.html">ABS</a>, and it is part of every <a href="../../10-safety-systems/electronic-stability-control/index.html">electronic stability control</a>, which has been required on all new cars in the US since September 2011 and in the European Union since November 2014.</p>
+$$ \kappa = \frac{\omega r - v}{\omega r} $$
+<span class="fx"><b>In words:</b> drive slip is how much faster the tyre's tread moves than the road beneath it, as a share of the tread speed. A tread at 10 km/h on a car doing 9 km/h has 10 per cent slip. Like braking slip on the <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">tyre slip curve</a> page, a little slip is needed to push at all; the push peaks at roughly 8–18 per cent depending on the surface and then falls, and at 100 per cent the wheel spins on a car that stands still.<span class="sym">$\kappa$ — drive slip (0 to 1; in per cent ×100); $\omega$ — wheel's rotation speed (rad/s); $r$ — rolling radius of the tyre (m, 0.31 m in the lab); $v$ — speed of the car, taken from the non-driven wheels (m/s)</span></span>
+$$ J\,\dot\omega = \tfrac12 T_c - F_x\, r - T_b $$
+<span class="fx"><b>In words:</b> each driven wheel gets half the torque the engine sends to the differential. If the road can take it all as push, the wheel turns steadily; if the tyre can only pass a little (ice), the remainder spins the wheel up within a few tenths of a second. The brake torque $T_b$ is the system's way to supply the resistance the road cannot.<span class="sym">$J$ — moment of inertia of wheel, tyre and brake disc (kg·m², 1.2 in the lab); $\dot\omega$ — wheel's angular acceleration (rad/s²); $T_c$ — torque on the differential's cage (N·m): engine torque times the gear and final-drive ratios; $F_x$ — tyre's drive force (N); $T_b$ — brake torque (N·m)</span></span>
+$$ F_{\text{open}} \le 2\,\mu_{\text{low}}\, F_z \qquad\longrightarrow\qquad T_b \approx \tfrac12 T_c - \mu_{\text{low}} F_z\, r $$
+<span class="fx"><b>In words:</b> an <a href="../../05-drivetrain/differential/index.html">open differential</a> always gives both wheels the same torque, so with one wheel on ice the car gets at most twice the icy wheel's grip. Brake the icy wheel with about the torque its tyre cannot take, and the other wheel can now receive the full half of the cage torque: the brake acts like a differential lock. In the lab the system holds about 1,000–1,100 N·m on the icy wheel.<span class="sym">$F_{\text{open}}$ — total push of the axle with an open differential (N); $\mu_{\text{low}}$ — friction coefficient under the slippery wheel; $F_z$ — load on each driven wheel (N, about 4,000–4,400 N in the lab)</span></span>
+<h2>What it gives you, and what it cannot</h2>
+<p>On a uniform slippery surface the gain in straight-line pull is small: a spinning tyre on snow still pushes almost as hard as one at the peak. The real gain is steering and stability. A tyre's force points along its total slip; spinning at 50–80 per cent slip, a front tyre steered at 4° turns only about a tenth of its force sideways, against three quarters at 18 per cent, so a car with spinning front wheels runs wide and one with spinning rear wheels can swing its tail out (see <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer and oversteer</a>). Where traction control transforms things is the split surface: one wheel on ice, the other on dry tarmac, where the brake trick multiplies the push many times over. A limited-slip differential does a similar job mechanically.</p>
+<div class="callout"><b>Common misconception</b>"Traction control gives more grip." It cannot: no system makes the tyre's friction larger. It only keeps the tyres working near their peak instead of spinning past it, and it cannot help when you are simply too fast for a bend. In deep snow or mud a little wheelspin helps the tyres dig and clear their tread, and many handbooks say to switch traction control off to rock a stuck car free and back on once moving. A flashing traction-control lamp means the system is working (ease off); a steady one means it is switched off or has a fault: ask a mechanic to read the fault code.</div>
+<p><b>About the model.</b> A 1,500 kg front-wheel-drive car rolls at 7 km/h in first gear (overall ratio 14) when the driver presses the accelerator; the engine gives 220 N·m at any speed up to a rev limit of 6,500 rpm (55 km/h in first), and its spinning parts (0.2 kg·m²) are included, because they absorb a large share of the torque when the wheels spin up. The front wheels carry 60 per cent of the weight, less as the car accelerates (load transfer). The tyres follow the Magic Formula curves of the <a href="../../06-wheels-tyres/tyre-slip-curve/index.html">tyre slip curve</a> page. The control unit checks every 10 ms, brakes a wheel whose slip passes 18 per cent and is 6 points above the other's, cuts the engine torque when both pass 18 per cent, and gives torque back below 10 per cent; real systems also estimate the road's grip and adapt these limits. This simple on–off rule hunts, so on snow the engine torque swings up and down one to two times a second; production systems use smoother, model-based control. "Steering grip" is the share of the tyre's force that would point sideways at a 4° slip angle (as on the ABS page). There is no gear change and no clutch.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (ice left, dry right, full pedal, traction control on): the left wheel spins up to 17 km/h in the first 0.2 s, the brake catches it, and the car reaches 44.4 km/h after 4 s (0.264 g). Untick traction control: the icy wheel races at about 100 km/h while the car crawls to 11.8 km/h (0.033 g).</li>
+  <li>With traction control off, lower the pedal to 50 %: the car still reaches only 11.8 km/h, because the icy wheel decides. With it on, half pedal gives 27.3 km/h.</li>
+  <li>Choose wet asphalt at full pedal: the engine torque dips to as little as 17 % and averages 75 % of what you ask for, yet the car is no slower (52.1 against 50.8 km/h without the system): the cut torque would only have spun the tyres.</li>
+  <li>Choose packed snow: after 4 s the speeds are almost the same (27.2 km/h with, 26.9 km/h without), but watch the "steering grip" tile: averaged over the run, the spinning tyres without the system could turn only about 11 % of their force sideways, with it about 54 %. On dry asphalt the system never steps in.</li>
+</ul></div>
+<div class="refs">References: R. Moran and R. Grimm, "Max Trac: Wheel Spin Control by Computer", SAE paper 710612 (1971), cited from its abstract and secondary sources; Mercedes-Benz press information, "Mercedes-Benz assistance systems in 1985: three building blocks for greater safety"; A. Gerstenmeier, "Traction Control (ASR): An Extension of the Anti-Lock Braking System (ABS)", SAE paper 861033 (1986), cited from secondary sources; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), traction control system (TCS); H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012); T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter 2, traction-limited acceleration.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const SURF = {   // Magic Formula coefficients of the tyre slip curve page: peak at 12, 10, 18 and 8 per cent slip
+  dry: { name: "dry asphalt", mu: 1.0, B: 16.7, C: 1.5, E: 0.3 }, wet: { name: "wet asphalt", mu: 0.75, B: 15.7, C: 1.65, E: 0.3 },
+  snow: { name: "packed snow", mu: 0.30, B: 12.8, C: 1.5, E: 0.5 }, ice: { name: "ice", mu: 0.10, B: 20.7, C: 1.65, E: 0.4 },
+};
+const FZ0 = 4000;
+function mf(s, k, Fz) { const c = SURF[s], x = c.B * k, mu = c.mu * (1 - 0.1 * (Fz - FZ0) / FZ0); return mu * Fz * Math.sin(c.C * Math.atan(x - c.E * (x - Math.atan(x)))); }
+// a 1,500 kg front-wheel-drive car rolling at 7 km/h in first gear; the driver presses the accelerator at t = 0
+const MASS = 1500, GR = 9.81, FRONT = 0.6, HCG = 0.55, WB = 2.65, RT = 0.31, JW = 1.2, TENG = 220, IT = 14, ETA = 0.9, JENG = 0.2, RPMLIM = 6500, CR = 0.01, CDA = 0.66, RHO = 1.225;
+const JE = JENG * IT * IT, TBMAX = 2000, RB_UP = 8000, RB_DN = 12000, TAU = 0.06, DT = 1e-4, TEND = 4, ECU = 0.01, V0 = 2;
+const K_HI = 0.18, K_LO = 0.10, DK = 0.06, TAN4 = Math.tan(4 * Math.PI / 180);
+function simulate(o) {   // o: { surf, tcs, thr }
+  const surf = o.surf === "split" ? ["ice", "dry"] : [o.surf, o.surf];
+  let v = V0, x = 0, a = 0, t = 0, nxt = 0, f = 1, fcmd = 1, rec = 0;
+  const w = [V0 / RT, V0 / RT], Tb = [0, 0], mode = [-1, -1];
+  const S = { t: [], v: [], vL: [], vR: [], kL: [], kR: [], Td: [], TbL: [], TbR: [], f: [], x: [], surf };
+  const m11 = JW + JE / 4, m12 = JE / 4, det = m11 * m11 - m12 * m12;   // wheels coupled through the open differential and the engine's inertia
+  while (t < TEND + 1e-9) {
+    const Fz = Math.max(800, (MASS * GR * FRONT - MASS * a * HCG / WB) / 2);
+    const k = w.map((wi) => { const vt = wi * RT; return (vt - v) / Math.max(vt, v, 1); });
+    if (o.tcs && t >= nxt - 1e-12) {   // the control unit looks at the wheels every 10 ms
+      nxt += ECU;
+      const lo = Math.min(k[0], k[1]);
+      if (lo > K_HI) fcmd = Math.max(0.05, fcmd - 0.08); else if (lo < K_LO) fcmd = Math.min(1, fcmd + 0.03);
+      for (let i = 0; i < 2; i++) mode[i] = k[i] > K_HI && k[i] - k[1 - i] > DK ? 1 : k[i] < K_LO ? -1 : 0;
+    }
+    if (!o.tcs) { fcmd = 1; mode[0] = mode[1] = -1; }
+    f += (fcmd - f) * DT / TAU;
+    for (let i = 0; i < 2; i++) Tb[i] = Math.min(TBMAX, Math.max(0, Tb[i] + (mode[i] > 0 ? RB_UP : mode[i] < 0 ? -RB_DN : 0) * DT));
+    const rpm = (w[0] + w[1]) / 2 * IT * 60 / (2 * Math.PI), ped = Math.min(1, t / 0.1) * o.thr;
+    const Tc = ped * TENG * f * Math.min(1, Math.max(0, (RPMLIM + 100 - rpm) / 200)) * IT * ETA;
+    const F = [mf(surf[0], k[0], Fz), mf(surf[1], k[1], Fz)];
+    if (rec <= t + 1e-9) { rec += 0.01; S.t.push(t); S.v.push(v * 3.6); S.vL.push(w[0] * RT * 3.6); S.vR.push(w[1] * RT * 3.6); S.kL.push(k[0]); S.kR.push(k[1]); S.Td.push(Tc / 2); S.TbL.push(Tb[0]); S.TbR.push(Tb[1]); S.f.push(f); S.x.push(x); }
+    const Q = [Tc / 2 - F[0] * RT - (w[0] > 0.05 ? Tb[0] : 0), Tc / 2 - F[1] * RT - (w[1] > 0.05 ? Tb[1] : 0)];
+    w[0] = Math.max(0, w[0] + (m11 * Q[0] - m12 * Q[1]) / det * DT); w[1] = Math.max(0, w[1] + (m11 * Q[1] - m12 * Q[0]) / det * DT);
+    a = (F[0] + F[1] - CR * MASS * GR - 0.5 * RHO * CDA * v * v) / MASS;
+    v = Math.max(0, v + a * DT); x += v * DT; t += DT;
+  }
+  S.vEnd = v * 3.6; S.aMean = (v - V0) / TEND; S.dist = x;
+  const late = S.t.map((tt, i) => i).filter((i) => S.t[i] >= 0.5);
+  S.side = L.mean(late.map((i) => sideShare(Math.max(0, S.kL[i], S.kR[i]))));
+  return S;
+}
+const cache = {};
+function run(surf, tcs, thr) { const key = surf + tcs + thr; return cache[key] || (cache[key] = simulate({ surf, tcs, thr })); }
+const sideShare = (k) => TAN4 / Math.sqrt(k * k + TAN4 * TAN4);   // share of the tyre force that points sideways at a 4° slip angle
+const P1 = new L.Plot("#c", { height: 240, xlim: [0, TEND], ylim: [0, 100], pad: { l: 52, b: 38 } });
+const P2 = new L.Plot("#c2", { height: 200, xlim: [0, TEND], ylim: [0, 2000], pad: { l: 52, b: 38 } });
+const ui = L.controls("#ctl", {
+  surf: { type: "select", label: "road under the front wheels", options: { dry: "dry asphalt (μ 1.0)", wet: "wet asphalt (μ 0.75)", snow: "packed snow (μ 0.3)", ice: "ice (μ 0.1)", split: "split: ice left, dry right" }, value: "split" },
+  thr: { label: "accelerator pedal", min: 10, max: 100, step: 5, value: 100, fmt: (v) => v + " %" },
+  tcs: { type: "check", label: "traction control on", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Press the accelerator", primary: true, id: "play" }] },
+}, () => { tNow = TEND; draw(); });
+let tNow = TEND;
+function draw() {
+  const S = run(ui.v.surf, ui.v.tcs, ui.v.thr / 100), O = run(ui.v.surf, !ui.v.tcs, ui.v.thr / 100);
+  const n = Math.min(S.t.length - 1, Math.round(tNow / 0.01)), ts = S.t.slice(0, n + 1);
+  const vmax = Math.max(60, Math.ceil(Math.max(...S.vL, ...S.vR, ...O.v) / 20) * 20);
+  P1.setLimits([0, TEND], [0, vmax]);
+  P1.clear().axes({ xlabel: "time after pressing the accelerator (s)", ylabel: "speed (km/h)", grid: true });
+  P1.line(O.t, O.v, { color: L.col("ink2"), width: 1.5, dash: [5, 4] });
+  P1.line(ts, S.vL.slice(0, n + 1), { color: L.col("s1"), width: 1.8 });
+  P1.line(ts, S.vR.slice(0, n + 1), { color: L.col("s2"), width: 1.8, dash: ui.v.surf === "split" ? null : [2, 3] });
+  P1.line(ts, S.v.slice(0, n + 1), { color: L.col("ink"), width: 2.6 });
+  P1.dot(S.t[n], S.v[n], { r: 5, color: L.col("ink") });
+  P1.text((ui.v.tcs ? "dashed grey: same run with traction control off" : "dashed grey: same run with traction control on"), 0.08, vmax * 0.93, { size: 11, align: "left", color: L.col("ink2") });
+  P2.clear().axes({ xlabel: "time (s)", ylabel: "torque per wheel (N·m)", grid: true });
+  P2.band(ts, ts.map(() => 0), S.TbL.slice(0, n + 1), { color: L.col("s1"), alpha: 0.4 });
+  P2.band(ts, ts.map(() => 0), S.TbR.slice(0, n + 1), { color: L.col("s2"), alpha: 0.4 });
+  P2.line(ts, S.Td.slice(0, n + 1), { color: L.col("s7"), width: 2.2 });
+  const kL = S.kL[n], kR = S.kR[n], req = ui.v.thr / 100 * TENG;
+  L.readout("#ro", {
+    "time": L.fmt(S.t[n], 2) + " s",
+    "car speed": L.fmt(S.v[n], 1) + " km/h",
+    "left / right front tread": L.fmt(S.vL[n], 0) + " / " + L.fmt(S.vR[n], 0) + " km/h",
+    "drive slip left / right": L.pct(Math.max(0, kL), 0) + " / " + L.pct(Math.max(0, kR), 0),
+    "engine torque": L.fmt(S.f[n] * 100, 0) + " % of the " + L.fmt(req, 0) + " N·m asked for",
+    "brake torque left / right": L.fmt(S.TbL[n], 0) + " / " + L.fmt(S.TbR[n], 0) + " N·m",
+    "steering grip at 4°": L.pct(sideShare(Math.max(0, kL, kR)), 0) + " of the force sideways now, " + L.pct(S.side, 0) + " on average",
+    "after 4 s": L.fmt(S.vEnd, 1) + " km/h, " + L.fmt(S.aMean / GR, 3) + " g (other setting: " + L.fmt(O.aMean / GR, 3) + " g)",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "car speed", color: L.col("ink"), kind: "line" }, { label: "left front tread", color: L.col("s1"), kind: "line" }, { label: "right front tread", color: L.col("s2"), kind: "line" }, { label: "car, other setting", color: L.col("ink2"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "engine torque at each wheel", color: L.col("s7"), kind: "line" }, { label: "brake, left front", color: L.col("s1"), kind: "box" }, { label: "brake, right front", color: L.col("s2"), kind: "box" }]);
+const loop = L.loop((dt) => { tNow = Math.min(TEND, tNow + dt * 0.8); draw(); if (tNow >= TEND) return false; });
+L.playButton(ui.els.play, loop, ["▶ Press the accelerator", "⏸ Pause"]);
+const play0 = ui.els.play.onclick;
+ui.els.play.onclick = () => { if (!loop.running && tNow >= TEND - 1e-6) tNow = 0; play0(); };
+function init() { tNow = 0; }
+
+// mechanism flow: pulling away with the left front wheel on ice, traction control on
+(() => {
+  const scene = (g, p, st) => {
+    const W = g.W, H = g.H, ctx = g.ctx;
+    const ice = [W * 0.44, H * 0.03, W * 0.22, H * 0.3];
+    g.box(ice[0], ice[1], ice[2], ice[3], { fill: "s1", stroke: "s1", alpha: 0.18, r: 6 });
+    g.text(ice[0] - 6, ice[1] + ice[3] * 0.45, "ice, μ 0.1 →", { size: 11, color: "s1", align: "right", bold: true });
+    g.text(W * 0.62, H * 0.95, "dry asphalt, μ 1.0", { size: 11, color: "ink2", align: "left" });
+    g.box(W * 0.12, H * 0.22, W * 0.52, H * 0.56, { r: 14, stroke: "ink2", fill: "surface" });
+    g.text(W * 0.2, H * 0.5, "rear", { size: 11, color: "ink2" });
+    g.arrow(W * 0.58, H * 0.5, W * 0.66, H * 0.5, { color: "ink2", lw: 1.5, head: 7 });
+    const wheel = (x, y, kmh, tone, braked, label) => {
+      const w = W * 0.075, h = H * 0.13;
+      g.box(x - w / 2, y - h / 2, w, h, { fill: tone || "ink2", stroke: braked ? "s8" : "ink2", alpha: 0.85, r: 4, glow: braked ? 1 : 0 });
+      ctx.save(); ctx.beginPath(); ctx.rect(x - w / 2, y - h / 2, w, h); ctx.clip();
+      const off = (p * kmh * 0.9) % 10;
+      for (let i = -1; i < 6; i++) g.line([[x - w / 2, y - h / 2 + i * 10 + off], [x + w / 2, y - h / 2 + i * 10 + off]], { color: "surface", lw: 1.5 });
+      ctx.restore();
+      if (braked) g.box(x - w / 2 - 6, y - 9, 6, 18, { fill: "s8", stroke: "s8", r: 2 });
+      if (label) g.chip(x, y + (y < H / 2 ? -h / 2 - 12 : h / 2 + 12), label, { tone: tone || "ink2" });
+    };
+    const fy = H * 0.17, ry = H * 0.83, fx = W * 0.53, rx = W * 0.22;
+    wheel(rx, fy, st.vCar, null, false, st.vCar.toFixed(1) + " km/h");
+    wheel(rx, ry, st.vCar, null, false, st.vCar.toFixed(1) + " km/h");
+    wheel(fx, fy, st.vL, st.hl === "L" ? "s8" : "s1", st.TbL > 0, st.vL.toFixed(1) + " km/h");
+    wheel(fx, ry, st.vR, st.hl === "R" ? "s8" : "s2", false, st.vR.toFixed(1) + " km/h");
+    g.box(fx - 22, H * 0.5 - 14, 44, 28, { text: "diff", size: 11, tone: st.hl === "diff" ? "s7" : null });
+    g.box(W * 0.36, H * 0.5 - 16, 70, 32, { text: "engine", sub: st.eng != null ? st.eng + " %" : "", size: 11, tone: st.hl === "eng" ? "s7" : null, glow: st.hl === "eng" ? 1 : 0 });
+    g.line([[W * 0.36 + 70, H * 0.5], [fx - 22, H * 0.5]], { color: "ink2", lw: 2 });
+    const thick = (T) => 1 + T / 250;
+    g.line([[fx, H * 0.5 - 14], [fx, fy + H * 0.065]], { color: "s7", lw: thick(st.TL) });
+    g.line([[fx, H * 0.5 + 14], [fx, ry - H * 0.065]], { color: "s7", lw: thick(st.TR) });
+    // panel on the right
+    const px = W * 0.7;
+    let y = H * 0.12;
+    (st.lines || []).forEach(([s, tone, bold]) => { g.text(px, y, s, { size: 11.5, align: "left", color: tone || "ink", bold: !!bold, max: W * 0.29 }); y += 20; });
+  };
+  const steps = [
+    { how: 0, title: "Four wheel-speed sensors", dur: 3.5,
+      text: "The car rolls at 7.2 km/h with its left front wheel on ice. The sensors report all four wheels at the same speed; the rear wheels, which are not driven, tell the control unit how fast the car really goes.",
+      draw(g, p) { scene(g, p, { vCar: 7.2, vL: 7.2, vR: 7.2, TL: 0, TR: 0, TbL: 0, eng: 100, lines: [["car speed (rear wheels)", "ink2"], ["7.2 km/h", "ink", true], ["front slip", "ink2"], ["0 % / 0 %", "ink", true]] }); } },
+    { how: 1, title: "The icy wheel spins", dur: 4,
+      text: "The driver floors it. The open differential gives each front wheel 1,386 N·m, far more than the ice can take: within 0.2 s the left tread runs at 17 km/h while the car does 8.1 km/h, a drive slip of 52 per cent.",
+      draw(g, p) { const u = g.seg(p, 0, 0.8); scene(g, p, { vCar: 7.2 + 0.9 * u, vL: 7.2 + 9.8 * u, vR: 7.2 + 1.5 * u, TL: 1386, TR: 1386, TbL: 0, hl: u > 0.5 ? "L" : null, eng: 100, lines: [["left front slip", "ink2"], [Math.round(52 * u) + " %", "s8", true], ["without help, after 4 s:", "ink2"], ["left tread ≈ 100 km/h", "ink"], ["car only 11.8 km/h", "ink"]] }); } },
+    { how: 2, title: "Brake the spinning wheel", dur: 4,
+      text: "The control unit builds brake pressure on the left front only, reaching about 1,100 N·m by 0.2 s. The brake supplies the resistance the ice cannot, so the right wheel on dry asphalt now really gets its 1,386 N·m: a push of about 4.5 kN.",
+      draw(g, p) { const u = g.seg(p, 0, 0.7); scene(g, p, { vCar: 8.1 + 0.3 * u, vL: 17 - 6 * u, vR: 8.7, TL: 1386, TR: 1386, TbL: 1, hl: "L", eng: 100, lines: [["brake, left front", "ink2"], [Math.round(1120 * u) + " N·m", "s8", true], ["right wheel pushes", "ink2"], ["≈ 4.5 kN", "s2", true]] }); } },
+    { how: 3, title: "Trim the engine", dur: 4,
+      text: "Now the dry wheel briefly asks too much of its tyre and spins as well (47 per cent slip at 0.26 s). With both front wheels slipping, the system also trims the engine torque, to about 86 per cent for a few tenths of a second.",
+      draw(g, p) { const u = g.seg(p, 0, 0.6); scene(g, p, { vCar: 8.7 + 0.7 * u, vL: 9.8, vR: 16.3, TL: 1386 * (1 - 0.14 * u), TR: 1386 * (1 - 0.14 * u), TbL: 1, hl: "eng", eng: Math.round(100 - 14 * u), lines: [["right front slip", "ink2"], ["47 %", "s8", true], ["engine torque", "ink2"], [Math.round(100 - 14 * u) + " % of request", "s7", true]] }); } },
+    { how: 4, title: "Hold the slip near the peak", dur: 5,
+      text: "From about 0.6 s the system settles: left slip around 15 per cent with about 1,080 N·m of brake, right around 8 per cent, full engine torque. After 4 s the car does 44.4 km/h (0.26 g), against 11.8 km/h (0.03 g) without traction control.",
+      draw(g, p) { const u = g.seg(p, 0, 1); scene(g, p, { vCar: 11.5 + 32.9 * u, vL: 13.6 + 39.6 * u, vR: 12.5 + 34.8 * u, TL: 1386, TR: 1386, TbL: 1, eng: 100, lines: [["slip left / right", "ink2"], ["≈ 15 % / 8 %", "ink", true], ["after 4 s", "ink2"], ["44.4 km/h with", "s3", true], ["11.8 km/h without", "s8", true]] }); } },
+  ];
+  L.flow({ title: "Watch traction control pull away on split grip", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { tNow = TEND; }, init);
+draw();
+</script>
+</body></html>

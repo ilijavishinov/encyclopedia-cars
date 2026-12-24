@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBD-II &amp; trouble codes</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="obd2-trouble-codes" data-noterms="drive cycle, driving cycle">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A <b>flashing</b> check-engine light means a misfire bad enough to damage the catalytic converter: slow down, avoid hard acceleration and have the car checked as soon as possible. A steady light is not an emergency, but get it read soon. A red oil-pressure or temperature warning is a different matter: stop safely and switch off. Plugging in a code reader is an owner-level job: do it parked, handbrake on, and never fiddle with a reader or phone while driving.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a careful doctor who checks the same few things at every visit, writes down anything odd, and only calls you back if it shows up a second time. Your car's engine computer does this with every part that affects the exhaust: it tests the misfire rate, the mixture, the catalytic converter and the fuel-vapour system while you drive, notes a suspicious result, and lights the check-engine lamp only when the same test fails again on the next trip. The note it keeps is a short code that any mechanic, or you, can read through a plug under the dashboard.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The engine computer runs self-tests called monitors: misfire and fuel system all the time, the catalyst and the fuel-vapour (EVAP) system only when the conditions are right.</li>
+    <li>When a test fails, a <i>pending</i> code is stored within seconds, with a freeze frame of the conditions; one bad trip does not light the lamp.</li>
+    <li>If the same test fails on the next trip in which it runs, the code is <i>confirmed</i> and the check-engine lamp lights up. A misfire bad enough to harm the catalyst makes it blink once per second.</li>
+    <li>A reader plugged into the 16-pin port shows the code: five characters such as P0171, with a letter for the system, then generic or maker-specific, the subsystem and the fault.</li>
+    <li>After the repair the lamp goes out after three trips in which the test passes; the code itself is erased after 40 warm-up cycles without the fault.</li>
+  </ol>
+</div>
+<h2>From smog laws to a plug under every dashboard</h2>
+<p>On-board diagnostics grew out of California's fight against smog. The California Air Resources Board required a first, simple system (OBD I) from the 1988 model year; it watched only some emission parts. OBD II, required for all 1996 and newer petrol cars and light trucks sold in the US (and for diesels from 1997), was designed to monitor virtually every component that can affect emissions, against limits tied to the emission standards. It also standardised the language: the same 16-pin connector within reach of the driver's seat, the same code format and the same requests from a scan tool, so a cheap generic reader works on any car. Europe followed with EOBD for new petrol cars from 2001 and diesels from 2004 (Directive 98/69/EC), and since the 2008 model year US cars talk to the reader over the <i>CAN bus</i>. Inspection stations in many places now read the codes and the readiness flags instead of only sniffing the tailpipe.</p>
+<p>A fault is not judged on one drive. The rules (California Code of Regulations, title 13, section 1968.2) count <i>driving cycles</i>, an engine start and shut-off, and <i>warm-up cycles</i>, drives in which the engine really gets warm:</p>
+$$ \text{warm-up cycle:} \quad \Delta T_{\text{coolant}} \ge 22.2\ ^\circ\text{C} \quad \text{and} \quad T_{\text{coolant}} \ge 71.1\ ^\circ\text{C} $$
+<span class="fx"><b>In words:</b> a drive counts as a warm-up if the coolant rose by at least 22.2 °C (40 °F) since the start and reached at least 71.1 °C (160 °F; 60 °C for diesels). A two-minute hop to the shop on a cold morning does not count. Erasing an old code takes 40 of these without the fault coming back.<span class="sym">$\Delta T_{\text{coolant}}$ — rise of the coolant temperature during the drive (°C); $T_{\text{coolant}}$ — highest coolant temperature reached (°C)</span></span>
+<h2>Reading a code</h2>
+<p>A trouble code has five characters, defined in SAE J2012 (and ISO 15031-6). The <b>letter</b> names the system: P powertrain (engine and transmission), C chassis (brakes, steering, suspension), B body (climate, lighting, airbags), U network (control units that cannot talk to each other). The <b>first digit</b> says who defined it: 0 is a generic code that means the same on every car, 1 is the manufacturer's own. For powertrain codes the <b>second digit</b> names the subsystem: 1 and 2 fuel and air metering (2 the injector circuits), 3 ignition and misfire, 4 auxiliary emission controls such as the catalyst and EVAP, 5 vehicle speed and idle control, 6 the computer and its output circuits, 7 the transmission. The <b>last two digits</b> are the fault itself. So P0171 is "system too lean, bank 1", P0300 "random or multiple cylinder misfire", P0301 a misfire in cylinder 1, P0420 "catalyst efficiency below threshold, bank 1", P0442 a small leak in the fuel-vapour system.</p>
+<p>With the code the computer keeps a <b>freeze frame</b>, a snapshot of the moment the fault was found: engine speed, load, coolant temperature, road speed and the fuel trims. It tells the mechanic whether the fault happened cold or warm, at idle or on the motorway, which matters as much as the code.</p>
+<h2>What the monitors check</h2>
+<p><b>Fuel system.</b> The <a href="../../03-air-fuel-spark-exhaust/fuel-injection/index.html">injection</a> system holds the mixture at λ = 1 with the oxygen sensor's help. If unmetered air leaks in past the air-flow sensor, the sensor sees a lean exhaust and the computer adds fuel, first quickly (short-term trim), then by learning a lasting correction (long-term trim). When the correction it needs passes the limit the manufacturer has set, it reports "too lean" (P0171) or "too rich" (P0172).</p>
+$$ t_{\text{inj}} = t_{\text{base}}\,\bigl(1 + \text{STFT} + \text{LTFT}\bigr) $$
+<span class="fx"><b>In words:</b> the injector's open time is the time from the engine's map, corrected by the two fuel trims. A trim of +27 per cent means the engine needs 27 per cent more fuel than the map expects, a sign that more air is getting in than the air-flow sensor has measured.<span class="sym">$t_{\text{inj}}$ — injector open time per cycle (ms); $t_{\text{base}}$ — open time from the engine map (ms); STFT, LTFT — short- and long-term fuel trim (fractions, + means more fuel)</span></span>
+<p><b>Misfire.</b> Each firing gives the crankshaft a small kick. The computer times every tooth of the crankshaft wheel and spots a cylinder whose kick is missing (see <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">ignition</a>). A misfire rate that would overheat the catalyst with unburnt fuel makes the lamp blink once per second while it lasts.</p>
+<p><b>Catalyst.</b> A healthy <i>catalytic converter</i> stores oxygen, so the oxygen sensor behind it sees a steady signal while the one in front swings rich and lean. As the converter wears, the rear sensor starts to swing like the front one; the computer compares the two and sets P0420 when the converter could no longer keep emissions within the limit (for older Californian cars, 1.75 times the standard). This test needs a warm engine and steady cruising, so it does not run on every trip.</p>
+<p><b>EVAP.</b> Petrol vapour from the tank is stored in a charcoal canister and burnt in the engine. The computer seals the system and watches whether a vacuum or pressure holds; it must find leaks as small as a hole of 0.040 inch (1.0 mm) and, in newer cars, 0.020 inch (0.5 mm). A loose filler cap is the classic cause. The test usually needs a cold start after the car has stood for hours, so it can take days to run.</p>
+<div class="callout"><b>Pitfall: clearing the code is not a repair</b>A reader can erase codes, and the lamp goes out. But clearing also resets all the monitors to "not ready", and a disconnected or replaced battery does the same; until they have run again (often about a week of normal driving), the car fails an inspection that checks readiness. And a code names a test that failed, not a part: P0171 can come from a split intake hose, a dirty air-flow sensor or a weak fuel pump. Ask the mechanic for the code, the freeze frame and the tests they will do before parts are replaced.</div>
+<p><b>About the model.</b> The lab follows the rules of 13 CCR 1968.2 in a simplified form: a failed monitor stores a pending code, a second failure on the next trip in which that monitor runs confirms it and lights the lamp, three passing trips switch the lamp off, and 40 warm-up cycles without the fault erase the code. Which trips are cold starts, which reach full warmth and which include steady cruising is drawn from a fixed random sequence (the same every time you press Reset). The monitor conditions and the freeze-frame values are illustrative; each manufacturer sets its own.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Pick "lean mixture" and press "One trip": the fuel-system monitor fails and P0171 is stored as pending, but the lamp stays off. Press it again: the code is confirmed and the lamp lights. The freeze frame shows a long-term fuel trim of +27 %.</li>
+  <li>Pick "worn catalytic converter" after Reset: the catalyst test runs only on warm trips with cruising, so the lamp comes on only on the 4th trip. A small EVAP leak takes until trip 6, because its test needs a cold start.</li>
+  <li>With the lean fault confirmed, tick "fault repaired" and drive trips: the lamp goes out on trip 5, after three passing trips, but P0171 stays in memory. Keep driving ("Drive 10 trips"): it is erased on trip 54, once 40 warm-ups have passed without the fault.</li>
+  <li>Pick "severe misfire": the lamp blinks during the very first trip. Then press "Clear codes": the lamp goes out, but the readiness tile drops to 0 of 4 monitors ready.</li>
+</ul></div>
+<div class="refs">References: California Code of Regulations, title 13, section 1968.2, "Malfunction and Diagnostic System Requirements: 2004 and Subsequent Model-Year Passenger Cars, Light-Duty Trucks and Medium-Duty Vehicles and Engines" (OBD II), definitions and sections (d)(2), (e)(3), (e)(4); California Air Resources Board, "On-Board Diagnostic II (OBD II) Systems Fact Sheet"; Directive 98/69/EC of the European Parliament and of the Council (1998), Annex XI, on-board diagnostics; MOTOR Information Systems, "Diagnostic Trouble Codes Explained: How To Manage DTCs" (2025); SAE J1962 (diagnostic connector), SAE J1979 (diagnostic test modes), SAE J2012 and ISO 15031-6 (trouble code definitions) and ISO 15765-4 (diagnostics on CAN), all cited from secondary sources; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), on-board diagnosis.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+  <div id="dec"></div>
+</aside>
+</div>
+<script>
+const FAULTS = {
+  none: { label: "no fault", mon: null },
+  lean: { label: "lean mixture (air leak)", mon: "fuel", code: "P0171", ff: { rpm: "2,150 rpm", load: "38 %", coolant: "89 °C", speed: "72 km/h", trims: "short +6 %, long +27 %" } },
+  cat: { label: "worn catalytic converter", mon: "cat", code: "P0420", ff: { rpm: "1,950 rpm", load: "31 %", coolant: "91 °C", speed: "84 km/h", trims: "short +1 %, long +2 %" } },
+  evap: { label: "small EVAP leak (loose filler cap)", mon: "evap", code: "P0442", ff: { rpm: "780 rpm", load: "19 %", coolant: "24 °C", speed: "0 km/h", trims: "short 0 %, long +1 %" } },
+  mis: { label: "severe misfire (failing coil)", mon: "mis", code: "P0300", ff: { rpm: "2,600 rpm", load: "55 %", coolant: "90 °C", speed: "64 km/h", trims: "short +4 %, long +3 %" }, flash: true },
+};
+const MONS = [["mis", "misfire"], ["fuel", "fuel system"], ["cat", "catalyst"], ["evap", "EVAP leak"]];
+const NCOL = 12, SEED = 7;
+const P = new L.Plot("#c", { height: 330, xlim: [-2.9, NCOL + 0.1], ylim: [0, 10.4], pad: { l: 6, r: 8, t: 6, b: 6 } });
+const ui = L.controls("#ctl", {
+  fault: { type: "select", label: "fault in the car", options: Object.fromEntries(Object.entries(FAULTS).map(([k, f]) => [k, f.label + (f.code ? " → " + f.code : "")])), value: "lean" },
+  fixed: { type: "check", label: "fault repaired", value: false },
+  code: { type: "text", label: "decode a code", value: "P0171", hint: "e.g. P0420, P0301, C0035, U0100" },
+  btns: { type: "buttons", items: [
+    { label: "▶ Drive trips", primary: true, id: "play" },
+    { label: "One trip", onClick: () => { loop.stop(); phase = 0; driveTrip(); draw(); } },
+    { label: "Drive 10 trips", onClick: () => { loop.stop(); phase = 0; for (let i = 0; i < 10; i++) driveTrip(); draw(); } },
+    { label: "Clear codes", onClick: () => { clearCodes(); draw(); } },
+    { label: "Reset", onClick: () => { loop.stop(); init(); draw(); } }] },
+}, (k) => { if (k === "code") decode(); draw(); });
+let R, conds, trips, codes, ready, phase;
+function cond(k) {   // driving conditions of trip k, from a fixed random sequence
+  while (conds.length <= k) conds.push({ cold: R.u() < 0.45, warm: R.u() < 0.8, cruise: R.u() < 0.55 });
+  return conds[k];
+}
+function init() { R = L.Random(SEED); conds = []; trips = []; codes = {}; ready = { mis: false, fuel: false, cat: false, evap: false }; phase = 0; decode(); }
+const runsOn = (m, c) => m === "mis" || (m === "fuel" && c.warm) || (m === "cat" && c.warm && c.cruise) || (m === "evap" && c.cold && c.warm);
+function milOn() { return Object.values(codes).some((s) => s.mil); }
+function driveTrip() {
+  const c = cond(trips.length), f = FAULTS[ui.v.fault], bad = f.mon && !ui.v.fixed ? f.mon : null;
+  const res = {};
+  MONS.forEach(([m]) => { res[m] = runsOn(m, c) ? (bad === m ? -1 : 1) : 0; if (res[m]) ready[m] = true; });
+  Object.values(FAULTS).forEach((ft) => {
+    if (!ft.code) return;
+    const r = res[ft.mon];
+    let s = codes[ft.code];
+    if (r === -1) {
+      if (!s) s = codes[ft.code] = { pend: true, conf: false, mil: false, pass: 0, warm: 0, ff: ft.ff, trip: trips.length + 1 };
+      else if (s.pend && !s.conf) { s.pend = false; s.conf = true; s.mil = true; }
+      else if (s.conf) { s.mil = true; }
+      s.pass = 0; s.warm = 0;
+    } else if (s && r === 1) {
+      if (s.pend && !s.conf) { delete codes[ft.code]; s = null; }
+      else if (s.mil) { s.pass++; if (s.pass >= 3) s.mil = false; }
+    }
+    if (s && s.conf && r !== -1 && c.warm) { s.warm++; if (s.warm >= 40 && !s.mil) delete codes[ft.code]; }
+  });
+  trips.push({ c, res, pend: Object.keys(codes).filter((k) => codes[k].pend), conf: Object.keys(codes).filter((k) => codes[k].conf), mil: milOn(), flash: bad === "mis", cleared: false });
+}
+function clearCodes() { codes = {}; ready = { mis: false, fuel: false, cat: false, evap: false }; if (trips.length) trips[trips.length - 1].cleared = true; }
+// code decoder (SAE J2012 structure)
+const SYS = { P: "powertrain (engine, transmission)", C: "chassis (brakes, steering, suspension)", B: "body (climate, lights, airbags)", U: "network (modules not talking)" };
+const SUB = { 0: "fuel and air metering, auxiliary emission controls", 1: "fuel and air metering", 2: "fuel and air metering (injector circuits)", 3: "ignition system or misfire", 4: "auxiliary emission controls (catalyst, EVAP, EGR)", 5: "vehicle speed and idle control", 6: "computer and output circuits", 7: "transmission" };
+const KNOWN = { P0101: "mass air-flow sensor circuit range/performance", P0128: "coolant below thermostat regulating temperature", P0171: "system too lean, bank 1", P0172: "system too rich, bank 1", P0300: "random or multiple cylinder misfire detected", P0420: "catalyst system efficiency below threshold, bank 1", P0442: "EVAP system small leak detected", P0455: "EVAP system large leak detected", P0500: "vehicle speed sensor malfunction", P0606: "engine computer processor fault", P0706: "transmission range sensor circuit range/performance" };
+function decode() {
+  const s = String(ui.v.code || "").trim().toUpperCase(), m = /^([PCBU])([0-3])([0-9A-F])([0-9A-F]{2})$/.exec(s);
+  if (!m) { L.readout("#dec", { "decoded code": "type a letter P, C, B or U and four digits, e.g. P0171" }); return; }
+  const cyl = /^P030([1-9])$/.exec(s);
+  L.readout("#dec", {
+    ["1st: " + m[1]]: SYS[m[1]],
+    ["2nd: " + m[2]]: m[2] === "0" ? "generic (SAE): same on every car" : m[2] === "1" ? "manufacturer-specific" : "further range (generic or maker, see SAE J2012)",
+    ["3rd: " + m[3]]: m[1] === "P" && m[2] === "0" && SUB[m[3]] ? SUB[m[3]] : "subsystem (see the maker's or SAE list)",
+    ["4th–5th: " + m[4]]: KNOWN[s] || (cyl ? "cylinder " + cyl[1] + " misfire detected" : "the specific fault"),
+  });
+}
+function lamp(x, y, w, h, on, blink) {
+  const lit = on || (blink && Math.floor(performance.now() / 500) % 2 === 0);
+  P.rect(x, y, x + w, y + h, { color: lit ? L.col("s4") : L.col("neutral"), alpha: lit ? 0.95 : 0.6, stroke: L.col("ink2"), width: 1 });
+  P.text(blink ? "CHECK ENGINE (blinking)" : "CHECK ENGINE", x + w / 2, y + h / 2, { size: 12, weight: 700, color: lit ? L.col("ink") : L.col("ink2"), align: "center", baseline: "middle" });
+}
+function draw() {
+  P.clear();
+  const last = trips[trips.length - 1], f = FAULTS[ui.v.fault];
+  const blinkNow = loop.running && f.mon === "mis" && !ui.v.fixed;
+  lamp(-2.8, 8.9, 4.2, 1.3, milOn() && !blinkNow, blinkNow);
+  // current trip bar
+  const k = trips.length, c = cond(k);
+  P.text("trip " + (k + 1) + ": " + (c.cold ? "cold start" : "warm start") + " · " + (c.warm ? "warms up fully" : "short, stays cool") + " · " + (c.cruise ? "steady cruise" : "stop-and-go"), 1.8, 9.95, { size: 11.5, color: L.col("ink2") });
+  P.rect(1.8, 9.0, NCOL, 9.45, { color: L.col("neutral"), alpha: 0.6 });
+  if (phase > 0) P.rect(1.8, 9.0, 1.8 + (NCOL - 1.8) * phase, 9.45, { color: L.col("s1"), alpha: 0.8 });
+  // the trip grid
+  const rows = [...MONS.map(([m, lab]) => [m, lab]), ["pend", "pending code"], ["conf", "confirmed code"], ["mil", "lamp"]];
+  const first = Math.max(0, trips.length - NCOL), yTop = 7.9, rh = 1.05;
+  rows.forEach(([key, lab], j) => { const y = yTop - j * rh; P.text(lab, -2.8, y - rh / 2, { size: 11.5, align: "left", baseline: "middle", color: j < 4 && f.mon === key ? L.col("ink") : L.col("ink2"), weight: j < 4 && f.mon === key ? 700 : 400 }); });
+  for (let i = 0; i < NCOL; i++) {
+    const t = trips[first + i], x = i;
+    P.text(String(first + i + 1), x + 0.5, yTop + 0.25, { size: 10.5, align: "center", color: L.col("ink2") });
+    rows.forEach(([key], j) => {
+      const y0 = yTop - (j + 1) * rh + 0.08, y1 = yTop - j * rh - 0.08;
+      if (!t) { P.rect(x + 0.06, y0, x + 0.94, y1, { color: L.col("neutral"), alpha: 0.25 }); return; }
+      if (j < 4) {
+        const r = t.res[key], col = r === 1 ? L.col("s3") : r === -1 ? L.col("s8") : L.col("neutral");
+        P.rect(x + 0.06, y0, x + 0.94, y1, { color: col, alpha: r ? 0.8 : 0.45 });
+        P.text(r === 1 ? "✓" : r === -1 ? "✗" : "–", x + 0.5, (y0 + y1) / 2, { size: 12, align: "center", baseline: "middle", color: r ? L.col("ink") : L.col("ink2") });
+      } else if (key === "mil") {
+        P.rect(x + 0.06, y0, x + 0.94, y1, { color: t.mil || t.flash ? L.col("s4") : L.col("neutral"), alpha: t.mil || t.flash ? 0.9 : 0.35 });
+        if (t.flash) P.text("blink", x + 0.5, (y0 + y1) / 2, { size: 10.5, align: "center", baseline: "middle", color: L.col("ink") });
+      } else {
+        const list = t[key];
+        if (list.length) { P.rect(x + 0.06, y0, x + 0.94, y1, { color: key === "pend" ? L.col("s2") : L.col("s8"), alpha: key === "pend" ? 0.35 : 0.25 }); P.text(list[0], x + 0.5, (y0 + y1) / 2, { size: 10.5, align: "center", baseline: "middle", weight: 600 }); }
+      }
+      if (t.cleared && j === 0) P.text("cleared", x + 0.5, yTop + 0.75, { size: 10.5, align: "center", color: L.col("s7"), weight: 700 });
+    });
+  }
+  const s = f.code ? codes[f.code] : null, nReady = Object.values(ready).filter(Boolean).length;
+  const ff = Object.values(codes).find((q) => q.ff);
+  L.readout("#ro", {
+    "trips driven": String(trips.length),
+    "check-engine lamp": blinkNow ? "blinking (misfire now)" : milOn() ? "on" : "off",
+    "pending codes": Object.keys(codes).filter((q) => codes[q].pend).join(", ") || "none",
+    "confirmed codes": Object.keys(codes).filter((q) => codes[q].conf).join(", ") || "none",
+    "readiness": nReady + " of 4 monitors ready" + (nReady < 4 ? " (not: " + MONS.filter(([m]) => !ready[m]).map(([, l]) => l).join(", ") + ")" : ""),
+    "since the last failure": s && s.conf ? s.pass + " passing trips, " + s.warm + " warm-ups" : "–",
+    "freeze frame": ff ? ff.ff.rpm + ", load " + ff.ff.load + ", coolant " + ff.ff.coolant + ", " + ff.ff.speed + ", fuel trim " + ff.ff.trims : "none stored",
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "test passed", color: L.col("s3"), kind: "box" }, { label: "test failed", color: L.col("s8"), kind: "box" }, { label: "test did not run", color: L.col("neutral"), kind: "box" }, { label: "lamp on", color: L.col("s4"), kind: "box" }]);
+const loop = L.loop((dt) => { phase += dt * 1.2; if (phase >= 1) { phase = 0; driveTrip(); if (trips.length >= 80) { draw(); return false; } } draw(); });
+L.playButton(ui.els.play, loop, ["▶ Drive trips", "⏸ Pause"]);
+
+// mechanism flow: an air leak sets P0171, step by step
+(() => {
+  const ecu = (g, x, y, w, h, hl) => {
+    g.box(x, y, w, h, { tone: hl ? "s1" : null, text: "engine computer", glow: hl ? 1 : 0 });
+  };
+  const milBox = (g, x, y, on, blink) => g.box(x, y, 118, 34, { fill: on ? "s4" : "grid", stroke: "ink2", text: "CHECK ENGINE", size: 11, alpha: on ? 1 : 0.6, glow: on ? 1 : 0 });
+  const tripRow = (g, x, y, cells, p) => {
+    cells.forEach((cl, i) => {
+      const u = g.seg(p, i * 0.25, i * 0.25 + 0.25);
+      g.box(x + i * 64, y, 56, 30, { fill: u > 0.5 ? cl[0] : "grid", stroke: "ink2", text: u > 0.5 ? cl[1] : "trip " + (i + 1), size: 11 });
+    });
+  };
+  const port = (g, cx, cy, hl) => {
+    const w = 110, h = 44;
+    g.line([[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2 - 10, cy + h / 2], [cx - w / 2 + 10, cy + h / 2]], { color: hl ? "s1" : "ink2", lw: 2, close: true });
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 8; i++) g.dot(cx - 42 + i * 12 + (r ? 4 : 0) * 0, cy - 8 + r * 16, 3, { tone: hl ? "s1" : "ink2" });
+    g.text(cx, cy + h / 2 + 14, "16-pin port", { size: 11, color: "ink2" });
+  };
+  const steps = [
+    { how: 0, title: "The monitors watch", dur: 4.5,
+      text: "A split intake hose lets in air that the air-flow sensor never measured. The oxygen sensor reports a lean exhaust, and the fuel-system monitor watches the computer add fuel to make up for it: the long-term trim climbs to +27 %.",
+      draw(g, p) {
+        const W = g.W, H = g.H;
+        g.box(W * 0.05, H * 0.3, W * 0.22, H * 0.3, { text: "engine", sub: "λ sensor: lean" });
+        g.arrow(W * 0.05 - 4, H * 0.18, W * 0.12, H * 0.3, { p: g.seg(p, 0, 0.4), color: "s8", lw: 2.5 });
+        g.text(W * 0.05, H * 0.13, "leak: unmetered air", { size: 11, color: "s8", align: "left" });
+        ecu(g, W * 0.38, H * 0.3, W * 0.24, H * 0.3, true);
+        g.arrow(W * 0.27, H * 0.45, W * 0.38, H * 0.45, { p: g.seg(p, 0.2, 0.5), color: "s1", lw: 2 });
+        const bx = W * 0.72, bw = W * 0.2, by = H * 0.78, bh = H * 0.6, trim = 27 * g.seg(p, 0.35, 1), lim = 25;
+        g.box(bx, by - bh, bw, bh, { fill: "grid", stroke: "ink2", alpha: 0.4 });
+        g.box(bx, by - bh * trim / 35, bw, bh * trim / 35, { fill: trim > lim ? "s8" : "s2", stroke: "ink2" });
+        g.line([[bx - 6, by - bh * lim / 35], [bx + bw + 6, by - bh * lim / 35]], { color: "ink", lw: 1.5, dash: [4, 3] });
+        g.text(bx + bw / 2, by - bh - 10, "long-term trim +" + trim.toFixed(0) + " %", { size: 11.5, bold: true });
+        g.text(bx + bw / 2, by + 14, "dashed: limit (illustrative)", { size: 10.5, color: "ink2" });
+      } },
+    { how: 1, title: "Trip 1: pending code", dur: 4,
+      text: "The fuel-system test fails. Within seconds the computer stores P0171 as a pending code, with a freeze frame: 2,150 rpm, 38 % load, coolant 89 °C, 72 km/h, long-term trim +27 %. The lamp stays off: one bad trip is not proof.",
+      draw(g, p) {
+        const W = g.W, H = g.H;
+        tripRow(g, W * 0.06, H * 0.12, [["s8", "✗ fail"]], p * 4);
+        const fx = W * 0.06, fy = H * 0.3, fw = Math.max(200, W * 0.4), u = g.seg(p, 0.25, 0.6);
+        g.box(fx, fy, fw, H * 0.58, { fill: "surface", stroke: "s2", alpha: 0.3 + 0.7 * u });
+        g.text(fx + 10, fy + 16, "freeze frame (P0171)", { size: 12, bold: true, align: "left", alpha: u });
+        ["engine speed 2,150 rpm", "load 38 %", "coolant 89 °C", "road speed 72 km/h", "short-term trim +6 %", "long-term trim +27 %"].forEach((ln, i) =>
+          g.text(fx + 10, fy + 40 + i * 19, ln, { size: 11.5, align: "left", alpha: g.seg(p, 0.3 + i * 0.08, 0.4 + i * 0.08), color: i === 5 ? "s8" : "ink", bold: i === 5 }));
+        g.chip(W * 0.7, H * 0.3, "pending: P0171", { tone: "s2", alpha: g.seg(p, 0.2, 0.5) });
+        milBox(g, W * 0.7 - 59, H * 0.55, false);
+        g.text(W * 0.7, H * 0.55 + 50, "lamp off", { size: 11.5, color: "ink2" });
+      } },
+    { how: 2, title: "Trip 2: confirmed, lamp on", dur: 4,
+      text: "On the next drive the same test fails again. The code is confirmed and the check-engine lamp lights steadily. (A misfire bad enough to overheat the catalyst would make it blink once per second instead.)",
+      draw(g, p) {
+        const W = g.W, H = g.H;
+        tripRow(g, W * 0.06, H * 0.12, [["s8", "✗ fail"], ["s8", "✗ fail"]], 0.25 + p * 0.5);
+        g.chip(W * 0.7, H * 0.3, "confirmed: P0171", { tone: "s8", alpha: g.seg(p, 0.3, 0.6) });
+        milBox(g, W * 0.7 - 59, H * 0.55, g.seg(p, 0.45, 0.6) > 0.5);
+        g.text(W * 0.7, H * 0.55 + 50, g.seg(p, 0.45, 0.6) > 0.5 ? "lamp on (steady)" : "lamp off", { size: 11.5, color: "ink2" });
+      } },
+    { how: 3, title: "Reading the code", dur: 4.5,
+      text: "A reader plugged into the 16-pin port under the dashboard asks for the codes: P0171. P = powertrain, 0 = generic, 1 = fuel and air metering, 71 = system too lean, bank 1. The freeze frame says it happened warm, at a steady 72 km/h.",
+      draw(g, p) {
+        const W = g.W, H = g.H;
+        port(g, W * 0.2, H * 0.36, true);
+        g.box(W * 0.06, H * 0.62, W * 0.28, H * 0.22, { text: "code reader", sub: "P0171", tone: "s1" });
+        g.arrow(W * 0.2, H * 0.6, W * 0.2, H * 0.47, { p: g.seg(p, 0, 0.3), color: "s1", lw: 2 });
+        const parts = [["P", "powertrain"], ["0", "generic"], ["1", "fuel & air"], ["71", "too lean, bank 1"]];
+        parts.forEach(([ch, lab], i) => {
+          const u = g.seg(p, 0.25 + i * 0.15, 0.4 + i * 0.15), x = W * 0.44 + i * W * 0.135, y = H * 0.3;
+          g.box(x, y, W * 0.11, 44, { text: ch, size: 18, tone: u > 0.5 ? "s1" : null, alpha: 0.3 + 0.7 * u });
+          g.wrap(x, y + 62, lab, W * 0.12, { size: 11 });
+        });
+      } },
+    { how: 4, title: "Repair, then the lamp goes out", dur: 5,
+      text: "The mechanic replaces the split hose. On the next three trips the test passes and the lamp goes out after the third. P0171 stays in memory as a past fault until 40 warm-up cycles go by without it.",
+      draw(g, p) {
+        const W = g.W, H = g.H;
+        const cells = [["s3", "✓ pass"], ["s3", "✓ pass"], ["s3", "✓ pass"]];
+        tripRow(g, W * 0.06, H * 0.12, cells, p * 1.4);
+        const off = g.seg(p, 0.6, 0.7) > 0.5;
+        milBox(g, W * 0.7 - 59, H * 0.12, !off);
+        g.text(W * 0.7, H * 0.12 + 50, off ? "lamp off after 3 passes" : "lamp still on", { size: 11.5, color: "ink2" });
+        const n = Math.round(40 * g.seg(p, 0.7, 1));
+        const bx = W * 0.06, bw = W * 0.86, by = H * 0.5;
+        g.box(bx, by, bw, 18, { fill: "grid", stroke: "ink2", alpha: 0.5 });
+        g.box(bx, by, bw * n / 40, 18, { fill: "s3", stroke: "s3" });
+        g.text(bx + bw / 2, by + 36, n < 40 ? "warm-ups without the fault: " + n + " of 40" : "40 warm-ups: P0171 erased", { size: 11.5, bold: true });
+      } },
+  ];
+  L.flow({ title: "Watch a trouble code set and clear", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>
