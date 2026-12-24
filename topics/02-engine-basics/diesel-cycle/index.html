@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diesel engines &amp; the Diesel cycle</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="diesel-cycle">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A modern diesel's common-rail injection system holds fuel at up to about 2,000–2,500 bar while the engine runs and for a while after it stops. A jet from a leaking high-pressure pipe can cut through skin and inject fuel into the body, which needs emergency surgery. Never loosen or feel along injector pipes with the engine running; work on the injection system is a job for a qualified mechanic. Owner-level tasks are refuelling with the right fuel, keeping the AdBlue tank filled where there is one, and watching for warning lights.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A petrol engine mixes fuel and air before squeezing them, then lights the mixture with a spark. It cannot squeeze too hard, or the mixture explodes on its own (knock). Rudolf Diesel turned the problem around: squeeze only air, and squeeze it so hard that it gets hotter than the temperature at which fuel lights itself, then spray the fuel in. The fuel catches fire as it arrives and burns while the piston is already moving down, so the pressure stays roughly level instead of jumping. Since there is no mixture to knock, a diesel can use a compression ratio of 15–20 : 1 instead of 10–14 : 1, and a higher compression ratio means more of the heat becomes work. It also needs no throttle: to go faster you simply spray in more fuel, as a stove is turned up by its gas tap, not by choking its air.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Intake: the cylinder fills with air only, at about 1 bar and 300 K. There is no throttle, so it is always full.</li>
+    <li>Compression (1 → 2): the piston squeezes the air 18 times smaller, too fast for heat to escape: 57 bar and 953 K (680 °C), far above the 200–250 °C at which diesel fuel lights itself.</li>
+    <li>Injection and combustion (2 → 3): just before top dead centre the injector sprays fuel in at very high pressure. It ignites by itself and, in the ideal cycle, burns at constant pressure while the piston moves down, until the cut-off: here when the volume has doubled.</li>
+    <li>Expansion (3 → 4): after the cut-off the hot gas keeps pushing the piston down to bottom dead centre, cooling as it works.</li>
+    <li>Exhaust (4 → 1): the leftover heat leaves with the exhaust gas, and fresh air comes in.</li>
+    <li>Power is set by how much fuel is injected (the cut-off), not by a throttle. The efficiency, 63 per cent here, rises with the compression ratio and falls with the cut-off ratio.</li>
+  </ol>
+</div>
+<h2>Diesel's rational heat engine</h2>
+<p>Rudolf Diesel, a German engineer trained in refrigeration, set out to build an engine that came close to the limit Sadi Carnot had found for heat engines (see <a href="../../01-physics-for-drivers/heat-gas-laws/index.html">heat and the gas laws</a>). He patented his idea in 1892 and published it in 1893 as "Theory and construction of a rational heat engine"; his first test engine at the Maschinenfabrik Augsburg (later MAN) ran briefly in August 1893. His first plan, to burn the fuel at constant temperature, proved unworkable, and the engine that finally ran well in 1897 burnt it at roughly constant pressure instead. It turned about 26 per cent of its fuel into work, twice as much as the steam engines of the day. Diesels took over ships, lorries, locomotives and tractors; the first series-built diesel car was the Mercedes-Benz 260 D of 1936. Turbocharging (see <a href="../../03-air-fuel-spark-exhaust/turbocharger/index.html">the turbocharger</a>) and direct injection made car diesels lively from the late 1980s, and from 1997, with the Alfa Romeo 156 JTD, common-rail injection: one pump keeps a shared rail at very high pressure, and electronically switched injectors spray several small shots per cycle.</p>
+$$ T_2 = T_1\, r^{\gamma-1}, \qquad p_2 = p_1\, r^{\gamma} $$
+<span class="fx"><b>In words:</b> squeezed without losing heat, air gets hotter by the factor $r^{\gamma - 1}$ and its pressure rises by $r^{\gamma}$ (the adiabatic law from <a href="../../01-physics-for-drivers/heat-gas-laws/index.html">the gas laws page</a>). At 18 : 1 the temperature rises 3.18 times, from 300 K to 953 K, and the pressure 57 times. A petrol engine at 10 : 1 only reaches 754 K, but its mixture would knock long before 18 : 1.<span class="sym">$T_1$, $p_1$ — temperature (K) and pressure (bar) at the start of compression; $T_2$, $p_2$ — at the end of compression; $r$ — compression ratio (no unit); $\gamma$ — ratio of specific heats, 1.4 for air</span></span>
+$$ q_\text{in} = c_p\,(T_3 - T_2), \qquad r_c = \frac{V_3}{V_2} = \frac{T_3}{T_2} $$
+<span class="fx"><b>In words:</b> in the ideal Diesel cycle the fuel's heat goes in while the gas expands at constant pressure, so it is counted with the specific heat at constant pressure. Because the pressure stays level, the volume grows in the same proportion as the temperature: the cut-off ratio says how far the piston has moved when the burning stops. With $r_c$ = 2 the gas doubles its volume and its temperature, to 1,907 K, taking in 958 kJ per kilogram of air.<span class="sym">$q_\text{in}$ — heat added per kilogram of air (J/kg); $c_p$ — specific heat at constant pressure, 1,005 J/(kg·K) for air; $T_3$, $V_3$ — temperature (K) and volume (m³) at the cut-off; $V_2$ — volume at top dead centre (m³); $r_c$ — cut-off ratio (no unit)</span></span>
+$$ \eta_\text{Diesel} = 1 - \frac{1}{r^{\gamma-1}}\cdot\frac{r_c^{\gamma} - 1}{\gamma\,(r_c - 1)} $$
+<span class="fx"><b>In words:</b> the first part is the Otto cycle's efficiency (see <a href="../../02-engine-basics/otto-cycle/index.html">the Otto cycle</a>); the fraction is a penalty, always larger than 1, for adding heat while the piston is already moving away, so the late fuel gets less expansion. At 18 : 1 with $r_c$ = 2 the penalty is 1.17 and the efficiency 63.2 per cent; at the same 18 : 1 an Otto cycle would reach 68.5 per cent. The diesel wins in practice only because it can use a far higher compression ratio, and because it has no throttle.<span class="sym">$\eta_\text{Diesel}$ — ideal thermal efficiency (0 to 1); $r$ — compression ratio; $r_c$ — cut-off ratio; $\gamma$ — ratio of specific heats</span></span>
+<h2>Real diesels: no throttle, high pressure, clean-up</h2>
+<p>A petrol engine at part load closes its throttle and the pistons pull against a partial vacuum, losing pumping work (see <a href="../../02-engine-basics/four-stroke-cycle/index.html">the four-stroke cycle</a>). A diesel always breathes freely and simply injects less fuel; in the ideal cycle a smaller cut-off ratio even raises the efficiency. Its mixture is lean, and lean gas behaves more like air. Together with a compression ratio of about 15–18 : 1 in modern car diesels, this makes a diesel car use roughly a quarter to a third less fuel than a similar petrol car; a litre of diesel also holds about 12 per cent more energy than a litre of petrol (see <a href="../../13-aero-fuel-economy/energy-flow-sankey/index.html">where the energy goes</a>). The best car diesels turn more than 40 per cent of their fuel into work.</p>
+<p>The ideal cycle is only a sketch. The fuel needs a short ignition delay to evaporate and light; the fuel that has gathered by then burns almost at once, which gives the pressure a sharp spike and the diesel its clatter ("diesel knock"); small pilot injections before the main shot soften it. Real combustion is partly at constant volume and partly at constant pressure (the "dual" or Sabathé cycle), and with a turbocharger the peak pressures of a modern car diesel reach about 180–200 bar, so the engine must be heavily built. The flame burns in a spray rather than a mixed charge, which makes soot and, being hot and lean, nitrogen oxides. Modern diesels therefore carry exhaust-gas recirculation, a particulate filter that traps the soot and burns it off now and then, and a selective catalytic reduction (SCR) catalyst fed with AdBlue, a urea solution, to turn the nitrogen oxides into nitrogen and water. In the cold, the air loses too much heat to the cold walls to reach ignition temperature, so glow plugs heat the chamber before starting.</p>
+<div class="callout"><b>Common misconception</b>"Diesels are economical because diesel fuel is much richer in energy." A litre of diesel holds only about 12 per cent more energy than a litre of petrol, and per kilogram the two are almost equal. Most of the saving comes from the engine: higher compression, no throttle and lean burning.</div>
+<p><b>About the model.</b> The air-standard Diesel and Otto cycles in the same 0.50-litre cylinder (86 mm bore and stroke, as on <a href="../../02-engine-basics/otto-cycle/index.html">the Otto cycle</a> page), both starting from air at 1 bar and 300 K, with constant $\gamma$ = 1.4, $c_v$ = 718 and $c_p$ = 1,005 J/(kg·K). Both cycles get the same heat per kilogram of air, set by the diesel's cut-off ratio, so the loops compare like with like. No ignition delay, no heat loss to the walls, no friction, no pumping loss and no turbocharger: the efficiencies are upper limits, not predictions of real engines. The piston follows the real crank-slider motion, so you can see that the burn takes the piston well past top dead centre.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (diesel 18 : 1 with cut-off ratio 2, petrol 10 : 1): the diesel compresses its air to 57.2 bar and 953 K (680 °C), and its ideal efficiency is 63.2 per cent against the petrol cycle's 60.2 per cent with the same heat. Press ▶ Run and watch the flat top of the diesel loop while the piston moves down.</li>
+  <li>Tick "same compression ratio for both": the Otto cycle at 18 : 1 reaches 68.5 per cent and beats the diesel, but its peak pressure jumps to 137 bar and a real petrol mixture would knock long before. The diesel's advantage is the compression ratio it can use, not the way it burns.</li>
+  <li>Raise the cut-off ratio to 3 (a big dose of fuel, full load): the diesel's efficiency falls to 58.9 per cent. Lower it to 1.2 (light load): it climbs to 67.3 per cent, close to the Otto value at 18 : 1.</li>
+  <li>Set the diesel to 15 : 1, the low end for modern cars: at cut-off ratio 2 the efficiency is 60.4 per cent, still above the petrol engine's 60.2 per cent at 10 : 1, and the air reaches 886 K (613 °C).</li>
+</ul></div>
+<div class="refs">References: R. Diesel, "Theorie und Konstruktion eines rationellen Wärmemotors zum Ersatz der Dampfmaschinen und der heute bekannten Verbrennungsmotoren" (Springer, Berlin, 1893); R. Diesel, German patent DRP 67207 (1892); Deutsches Museum, Munich, the first functional diesel engine (Augsburg, 1897); J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapters on ideal cycles and compression-ignition engines; Y. A. Çengel and M. A. Boles, "Thermodynamics: An Engineering Approach" (McGraw-Hill), the Diesel and dual cycles; K. Reif (ed.), "Diesel Engine Management" (Bosch Professional Automotive Information, Springer Vieweg, 2014), common-rail systems; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), diesel engines and exhaust-gas treatment.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="pv"></canvas></div>
+<div class="viz"><canvas id="eta"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const RG = 287, GM = 1.4, CVA = RG / (GM - 1), CPA = CVA * GM, P1 = 1.0, T1 = 300, BORE = 0.086, STROKE = 0.086, ROD = 0.1435;
+const VD = Math.PI / 4 * BORE * BORE * STROKE;
+const cc = (V) => V * 1e6;
+function diesel(r, rc) {
+  const V1 = VD * r / (r - 1), V2 = V1 / r, V3 = rc * V2, m = P1 * 1e5 * V1 / (RG * T1);
+  const T2 = T1 * Math.pow(r, GM - 1), p2 = P1 * Math.pow(r, GM), T3 = T2 * rc, q = CPA * (T3 - T2);
+  const p4 = p2 * Math.pow(V3 / V1, GM), T4 = T3 * Math.pow(V3 / V1, GM - 1);
+  const eta = 1 - (Math.pow(rc, GM) - 1) / (GM * (rc - 1) * Math.pow(r, GM - 1));
+  return { r, rc, V1, V2, V3, m, T2, p2, T3, p3: p2, p4, T4, q, eta, W: m * q * eta };
+}
+function otto(r, q) {   // same heat per kg of air as the diesel
+  const V1 = VD * r / (r - 1), V2 = V1 / r, m = P1 * 1e5 * V1 / (RG * T1);
+  const T2 = T1 * Math.pow(r, GM - 1), p2 = P1 * Math.pow(r, GM), T3 = T2 + q / CVA, p3 = p2 * T3 / T2;
+  const eta = 1 - 1 / Math.pow(r, GM - 1);
+  return { r, V1, V2, V3: V2, m, T2, p2, T3, p3, p4: p3 / Math.pow(r, GM), eta, W: m * q * eta };
+}
+function vol(th, c) {   // crank angle in degrees (0 = TDC), real crank-slider
+  const a = STROKE / 2, t = th * Math.PI / 180, x = a * Math.cos(t) + Math.sqrt(ROD * ROD - Math.pow(a * Math.sin(t), 2));
+  return c.V2 + Math.PI / 4 * BORE * BORE * (ROD + a - x);
+}
+function cutAngle(c) { let lo = 0, hi = 180; for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (vol(mid, c) < c.V3) lo = mid; else hi = mid; } return lo; }
+// pressure on each leg: "c" compression, "e" expansion after the cut-off
+function pAt(V, c, leg) { return leg === "c" ? P1 * Math.pow(c.V1 / V, GM) : c.p3 * Math.pow(c.V3 / V, GM); }
+function loopPts(c, n) {
+  const up = [], dn = [];
+  for (let k = 0; k <= n; k++) { const V = c.V1 + (c.V2 - c.V1) * k / n; up.push([cc(V), pAt(V, c, "c")]); }
+  for (let k = 0; k <= n; k++) { const V = c.V3 + (c.V1 - c.V3) * k / n; dn.push([cc(V), pAt(V, c, "e")]); }
+  return { up, dn };
+}
+// animation along the diesel loop; a.th runs 0 .. 560 (compression, burn, expansion, exhaust pause, exhaust + intake)
+function animState(c, a) {
+  const th = a.th, cut = c.cut;
+  if (th < 180) { const V = vol(180 + th, c); return { V, p: pAt(V, c, "c"), ph: 1 }; }
+  if (th < 180 + cut) { const V = vol(th - 180, c); return { V, p: c.p2, ph: 2, burn: 1 }; }
+  if (th < 360) { const V = vol(th - 180, c); return { V, p: pAt(V, c, "e"), ph: 3 }; }
+  if (th < 380) { const u = (th - 360) / 20; return { V: c.V1, p: c.p4 + (P1 - c.p4) * u, ph: 4 }; }
+  return { V: vol(180 + (th - 380) * 2, c), p: P1, ph: 5 };
+}
+const tempCol = (T, a) => L.rgbStr(L.mix(L.hex2rgb(L.col("s1")), L.hex2rgb(L.col("s8")), L.clamp((T - 300) / 1800, 0, 1)), a * (0.35 + 0.5 * L.clamp((T - 300) / 1800, 0, 1)));
+function drawCyl(ctx, c, V, T, x0, y0, w, h, spray) {
+  const top = y0 + 6, frac = (V - c.V2) / (c.V1 - c.V2), clear = h * 0.12, py = top + clear + (h - clear) * frac;
+  ctx.save(); ctx.fillStyle = tempCol(T, 0.85); ctx.fillRect(x0, top, w, py - top);
+  if (spray) {   // fuel spray from the injector, lighting as it goes
+    ctx.fillStyle = L.rgba(L.col("s4"), 0.75); ctx.beginPath(); ctx.moveTo(x0 + w / 2, top);
+    ctx.lineTo(x0 + w / 2 - w * 0.42 * spray, top + Math.min(py - top, 26) * spray); ctx.lineTo(x0 + w / 2 + w * 0.42 * spray, top + Math.min(py - top, 26) * spray); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = L.col("ink2"); ctx.fillRect(x0 - 2, py, w + 4, 12); ctx.fillRect(x0 + w / 2 - 3, py + 12, 6, 14); ctx.fillRect(x0 + w / 2 - 4, top - 10, 8, 10);
+  ctx.strokeStyle = L.col("ink"); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, top + h + 30); ctx.lineTo(x0, top); ctx.lineTo(x0 + w, top); ctx.lineTo(x0 + w, top + h + 30); ctx.stroke();
+  ctx.restore();
+}
+const PV = new L.Plot("#pv", { height: 300, xlim: [0, 600], ylim: [0, 80], pad: { l: 52, b: 34 } });
+const ETA = new L.Plot("#eta", { height: 190, xlim: [4, 24], ylim: [0, 0.8], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  rd: { label: "diesel compression ratio", min: 12, max: 24, step: 0.5, value: 18, fmt: (v) => v.toFixed(1) + " : 1" },
+  rc: { label: "diesel cut-off ratio rc (how long the fuel burns)", min: 1.2, max: 3.5, step: 0.1, value: 2, fmt: (v) => v.toFixed(1) },
+  ro: { label: "petrol (Otto) compression ratio", min: 6, max: 14, step: 0.5, value: 10, fmt: (v) => v.toFixed(1) + " : 1" },
+  same: { type: "check", label: "same compression ratio for both", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Run", primary: true, id: "play" }] },
+}, () => { anim = null; draw(); });
+let anim = null;
+function cycles() { const d = diesel(ui.v.rd, ui.v.rc); d.cut = cutAngle(d); const o = otto(ui.v.same ? ui.v.rd : ui.v.ro, d.q); return { d, o }; }
+function draw() {
+  const { d, o } = cycles();
+  PV.setLimits([0, 600], [0, Math.max(30, Math.max(d.p3, o.p3) * 1.12)]);
+  PV.clear().axes({ xlabel: "cylinder volume (cm³)", ylabel: "pressure (bar)" });
+  const ol = loopPts(o, 100), dl = loopPts(d, 100), cx = PV.ctx;
+  cx.save(); cx.beginPath(); ol.up.concat(ol.dn).forEach(([x, y], k) => k ? cx.lineTo(PV.X(x), PV.Y(y)) : cx.moveTo(PV.X(x), PV.Y(y))); cx.closePath(); cx.fillStyle = L.rgba(L.col("s1"), 0.1); cx.fill(); cx.restore();
+  PV.polyline(ol.up, { color: L.col("s1"), width: 1.5, dash: [5, 4] }); PV.polyline(ol.dn, { color: L.col("s1"), width: 1.5, dash: [5, 4] });
+  PV.line([cc(o.V2), cc(o.V2)], [o.p2, o.p3], { color: L.col("s1"), width: 1.5, dash: [5, 4] });
+  cx.save(); cx.beginPath(); dl.up.concat(dl.dn).forEach(([x, y], k) => k ? cx.lineTo(PV.X(x), PV.Y(y)) : cx.moveTo(PV.X(x), PV.Y(y))); cx.closePath(); cx.fillStyle = L.rgba(L.col("s2"), 0.22); cx.fill(); cx.restore();
+  PV.polyline(dl.up, { color: L.col("s2"), width: 2.5 });
+  PV.line([cc(d.V2), cc(d.V3)], [d.p2, d.p2], { color: L.col("s8"), width: 3 });
+  PV.polyline(dl.dn, { color: L.col("s2"), width: 2.5 });
+  PV.line([cc(d.V1), cc(d.V1)], [d.p4, P1], { color: L.col("s7"), width: 2.5 });
+  PV.text("cut-off", cc(d.V3), d.p3, { dx: 6, dy: -10, size: 11, color: L.col("s8"), align: "left" });
+  let V = d.V1, T = T1, spray = 0;
+  if (anim) { const s = animState(d, anim); V = s.V; T = s.p * 1e5 * V / (d.m * RG); if (s.ph === 5) T = 0.5 * (d.T4 + T1); if (s.ph === 2) spray = 1; PV.dot(cc(V), s.p, { r: 7, color: L.col("s4") }); }
+  drawCyl(cx, d, V, T, PV.W - 64, 10, 34, 100, spray);
+  ETA.clear().axes({ xlabel: "compression ratio r", ylabel: "ideal efficiency", yfmt: (v) => Math.round(v * 100) + " %" });
+  ETA.rect(10, 0, 14, 0.8, { color: L.col("s4"), alpha: 0.13 }); ETA.text("petrol cars", 12, 0.06, { size: 10.5, align: "center", color: L.col("ink2") });
+  ETA.rect(15, 0, 20, 0.8, { color: L.col("s7"), alpha: 0.1 }); ETA.text("diesel cars", 17.5, 0.06, { size: 10.5, align: "center", color: L.col("ink2") });
+  ETA.fn((r) => 1 - Math.pow(r, 1 - GM), { from: 4, to: 24, color: L.col("s1"), width: 2 });
+  ETA.fn((r) => diesel(r, ui.v.rc).eta, { from: 4, to: 24, color: L.col("s2"), width: 2.5 });
+  ETA.dot(o.r, o.eta, { r: 6, color: L.col("s1") }); ETA.dot(d.r, d.eta, { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "diesel efficiency": L.pct(d.eta, 1), "petrol (Otto) efficiency": L.pct(o.eta, 1),
+    "diesel: end of compression": d.p2.toFixed(1) + " bar, " + Math.round(d.T2) + " K (" + Math.round(d.T2 - 273.15) + " °C)",
+    "diesel: at cut-off": Math.round(d.T3).toLocaleString("en-US") + " K", "heat added": Math.round(d.q / 1000) + " kJ/kg",
+    "work per cycle (diesel / Otto)": Math.round(d.W) + " J / " + Math.round(o.W) + " J",
+  });
+}
+PV.ondraw = draw; ETA.ondraw = draw;
+L.legend("#leg", [{ label: "diesel loop", color: L.col("s2"), kind: "line" }, { label: "fuel burning (constant pressure)", color: L.col("s8"), kind: "line" }, { label: "exhaust", color: L.col("s7"), kind: "line" }, { label: "Otto loop, same heat", color: L.col("s1"), kind: "dash" }, { label: "Otto efficiency", color: L.col("s1"), kind: "line" }, { label: "diesel efficiency at your rc", color: L.col("s2"), kind: "line" }]);
+const loop = L.loop((dt) => { if (!anim) anim = { th: 0 }; anim.th += 90 * dt; if (anim.th >= 560) { anim = null; draw(); return false; } draw(); });
+L.playButton(ui.els.play, loop, ["▶ Run", "⏸ Pause"]);
+function init() { anim = null; }
+
+// mechanism flow: one ideal Diesel cycle at 18 : 1 with cut-off ratio 2
+(() => {
+  const c = diesel(18, 2); c.cut = cutAngle(c);
+  const f0 = (x) => Math.round(x).toLocaleString("en-US"), f1 = (x) => x.toFixed(1), { up, dn } = loopPts(c, 60);
+  const frame = (g, hl, opt) => {
+    opt = opt || {};
+    const x0 = 56, x1 = g.W * 0.66, y0 = 26, y1 = g.H - 40, X = (v) => x0 + (x1 - x0) * v / 560, Y = (p) => y1 - (y1 - y0) * p / 65;
+    g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1 });
+    g.text(x0 - 6, y0 - 12, "p (bar)", { size: 11, color: "ink2", align: "left" }); g.text(x1, y1 + 16, "V (cm³)", { size: 11, color: "ink2", align: "right" });
+    [0, 20, 40, 60].forEach((p) => g.text(x0 - 6, Y(p), String(p), { size: 10.5, color: "ink2", align: "right" }));
+    [0, 200, 400].forEach((v) => g.text(X(v), y1 + 14, String(v), { size: 10.5, color: "ink2" }));
+    const P = (a) => a.map(([v, p]) => [X(v), Y(p)]);
+    if (opt.area) g.line(P(up.concat(dn)), { fill: g.a("s3", 0.25 * opt.area), close: true, color: "s3", lw: 0.5 });
+    const segs = [[P(up), "s1"], [[[X(cc(c.V2)), Y(c.p2)], [X(cc(c.V3)), Y(c.p3)]], "s8"], [P(dn), "s2"], [[[X(cc(c.V1)), Y(c.p4)], [X(cc(c.V1)), Y(P1)]], "s7"]];
+    segs.forEach(([pts, tone], k) => { const on = hl === k + 1 || hl === 9; g.line(pts, { color: g.a(tone, 0.22), lw: 2 }); if (on) g.line(opt.partial && hl === k + 1 ? pts.slice(0, Math.max(2, Math.ceil(pts.length * opt.partial))) : pts, { color: tone, lw: 3.5 }); });
+    [[1, c.V1, P1, -12, 10], [2, c.V2, c.p2, -12, 0], [3, c.V3, c.p3, 10, -10], [4, c.V1, c.p4, 12, -8]].forEach(([k, V, p, dx, dy]) => { g.dot(X(cc(V)), Y(p), 3.5, { tone: "ink" }); g.text(X(cc(V)) + dx, Y(p) + dy, String(k), { size: 12, bold: true }); });
+    return { X, Y };
+  };
+  const cyl = (g, V, T, spray) => drawCyl(g.ctx, c, V, T, g.W * 0.78, 24, Math.min(70, g.W * 0.1), g.H * 0.5, spray);
+  const Tof = (V, p) => p * 1e5 * V / (c.m * RG);
+  const tlab = (g, T) => g.text(g.W * 0.78 + Math.min(70, g.W * 0.1) / 2, 24 + g.H * 0.5 + 56, f0(T) + " K", { size: 12, bold: true });
+  const steps = [
+    { how: 0, title: "Intake: air only", dur: 3, text: "No throttle: the cylinder fills completely with " + f0(cc(c.V1)) + " cm³ of air (0.61 g) at 1 bar and 300 K. No fuel yet.",
+      draw(g, p) { const F = frame(g, 0); g.dot(F.X(cc(c.V1)), F.Y(P1), 7, { tone: "s4" }); cyl(g, c.V1, T1, 0); tlab(g, T1); } },
+    { how: 1, title: "Compression 1 → 2", dur: 4, text: "The piston squeezes the air 18 times smaller: " + f1(c.p2) + " bar and " + f0(c.T2) + " K (680 °C), hot enough to light diesel fuel several times over.",
+      draw(g, p) { const F = frame(g, 1, { partial: p }); const V = c.V1 + (c.V2 - c.V1) * p, pp = pAt(V, c, "c"); g.dot(F.X(cc(V)), F.Y(pp), 7, { tone: "s4" }); cyl(g, V, Tof(V, pp), 0); tlab(g, Tof(V, pp)); } },
+    { how: 2, title: "Injection: burning at constant pressure", dur: 4.5, text: "Fuel sprayed in at top dead centre lights by itself and burns while the piston moves down, " + Math.round(c.cut) + "° of crank rotation, until the volume has doubled: the pressure stays at " + f1(c.p2) + " bar and the gas heats to " + f0(c.T3) + " K.",
+      draw(g, p) { const F = frame(g, 2, { partial: p }); const V = c.V2 + (c.V3 - c.V2) * p; g.dot(F.X(cc(V)), F.Y(c.p2), 7, { tone: "s4" }); cyl(g, V, Tof(V, c.p2), 0.4 + 0.6 * p); tlab(g, Tof(V, c.p2)); g.chip(F.X(250), F.Y(62), "+ " + f0(c.m * c.q) + " J of heat", { tone: "s8", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 3, title: "Expansion 3 → 4", dur: 4, text: "After the cut-off the hot gas keeps pushing the piston to bottom dead centre and cools as it works, to " + f1(c.p4) + " bar and " + f0(c.T4) + " K.",
+      draw(g, p) { const F = frame(g, 3, { partial: p }); const V = c.V3 + (c.V1 - c.V3) * p, pp = pAt(V, c, "e"); g.dot(F.X(cc(V)), F.Y(pp), 7, { tone: "s4" }); cyl(g, V, Tof(V, pp), 0); tlab(g, Tof(V, pp)); } },
+    { how: 4, title: "Exhaust 4 → 1", dur: 3.5, text: "At bottom dead centre the leftover heat, " + f0(c.m * c.q * (1 - c.eta)) + " J, leaves with the exhaust gas, and fresh air at 300 K comes in for the next cycle.",
+      draw(g, p) { const F = frame(g, 4, { partial: p }); const pp = c.p4 + (P1 - c.p4) * p; g.dot(F.X(cc(c.V1)), F.Y(pp), 7, { tone: "s4" }); cyl(g, c.V1, c.T4 + (T1 - c.T4) * p, 0); tlab(g, c.T4 + (T1 - c.T4) * p); g.chip(F.X(420), F.Y(30), "− " + f0(c.m * c.q * (1 - c.eta)) + " J to the exhaust", { tone: "s7", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 5, title: "Work and efficiency", dur: 4.5, text: "The green area is the net work, " + f0(c.W) + " J of the " + f0(c.m * c.q) + " J of heat: " + (c.eta * 100).toFixed(1) + " per cent. More fuel (a later cut-off) gives more work but a lower efficiency; less fuel, no throttle needed.",
+      draw(g, p) { const F = frame(g, 9, { area: p }); g.chip(F.X(330), F.Y(40), "W = " + f0(c.W) + " J  ·  η = " + (c.eta * 100).toFixed(1) + " %", { tone: "s3", alpha: g.seg(p, 0.3, 0.8) }); cyl(g, c.V1, T1, 0); tlab(g, T1); } },
+  ];
+  L.flow({ title: "Watch one ideal Diesel cycle", steps, height: (w) => Math.max(300, Math.min(380, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

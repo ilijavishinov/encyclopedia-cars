@@ -187,6 +187,21 @@ window.TOPICS = [
   { slug: "weight-transfer", cat: "phys", year: null, title: "Centre of gravity & weight transfer",
     who: "", paper: "",
     blurb: "Braking, accelerating and cornering shift load between the wheels by mass × acceleration × CG height ÷ wheelbase (or track), and that changes how much grip each tyre has." },
+  { slug: "pressure-hydraulics", cat: "phys", year: 1653, title: "Pressure & hydraulics",
+    who: "Blaise Pascal (1653); Joseph Bramah (1795)", paper: "Traité de l'équilibre des liqueurs (written about 1653, printed 1663)",
+    blurb: "Push on a trapped liquid and the pressure rises everywhere at once, so a small piston can drive a big one with many times the force, but over a proportionally shorter distance." },
+  { slug: "heat-gas-laws", cat: "phys", year: 1824, title: "Heat, gas laws & heat engines",
+    who: "Robert Boyle (1662); Jacques Charles and Joseph Louis Gay-Lussac (1802); Sadi Carnot (1824)", paper: "Réflexions sur la puissance motrice du feu (1824)",
+    blurb: "Squeeze a gas and it heats up, heat it and its pressure rises; a heat engine turns part of the heat into work and must throw the rest away." },
+  { slug: "diesel-cycle", cat: "engine", year: 1893, title: "Diesel engines & the Diesel cycle",
+    who: "Rudolf Diesel (1893)", paper: "Theorie und Konstruktion eines rationellen Wärmemotors (1893)",
+    blurb: "A diesel squeezes air alone until it is hot enough to light the fuel sprayed into it, runs without a throttle and uses a high compression ratio, which makes it efficient." },
+  { slug: "voltage-current-resistance", cat: "phys", year: 1827, title: "Voltage, current & resistance",
+    who: "Georg Simon Ohm (1827)", paper: "Die galvanische Kette, mathematisch bearbeitet (1827)",
+    blurb: "Ohm's law and electrical power explain why starter cables are thick, why a corroded connector dims a lamp and why a fuse blows." },
+  { slug: "magnetism-induction", cat: "phys", year: 1831, title: "Magnetism & induction",
+    who: "Hans Christian Ørsted (1820); Michael Faraday (1831); Heinrich Lenz (1834)", paper: "Experimental Researches in Electricity (1832)",
+    blurb: "A current makes a magnetic field, and a changing field makes a voltage: the idea behind starter solenoids, ignition coils, alternators, motors and the sensors that count a wheel's teeth." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

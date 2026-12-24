@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressure &amp; hydraulics</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="pressure-hydraulics">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A hydraulic jack lifts a car with this trick, but its seals can leak and let the car down without warning, and a car can roll or slip off it. Use a jack only on firm, level ground, at the maker's jacking points, with the handbrake on and a wheel chocked, and never put any part of your body under a car held only by a jack: put it on axle stands first (see <a href="../../14-maintenance-diagnostics/wheel-change-torque/index.html">changing a wheel</a>). Brake and clutch hydraulics are safety-critical and are a job for a qualified mechanic; this page explains how they work.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Pressure is force spread over an area: how hard every square centimetre is pushed. A liquid such as brake fluid or oil hardly squeezes at all, so if you push on it in a closed system it does not get smaller: it passes your push on, at once and undiminished, to every wall and every piston it touches. A small piston makes a high pressure with a modest force, because its area is small. A big piston feels that same pressure on every one of its many square centimetres, so it pushes with many times the force. It is a lever made of liquid, and it obeys the same bargain as a lever: what you win in force you pay in distance. The fluid the small piston pushes out has to fill the big cylinder, so the big piston moves only a fraction as far.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>You push the small input piston with a force $F_1$; the liquid under it gets a pressure $p = F_1/A_1$: 400 N on a 20 mm piston makes 12.7 bar.</li>
+    <li>Because the liquid hardly compresses, that pressure is the same everywhere in it, in every pipe and corner, pushing at right angles on every surface (Pascal's law).</li>
+    <li>On the big output piston the same pressure acts on a larger area and makes a larger force, $F_2 = p\,A_2$: nine times larger for a piston three times as wide.</li>
+    <li>The volume pushed out of the small cylinder is the volume that arrives in the big one, so the big piston moves nine times less far. Force times distance, the work, is the same on both sides.</li>
+    <li>A bubble of air spoils it: air does squash, so part of the input stroke goes into squeezing the bubble before the output moves at all. This is the "spongy" brake pedal.</li>
+  </ol>
+</div>
+<h2>Pascal's "machine for multiplying forces"</h2>
+<p>The French mathematician Blaise Pascal described the principle in his "Treatise on the equilibrium of liquids", written around 1653 and printed in 1663, after his death. He pictured a vessel full of water closed by two pistons, one a hundred times the area of the other: one man pushing the small piston, he wrote, holds back a hundred men pushing the big one. He called it a new kind of machine for multiplying forces. It took the precise engineering of the industrial age to build one that did not leak: Joseph Bramah patented his hydraulic press in 1795. The SI unit of pressure, the pascal (one newton per square metre), carries Pascal's name; it is tiny, so cars use the bar (100,000 Pa, about the air pressure at sea level) and in North America the psi (pound per square inch; 1 bar = 14.5 psi).</p>
+<p>A car is full of Pascal's machine. The <a href="../../08-brakes/brake-hydraulics/index.html">brakes</a> turn a push on the pedal into fluid pressure and back into clamping force at all four wheels; many <a href="../../05-drivetrain/clutch/index.html">clutches</a> are worked by a small master and slave cylinder in the same way; hydraulic <a href="../../07-suspension-steering/rack-and-pinion/index.html">power steering</a> lets a pump's pressure push on a piston in the rack; the engine's oil pressure (<a href="../../04-oil-cooling-engine-management/lubrication-oil/index.html">lubrication and oil</a>) pumps up the hydraulic lash adjusters of the <a href="../../02-engine-basics/camshaft-valvetrain/index.html">valvetrain</a>; and the workshop's jacks and lifts raise whole cars with it.</p>
+$$ p = \frac{F_1}{A_1}, \qquad A = \frac{\pi d^2}{4} $$
+<span class="fx"><b>In words:</b> pressure is force divided by the area it is spread over. A 20 mm piston has an area of 314 mm² (3.14 cm²); 400 N on it gives 1.27 N per mm², which is 1.27 million pascals or 12.7 bar (185 psi). Because the area grows with the square of the diameter, halving a piston's diameter quarters its area and quadruples the pressure for the same push.<span class="sym">$p$ — pressure (Pa = N/m²; 1 bar = 100,000 Pa = 14.5 psi); $F_1$ — force on the input piston (N); $A_1$ — area of the input piston (m², here in mm²); $d$ — piston diameter (m)</span></span>
+$$ F_2 = p\,A_2 = F_1\,\frac{A_2}{A_1} = F_1 \left(\frac{d_2}{d_1}\right)^2 $$
+<span class="fx"><b>In words:</b> the output force is the pressure times the output piston's area, so the force is multiplied by the ratio of the two areas, which is the square of the ratio of the diameters. A 60 mm piston fed by a 20 mm one pushes 3 × 3 = 9 times harder: 3,600 N from 400 N, enough to hold up 367 kg. Pascal's law says nothing about the shape of the pipe between them: it can be long, thin and bent round corners.<span class="sym">$F_2$ — force of the output piston (N); $A_2$ — area of the output piston (m²); $d_1$, $d_2$ — diameters of the input and output pistons (m)</span></span>
+$$ A_1\, s_1 = A_2\, s_2 \quad\Rightarrow\quad F_1\, s_1 = F_2\, s_2 $$
+<span class="fx"><b>In words:</b> the liquid is not created or destroyed, so the volume the input piston sweeps (area times travel) is the volume the output piston makes room for. With nine times the area, the output moves one ninth as far: 40 mm in, 4.4 mm out. Multiply by the forces and the work in equals the work out, 16 J on each side: hydraulics multiplies force, never energy. A real system loses a little to seal friction.<span class="sym">$s_1$, $s_2$ — travel of the input and output pistons (m); $F s$ — work (J = N·m)</span></span>
+$$ V_\text{air} = V_0\,\frac{p_\text{atm}}{p_\text{atm} + p} $$
+<span class="fx"><b>In words:</b> a gas bubble shrinks in proportion to the absolute pressure on it (Boyle's law, see <a href="../../01-physics-for-drivers/heat-gas-laws/index.html">heat and the gas laws</a>). At 12.7 bar above the atmosphere it is squeezed to 1/13.7 of its size, so almost its whole volume has to be pushed in by the input piston before the output piston can start to move. At 12.7 bar each cubic centimetre of air costs about 3 mm of travel on a 20 mm piston; at the 35 bar that the same 400 N makes on a 12 mm piston, 8.6 mm.<span class="sym">$V_0$ — bubble volume at atmospheric pressure (m³); $V_\text{air}$ — its volume under pressure (m³); $p_\text{atm}$ — atmospheric pressure, 1.013 bar; $p$ — gauge pressure in the liquid (bar)</span></span>
+<h2>Gauge pressure and absolute pressure</h2>
+<p>A gauge reads pressure above the air around it, because the air pushes on both sides of its mechanism. That is "gauge pressure", and it is what every number on this page means unless it says otherwise. A tyre at 2.3 bar on the gauge holds air at 3.3 bar absolute, the gauge reading plus the 1 bar of the atmosphere. The gas laws need the absolute value, which is why a tyre's pressure changes by less than you might expect when it warms up (worked through on <a href="../../01-physics-for-drivers/heat-gas-laws/index.html">heat and the gas laws</a>).</p>
+<p>"The same everywhere" also ignores the liquid's own weight. Going down 1 m in brake fluid adds about 0.1 bar ($\rho g h$ with a density of 1,050 kg/m³), next to the 40–100 bar of a firm stop: negligible in a car, but it is the whole story in the ocean or a water tower.</p>
+<div class="callout"><b>Common misconception</b>"Hydraulics gives you extra energy." It gives you extra force and takes the same factor back in distance. A trolley jack lifts two tonnes with one hand only because you pump the handle many times for every centimetre the car rises; a brake pedal moves about 30 mm so that the pads can move a fraction of a millimetre.</div>
+<p><b>About the model.</b> Two frictionless pistons joined by a pipe full of a liquid that does not compress at all, pushed slowly (no flow losses and no inertia). The input piston always travels 40 mm, and the output piston carries the largest load the pressure can hold up. The air bubble follows Boyle's law at constant temperature, starting from atmospheric pressure (1.013 bar). With air in the pipe the work in is larger than the work out: the difference is stored in the squeezed bubble and comes back when you let go. Real systems also lose a little travel to flexing hoses and seals; see <a href="../../08-brakes/brake-hydraulics/index.html">brake hydraulics</a> for a full brake system.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (400 N on a 20 mm piston, 60 mm output piston): 12.7 bar (185 psi) everywhere in the liquid, both gauges agree, and the output pushes 3,600 N, nine times the input, enough for 367 kg. Press ▶ Push: the 40 mm stroke lifts the output only 4.4 mm, and both sides do 16 J of work.</li>
+  <li>Make the output piston 120 mm: the force multiplies by 36, to 14,400 N (1,468 kg), but the output now moves only 1.1 mm. The pressure does not change: it is set by the input alone.</li>
+  <li>Back at 60 mm, choose a 3 cm³ air bubble and press ▶ Push: the pressure (lower chart) creeps up over the first 8.8 mm of the stroke while the output stands still, and the output's travel falls from 4.4 to 3.5 mm.</li>
+  <li>Keep the bubble and make the input piston 12 mm: the pressure rises to 35.4 bar, but the bubble now eats 25.8 mm of the 40 mm stroke. A small master piston makes a high pressure and a long, soft pedal when there is air in the system.</li>
+</ul></div>
+<div class="refs">References: B. Pascal, "Traité de l'équilibre des liqueurs et de la pesanteur de la masse de l'air" (Paris, 1663); J. Bramah, British patent no. 2045 (1795), the hydraulic press; D. Halliday, R. Resnick and J. Walker, "Fundamentals of Physics" (Wiley), chapter on fluids (Pascal's principle, hydrostatic pressure); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), chapters on fluid mechanics and on brake systems; BIPM, "The International System of Units (SI)" (9th ed., 2019), the pascal and the bar.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="pc"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const PA = 1.01325, STROKE = 40, G0 = 9.81;
+const area = (d) => Math.PI * d * d / 4;   // mm²
+function solve(o) {   // o: F1 (N), d1, d2 (mm), air (cm³)
+  const A1 = area(o.d1), A2 = area(o.d2), p = o.F1 / A1 * 10;   // N/mm² -> bar
+  const F2 = p / 10 * A2, V0 = o.air * 1000, dV = V0 * p / (PA + p), lost = dV / A1;
+  const move = Math.max(0, STROKE - lost), s2 = move * A1 / A2;
+  const Wb = V0 > 0 ? PA * (V0 * Math.log(V0 / (V0 - dV)) - dV) * 1e-4 : 0;   // bar·mm³ -> J
+  return { F1: o.F1, d1: o.d1, d2: o.d2, A1, A2, p, F2, V0, dV, lost, s2, Win: Wb + o.F1 * move / 1000, Wout: F2 * s2 / 1000, Wb };
+}
+function at(c, s) {   // state after s mm of input travel
+  if (s < c.lost) { const v = s * c.A1; return { s, p: PA * v / (c.V0 - v), s2: 0, vb: c.V0 - v }; }
+  return { s, p: c.p, s2: (s - c.lost) * c.A1 / c.A2, vb: c.V0 - c.dV };
+}
+const fN = (x) => Math.round(x).toLocaleString("en-US");
+// the scene in millimetres: pipe at the bottom, input cylinder at x = 70, output cylinder at x = 220
+function scene(ctx, ox, oy, sc, c, st, opt) {
+  opt = opt || {};
+  const X = (x) => ox + x * sc, Y = (y) => oy - y * sc, x1 = 70, x2 = 220, r1 = c.d1 / 2, r2 = c.d2 / 2;
+  const yIn = 100 - st.s, yOut = 60 + st.s2, ink = L.col("ink"), ink2 = L.col("ink2");
+  ctx.save();
+  ctx.fillStyle = L.rgba(L.col("s1"), 0.2 + 0.45 * Math.min(1, st.p / 40));
+  ctx.fillRect(X(x1 - r1), Y(22), X(x2 + r2) - X(x1 - r1), Y(10) - Y(22));
+  ctx.fillRect(X(x1 - r1), Y(yIn), 2 * r1 * sc, Y(22) - Y(yIn));
+  ctx.fillRect(X(x2 - r2), Y(yOut), 2 * r2 * sc, Y(22) - Y(yOut));
+  if (opt.wave != null) {   // pressure front running through the liquid
+    const u = opt.wave, xs = x1 + (x2 - x1) * u;
+    ctx.fillStyle = L.rgba(L.col("s4"), 0.55);
+    ctx.fillRect(X(x1 - r1), Y(22), X(Math.min(xs, x2 + r2)) - X(x1 - r1), Y(10) - Y(22));
+    ctx.fillRect(X(x1 - r1), Y(yIn), 2 * r1 * sc, Y(22) - Y(yIn));
+    if (u >= 1) ctx.fillRect(X(x2 - r2), Y(yOut), 2 * r2 * sc, Y(22) - Y(yOut));
+  }
+  if (c.V0 > 0) {   // air bubble in the pipe
+    const rb = 5.6 * Math.cbrt(st.vb / 6000);
+    ctx.fillStyle = L.col("surface"); ctx.strokeStyle = ink2; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(X(150), Y(16), Math.max(1.5, rb * sc), 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+  ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.moveTo(X(x1 - r1), Y(140)); ctx.lineTo(X(x1 - r1), Y(10)); ctx.lineTo(X(x2 + r2), Y(10)); ctx.lineTo(X(x2 + r2), Y(125));
+  ctx.moveTo(X(x2 - r2), Y(125)); ctx.lineTo(X(x2 - r2), Y(22)); ctx.lineTo(X(x1 + r1), Y(22)); ctx.lineTo(X(x1 + r1), Y(140)); ctx.stroke();
+  // input piston, rod and force arrow
+  ctx.fillStyle = ink2; ctx.fillRect(X(x1 - r1), Y(yIn + 8), 2 * r1 * sc, 8 * sc); ctx.fillRect(X(x1) - 2.5, Y(yIn + 48), 5, 40 * sc);
+  const fa = opt.fIn != null ? opt.fIn : 1, ay = yIn + 48;
+  ctx.strokeStyle = L.col("s2"); ctx.fillStyle = L.col("s2"); ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(X(x1), Y(ay + 6 + 30 * fa)); ctx.lineTo(X(x1), Y(ay + 6)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X(x1), Y(ay + 1)); ctx.lineTo(X(x1) - 6, Y(ay + 1) - 9); ctx.lineTo(X(x1) + 6, Y(ay + 1) - 9); ctx.fill();
+  ctx.font = "600 12px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText("F₁ = " + fN(c.F1 * (opt.fIn != null ? opt.fIn : st.p / c.p)) + " N", X(x1 + r1) + 6, Y(ay + 24));
+  // output piston, load and its force
+  ctx.fillStyle = ink2; ctx.fillRect(X(x2 - r2), Y(yOut + 10), 2 * r2 * sc, 10 * sc);
+  const bw = Math.min(70, Math.max(34, 2 * r2 - 6));
+  ctx.fillStyle = L.rgba(L.col("s7"), 0.3); ctx.strokeStyle = L.col("s7"); ctx.lineWidth = 1.5; ctx.strokeRect(X(x2 - bw / 2), Y(yOut + 40), bw * sc, 30 * sc); ctx.fillRect(X(x2 - bw / 2), Y(yOut + 40), bw * sc, 30 * sc);
+  ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.font = "600 12px system-ui, sans-serif";
+  ctx.fillText(fN(c.F2 / G0) + " kg", X(x2), Y(yOut + 25));
+  ctx.fillStyle = L.col("s3"); ctx.textAlign = "center";
+  ctx.fillText("F₂ = " + fN(c.F2 * (st.p / c.p)) + " N", X(x2), Y(yOut + 50));
+  // two gauges on the pipe: the same reading
+  [98, 142].forEach((gx) => {
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(gx), Y(22)); ctx.lineTo(X(gx), Y(33)); ctx.stroke();
+    const R = 9 * sc, cy = Y(33) - R;
+    ctx.fillStyle = L.col("surface"); ctx.beginPath(); ctx.arc(X(gx), cy, R, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    const a = Math.PI * (0.75 + 1.5 * Math.min(1, st.p / 50));
+    ctx.strokeStyle = L.col("s8"); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(gx), cy); ctx.lineTo(X(gx) + R * 0.8 * Math.cos(a), cy + R * 0.8 * Math.sin(a)); ctx.stroke();
+    ctx.fillStyle = ink; ctx.font = "600 11px system-ui, sans-serif"; ctx.fillText(st.p.toFixed(1) + " bar", X(gx), cy - R - 9);
+  });
+  ctx.restore();
+}
+const P = new L.Plot("#c", { height: 300 });
+const PC = new L.Plot("#pc", { height: 190, xlim: [0, STROKE], ylim: [0, 20], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  F1: { label: "force on the input piston F₁", min: 50, max: 600, step: 10, value: 400, fmt: (v) => v + " N" },
+  d1: { label: "input piston diameter d₁", min: 10, max: 30, step: 1, value: 20, fmt: (v) => v + " mm" },
+  d2: { label: "output piston diameter d₂", min: 30, max: 120, step: 2, value: 60, fmt: (v) => v + " mm" },
+  air: { type: "select", label: "air trapped in the pipe", options: { 0: "none", 1: "1 cm³ bubble", 3: "3 cm³ bubble", 6: "6 cm³ bubble" }, value: "0" },
+  btns: { type: "buttons", items: [{ label: "▶ Push", primary: true, id: "play" }] },
+}, () => { u = 1; draw(); });
+let u = 1;   // fraction of the stroke done (1 = finished picture)
+const cur = () => solve({ F1: ui.v.F1, d1: ui.v.d1, d2: ui.v.d2, air: +ui.v.air });
+function draw() {
+  const c = cur(), st = at(c, u * STROKE);
+  P.clear();
+  const sc = Math.min(P.W / 260, (P.H - 6) / 185);
+  scene(P.ctx, (P.W - 260 * sc) / 2 - 38 * sc, P.H - 4, sc, c, st);
+  // pressure against input travel
+  PC.setLimits([0, STROKE], [0, Math.max(5, c.p * 1.25)]);
+  PC.clear().axes({ xlabel: "input piston travel (mm)", ylabel: "pressure (bar)" });
+  PC.line([0, 0, STROKE], [0, c.p, c.p], { color: L.col("ink2"), width: 1.5, dash: [5, 4] });
+  if (c.V0 > 0) { const xs = L.linspace(0, c.lost * 0.999, 80); PC.line(xs.concat([c.lost, STROKE]), xs.map((s) => at(c, s).p).concat([c.p, c.p]), { color: L.col("s2"), width: 2.5 }); }
+  else PC.line([0, STROKE], [c.p, c.p], { color: L.col("s2"), width: 2.5 });
+  PC.dot(st.s, st.p, { r: 6, color: L.col("s8") });
+  L.readout("#ro", {
+    "pressure (everywhere)": c.p.toFixed(1) + " bar (" + fN(c.p * 14.5038) + " psi)",
+    "output force F₂": fN(c.F2) + " N (" + fN(c.F2 / G0) + " kg)", "force ratio A₂/A₁": "× " + L.fmt(c.A2 / c.A1, 2),
+    "output travel": c.s2.toFixed(1) + " mm (input 40 mm)", "travel lost to air": c.lost.toFixed(1) + " mm",
+    "work in / out": c.Win.toFixed(1) + " J / " + c.Wout.toFixed(1) + " J",
+  });
+}
+P.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "pressure as you push", color: L.col("s2"), kind: "line" }, { label: "no air (ideal)", color: L.col("ink2"), kind: "dash" }, { label: "now", color: L.col("s8"), kind: "dot" }]);
+const loop = L.loop((dt) => { if (u >= 1) u = 0; u = Math.min(1, u + dt / 3); draw(); if (u >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Push", "⏸ Pause"]);
+function init() { u = 1; }
+
+// mechanism flow: 400 N on a 20 mm piston feeding a 60 mm piston, then the same with 3 cm³ of air
+(() => {
+  const c = solve({ F1: 400, d1: 20, d2: 60, air: 0 }), cb = solve({ F1: 400, d1: 20, d2: 60, air: 3 });
+  const put = (g, cc, st, opt) => { const sc = Math.min(g.W * 0.6 / 255, (g.H - 20) / 185); scene(g.ctx, 8 - 38 * sc, g.H - 8, sc, cc, st, opt); return sc; };
+  const side = (g, lines, tone) => { const x = g.W * 0.64; let y = 28; lines.forEach((s, k) => { y += g.wrap(x, y, s, g.W - x - 10, { size: k ? 12 : 13 }) + 6; }); };
+  const steps = [
+    { how: 0, title: "Push the small piston", dur: 3.5, text: "400 N on a 20 mm piston (3.14 cm²) gives the liquid under it a pressure of 400 N ÷ 314 mm² = 1.27 N/mm², which is 12.7 bar.",
+      draw(g, p) { put(g, c, { s: 0, p: c.p * p, s2: 0, vb: 0 }, { fIn: p }); side(g, ["p = F₁ / A₁", "400 N / 314 mm²", "= " + c.p.toFixed(1) + " bar"]); } },
+    { how: 1, title: "Same pressure everywhere", dur: 3.5, text: "The pressure runs through the whole liquid at once: both gauges, the bend and the far cylinder all feel 12.7 bar, pushing at right angles on every wall.",
+      draw(g, p) { put(g, c, { s: 0, p: c.p, s2: 0, vb: 0 }, { wave: p }); side(g, ["Pascal's law", "both gauges: " + c.p.toFixed(1) + " bar", "the pipe's length and bends do not matter"]); } },
+    { how: 2, title: "Big piston, big force", dur: 3.5, text: "The 60 mm piston has 28.3 cm², nine times the area, so the same 12.7 bar pushes it with 3,600 N: enough to hold up 367 kg.",
+      draw(g, p) { put(g, c, { s: 0, p: c.p, s2: 0, vb: 0 }); side(g, ["F₂ = p × A₂", c.p.toFixed(1) + " bar × 2,827 mm²", "= " + fN(c.F2) + " N (× 9)"]); } },
+    { how: 3, title: "Less travel, same work", dur: 4.5, text: "A 40 mm stroke pushes 12.6 cm³ of liquid across; spread over nine times the area it lifts the load only 4.4 mm. Work in 400 N × 40 mm = 16 J, work out 3,600 N × 4.4 mm = 16 J.",
+      draw(g, p) { put(g, c, at(c, STROKE * p)); side(g, ["A₁ s₁ = A₂ s₂", "input " + (STROKE * p).toFixed(1) + " mm", "output " + (c.s2 * p).toFixed(2) + " mm", "16 J in = 16 J out"]); } },
+    { how: 4, title: "Air makes it spongy", dur: 5, text: "With a 3 cm³ air bubble, the first 8.8 mm of the stroke only squeeze the bubble to 1/13.7 of its size; the pressure creeps up and the load does not move. It then rises just 3.5 mm.",
+      draw(g, p) { const st = at(cb, STROKE * p); put(g, cb, st); side(g, ["air bubble: 3 cm³", "pressure now " + st.p.toFixed(1) + " bar", st.s < cb.lost ? "load still: squeezing air" : "load rising: " + st.s2.toFixed(2) + " mm", "travel lost: " + cb.lost.toFixed(1) + " mm"]); } },
+  ];
+  L.flow({ title: "Watch the liquid multiply a force", steps, height: (w) => Math.max(260, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

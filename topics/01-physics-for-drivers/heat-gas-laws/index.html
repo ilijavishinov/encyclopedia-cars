@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat, gas laws &amp; heat engines</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="heat-gas-laws">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A gas is a crowd of molecules flying about at the speed of a rifle bullet and bouncing off everything. Their endless hits on the walls are its pressure, and how fast they fly is its temperature. Squeeze the gas into a smaller space and the molecules hit each piece of wall more often: the pressure rises. Squeeze it quickly, and the piston rushing in at them knocks them back faster, like a bat hitting a ball: the gas also gets hotter, and its pressure rises faster still. Squeeze it slowly in a cool metal cylinder, and that extra heat has time to leak into the walls. Run the story backwards and you have an engine: hot gas pushing a piston out does work. But to do it again the gas has to be brought back to the start, and the only way back without undoing the work is to cool it: every heat engine has to throw part of its heat away.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Pressure, volume and temperature are tied together by the ideal gas law, $pV = nRT$: half a litre of air at 1 bar and 20 °C holds 0.02 moles, about 12 thousand billion billion molecules averaging 460 m/s.</li>
+    <li>Squeeze it slowly, with heat leaking out to the walls, and the temperature stays put: ten times smaller gives ten times the pressure (Boyle's law). The work you put in leaves as heat.</li>
+    <li>Squeeze it fast, or in an insulated cylinder (adiabatic), and the work stays in the gas as heat: ten times smaller now gives 25 times the pressure and 736 K (463 °C).</li>
+    <li>Heat a gas that cannot expand, such as the air in a tyre, and its pressure rises in proportion to its absolute temperature: from 20 to 50 °C a tyre gains about a third of a bar.</li>
+    <li>A heat engine lets hot gas push a piston, then throws its leftover heat to something colder. Carnot showed that no engine can turn more than $1 - T_\text{cold}/T_\text{hot}$ of the heat into work: 67 per cent between 900 K and 300 K.</li>
+  </ol>
+</div>
+<h2>From the spring of the air to the power of fire</h2>
+<p>Robert Boyle measured in 1662 that air trapped in a glass tube by mercury halved in volume when he doubled the pressure on it: pressure times volume stays the same at a fixed temperature. Jacques Charles found around 1787, and Joseph Louis Gay-Lussac published in 1802, that a gas at fixed pressure grows by the same fraction for every degree it is warmed, about 1/273 of its volume at 0 °C: so −273 °C, absolute zero, is where its volume would vanish, and the kelvin scale counts from there. In 1824 the young French engineer Sadi Carnot asked what limits the work a steam engine can get from its fire, and answered that it depends only on the temperatures between which the heat flows. Émile Clapeyron put the gas laws together into one equation and Carnot's ideas into diagrams in 1834. Every car engine is a heat engine, and these laws also explain why tyre pressures must be checked cold, why a diesel needs no spark plug and why a turbocharger needs an intercooler.</p>
+$$ p V = n R T $$
+<span class="fx"><b>In words:</b> for a given amount of gas, pressure times volume is proportional to the absolute temperature. Halve the volume at the same temperature and the pressure doubles; double the absolute temperature in a fixed volume and the pressure doubles. For the lab's half litre of air at 1 bar and 293 K: $n = pV/RT$ = 0.0205 mol. Temperatures must be in kelvin (°C + 273.15); pressures must be absolute, not gauge readings (see <a href="../../01-physics-for-drivers/pressure-hydraulics/index.html">pressure and hydraulics</a>).<span class="sym">$p$ — absolute pressure (Pa; 1 bar = 10⁵ Pa); $V$ — volume (m³); $n$ — amount of gas (mol); $R$ — gas constant, 8.314 J/(mol·K); $T$ — absolute temperature (K)</span></span>
+$$ p V^{\,k} = \text{const}, \qquad T_2 = T_1\, r^{\,k - 1}, \qquad p_2 = p_1\, r^{\,k} $$
+<span class="fx"><b>In words:</b> how the pressure climbs during a squeeze depends on how much heat leaks out, which the exponent $k$ describes. With $k$ = 1 the gas is kept at its starting temperature (isothermal) and the pressure just follows the volume. With $k = \gamma$ = 1.4 for air no heat escapes at all (adiabatic): all the work stays in the gas, the temperature rises by $r^{0.4}$ and the pressure by $r^{1.4}$. Real engine compression is in between, $k$ ≈ 1.3, because a little heat flows into the cylinder walls.<span class="sym">$k$ — polytropic exponent (1 for isothermal, up to $\gamma$ for adiabatic; no unit); $\gamma$ — ratio of specific heats, 1.4 for air; $r$ — compression ratio, starting volume divided by final volume (no unit); $T_1, p_1$ — temperature (K) and pressure (bar) before; $T_2, p_2$ — after</span></span>
+$$ W_\text{in} = \Delta U + Q_\text{out}, \qquad \Delta U = m\, c_v\, (T_2 - T_1) $$
+<span class="fx"><b>In words:</b> energy is never lost (the first law of thermodynamics). The work the piston does on the gas either stays inside, as a higher temperature (internal energy), or leaves through the walls as heat. In an adiabatic squeeze nothing leaves; in an isothermal one everything does; at $k$ = 1.3 three quarters stay. For air $c_v$ = 718 J/(kg·K), so warming the lab's 0.59 g of air by 443 K takes 189 J.<span class="sym">$W_\text{in}$ — work done on the gas by the piston (J); $\Delta U$ — rise in the gas's internal energy (J); $Q_\text{out}$ — heat that flows out to the walls (J); $m$ — mass of gas (kg); $c_v$ — specific heat at constant volume (J/(kg·K))</span></span>
+$$ \eta_\text{max} = 1 - \frac{T_\text{cold}}{T_\text{hot}} $$
+<span class="fx"><b>In words:</b> Carnot's limit. An engine taking heat in at $T_\text{hot}$ and throwing heat out at $T_\text{cold}$ can turn at most this fraction of the heat into work, however clever it is, because to bring the gas back to its start it must reject heat, and rejecting heat at a lower temperature costs less of it. Between 900 K and 300 K at most two thirds; the hotter the heat comes in, and the colder it goes out, the better. Real engines do much worse than their Carnot limit because most of their heat is not added at the peak temperature (see <a href="../../02-engine-basics/otto-cycle/index.html">the Otto cycle</a>).<span class="sym">$\eta_\text{max}$ — highest possible efficiency (0 to 1); $T_\text{hot}$, $T_\text{cold}$ — absolute temperatures at which heat comes in and goes out (K)</span></span>
+<h2>Tyres, cold starts and diesels</h2>
+<p>A tyre set to 2.3 bar on the gauge at 20 °C holds air at 3.3 bar absolute. After a fast drive the air in it may reach 50 °C: in a fixed volume the absolute pressure rises by 323/293, to 3.65 bar, and the gauge then reads 2.64 bar, about 0.11 bar more for every 10 °C. That is why the pressures in the handbook are cold pressures, and why letting air out of a hot tyre leaves it under-inflated once it cools. On a winter morning at −20 °C the same tyre reads only 1.85 bar.</p>
+<p>Squeezing air alone is how a diesel lights its fuel. At 16 : 1 adiabatic compression takes air from 20 °C to about 890 K (615 °C), far above the 200–250 °C at which diesel fuel ignites by itself in air, so the fuel catches fire as soon as it is sprayed in (see <a href="../../02-engine-basics/diesel-cycle/index.html">diesel engines</a>). Starting from −10 °C the air reaches only about 800 K, and a cold engine's walls soak up more of the heat, which is why diesels have glow plugs. The same physics heats the air leaving a <a href="../../03-air-fuel-spark-exhaust/turbocharger/index.html">turbocharger</a>'s compressor, which is why it passes through an intercooler before it enters the engine: cooler air is denser, so more of it fits in the cylinder.</p>
+<div class="callout"><b>Common misconception</b>"Warming a gas from 10 to 20 °C doubles its pressure." The gas laws count from absolute zero: 10 °C is 283 K and 20 °C is 293 K, so the pressure rises by only 3.5 per cent. Doubling the absolute pressure of a tyre's air in a fixed volume would take it from 20 °C to 313 °C.</div>
+<p><b>About the model.</b> Half a litre of dry air at 1 bar absolute in a cylinder squeezed by a piston, treated as an ideal gas with $\gamma$ = 1.4 and $c_v$ = 718 J/(kg·K). The squeeze follows $pV^k$ = constant all the way, so a fixed share of the work leaks out as heat; a real cylinder leaks more when the piston is slow and the walls are cold. The dots are a picture, not a simulation: there are 12 thousand billion billion molecules in the real gas, and their speed is drawn in proportion to the square root of the temperature, as in a real gas.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (10 : 1, 20 °C, insulated, $k$ = 1.40): press ▶ Squeeze. The pressure reaches 25.1 bar and the temperature 736 K (463 °C); all 189 J of work stays in the gas.</li>
+  <li>Set $k$ = 1.00 (slow, cooled): the pressure only reaches 10.0 bar, the temperature stays at 293 K, and all 115 J of work flows out as heat. The curve now lies on the dashed isotherm.</li>
+  <li>Set $k$ = 1.30, like a real engine: 20.0 bar and 585 K; of 166 J of work, 41 J leak out and 124 J stay.</li>
+  <li>Back at $k$ = 1.40, set 16 : 1: the air reaches 889 K (616 °C), hot enough to light diesel fuel. Start at −10 °C instead of 20 °C and it reaches only 798 K.</li>
+</ul></div>
+<div class="refs">References: R. Boyle, "A Defence of the Doctrine Touching the Spring and Weight of the Air", appended to "New Experiments Physico-Mechanicall" (2nd ed., Oxford, 1662); J. L. Gay-Lussac, "Recherches sur la dilatation des gaz et des vapeurs", Annales de chimie 43 (1802); S. Carnot, "Réflexions sur la puissance motrice du feu" (Paris, 1824); É. Clapeyron, "Mémoire sur la puissance motrice de la chaleur", Journal de l'École polytechnique (1834); Y. A. Çengel and M. A. Boles, "Thermodynamics: An Engineering Approach" (McGraw-Hill), chapters on ideal gases, the first law and the Carnot cycle; J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018); CODATA 2018, molar gas constant 8.314 462 618 J/(mol·K).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="pv"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const RU = 8.314462618, MAIR = 0.028965, GAM = 1.4, CV = 718, V1 = 500, P1 = 1.0;   // V in cm³, p in bar (absolute)
+const P1V1 = P1 * 1e5 * V1 * 1e-6;   // 50 J
+function stateAt(r, k, T1) {   // gas squeezed from V1 to V1 / r along p V^k = const
+  const p = P1 * Math.pow(r, k), T = T1 * Math.pow(r, k - 1);
+  const W = Math.abs(k - 1) < 1e-6 ? P1V1 * Math.log(r) : P1V1 / (k - 1) * (Math.pow(r, k - 1) - 1);
+  const dU = P1V1 / (GAM - 1) * (T / T1 - 1);
+  return { r, k, T1, V: V1 / r, p, T, W, dU, Q: W - dU, n: P1V1 / (RU * T1), m: P1V1 / (287 * T1) };
+}
+const vMean = (T) => Math.sqrt(8 * RU * T / (Math.PI * MAIR));   // mean molecular speed (m/s)
+// seeded "molecules": start positions and directions in a unit box
+const R = L.Random(7), MOL = L.range(70).map(() => ({ x: R.u(), y: R.u(), a: R.u() * 2 * Math.PI, s: 0.6 + 0.8 * R.u() }));
+const refl = (u) => { const f = ((u % 2) + 2) % 2; return f > 1 ? 2 - f : f; };
+function cylinder(ctx, x0, y0, w, h, frac, T, t, opt) {   // frac = V / V1; gas box from x0 to x0 + w·frac
+  opt = opt || {};
+  const ink = L.col("ink"), gw = Math.max(4, w * frac), heat = L.clamp((T - 250) / 700, 0, 1);
+  ctx.save();
+  ctx.fillStyle = L.rgbStr(L.mix(L.hex2rgb(L.col("s1")), L.hex2rgb(L.col("s8")), heat), 0.16 + 0.22 * heat);
+  ctx.fillRect(x0, y0, gw, h);
+  const sp = 0.35 * Math.sqrt(T / 293);
+  ctx.fillStyle = L.col(heat > 0.5 ? "s8" : "s1");
+  MOL.forEach((m) => { const px = refl(m.x + Math.cos(m.a) * m.s * sp * t), py = refl(m.y + Math.sin(m.a) * m.s * sp * t);
+    ctx.beginPath(); ctx.arc(x0 + 3 + px * (gw - 6), y0 + 3 + py * (h - 6), 2.6, 0, 2 * Math.PI); ctx.fill(); });
+  if (opt.leak) {   // heat leaving through the walls
+    ctx.strokeStyle = L.col("s2"); ctx.lineWidth = 2; ctx.globalAlpha = opt.leak;
+    for (let k = 0; k < 4; k++) { const xx = x0 + gw * (k + 0.5) / 4; ctx.beginPath(); ctx.moveTo(xx, y0 - 3); ctx.lineTo(xx, y0 - 16); ctx.moveTo(xx - 4, y0 - 12); ctx.lineTo(xx, y0 - 17); ctx.lineTo(xx + 4, y0 - 12); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x0 + w + 30, y0); ctx.lineTo(x0, y0); ctx.lineTo(x0, y0 + h); ctx.lineTo(x0 + w + 30, y0 + h); ctx.stroke();
+  ctx.fillStyle = L.col("ink2"); ctx.fillRect(x0 + gw, y0 + 2, 10, h - 4); ctx.fillRect(x0 + gw + 10, y0 + h / 2 - 3, w + 20 - gw, 6);
+  ctx.restore();
+}
+const C = new L.Plot("#c", { height: 190 });
+const PV = new L.Plot("#pv", { height: 250, xlim: [0, 520], ylim: [0, 30], pad: { l: 50, b: 34 } });
+const ui = L.controls("#ctl", {
+  r: { label: "compression ratio r (squeeze to 1/r)", min: 1, max: 20, step: 0.5, value: 10, fmt: (v) => v.toFixed(1) + " : 1" },
+  T1: { label: "starting temperature", min: -20, max: 60, step: 1, value: 20, fmt: (v) => v + " °C" },
+  k: { label: "heat leak: exponent k (1 = slow, cooled; 1.4 = insulated)", min: 1, max: 1.4, step: 0.01, value: 1.4, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Squeeze", primary: true, id: "play" }] },
+}, () => { u = 1; draw(); });
+let u = 1, tt = 0;   // u: fraction of the squeeze done; tt: animation clock for the dots
+const fJ = (x) => Math.round(x) + " J";
+function draw() {
+  const o = ui.v, T1 = o.T1 + 273.15, rr = 1 + (o.r - 1) * u, s = stateAt(rr, o.k, T1), end = stateAt(o.r, o.k, T1);
+  C.clear();
+  const cw = C.W * 0.52;
+  cylinder(C.ctx, 14, 42, cw - 50, C.H - 70, 1 / rr, s.T, tt, { leak: s.Q > 0.5 ? Math.min(1, s.Q / Math.max(1, s.W)) : 0 });
+  const cx = C.ctx; cx.save(); cx.fillStyle = L.col("ink"); cx.font = "600 12px system-ui, sans-serif"; cx.textBaseline = "middle";
+  cx.fillText(L.fmt(s.V, 0) + " cm³ · " + s.p.toFixed(1) + " bar · " + Math.round(s.T) + " K (" + Math.round(s.T - 273.15) + " °C)", 14, 13);
+  // energy bars
+  const bx = cw + 10, bw = C.W - bx - 12, rows = [["work done on the gas", s.W, "s2"], ["stays in the gas (hotter)", s.dU, "s8"], ["leaks out as heat", s.Q, "s1"]];
+  rows.forEach(([lab, v, tone], k) => { const y = 34 + k * 46;
+    cx.fillStyle = L.col("ink2"); cx.font = "11px system-ui, sans-serif"; cx.fillText(lab, bx, y);
+    cx.fillStyle = L.rgba(L.col(tone), 0.8); cx.fillRect(bx, y + 9, Math.max(1, bw * 0.78 * Math.max(0, v) / 300), 16);
+    cx.fillStyle = L.col("ink"); cx.font = "600 11px system-ui, sans-serif"; cx.fillText(fJ(Math.max(0, v)), bx + bw * 0.78 * Math.max(0, v) / 300 + 6, y + 17); });
+  cx.restore();
+  // p–V chart
+  PV.setLimits([0, 520], [0, Math.max(12, stateAt(Math.max(o.r, 2), 1.4, T1).p * 1.1)]);
+  PV.clear().axes({ xlabel: "volume (cm³)", ylabel: "pressure (bar, absolute)" });
+  const Vs = L.linspace(V1 / Math.max(o.r, 1.001), V1, 120);
+  PV.line(Vs, Vs.map((V) => P1 * V1 / V), { color: L.col("ink2"), width: 1.5, dash: [5, 4] });
+  PV.line(Vs, Vs.map((V) => P1 * Math.pow(V1 / V, GAM)), { color: L.col("s8"), width: 1.5, dash: [5, 4] });
+  const Vn = L.linspace(s.V, V1, 100);
+  PV.line(Vn, Vn.map((V) => P1 * Math.pow(V1 / V, o.k)), { color: L.col("s2"), width: 2.5 });
+  PV.dot(s.V, s.p, { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "pressure after": end.p.toFixed(1) + " bar", "temperature after": Math.round(end.T) + " K (" + Math.round(end.T - 273.15) + " °C)",
+    "work done on the gas": fJ(end.W), "stays in the gas": fJ(end.dU), "leaks out as heat": fJ(end.Q), "molecule speed (mean)": Math.round(vMean(end.T)) + " m/s",
+  });
+}
+C.ondraw = draw; PV.ondraw = draw;
+L.legend("#leg", [{ label: "your squeeze (exponent k)", color: L.col("s2"), kind: "line" }, { label: "slow, cooled (isothermal, k = 1)", color: L.col("ink2"), kind: "dash" }, { label: "insulated (adiabatic, k = 1.4)", color: L.col("s8"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (u >= 1) u = 0; u = Math.min(1, u + dt / 3); tt += dt; draw(); if (u >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Squeeze", "⏸ Pause"]);
+function init() { u = 1; tt = 0; }
+
+// mechanism flow: half a litre of air at 1 bar and 20 °C
+(() => {
+  const T1 = 293.15, iso = stateAt(10, 1, T1), adi = stateAt(10, 1.4, T1), f1 = (x) => x.toFixed(1);
+  const pic = (g, frac, T, t, opt) => { const w = Math.min(330, g.W * 0.5); cylinder(g.ctx, 16, 54, w, g.H - 110, frac, T, t, opt); return w; };
+  const note = (g, lines) => { const x = Math.min(330, g.W * 0.5) + 70; let y = 40; lines.forEach((s, k) => { y += g.wrap(x, y, s, g.W - x - 10, { size: k ? 12 : 13 }) + 6; }); };
+  const gauge = (g, s) => g.text(16, 30, L.fmt(s.V, 0) + " cm³ · " + f1(s.p) + " bar · " + Math.round(s.T) + " K", { size: 12, bold: true, align: "left" });
+  const tyre = (g, T, p) => { const cx = g.W * 0.25, cy = g.H * 0.5, R0 = Math.min(g.H * 0.3, g.W * 0.16);
+    g.ring(cx, cy, R0, { tone: "ink", lw: 14 }); g.ring(cx, cy, R0 * 0.45, { tone: "ink2", lw: 4 });
+    g.dot(cx, cy, R0 * 0.3, { tone: T > 300 ? "s8" : "s1", alpha: 0.25 });
+    g.chip(cx, cy + R0 + 34, Math.round(T - 273.15) + " °C · " + p.toFixed(2) + " bar gauge", { tone: T > 300 ? "s8" : "s1" }); };
+  const steps = [
+    { how: 0, title: "Molecules make the pressure", dur: 4, text: "Half a litre of air at 1 bar and 293 K is 0.0205 mol, about 1.2 × 10²² molecules averaging " + Math.round(vMean(T1)) + " m/s. Their hits on the walls are the pressure: $pV = nRT$ = 50 J.",
+      draw(g, p) { const s = stateAt(1, 1.4, T1); pic(g, 1, T1, p * 3); gauge(g, s); note(g, ["pV = nRT", "1 bar × 0.5 L = 0.0205 mol × 8.314 × 293 K", "= 50 J"]); } },
+    { how: 1, title: "Slow squeeze: heat leaks out", dur: 4.5, text: "Squeezed slowly to a tenth in a cool cylinder, the air stays at 293 K and the pressure rises tenfold, to 10 bar. All " + Math.round(iso.W) + " J of work flows out through the walls as heat.",
+      draw(g, p) { const s = stateAt(1 + 9 * p, 1, T1); pic(g, 1 / s.r, s.T, p * 3, { leak: 0.9 }); gauge(g, s); note(g, ["isothermal: k = 1", "p × " + f1(s.p / P1), "work in " + Math.round(s.W) + " J = heat out " + Math.round(s.Q) + " J"]); } },
+    { how: 2, title: "Fast squeeze: the gas heats up", dur: 4.5, text: "Squeezed fast, or insulated, the work stays in the gas: at a tenth of the volume it is at " + Math.round(adi.T) + " K (463 °C) and " + f1(adi.p) + " bar, and its molecules fly at " + Math.round(vMean(adi.T)) + " m/s.",
+      draw(g, p) { const s = stateAt(1 + 9 * p, 1.4, T1); pic(g, 1 / s.r, s.T, p * 3); gauge(g, s); note(g, ["adiabatic: k = 1.4", "T × " + (s.T / T1).toFixed(2) + ", p × " + f1(s.p / P1), "all " + Math.round(s.W) + " J stays as heat"]); } },
+    { how: 3, title: "Heat a closed tyre", dur: 4, text: "A tyre at 2.30 bar gauge (3.31 bar absolute) warms from 20 to 50 °C. Its volume hardly changes, so the absolute pressure rises by 323/293: 3.65 bar absolute, 2.64 bar on the gauge.",
+      draw(g, p) { const T = 293.15 + 30 * p, pa = 3.3133 * T / 293.15; tyre(g, T, pa - 1.01325); note(g, ["p₂ = p₁ × T₂ / T₁", "3.31 × " + (T / 293.15).toFixed(3) + " = " + pa.toFixed(2) + " bar absolute", "check tyres cold"]); } },
+    { how: 4, title: "A heat engine must reject heat", dur: 5, text: "An ideal engine taking heat in at 900 K and giving it out at 300 K turns at most $1 - 300/900$ = 67 per cent of it into work: of 100 J, 67 J of work, and at least 33 J must go to the cold side.",
+      draw(g, p) { const x = g.W * 0.5, w = Math.min(200, g.W * 0.32);
+        g.box(x - w / 2, 14, w, 46, { tone: "s8", text: "hot: 900 K", sub: "100 J of heat in" });
+        g.box(x - w / 2, g.H - 60, w, 46, { tone: "s1", text: "cold: 300 K", sub: "33 J thrown away" });
+        g.box(x - 60, g.H / 2 - 26, 120, 52, { tone: "s7", text: "engine", glow: 1 });
+        g.arrow(x, 62, x, g.H / 2 - 28, { p: g.seg(p, 0, 0.4), color: "s8", lw: 5 });
+        g.arrow(x, g.H / 2 + 28, x, g.H - 62, { p: g.seg(p, 0.3, 0.7), color: "s1", lw: 3 });
+        g.arrow(x + 62, g.H / 2, x + 62 + Math.min(140, g.W * 0.2), g.H / 2, { p: g.seg(p, 0.5, 0.9), color: "s3", lw: 4.5 });
+        g.chip(x + 62 + Math.min(140, g.W * 0.2), g.H / 2 - 22, "67 J of work", { tone: "s3", align: "right", alpha: g.seg(p, 0.6, 1) }); } },
+  ];
+  L.flow({ title: "Watch a gas being squeezed and heated", steps, height: (w) => Math.max(280, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

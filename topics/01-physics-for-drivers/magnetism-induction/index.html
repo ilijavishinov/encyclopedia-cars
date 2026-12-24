@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetism &amp; induction</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="magnetism-induction">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Induction is also how an ignition coil makes the 20,000–40,000 V that jumps a spark plug's gap (see <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">the ignition system</a>). That voltage can give a painful shock through the insulation of a damaged lead: never touch the ignition parts with the engine running. Wheel-speed sensors belong to the ABS and stability systems, which are safety-critical: a faulty sensor or tone ring is a job for a qualified mechanic.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Electricity and magnetism are two sides of one thing. A current flowing in a wire makes a magnetic field around it, and wound into a coil around iron it makes an electromagnet that can pull a plunger (a solenoid): the starter's engagement, a relay, a fuel injector. Turned around, a magnetic field passing through a coil makes a voltage, but only while it is changing. A steady magnet beside a coil does nothing; move it, or change how much of its field goes through the coil, and a voltage appears, larger the faster the change and the more turns of wire it passes. A wheel-speed sensor uses exactly that: a magnet behind a coil looks at a ring of iron teeth turning with the wheel. Each tooth that passes lets more of the magnet's field through the coil, then less, and every tooth gives one wave of voltage. Count the waves and you know how fast the wheel turns.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A permanent magnet sends its magnetic field (its flux) through a coil of fine wire and out of an iron pole piece that faces the toothed ring (tone ring) on the wheel.</li>
+    <li>Iron carries flux far more easily than air: when a tooth stands in front of the pole piece, more flux flows through the coil; when a gap is there, less.</li>
+    <li>The changing flux induces a voltage in the coil, $e = -N\,d\Phi/dt$: one way while the flux rises, zero at its peak, the other way while it falls. One tooth, one full wave.</li>
+    <li>A faster wheel changes the flux faster: the voltage and its frequency grow in proportion to the speed. At 50 km/h, 48 teeth pass the sensor 344 times a second, and the coil gives 6.9 V peaks.</li>
+    <li>The ABS computer counts the waves: 344 per second divided by 48 teeth is 7.2 turns of the wheel per second, 50 km/h. At walking pace the waves are too weak to count, which is why modern cars use active (Hall-effect) sensors.</li>
+  </ol>
+</div>
+<h2>From a twitching compass to every car's electrics</h2>
+<p>In 1820 Hans Christian Ørsted noticed during a lecture in Copenhagen that a compass needle swung when he switched on a current in a nearby wire: the first proof that electricity makes magnetism. André-Marie Ampère worked out the forces between currents within weeks, and coils wound on iron became electromagnets. On 29 August 1831 Michael Faraday found the reverse: switching a current on or off in one coil wound on an iron ring made a brief current in a second coil on the same ring, and later that autumn, that moving a magnet in and out of a coil did the same. Heinrich Lenz added in 1834 that the induced current always flows so as to oppose the change that causes it (the minus sign in Faraday's law). In a car the same two effects are everywhere: electromagnets in the starter solenoid, relays and <a href="../../03-air-fuel-spark-exhaust/fuel-injection/index.html">fuel injectors</a>; induction in the <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">ignition coil</a>, which turns 12 V into a spark by switching off its primary current suddenly; in the <a href="../../09-electrical-systems/alternator-charging/index.html">alternator</a>, where a spinning electromagnet induces the charging current; in the <a href="../../12-hybrid-electric/electric-motors/index.html">electric motors</a> of hybrids and EVs; and in the crankshaft and wheel-speed sensors that tell the engine computer and the <a href="../../08-brakes/abs/index.html">ABS</a> how fast things turn.</p>
+$$ B = \mu_0\,\frac{N I}{\ell} $$
+<span class="fx"><b>In words:</b> the field inside a long coil grows with the current and with the number of turns per metre of coil. 500 turns on 50 mm carrying 1 A make 12.6 millitesla in air; wound on iron, which concentrates the field hundreds of times, the same coil becomes a strong electromagnet, enough to throw a starter's pinion into the flywheel. Switch off the current and the field disappears: that is what makes it useful as a switch.<span class="sym">$B$ — magnetic flux density (T, tesla); $\mu_0$ — magnetic constant, 1.257 × 10⁻⁶ T·m/A; $N$ — number of turns; $I$ — current (A); $\ell$ — length of the coil (m)</span></span>
+$$ e = -N\,\frac{d\Phi}{dt} $$
+<span class="fx"><b>In words:</b> Faraday's law of induction. The voltage induced in a coil is the number of its turns times how fast the magnetic flux through it changes. Only change counts: a strong but steady flux induces nothing, a weak but quickly changing one can induce a lot. The minus sign (Lenz's law) says the induced current pushes back against the change, which is why a spinning alternator gets harder to turn as you draw more current.<span class="sym">$e$ — induced voltage (V); $N$ — number of turns of the coil; $\Phi$ — magnetic flux through one turn (Wb, weber = T·m²); $t$ — time (s)</span></span>
+$$ f = z\,n = z\,\frac{v}{C}, \qquad \hat e = 2\pi f\, N\, \hat\Phi $$
+<span class="fx"><b>In words:</b> each tooth gives one wave, so the frequency is the number of teeth times the wheel's revolutions per second; the wheel turns once per tyre circumference travelled. If the flux swings by $\hat\Phi$ either side of its average, the peak voltage is the swing times the turns times $2\pi f$: double the speed and both the frequency and the voltage double. With 48 teeth, a 1.94 m tyre circumference, 2,000 turns and a swing of 1.6 microwebers, 50 km/h gives 344 Hz and 6.9 V.<span class="sym">$f$ — signal frequency (Hz); $z$ — number of teeth on the ring; $n$ — wheel revolutions per second (1/s); $v$ — road speed (m/s); $C$ — rolling circumference of the tyre (m); $\hat e$ — peak induced voltage (V); $\hat\Phi$ — amplitude of the flux swing (Wb)</span></span>
+<h2>Passive and active sensors</h2>
+<p>The coil-and-magnet sensor is called passive or inductive: it needs no power supply and is simple and robust, and the same kind of sensor long read the crankshaft's position from a toothed wheel (often 60 teeth with two left out to mark a reference point). Its weakness is the slow end: the voltage shrinks with the speed, and below a few km/h it is lost in electrical noise. Repair guides give about half a volt to a volt when a wheel is spun by hand. A wider air gap between sensor and ring, from rust or a damaged ring, shrinks the signal at every speed.</p>
+<p>Modern cars use active sensors. A Hall-effect or magnetoresistive chip, fed with power by the ABS unit, senses the field itself rather than its change, so it gives clean pulses of the same height at any speed, even at a crawl; it reports them as a current switching between two levels, typically 7 and 14 mA. Its ring is often a band of magnetic north and south poles built into the wheel bearing's seal instead of iron teeth. Such sensors also let the car know the wheel's direction and work for hill-start assistance and parking systems, which need speeds near zero.</p>
+<div class="callout"><b>Common misconception</b>"A stronger magnet next to a coil makes electricity." Not on its own: only a change in the flux through the coil induces a voltage. A passive sensor on a stationary wheel gives exactly 0 V however strong its magnet; it is the passing teeth that make the flux rise and fall.</div>
+<p><b>About the model.</b> A passive sensor with a coil of $N$ turns and a magnet whose flux through the coil swings sinusoidally by 1.6 microwebers (at strength 1) either side of its average as each of the 48 teeth passes; the induced voltage then follows $e = -N\,d\Phi/dt$ exactly. The tyre's rolling circumference is 1.94 m (a 205/55 R16 tyre). The ABS input is taken to need at least 0.4 V peak to count the waves: a round figure chosen to match the repair-guide rule that passive sensors give no usable signal below about 3 km/h. The active sensor is drawn as an ideal two-level current. Real signals are not perfect sine waves, and the coil's resistance and inductance and the computer's input circuit shape them further; the wheel in the picture turns in slow motion.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (50 km/h, 2,000 turns, magnet strength 1): the wheel turns 7.16 times a second, the teeth pass 344 times a second (344 Hz) and the coil gives peaks of 6.9 V. Press ▶ Run and watch each tooth make one wave.</li>
+  <li>Set 100 km/h: the frequency doubles to 687 Hz and the peak voltage to 13.8 V. On the lower chart the dot climbs a straight line through zero.</li>
+  <li>Set 2 km/h: the peaks are only 0.28 V, below the 0.4 V the ABS input needs, and the computer sees no signal. The lowest speed it can read is 2.9 km/h; with 4,000 turns it would be 1.4 km/h.</li>
+  <li>Switch to the active Hall-effect sensor at 2 km/h: clean 7 and 14 mA steps of the same height at any speed, 14 Hz here, so the computer reads the speed down to a crawl.</li>
+</ul></div>
+<div class="refs">References: H. C. Ørsted, "Experimenta circa effectum conflictus electrici in acum magneticam" (Copenhagen, 1820); M. Faraday, "Experimental Researches in Electricity", Philosophical Transactions of the Royal Society 122 (1832), first series; H. Lenz, "Ueber die Bestimmung der Richtung der durch elektrodynamische Vertheilung erregten galvanischen Ströme", Annalen der Physik 107 (1834); D. Halliday, R. Resnick and J. Walker, "Fundamentals of Physics" (Wiley), chapters on magnetic fields of currents and on induction; K. Reif (ed.), "Sensors in the Automotive Environment" and "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014), wheel-speed sensors; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), sensors; CODATA 2018, magnetic constant.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="sc"></canvas></div>
+<div class="viz"><canvas id="amp"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const Z = 48, CIRC = 1.94, PHI1 = 1.6e-6, VMIN = 0.4, WIN = 0.02, SLOW = 60;   // teeth, m, Wb, V, s (scope window), slow-motion factor
+function sensor(o) {   // o: v (km/h), N, mag, kind
+  const n = o.v / 3.6 / CIRC, f = Z * n, phi = PHI1 * o.mag, E = 2 * Math.PI * f * o.N * phi;
+  const vmin = VMIN / (2 * Math.PI * Z * o.N * phi) * CIRC * 3.6;
+  const seen = o.kind === "hall" ? o.v > 0 : E >= VMIN;
+  return { v: o.v, N: o.N, mag: o.mag, kind: o.kind, n, f, phi, E, vmin: o.kind === "hall" ? 0 : vmin, seen };
+}
+const flux = (s, th) => Math.cos(Z * th);                          // relative flux swing at wheel angle th (tooth at the pole when 1)
+const emf = (s, th) => s.E * Math.sin(Z * th);                     // induced voltage (V) at that angle
+const hall = (th) => (Math.cos(Z * th) > 0 ? 14 : 7);              // active sensor current (mA)
+function wheelScene(ctx, cx, cy, R, th, s, opt) {
+  opt = opt || {};
+  const ink = L.col("ink"), ink2 = L.col("ink2"), fl = flux(s, th);
+  ctx.save();
+  // tone ring with Z teeth
+  ctx.beginPath();
+  for (let k = 0; k < Z; k++) { const a0 = th + (k - 0.25) * 2 * Math.PI / Z - Math.PI / 2, a1 = a0 + 0.5 * 2 * Math.PI / Z, a2 = a0 + 2 * Math.PI / Z, r0 = R - 9;
+    if (!k) ctx.moveTo(cx + R * Math.cos(a0), cy + R * Math.sin(a0));
+    ctx.lineTo(cx + R * Math.cos(a1), cy + R * Math.sin(a1)); ctx.lineTo(cx + r0 * Math.cos(a1), cy + r0 * Math.sin(a1));
+    ctx.lineTo(cx + r0 * Math.cos(a2), cy + r0 * Math.sin(a2)); ctx.lineTo(cx + R * Math.cos(a2), cy + R * Math.sin(a2)); }
+  ctx.closePath(); ctx.fillStyle = L.rgba(L.col("ink2"), 0.35); ctx.fill(); ctx.strokeStyle = ink2; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.45, 0, 2 * Math.PI); ctx.strokeStyle = ink2; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * 0.45 * Math.cos(th - Math.PI / 2), cy + R * 0.45 * Math.sin(th - Math.PI / 2)); ctx.stroke();
+  // sensor above the ring: pole piece, coil, magnet
+  const py = cy - R - 4, pw = 8;
+  const amt = s.kind === "hall" ? (fl > 0 ? 1 : 0.35) : 0.55 + 0.45 * fl;
+  ctx.strokeStyle = L.rgba(L.col("s1"), 0.25 + 0.6 * amt * (opt.fluxOn == null ? 1 : opt.fluxOn)); ctx.lineWidth = 1.5;
+  for (let k = -2; k <= 2; k++) { if (k === 0) continue; const w = k * (12 + 6 * amt);
+    ctx.beginPath(); ctx.moveTo(cx, py - 70); ctx.bezierCurveTo(cx + w * 2.2, py - 60, cx + w * 1.8, py + 6, cx + k * 3, py + 2); ctx.stroke(); }
+  ctx.fillStyle = ink2; ctx.fillRect(cx - pw / 2, py - 52, pw, 52);
+  if (s.kind === "hall") { ctx.fillStyle = L.rgba(L.col("s3"), 0.8); ctx.fillRect(cx - 9, py - 18, 18, 10); }
+  else for (let k = 0; k < 7; k++) { ctx.fillStyle = L.rgba(L.col("s2"), 0.85); ctx.fillRect(cx - 14, py - 46 + k * 5, 28, 3.2); }
+  ctx.fillStyle = L.rgba(L.col("s8"), 0.75); ctx.fillRect(cx - 16, py - 74, 32, 11); ctx.fillStyle = L.rgba(L.col("s1"), 0.75); ctx.fillRect(cx - 16, py - 63, 32, 11);
+  ctx.fillStyle = ink; ctx.font = "600 10.5px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("N", cx, py - 68.5); ctx.fillText("S", cx, py - 57.5);
+  ctx.textAlign = "left"; ctx.font = "11px system-ui, sans-serif"; ctx.fillStyle = ink2;
+  ctx.fillText("magnet", cx + 22, py - 68); ctx.fillText(s.kind === "hall" ? "Hall chip" : "coil, " + s.N.toLocaleString("en-US") + " turns", cx + 22, py - 36); ctx.fillText("tone ring, " + Z + " teeth", cx + R * 0.62, cy - R * 0.97);
+  ctx.restore();
+  return fl;
+}
+// a meter bar: value v in [-1, 1]
+function bar(ctx, x, y, w, h, v, lab, tone, pos) {
+  ctx.save(); ctx.strokeStyle = L.col("ink2"); ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = L.rgba(L.col(tone), 0.8); const mid = y + h / 2;
+  if (pos) ctx.fillRect(x + 1, y + h - v * h, w - 2, v * h);
+  else { ctx.fillRect(x + 1, Math.min(mid, mid - v * h / 2), w - 2, Math.abs(v) * h / 2); ctx.beginPath(); ctx.moveTo(x - 3, mid); ctx.lineTo(x + w + 3, mid); ctx.stroke(); }
+  ctx.fillStyle = L.col("ink"); ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText(lab, x + w / 2, y + h + 14); ctx.restore();
+}
+const CW = new L.Plot("#c", { height: 250 });
+const SC = new L.Plot("#sc", { height: 190, xlim: [0, WIN * 1000], ylim: [-8, 8], pad: { l: 50, b: 34 } });
+const AM = new L.Plot("#amp", { height: 170, xlim: [0, 150], ylim: [0, 45], pad: { l: 50, b: 34 } });
+const ui = L.controls("#ctl", {
+  v: { label: "road speed", min: 0, max: 150, step: 1, value: 50, fmt: (v) => v + " km/h" },
+  N: { label: "turns on the pickup coil", min: 500, max: 4000, step: 100, value: 2000, fmt: (v) => v.toLocaleString("en-US") },
+  mag: { label: "magnet strength (flux swing × 1.6 µWb)", min: 0.5, max: 2, step: 0.1, value: 1, fmt: (v) => "× " + v.toFixed(1) },
+  kind: { type: "select", label: "sensor", options: { passive: "passive (magnet + coil)", hall: "active (Hall-effect chip)" }, value: "passive" },
+  btns: { type: "buttons", items: [{ label: "▶ Run", primary: true, id: "play" }] },
+}, () => draw());
+let tw = 0;   // slow-motion clock (s of real wheel time)
+const cur = () => sensor({ v: ui.v.v, N: ui.v.N, mag: ui.v.mag, kind: ui.v.kind });
+function draw() {
+  const s = cur(), th = 2 * Math.PI * s.n * tw;
+  CW.clear();
+  const R = Math.min(CW.H * 0.62, CW.W * 0.3), cx = CW.W * 0.36, cy = CW.H + R * 0.25;
+  const fl = wheelScene(CW.ctx, cx, cy, R, th, s);
+  const bx = CW.W * 0.72, bh = CW.H - 70;
+  bar(CW.ctx, bx, 24, 26, bh, s.kind === "hall" ? (fl > 0 ? 1 : 0.3) : 0.5 + 0.45 * fl, "flux", "s1", true);
+  if (s.kind === "hall") bar(CW.ctx, bx + 60, 24, 26, bh, hall(th) / 14, "current", "s3", true);
+  else bar(CW.ctx, bx + 60, 24, 26, bh, s.v > 0 ? Math.sin(Z * th) : 0, "voltage", "s2");
+  // scope: one 20 ms window of the real signal
+  const hallMode = s.kind === "hall", ts = L.linspace(0, WIN, 900);
+  const ymax = hallMode ? 18 : Math.max(0.5, s.E * 1.2);
+  SC.setLimits([0, WIN * 1000], hallMode ? [0, ymax] : [-ymax, ymax]);
+  SC.clear().axes({ xlabel: "time (ms)", ylabel: hallMode ? "sensor current (mA)" : "coil voltage (V)", yticks: hallMode ? [0, 7, 14] : L.niceTicks(-ymax, ymax, 6) });
+  const ys = ts.map((t) => hallMode ? (s.v > 0 ? hall(2 * Math.PI * s.n * t) : 14) : emf(s, 2 * Math.PI * s.n * t));
+  SC.line(ts.map((t) => t * 1000), ys, { color: L.col(hallMode ? "s3" : "s2"), width: 1.8 });
+  if (!hallMode) { SC.hline(VMIN, { color: L.col("s8"), dash: [4, 3] }); SC.hline(-VMIN, { color: L.col("s8"), dash: [4, 3] }); }
+  const tm = (tw % WIN) * 1000; SC.vline(tm, { color: L.col("ink2"), dash: [3, 3] });
+  // peak voltage against speed
+  AM.clear().axes({ xlabel: "road speed (km/h)", ylabel: "peak voltage (V)" });
+  AM.rect(0, 0, Math.min(150, s.vmin), 45, { color: L.col("s8"), alpha: hallMode ? 0 : 0.12 });
+  AM.fn((v) => sensor({ v, N: s.N, mag: s.mag, kind: "passive" }).E, { from: 0, to: 150, color: L.col("s2"), width: 2.5 });
+  AM.hline(VMIN, { color: L.col("s8"), dash: [4, 3] });
+  if (!hallMode) AM.dot(s.v, Math.min(45, s.E), { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "wheel speed": s.n.toFixed(2) + " rev/s", "signal frequency": L.fmt(s.f, 0) + " Hz", "time between teeth": s.f > 0 ? (1000 / s.f).toFixed(2) + " ms" : "–",
+    "peak signal": hallMode ? "7 / 14 mA" : (s.E < 1 ? s.E.toFixed(2) : s.E.toFixed(1)) + " V", "ABS computer reads": s.seen ? s.v + " km/h" : "no signal",
+    "lowest readable speed": hallMode ? "any (≈ 0 km/h)" : s.vmin.toFixed(1) + " km/h",
+  });
+}
+CW.ondraw = draw; SC.ondraw = draw; AM.ondraw = draw;
+L.legend("#leg", [{ label: "passive sensor signal", color: L.col("s2"), kind: "line" }, { label: "active sensor signal", color: L.col("s3"), kind: "line" }, { label: "ABS input threshold (0.4 V)", color: L.col("s8"), kind: "dash" }, { label: "too slow to read", color: L.col("s8"), kind: "box" }, { label: "now (scope cursor)", color: L.col("ink2"), kind: "dash" }]);
+const loop = L.loop((dt) => { tw += dt / SLOW; draw(); });
+L.playButton(ui.els.play, loop, ["▶ Run", "⏸ Pause"]);
+function init() { tw = 0.0002; }
+
+// mechanism flow: one tooth passing a passive sensor at 50 km/h, then other speeds and the count
+(() => {
+  const s = sensor({ v: 50, N: 2000, mag: 1, kind: "passive" }), per = 1 / s.f;
+  const wheel = (g, th, opt) => { const R = Math.min(g.H * 0.85, g.W * 0.3); wheelScene(g.ctx, g.W * 0.27, g.H + R * 0.45, R, th, s, opt); };
+  const trace = (g, u, show) => {   // flux and voltage over one tooth period, drawn up to fraction u
+    const x0 = g.W * 0.56, x1 = g.W - 16, yF = g.H * 0.3, yE = g.H * 0.72, A = g.H * 0.15, n = 80;
+    g.text(x0, yF - A - 12, "flux through the coil", { size: 11, color: "s1", align: "left" });
+    g.line([[x0, yF], [x1, yF]], { color: "grid", lw: 1 }); g.line([[x0, yE], [x1, yE]], { color: "grid", lw: 1 });
+    const pf = [], pe = [];
+    for (let k = 0; k <= n * u; k++) { const ph = k / n, x = x0 + (x1 - x0) * ph; pf.push([x, yF - A * Math.cos(2 * Math.PI * (ph - 0.5))]); pe.push([x, yE - A * Math.sin(2 * Math.PI * (ph - 0.5))]); }
+    if (pf.length > 1) g.line(pf, { color: "s1", lw: 2.5 });
+    if (show && pe.length > 1) { g.line(pe, { color: "s2", lw: 2.5 }); g.text(x0, yE - A - 12, "induced voltage (±" + s.E.toFixed(1) + " V)", { size: 11, color: "s2", align: "left" }); }
+    g.text(x1, yE + A + 14, "one tooth = " + (per * 1000).toFixed(2) + " ms", { size: 11, color: "ink2", align: "right" });
+  };
+  const thOf = (ph) => 2 * Math.PI / Z * (ph - 0.5);   // tooth phase 0..1 -> wheel angle (0.5 = tooth at the pole)
+  const steps = [
+    { how: 0, title: "Magnet, coil and pole piece", dur: 3.5, text: "The magnet's flux runs down through the coil of 2,000 turns and out of the iron pole piece towards the tone ring. A gap faces the pole now, so little flux gets through.",
+      draw(g, p) { wheel(g, thOf(0), { fluxOn: p }); trace(g, 0, false); } },
+    { how: 1, title: "A tooth comes past", dur: 4, text: "As the wheel turns, an iron tooth moves under the pole piece and the magnetic path closes: the flux through the coil rises to its maximum, then falls again as the tooth leaves.",
+      draw(g, p) { wheel(g, thOf(p)); trace(g, p, false); } },
+    { how: 2, title: "Changing flux makes a voltage", dur: 4.5, text: "The coil's voltage follows the change of flux, $e = -N\\,d\\Phi/dt$: one way while the flux rises, zero at the top, the other way while it falls. At 50 km/h each wave peaks at 6.9 V.",
+      draw(g, p) { wheel(g, thOf(p)); trace(g, p, true); } },
+    { how: 3, title: "Faster wheel, bigger and quicker waves", dur: 4.5, text: "Voltage and frequency both grow with speed: 25 km/h gives 172 Hz and 3.5 V, 50 km/h 344 Hz and 6.9 V, 100 km/h 687 Hz and 13.8 V.",
+      draw(g, p) { const vs = [25, 50, 100], x0 = 40, w = g.W - 80, bw = Math.min(70, w / 5);
+        vs.forEach((v, k) => { const q = sensor({ v, N: 2000, mag: 1, kind: "passive" }), x = x0 + w * (k + 0.5) / 3, hgt = (g.H - 110) * q.E / 14 * g.seg(p, k * 0.25, k * 0.25 + 0.4);
+          g.ctx.fillStyle = g.a("s2", 0.8); g.ctx.fillRect(x - bw / 2, g.H - 50 - hgt, bw, hgt);
+          g.text(x, g.H - 50 - hgt - 12, q.E.toFixed(1) + " V · " + Math.round(q.f) + " Hz", { size: 12, bold: true });
+          g.text(x, g.H - 32, v + " km/h", { size: 12, color: "ink2" }); });
+        g.line([[x0, g.H - 50], [x0 + w, g.H - 50]], { color: "axis", lw: 1 }); } },
+    { how: 4, title: "The computer counts the waves", dur: 5, text: "The ABS computer counts 344 waves a second: divided by 48 teeth that is 7.16 turns a second, times 1.94 m, 13.9 m/s or 50 km/h. At 2 km/h the waves are only 0.28 V, too weak to count.",
+      draw(g, p) { const x = g.W * 0.5, w = Math.min(560, g.W - 30);
+        g.box(x - w / 2, 24, w * 0.3, 54, { tone: "s2", text: "344 waves/s" });
+        g.box(x - w / 2 + w * 0.35, 24, w * 0.3, 54, { tone: "s7", text: "÷ 48 teeth", sub: "7.16 rev/s" });
+        g.box(x - w / 2 + w * 0.7, 24, w * 0.3, 54, { tone: "s3", text: "× 1.94 m", sub: "50 km/h" });
+        g.arrow(x - w / 2 + w * 0.3, 51, x - w / 2 + w * 0.35, 51, { p: g.seg(p, 0.1, 0.3), color: "ink2", lw: 2 });
+        g.arrow(x - w / 2 + w * 0.65, 51, x - w / 2 + w * 0.7, 51, { p: g.seg(p, 0.3, 0.5), color: "ink2", lw: 2 });
+        const q = sensor({ v: 2, N: 2000, mag: 1, kind: "passive" });
+        g.wrap(x - w / 2, 110, "At 2 km/h: peaks of " + q.E.toFixed(2) + " V, below the 0.4 V the input needs: no signal. An active Hall-effect sensor gives full 7 / 14 mA steps at any speed.", w, { size: 12.5 });
+        const ys = g.H - 46, bw2 = w * 0.42; g.line([[x - w / 2, ys], [x - w / 2 + bw2, ys]], { color: "grid", lw: 1 });
+        const pts = []; for (let k = 0; k <= 60; k++) pts.push([x - w / 2 + bw2 * k / 60, ys - 30 * (q.E / 0.4) * 0.5 * Math.sin(k / 60 * 4 * Math.PI)]);
+        g.line(pts, { color: "s2", lw: 2, alpha: g.seg(p, 0.5, 0.8) }); g.line([[x - w / 2, ys - 15], [x - w / 2 + bw2, ys - 15]], { color: "s8", dash: [4, 3], lw: 1 });
+        const hp = []; for (let k = 0; k <= 60; k++) { const hi = Math.sin(k / 60 * 4 * Math.PI) > 0; hp.push([x + w / 2 - bw2 + bw2 * k / 60, ys - (hi ? 30 : 15)]); }
+        g.line(hp, { color: "s3", lw: 2 });
+        g.text(x - w / 2 + bw2 / 2, ys + 16, "passive, 2 km/h", { size: 11, color: "ink2" }); g.text(x + w / 2 - bw2 / 2, ys + 16, "active, 2 km/h", { size: 11, color: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch a wheel-speed sensor count teeth", steps, height: (w) => Math.max(280, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

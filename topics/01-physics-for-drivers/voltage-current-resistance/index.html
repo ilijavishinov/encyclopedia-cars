@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage, current &amp; resistance</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="voltage-current-resistance">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A car's 12 V cannot push a dangerous current through your skin, but a 12 V battery can deliver hundreds of amperes through anything metal: a spanner across the terminals, a ring on a finger or a bare wire touching the body can glow red, burn you or start a fire, and a spark near the battery can ignite the hydrogen it gives off. Before working near wiring, switch everything off, and where the handbook says to, disconnect the negative (−) terminal first. Replacing a blown fuse with a new one of the same rating is an owner-level job; never fit a bigger fuse or bridge one with wire or foil. If the new fuse blows again there is a short circuit: have it found by a qualified auto electrician. High-voltage systems of hybrid and electric cars (orange cables) are for trained professionals only.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Think of water in a closed loop of pipes. A pump gives it a push (voltage), the water flows round (current), and narrow sections hold it back (resistance). In a car the battery is the pump, the wires are the pipes, and the lamp is a narrow section where the push is spent making light and heat. The current is the same all round the loop, and the push is shared out between everything in its way. A long, thin wire or a corroded connector is an extra narrow section: it takes part of the push for itself, turns it into useless heat in the wrong place, and leaves less for the lamp. A fuse is a deliberately weak link: a thin strip of metal that melts when the current is too high, before the wires can overheat.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The battery holds about 12.6 V between its terminals (engine off). The current's path is a loop: battery +, fuse, wire, connector, lamp, the car's metal body (ground) and back to battery −.</li>
+    <li>The current is the battery voltage divided by the resistance of the whole loop, $I = V/R$, and it is the same at every point of the loop: 4.7 A for a 55 W headlamp.</li>
+    <li>Each part takes a share of the voltage, $I \cdot R$, and the shares add up to the battery voltage. A wire of 1 mm² and 3 m takes 0.24 V; a corroded connector of 0.3 Ω takes 1.3 V that the lamp no longer gets.</li>
+    <li>Power is voltage times current: the lamp turns 58 W into light and heat, the wire wastes $I^2 R$. Because the current is squared, big currents need thick wires: a starter's 200 A would make a thin wire glow.</li>
+    <li>The fuse's thin metal strip heats with the square of the current too. Above its rating it melts, the faster the bigger the overload, and opens the loop: a short circuit of 180 A blows a 10 A fuse in a few thousandths of a second.</li>
+  </ol>
+</div>
+<h2>Ohm's law, and why cars went to 12 V</h2>
+<p>Georg Simon Ohm, a schoolteacher in Cologne, measured in 1827 how the current through wires of different lengths and thicknesses depended on the battery that drove it, and found a simple proportion: double the push and the current doubles; double the length of the wire and it halves. The idea was mocked at first and became the foundation of every circuit calculation. A car's electrical system is a set of such loops in parallel, all fed by the <a href="../../09-electrical-systems/battery-12v/index.html">12 V battery</a> and, with the engine running, by the <a href="../../09-electrical-systems/alternator-charging/index.html">alternator</a> at about 14 V. The car's metal body is the return path for most of them, which halves the copper needed. Most cars ran on 6 V until the 1950s or 1960s, when bigger engines with higher compression needed more powerful starters; at 12 V the same power needs half the current, and the cables could be thinner. The same logic gives some new cars a 48 V system for their heavy loads, and electric cars 400–800 V for their traction motors.</p>
+$$ I = \frac{V}{R_\text{total}}, \qquad R_\text{total} = R_\text{battery} + R_\text{fuse} + R_\text{wire} + R_\text{contact} + R_\text{load} $$
+<span class="fx"><b>In words:</b> the current is the push divided by everything that holds it back, added up all round the loop. A 55 W headlamp filament is about 2.6 Ω when hot; the wire, fuse and battery add another 0.07 Ω, so 12.6 V drives 4.7 A. Each part's share of the voltage is its own resistance times that current (Ohm's law, $V = IR$).<span class="sym">$I$ — current (A, amperes); $V$ — battery voltage (V, volts); $R$ — resistances (Ω, ohms) of the battery inside, the fuse, the wire, a bad contact and the load</span></span>
+$$ R_\text{wire} = \rho\,\frac{L}{A} $$
+<span class="fx"><b>In words:</b> a wire's resistance grows with its length and shrinks with its cross-section, like a pipe that is long and narrow. Copper's resistivity is 1.72 × 10⁻⁸ Ω·m, so 3 m of 1 mm² wire has 0.052 Ω. A 1 m starter cable of 25 mm² has only 0.69 milliohms: even with 200 A it loses just 0.14 V. The same 200 A through 1 m of 1 mm² wire (17 milliohms) would lose 3.4 V and heat it with 690 W.<span class="sym">$\rho$ — resistivity of the metal (Ω·m; copper 1.72 × 10⁻⁸ at 20 °C, rising about 0.4 per cent per °C); $L$ — length of the wire (m); $A$ — cross-section of the copper (m²; 1 mm² = 10⁻⁶ m²)</span></span>
+$$ P = V I = I^2 R = \frac{V^2}{R} $$
+<span class="fx"><b>In words:</b> the power turned into light, heat or motion is the voltage across a part times the current through it. For the same part, the current appears squared: twice the current, four times the heat. That is why a corroded connector with only 0.3 Ω gets hot under a 4 A lamp (5 W in a tiny spot) and why fuses and wires are sized for the current they carry.<span class="sym">$P$ — power (W, watts); $V$ — voltage across the part (V); $I$ — current through it (A); $R$ — its resistance (Ω)</span></span>
+<h2>Bad connections and blown fuses</h2>
+<p>Most electrical faults on older cars are not broken parts but resistance where it should not be: a green, corroded connector, a loose battery clamp, a rusty ground strap between engine and body. In the lab a contact of only 0.3 Ω, a third of an ohm, takes 1.3 V away from a headlamp and the lamp loses a fifth of its power; a filament bulb's light falls even faster than its power. A mechanic finds such faults with a voltage-drop test: with the circuit working, a voltmeter across each connection or cable shows how many volts it is wasting. Starter circuits are the most sensitive, because there even a hundredth of an ohm costs volts at 200 A (see <a href="../../09-electrical-systems/battery-12v/index.html">the 12 V battery</a>).</p>
+<p>A blade fuse (ISO 8820) is colour-coded by its rating: 10 A red, 15 A blue, 20 A yellow. Its job is to protect the wiring: it must carry its rated current forever, and above it melt before the wire's insulation gets hot. It does not blow at once: in the standard a fuse must survive 110 per cent of its rating for at least 100 hours and open at 135 per cent within minutes, at 200 per cent within 0.15–5 s, and at 600 per cent within a tenth of a second. A short circuit, with only the wire to hold the current back, opens it in milliseconds.</p>
+<div class="callout"><b>Common misconception</b>"The fuse protects the radio" (or the lamp). Mainly it protects the wire: a shorted wire carrying a hundred amperes or more would overheat and set the loom on fire. That is why a fuse must never be replaced by a bigger one: the wire behind it stays the same size.</div>
+<p><b>About the model.</b> One circuit fed by a 12.6 V battery with 6 milliohms inside, through a blade fuse (taken as 0.08 V at its rated current), a copper feed wire (1.72 × 10⁻⁸ Ω·m, at 20 °C), an optional bad contact and the load; the car body returns the current with negligible resistance. The loads are fixed resistances: a 55 W headlamp (2.6 Ω, the filament hot), a 180 W heated rear window (0.8 Ω) and a short to the body (5 milliohms). A real filament has about a tenth of its hot resistance when cold, so it draws a short surge at switch-on, which the model leaves out. The fuse's blowing time comes from a typical curve that lies inside the ISO 8820 limits. The battery's voltage is held fixed; in reality it sags under a short circuit.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (55 W headlamp, 3 m of 1.0 mm² wire, 10 A fuse): 4.69 A flows; the wire takes 0.24 V and the lamp gets 12.29 V and 57.7 W. The voltage chart shows where each volt goes.</li>
+  <li>Set the bad connection to 0.30 Ω: the current drops to 4.22 A, the connector takes 1.27 V and heats with 5.3 W, and the lamp falls to 11.06 V and 46.7 W.</li>
+  <li>Set the connection back to 0, choose the 180 W rear-window heater and press ▶ Switch on: 14.6 A is 1.46 times the 10 A rating, and the fuse blows after about 27 s (the clock runs fast). Choose a 20 A fuse and it holds.</li>
+  <li>Choose "short circuit to the body" with the 10 A fuse: 178 A flows and the fuse blows in about 6 milliseconds. Until then the thin wire is heated with 1.6 kW: the fire the fuse is there to prevent.</li>
+</ul></div>
+<div class="refs">References: G. S. Ohm, "Die galvanische Kette, mathematisch bearbeitet" (Berlin, 1827); D. Halliday, R. Resnick and J. Walker, "Fundamentals of Physics" (Wiley), chapter on current and resistance; Robert Bosch GmbH, "Automotive Electrics and Automotive Electronics" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapters on vehicle electrical systems and wiring harnesses; ISO 8820-3, road vehicles, fuse-links, blade-type fuse-links; Littelfuse, MINI 32 V and 58 V blade fuse datasheets (opening times at 110, 135, 200, 350 and 600 per cent of rating); IEC 60028, international standard of resistance for copper (1.7241 × 10⁻⁸ Ω·m at 20 °C).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="vp"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const VB = 12.6, RB = 0.006, RHO = 1.72e-8, RSHORT = 0.005;
+const LOADS = { lamp: { name: "headlamp 55 W", R: 12 * 12 / 55 }, heater: { name: "rear-window heater 180 W", R: 0.8 }, short: { name: "short circuit", R: RSHORT } };
+const FUSE_PTS = [[1.25, 3600], [1.35, 60], [2, 1], [3.5, 0.15], [6, 0.05]];   // overload ratio, seconds (typical, inside ISO 8820)
+function tBlow(x) {
+  if (x < 1.25) return Infinity;
+  if (x >= 6) return 0.05 * Math.pow(6 / x, 2);
+  for (let k = 0; k < 4; k++) { const [a, ta] = FUSE_PTS[k], [b, tb] = FUSE_PTS[k + 1];
+    if (x <= b) { const u = Math.log(x / a) / Math.log(b / a); return Math.exp(Math.log(ta) + u * (Math.log(tb) - Math.log(ta))); } }
+}
+function solve(o) {   // o: load key, A (mm²), len (m), rc (Ω), fuse (A)
+  const Rw = RHO * o.len / (o.A * 1e-6), Rf = 0.08 / o.fuse, Rl = LOADS[o.load].R, R = RB + Rf + Rw + o.rc + Rl, I = VB / R;
+  return { Rw, Rf, Rl, rc: o.rc, R, I, fuse: o.fuse, len: o.len, A: o.A, load: o.load,
+    Vterm: VB - I * RB, dVf: I * Rf, dVw: I * Rw, dVc: I * o.rc, Vl: I * Rl, Pl: I * I * Rl, Pw: I * I * Rw, Pc: I * I * o.rc, tb: tBlow(I / o.fuse) };
+}
+const f2 = (x) => x.toFixed(2), fT = (t) => !isFinite(t) ? "holds" : t < 1 ? (t * 1000).toFixed(t < 0.01 ? 1 : 0) + " ms" : t < 100 ? t.toFixed(1) + " s" : Math.round(t / 60) + " min";
+// circuit drawing in pixels; st = { c, blown, heat (0..1), t (animation clock), hl }
+function circuit(ctx, x0, y0, w, h, st) {
+  const c = st.c, on = !st.blown, ink = L.col("ink"), ink2 = L.col("ink2"), I = on ? c.I : 0;
+  const L0 = x0 + 24, R0 = x0 + w - 34, T0 = y0 + 30, B0 = y0 + h - 26, my = (T0 + B0) / 2;
+  const fx = L0 + (R0 - L0) * 0.16, wx0 = L0 + (R0 - L0) * 0.3, wx1 = L0 + (R0 - L0) * 0.74, kx = L0 + (R0 - L0) * 0.84;
+  ctx.save(); ctx.lineCap = "round";
+  const seg = (pts, col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+  const hot = (P, lw) => L.rgbStr(L.mix(L.hex2rgb(ink2), L.hex2rgb(L.col("s8")), L.clamp(P / (lw * 20), 0, 1)));
+  seg([[L0, my - 16], [L0, T0], [fx - 14, T0]], ink2, 3);
+  seg([[fx + 14, T0], [wx0, T0]], ink2, 3);
+  const lwW = L.clamp(1.5 + 1.6 * Math.sqrt(c.A), 2, 11);
+  seg([[wx0, T0], [wx1, T0]], on ? hot(c.Pw / c.len, 1) : ink2, lwW);
+  seg([[wx1, T0], [kx - 8, T0]], ink2, 3); seg([[kx + 8, T0], [R0, T0], [R0, my - 22]], ink2, 3);
+  seg([[R0, my + 22], [R0, B0], [L0, B0], [L0, my + 16]], ink2, 3);
+  // battery
+  ctx.fillStyle = ink; ctx.fillRect(L0 - 14, my - 16, 28, 4); ctx.fillRect(L0 - 8, my + 12, 16, 4);
+  ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = ink;
+  ctx.fillText("+ 12.6 V", L0 + 12, my - 26); ctx.fillText("−", L0 + 12, my + 24);
+  // fuse with heat bar
+  ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.strokeRect(fx - 14, T0 - 7, 28, 14);
+  if (on) seg([[fx - 14, T0], [fx + 14, T0]], L.rgbStr(L.mix(L.hex2rgb(ink2), L.hex2rgb(L.col("s8")), st.heat || 0)), 2);
+  else { seg([[fx - 14, T0], [fx - 4, T0]], ink2, 2); seg([[fx + 4, T0], [fx + 14, T0]], ink2, 2); ctx.fillStyle = L.col("s8"); ctx.textAlign = "center"; ctx.fillText("blown", fx, T0 - 16); }
+  ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.fillText(c.fuse + " A fuse", fx, T0 + 20);
+  ctx.fillText(c.len + " m of " + c.A + " mm² copper", (wx0 + wx1) / 2, T0 + 20);
+  // connector (bad contact)
+  ctx.fillStyle = c.rc > 0.005 && on ? L.rgbStr(L.mix(L.hex2rgb(L.col("s3")), L.hex2rgb(L.col("s8")), L.clamp(c.Pc / 5, 0, 1))) : ink2; ctx.fillRect(kx - 8, T0 - 8, 16, 16);
+  ctx.fillStyle = ink; ctx.fillText(c.rc > 0.005 ? "contact " + c.rc.toFixed(2) + " Ω" : "connector", kx, T0 + 20);
+  // load
+  if (c.load === "short") { seg([[R0, my - 22], [R0 - 10, my - 6], [R0 + 10, my + 6], [R0, my + 22]], on ? L.col("s8") : ink2, 3); ctx.fillStyle = ink; ctx.textAlign = "right"; ctx.fillText("bare wire to body", R0 - 14, my); }
+  else if (c.load === "heater") { const pts = [[R0, my - 22]]; for (let k = 1; k < 8; k++) pts.push([R0 + (k % 2 ? 9 : -9), my - 22 + k * 5.5]); pts.push([R0, my + 22]); seg(pts, on ? L.col("s2") : ink2, 2.5); ctx.fillStyle = ink; ctx.textAlign = "right"; ctx.fillText("heater " + (on ? Math.round(c.Pl) : 0) + " W", R0 - 16, my); }
+  else { const b = on ? L.clamp(c.Pl / 55, 0, 1.3) : 0;
+    if (b > 0) { ctx.fillStyle = L.rgba(L.col("s4"), 0.18 + 0.4 * b); ctx.beginPath(); ctx.arc(R0, my, 12 + 16 * b, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.fillStyle = L.col("surface"); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(R0, my, 14, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    seg([[R0 - 7, my + 7], [R0 + 7, my - 7]], ink, 1.5); seg([[R0 - 7, my - 7], [R0 + 7, my + 7]], ink, 1.5);
+    ctx.fillStyle = ink; ctx.textAlign = "right"; ctx.fillText("lamp " + (on ? c.Pl.toFixed(1) : "0") + " W", R0 - 34, my); }
+  ctx.fillStyle = ink2; ctx.textAlign = "center"; ctx.fillText("car body (ground)", (L0 + R0) / 2, B0 + 14);
+  // moving charges (speed grows with the current, compressed scale)
+  if (on && I > 0) {
+    const path = [[L0, my - 16], [L0, T0], [R0, T0], [R0, B0], [L0, B0], [L0, my + 16]];
+    const len = path.slice(1).reduce((s, p, k) => s + Math.hypot(p[0] - path[k][0], p[1] - path[k][1]), 0), v = 40 * Math.log10(1 + I);
+    ctx.fillStyle = L.col("s1");
+    for (let k = 0; k < 26; k++) { let d = ((k / 26) * len + v * (st.t || 0)) % len;
+      for (let j = 1; j < path.length; j++) { const sl = Math.hypot(path[j][0] - path[j - 1][0], path[j][1] - path[j - 1][1]); if (d <= sl) { const u = d / sl; ctx.beginPath(); ctx.arc(path[j - 1][0] + (path[j][0] - path[j - 1][0]) * u, path[j - 1][1] + (path[j][1] - path[j - 1][1]) * u, 3, 0, 2 * Math.PI); ctx.fill(); break; } d -= sl; } }
+  }
+  ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.font = "600 12px system-ui, sans-serif"; ctx.fillText("I = " + (on ? (I < 20 ? I.toFixed(2) : Math.round(I)) : "0") + " A", L0 + (R0 - L0) * 0.3, y0 + 12);
+  ctx.restore();
+}
+const CV = new L.Plot("#c", { height: 230 });
+const VP = new L.Plot("#vp", { height: 210, xlim: [0, 10], ylim: [0, 13.5], pad: { l: 48, b: 44 } });
+const ui = L.controls("#ctl", {
+  load: { type: "select", label: "load", options: { lamp: "headlamp bulb, 55 W", heater: "heated rear window, 180 W", short: "short circuit to the body" }, value: "lamp" },
+  A: { type: "select", label: "wire cross-section", options: { 0.5: "0.5 mm²", 0.75: "0.75 mm²", 1: "1.0 mm²", 1.5: "1.5 mm²", 2.5: "2.5 mm²", 4: "4 mm²", 6: "6 mm²", 16: "16 mm²", 25: "25 mm² (starter cable)" }, value: "1" },
+  len: { label: "wire length", min: 0.5, max: 8, step: 0.5, value: 3, fmt: (v) => v + " m" },
+  rc: { label: "bad connection (corrosion)", min: 0, max: 0.5, step: 0.01, value: 0, fmt: (v) => v.toFixed(2) + " Ω" },
+  fuse: { type: "select", label: "fuse rating", options: { 5: "5 A", 7.5: "7.5 A", 10: "10 A", 15: "15 A", 20: "20 A", 25: "25 A", 30: "30 A" }, value: "10" },
+  btns: { type: "buttons", items: [{ label: "▶ Switch on", primary: true, id: "play" }] },
+}, () => { sim = null; draw(); });
+let sim = null, clock = 0;   // sim = { t (simulated s), k (time factor), blown }
+const cur = () => solve({ load: ui.v.load, A: +ui.v.A, len: ui.v.len, rc: ui.v.rc, fuse: +ui.v.fuse });
+function profile(c, blown) {   // potential (V) against position around the loop
+  if (blown) return { x: [0, 1, 1.5, 1.5, 10], y: [VB, VB, VB, 0, 0] };
+  const x = [0, 1, 2, 6.5, 7.5, 9, 10], y = [VB, c.Vterm, c.Vterm - c.dVf, c.Vterm - c.dVf - c.dVw, c.Vl, 0, 0];
+  return { x, y };
+}
+function draw() {
+  const c = cur(), blown = !!(sim && sim.blown), heat = sim ? Math.min(1, isFinite(c.tb) ? sim.t / c.tb : 0) : 0;
+  CV.clear(); circuit(CV.ctx, 0, 0, CV.W, CV.H, { c, blown, heat, t: clock });
+  VP.clear().axes({ xlabel: "", ylabel: "voltage to ground (V)", xticks: [] });
+  const zones = [[0, 1, "battery"], [1, 2, "fuse"], [2, 6.5, "wire"], [6.5, 7.5, "contact"], [7.5, 9, "load"], [9, 10, "body"]];
+  zones.forEach(([a, b, lab], k) => { if (lab) { VP.rect(a, 0, b, 13.5, { color: L.series(k % 8), alpha: 0.07 }); VP.text(lab, (a + b) / 2, 0, { dy: 14, size: 10.5, color: L.col("ink2"), baseline: "top" }); } });
+  const pr = profile(c, blown);
+  VP.line(pr.x, pr.y, { color: L.col("s1"), width: 2.5 });
+  if (!blown) {
+    VP.text(f2(c.dVw) + " V lost in the wire", 4.25, c.Vterm - c.dVf - c.dVw / 2, { dy: 16, size: 11, color: L.col("ink") });
+    if (c.dVc > 0.01) VP.text(f2(c.dVc) + " V in the contact", 7, c.Vl, { dy: 28, size: 11, color: L.col("s8") });
+    VP.text(f2(c.Vl) + " V across the load", 8.15, c.Vl / 2, { size: 11, color: L.col("ink"), align: "left" });
+  }
+  L.readout("#ro", {
+    "current": blown ? "0 A (fuse blown)" : (c.I < 20 ? f2(c.I) : Math.round(c.I)) + " A", "voltage at the load": blown ? "0 V" : f2(c.Vl) + " V",
+    "load power": blown ? "0 W" : (c.Pl < 1000 ? c.Pl.toFixed(1) + " W" : (c.Pl / 1000).toFixed(1) + " kW"),
+    "lost in wire / contact": f2(c.dVw) + " V, " + (c.Pw < 1000 ? c.Pw.toFixed(1) + " W" : (c.Pw / 1000).toFixed(1) + " kW") + " / " + f2(c.dVc) + " V, " + c.Pc.toFixed(1) + " W",
+    "current ÷ fuse rating": "× " + f2(c.I / c.fuse), "fuse blows after": fT(c.tb),
+    "time since switch-on": sim ? (sim.t < 1 ? (sim.t * 1000).toFixed(1) + " ms" : sim.t.toFixed(1) + " s") + (sim.k > 1.5 ? " (clock × " + Math.round(sim.k) + ")" : "") : "–",
+  });
+}
+CV.ondraw = draw; VP.ondraw = draw;
+L.legend("#leg", [{ label: "voltage around the loop", color: L.col("s1"), kind: "line" }, { label: "moving charges", color: L.col("s1"), kind: "dot" }]);
+const loop = L.loop((dt) => {
+  const c = cur();
+  if (!sim || sim.done) sim = { t: 0, k: isFinite(c.tb) && c.tb > 3 ? c.tb / 3 : 1, blown: false, done: false, wall: 0 };
+  clock += dt; sim.wall += dt;
+  if (!sim.blown) { sim.t += dt * sim.k; if (sim.t >= c.tb) { sim.t = c.tb; sim.blown = true; } }
+  draw();
+  if (sim.blown && sim.wall > (c.tb < 0.5 ? 1 : sim.t / sim.k + 0.8) || sim.wall > 4) { sim.done = true; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Switch on", "⏸ Pause"]);
+function init() { sim = null; clock = 0; }
+
+// mechanism flow: a 55 W headlamp on 3 m of 1 mm² wire behind a 10 A fuse
+(() => {
+  const ok = solve({ load: "lamp", A: 1, len: 3, rc: 0, fuse: 10 }), bad = solve({ load: "lamp", A: 1, len: 3, rc: 0.3, fuse: 10 }), sh = solve({ load: "short", A: 1, len: 3, rc: 0, fuse: 10 });
+  const pic = (g, c, opt) => { const w = Math.min(g.W * 0.6, 440); circuit(g.ctx, 4, 6, w, g.H - 12, Object.assign({ c, blown: false, heat: 0, t: 0 }, opt)); return w; };
+  const note = (g, lines) => { const x = Math.min(g.W * 0.6, 440) + 20; let y = 36; lines.forEach((s, k) => { y += g.wrap(x, y, s, g.W - x - 10, { size: k ? 12 : 13 }) + 6; }); };
+  const steps = [
+    { how: 0, title: "The battery pushes", dur: 3.5, text: "The battery holds 12.6 V between its terminals. The path runs from + through the fuse, the wire and a connector to the lamp, then back through the car's metal body to −.",
+      draw(g, p) { pic(g, ok, { t: 0 }); note(g, ["one closed loop", "+ → fuse → wire → lamp → body → −"]); } },
+    { how: 1, title: "One current all round", dur: 4, text: "The whole loop holds back with 2.68 Ω, almost all of it the hot filament, so $I = 12.6 / 2.68$ = 4.69 A flows, the same through every part.",
+      draw(g, p) { pic(g, ok, { t: p * 4 }); note(g, ["I = V / R", "12.6 V / 2.68 Ω", "= " + f2(ok.I) + " A everywhere"]); } },
+    { how: 2, title: "The voltage is shared out", dur: 4.5, text: "The wire takes 0.24 V, the fuse and the battery's inside 0.07 V, the lamp the remaining 12.29 V. A corroded contact of 0.3 Ω would take 1.27 V and leave the lamp only 11.06 V.",
+      draw(g, p) { const c = p < 0.5 ? ok : bad; pic(g, c, { t: p * 4 }); note(g, p < 0.5 ? ["wire: " + f2(ok.dVw) + " V", "fuse + battery: " + f2(ok.dVf + ok.I * RB) + " V", "lamp: " + f2(ok.Vl) + " V"] : ["with a 0.30 Ω contact:", "contact: " + f2(bad.dVc) + " V", "lamp: only " + f2(bad.Vl) + " V"]); } },
+    { how: 3, title: "Power: where the energy goes", dur: 4.5, text: "The lamp turns 57.7 W into light and heat; the wire wastes 1.1 W along 3 m. The corroded contact would heat a single spot with 5.3 W, enough to melt a plastic connector over time.",
+      draw(g, p) { const c = p < 0.5 ? ok : bad; pic(g, c, { t: p * 4 }); note(g, p < 0.5 ? ["P = V × I", "lamp: " + ok.Pl.toFixed(1) + " W", "wire: " + ok.Pw.toFixed(1) + " W"] : ["P = I² R", "contact: " + bad.Pc.toFixed(1) + " W in one spot", "lamp: " + bad.Pl.toFixed(1) + " W"]); } },
+    { how: 4, title: "A short: the fuse blows", dur: 4.5, text: "If the wire chafes through and touches the body, only the wire holds the current back: 178 A, 18 times the fuse's rating. The fuse melts in about 6 milliseconds, before the wire, heated with 1.6 kW, can catch fire.",
+      draw(g, p) { const b = p > 0.55; pic(g, sh, { t: p * 4, blown: b, heat: Math.min(1, p / 0.55) }); note(g, b ? ["fuse open: I = 0", "after " + fT(sh.tb)] : ["short circuit", "I = " + Math.round(sh.I) + " A", "wire heating: " + (sh.Pw / 1000).toFixed(1) + " kW"]); } },
+  ];
+  L.flow({ title: "Watch current flow round a lamp circuit", steps, height: (w) => Math.max(240, Math.min(300, w * 0.45)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -10,17 +10,17 @@ Work, energy & power | kinetic energy grows with speed squared, and power (force
 Stopping distance | stopping distance is reaction distance (speed × reaction time) plus braking distance (speed squared over twice the deceleration), so doubling the speed doubles the first part and quadruples the second | stopping-distance
 Cornering & circular motion | turning needs a sideways force m·v²/r that only the tyres can supply, so the top speed for a bend is about √(μ·g·r) | cornering-circular-motion
 Centre of gravity & weight transfer | braking, accelerating and cornering move load between the wheels by mass × acceleration × CG height ÷ wheelbase (or track), changing how much grip each tyre has | weight-transfer
-Pressure & hydraulics | pressure in a trapped liquid acts equally everywhere, so a small piston can push a big one with multiplied force but proportionally less travel (Pascal's law)
-Heat, gas laws & heat engines | squeezing a gas heats it and heating it raises its pressure (pV = nRT); a heat engine turns part of the heat into work and must throw the rest away, which caps its efficiency
-Voltage, current & resistance | Ohm's law (V = I·R) and electrical power (P = V·I) explain thick starter cables, voltage lost at bad connections and why fuses blow
-Magnetism & induction | a current makes a magnetic field and a changing field induces a voltage, the idea behind motors, alternators, ignition coils, solenoids and wheel-speed sensors
+Pressure & hydraulics | pressure in a trapped liquid acts equally everywhere, so a small piston can push a big one with multiplied force but proportionally less travel (Pascal's law) | pressure-hydraulics
+Heat, gas laws & heat engines | squeezing a gas heats it and heating it raises its pressure (pV = nRT); a heat engine turns part of the heat into work and must throw the rest away, which caps its efficiency | heat-gas-laws
+Voltage, current & resistance | Ohm's law (V = I·R) and electrical power (P = V·I) explain thick starter cables, voltage lost at bad connections and why fuses blow | voltage-current-resistance
+Magnetism & induction | a current makes a magnetic field and a changing field induces a voltage, the idea behind motors, alternators, ignition coils, solenoids and wheel-speed sensors | magnetism-induction
 
 ## How an engine makes power
 The four-stroke cycle | intake, compression, power and exhaust take two crankshaft turns, and only one stroke in four pushes on the crank | four-stroke-cycle
 Pistons, connecting rods & crankshaft | the crank-slider turns the piston's back-and-forth motion into rotation; the piston moves fastest near mid-stroke and gas force becomes torque through the crank's changing lever arm | crank-slider
 Bore, stroke, displacement & compression ratio | displacement is the volume all pistons sweep, and the compression ratio, (swept + clearance volume) ÷ clearance volume, is how hard the mixture is squeezed | displacement-compression-ratio
 The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at constant volume, and its efficiency 1 − 1/r^(γ−1) rises with compression ratio r until knock sets the limit | otto-cycle
-Diesel engines & the Diesel cycle | a diesel squeezes air alone until it is hot enough to ignite injected fuel, runs without a throttle and uses a high compression ratio, which makes it more efficient
+Diesel engines & the Diesel cycle | a diesel squeezes air alone until it is hot enough to ignite injected fuel, runs without a throttle and uses a high compression ratio, which makes it more efficient | diesel-cycle
 Atkinson & Miller cycles | closing the intake valve late (or early, with boost) makes expansion longer than compression, gaining efficiency at the cost of power per litre; most hybrids use this
 Combustion, knock & octane | the flame needs time to cross the chamber so the spark fires early, and if the unburnt end gas self-ignites first it knocks; higher-octane fuel resists that
 Camshafts & the valvetrain | cam lobes push the valves open at the right crank angles; lift, duration and overlap shape how the engine breathes, and the cam turns at half crank speed | camshaft-valvetrain

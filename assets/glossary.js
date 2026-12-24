@@ -183,9 +183,9 @@
   G("brake fluid", "The glycol-based liquid (DOT 3, 4 or 5.1) that carries the pressure to the brakes; it absorbs water over the years, which lowers its boiling point, so it is replaced about every two years.", "brake-hydraulics");
   G("dual-circuit brakes|dual circuit|diagonal split", "Brakes split into two independent hydraulic circuits (front and rear, or diagonally), so that a single leak still leaves half of the braking.", "brake-hydraulics");
   G("pedal ratio", "The lever ratio of the brake pedal: how many times larger the force on the pushrod is than the force of your foot (about 4).", "brake-hydraulics");
-  G("Pascal's law|Pascal's principle", "Pressure applied to a liquid in a closed system acts equally everywhere in it: force divided by area at one piston becomes pressure times area at another.", "brake-hydraulics");
+  G("Pascal's law|Pascal's principle", "Pressure applied to a liquid in a closed system acts equally everywhere in it: force divided by area at one piston becomes pressure times area at another.", "pressure-hydraulics");
   G("line pressure|brake pressure", "The fluid pressure in the brake pipes, up to about 100–150 bar in a hard stop.", "brake-hydraulics");
-  G("tone ring|toothed ring|reluctor ring", "A ring of teeth or magnetic poles that turns with the wheel; a sensor beside it counts them passing to measure the wheel's speed.", "abs");
+  G("tone ring|toothed ring|reluctor ring", "A ring of teeth or magnetic poles that turns with the wheel; a sensor beside it counts them passing to measure the wheel's speed.", "magnetism-induction");
   G("hydraulic modulator|ABS unit|hydraulic unit", "The block of valves, pump and accumulators between the master cylinder and the brakes that lets ABS, traction control and stability control raise, hold and release the pressure at each wheel.", "abs");
   G("cadence braking", "Pumping the brake pedal about once a second to keep the wheels from locking in a car without ABS; with ABS it only throws braking away.", "abs");
 
@@ -326,9 +326,9 @@
 
   G("Otto cycle|air-standard Otto cycle|ideal Otto cycle", "The idealised petrol-engine cycle: compression and expansion with no heat loss and heat added and removed at constant volume; its efficiency, 1 − 1/r^(γ−1), depends only on the compression ratio.", "otto-cycle");
   G("thermal efficiency", "The share of the heat from the fuel that an engine turns into work; about 60 per cent for the ideal Otto cycle at 10 : 1, 30–40 per cent for real car engines.", "otto-cycle");
-  G("adiabatic|isentropic", "Describes a compression or expansion so quick (or so well insulated) that no heat flows in or out; the gas heats up when squeezed and cools when it expands.", "otto-cycle");
+  G("adiabatic|isentropic", "Describes a compression or expansion so quick (or so well insulated) that no heat flows in or out; the gas heats up when squeezed and cools when it expands.", "heat-gas-laws");
   G("ratio of specific heats|heat capacity ratio|adiabatic index", "The gas property γ = cp / cv: 1.4 for cold air, about 1.3 for hot burnt gas; it sets how much a gas heats up when squeezed without losing heat.", "otto-cycle");
-  G("Carnot efficiency|Carnot limit", "The highest efficiency any heat engine could reach between a hot and a cold temperature, 1 − T_cold / T_hot (temperatures in kelvin).", "otto-cycle");
+  G("Carnot efficiency|Carnot limit", "The highest efficiency any heat engine could reach between a hot and a cold temperature, 1 − T_cold / T_hot (temperatures in kelvin).", "heat-gas-laws");
 
   G("torque bias ratio|bias ratio|TBR", "How many times more torque a limited-slip differential can give the gripping wheel than the slipping one; typically about 2.5–4 : 1 for a Torsen.", "limited-slip-differential");
   G("Torsen|Torsen differential", "A gear-type limited-slip differential whose worm gears rub against their housing in proportion to the torque they carry, giving a nearly constant torque bias ratio.", "limited-slip-differential");
@@ -400,6 +400,44 @@
   G("centre of gravity|center of gravity|CG", "The point where the whole weight of the car can be thought to act; its height decides how much load moves between the wheels when the car brakes, accelerates or turns.", "weight-transfer");
   G("body roll|roll angle|roll gradient", "The sideways lean of the car's body on its springs in a bend, typically 3 to 7 degrees per g of sideways acceleration in passenger cars.", "weight-transfer");
   G("static stability factor|SSF", "Half the track width divided by the height of the centre of gravity: the sideways acceleration, in g, at which a rigid vehicle would start to tip; used in rollover ratings.", "weight-transfer");
+
+  G("gauge pressure", "Pressure measured above the surrounding air, as a tyre or brake gauge reads it. Absolute pressure is the gauge reading plus the atmosphere's 1.013 bar.", "pressure-hydraulics");
+  G("absolute pressure", "Pressure measured from a perfect vacuum: the gauge reading plus about 1 bar of atmosphere. The gas laws need absolute pressure.", "pressure-hydraulics");
+  G("hydraulic jack|bottle jack|trolley jack|floor jack", "A jack that lifts with Pascal's law: a small pump piston pushes oil under a ram of much larger area, multiplying the force. A leaking seal can let it sink, so never work under a car held only by a jack.", "pressure-hydraulics");
+  G("ideal gas law|ideal gas equation|general gas equation", "pV = nRT: for a gas, pressure times volume is proportional to the amount of gas and to its absolute temperature.", "heat-gas-laws");
+  G("Boyle's law", "At a fixed temperature, a gas's pressure times its volume stays the same: halve the volume and the pressure doubles.", "heat-gas-laws");
+  G("Charles's law|Charles' law", "At a fixed pressure, a gas's volume is proportional to its absolute temperature.", "heat-gas-laws");
+  G("Gay-Lussac's law", "In a fixed volume, a gas's absolute pressure is proportional to its absolute temperature: why a tyre's pressure rises as it warms.", "heat-gas-laws");
+  G("isothermal", "At constant temperature: a slow squeeze in which heat leaks out as fast as the work puts it in.", "heat-gas-laws");
+  G("polytropic|polytropic exponent", "A squeeze or expansion that follows pV^k = constant; the exponent k, between 1 (isothermal) and 1.4 for air (adiabatic), says how much heat leaks out.", "heat-gas-laws");
+  G("first law of thermodynamics", "Energy is never lost: the work done on a gas plus the heat put into it equals the rise of its internal energy.", "heat-gas-laws");
+  G("heat engine", "A machine that turns heat into work, such as a car engine; it must always give part of the heat away to something colder.", "heat-gas-laws");
+  G("internal energy", "The energy of the molecules' motion inside a substance; for an ideal gas it depends only on the temperature.", "heat-gas-laws");
+  G("absolute zero|absolute temperature|kelvin scale", "−273.15 °C, the lowest possible temperature. The kelvin scale counts from it, so 20 °C is 293.15 K; the gas laws need these absolute temperatures.", "heat-gas-laws");
+  G("Ohm's law", "V = I·R: the current through a conductor is the voltage across it divided by its resistance.", "voltage-current-resistance");
+  G("voltage drop", "The part of a circuit's voltage used up by one piece of it, such as a wire, a connector or a fuse: its resistance times the current.", "voltage-current-resistance");
+  G("voltage-drop test", "A workshop check: with the circuit working, a voltmeter across one cable or connection shows how many volts it is wasting.", "voltage-current-resistance");
+  G("blade fuse|fuse", "A plug-in strip of metal in a plastic body that melts and opens the circuit when the current stays too high, protecting the wiring; colour-coded by rating (10 A red, 15 A blue, 20 A yellow).", "voltage-current-resistance");
+  G("short circuit|short to ground", "An unintended path with almost no resistance, such as a chafed wire touching the body: the current becomes huge until a fuse blows.", "voltage-current-resistance");
+  G("resistivity", "How strongly a material resists current, whatever its shape: 1.72 × 10⁻⁸ Ω·m for copper. A wire's resistance is resistivity times length divided by cross-section.", "voltage-current-resistance");
+  G("chassis ground|body ground|earth return|ground strap", "The car's metal body used as the return path of most circuits to the battery's negative terminal; a corroded ground strap adds resistance to every circuit that uses it.", "voltage-current-resistance");
+  G("electromagnetic induction|Faraday's law|Faraday's law of induction|induced voltage", "A voltage appears in a coil whenever the magnetic flux through it changes; the faster the change and the more turns, the larger the voltage.", "magnetism-induction");
+  G("magnetic flux", "The amount of magnetic field passing through an area, such as one turn of a coil; measured in webers (Wb = T·m²).", "magnetism-induction");
+  G("Lenz's law", "The induced current always flows so as to oppose the change that produced it: the minus sign in Faraday's law.", "magnetism-induction");
+  G("electromagnet", "A coil of wire, usually wound on iron, that becomes a magnet while a current flows through it.", "magnetism-induction");
+  G("solenoid|starter solenoid", "An electromagnet that pulls an iron plunger when switched on; on the starter it pushes the pinion into the flywheel's ring gear and closes the heavy main contacts.", "magnetism-induction");
+  G("wheel-speed sensor|wheel speed sensor|ABS sensor", "A sensor at each wheel that counts the teeth or magnetic poles of a ring turning with the wheel, so the ABS and stability systems know how fast each wheel turns.", "magnetism-induction");
+  G("Hall sensor|Hall-effect sensor|active wheel-speed sensor", "A powered chip that senses a magnetic field itself, not its change, so it gives clean pulses of the same height at any speed, down to a crawl.", "magnetism-induction");
+  G("Diesel cycle|air-standard Diesel cycle|ideal Diesel cycle", "The idealised cycle of a diesel engine: adiabatic compression of air, heat added at constant pressure while the piston moves down, adiabatic expansion and heat rejected at bottom dead centre.", "diesel-cycle");
+  G("cut-off ratio|cutoff ratio", "In the Diesel cycle, the volume when the fuel stops burning divided by the volume at top dead centre; more fuel means a larger cut-off ratio.", "diesel-cycle");
+  G("compression ignition|compression-ignition engine|CI engine", "Lighting the fuel by the heat of strongly compressed air instead of a spark: the principle of the diesel engine.", "diesel-cycle");
+  G("glow plug", "A small electric heater in each cylinder of a diesel that warms the chamber so the compressed air gets hot enough to light the fuel on a cold start.", "diesel-cycle");
+  G("common rail|common-rail injection", "A diesel injection system in which one pump keeps a shared pipe (the rail) at up to about 2,000–2,500 bar, and electronically switched injectors spray several shots per cycle.", "diesel-cycle");
+  G("ignition delay", "The short time between the start of diesel injection and the start of burning, while the droplets evaporate and heat up.", "diesel-cycle");
+  G("diesel knock", "The clatter of a diesel: fuel that has gathered during the ignition delay burns almost at once, giving the pressure a sharp spike; pilot injections soften it.", "diesel-cycle");
+  G("dual cycle|Sabathé cycle|mixed cycle", "An ideal engine cycle that adds part of the heat at constant volume and part at constant pressure, closer to a real diesel than either the Otto or the Diesel cycle.", "diesel-cycle");
+  G("diesel particulate filter|DPF|particulate filter", "A ceramic filter in a diesel's exhaust that traps soot and burns it off from time to time (regeneration).", "diesel-cycle");
+  G("selective catalytic reduction|SCR|AdBlue|diesel exhaust fluid|DEF", "A catalyst that turns a diesel's nitrogen oxides into nitrogen and water with ammonia made from AdBlue, a urea solution sprayed into the exhaust.", "diesel-cycle");
 
   window.GLOSSARY = out;
 })();
