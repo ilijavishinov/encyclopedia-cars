@@ -40,11 +40,11 @@
   G("swept volume|engine displacement|cubic capacity", "The volume the pistons sweep in one stroke, summed over all cylinders: bore area times stroke times number of cylinders.", "displacement-compression-ratio");
   G("pressure–volume diagram|p–V diagram|indicator diagram", "A plot of cylinder pressure against cylinder volume over one engine cycle; the area of the loop is the work the cycle does.", "four-stroke-cycle");
   G("mean effective pressure|BMEP|IMEP|brake mean effective pressure|indicated mean effective pressure", "The steady pressure that, acting on the pistons for one stroke, would do the same work as one real cycle: work per cycle divided by displacement. A size-free measure of how hard an engine works.", "torque-power-curves");
-  G("pumping work|pumping loss", "The work a piston spends pulling air in past a part-closed throttle and pushing exhaust out; it is why petrol engines are least efficient at light load.", "four-stroke-cycle");
-  G("throttle valve|throttle", "The valve in the intake that controls how much air a petrol engine breathes, and so its power.", "four-stroke-cycle");
-  G("intake manifold|manifold pressure", "The pipes that lead air from the throttle to each cylinder; the pressure inside drops to about 0.3 bar at idle.", "four-stroke-cycle");
-  G("engine knock|pinking", "Self-ignition of the unburnt end of the charge before the flame reaches it: a sharp pressure spike that sounds like metallic rattling and can damage pistons.", "four-stroke-cycle");
-  G("knock sensor", "A small vibration sensor on the engine block that hears knock, so the engine management can retard the spark.", "four-stroke-cycle");
+  G("pumping work|pumping loss", "The work a piston spends pulling air in past a part-closed throttle and pushing exhaust out; it is why petrol engines are least efficient at light load.", "intake-throttle");
+  G("throttle valve|throttle", "The valve in the intake that controls how much air a petrol engine breathes, and so its power.", "intake-throttle");
+  G("intake manifold|manifold pressure", "The pipes that lead air from the throttle to each cylinder; the pressure inside drops to about 0.3 bar at idle.", "intake-throttle");
+  G("engine knock|pinking", "Self-ignition of the unburnt end of the charge before the flame reaches it: a sharp pressure spike that sounds like metallic rattling and can damage pistons.", "combustion-knock-octane");
+  G("knock sensor", "A small vibration sensor on the engine block that hears knock, so the engine management can retard the spark.", "combustion-knock-octane");
   G("Wiebe function|Wiebe curve", "An S-shaped formula for the fraction of the charge burnt against crank angle, widely used in engine simulation.", "four-stroke-cycle");
   G("redline", "The highest engine speed the maker allows, marked in red on the rev counter; the engine management cuts fuel above it.", "torque-power-curves");
   G("dynamometer|dyno|chassis dyno", "A test machine that loads an engine (or the car's driven wheels) and measures torque at each speed, from which power is calculated.", "torque-power-curves");
@@ -54,16 +54,16 @@
 
   G("fuel injector|injector", "An electrically opened valve with a fine nozzle that sprays petrol into the intake port or the cylinder; the engine computer meters fuel by how long it holds it open.", "fuel-injection");
   G("ECU|engine control unit|engine computer", "The engine's computer: it reads the sensors (air flow, rpm, temperatures, oxygen in the exhaust) and sets the injection, the spark timing and more for every cycle.", "fuel-injection");
-  G("lambda|excess-air ratio", "The air actually in the cylinder divided by the air the fuel needs to burn completely: λ = 1 is the exact (stoichiometric) mixture, below 1 rich, above 1 lean.", "fuel-injection");
-  G("stoichiometric|stoichiometric ratio|air–fuel ratio", "The exact mixture in which all the fuel and all the oxygen burn: about 14.7 kg of air per kg of petrol.", "fuel-injection");
+  G("lambda|excess-air ratio", "The air actually in the cylinder divided by the air the fuel needs to burn completely: λ = 1 is the exact (stoichiometric) mixture, below 1 rich, above 1 lean.", "air-fuel-ratio");
+  G("stoichiometric|stoichiometric ratio|air–fuel ratio", "The exact mixture in which all the fuel and all the oxygen burn: about 14.7 kg of air per kg of petrol.", "air-fuel-ratio");
   G("port injection|port fuel injection|multi-point injection", "Fuel injection into each cylinder's intake port, onto the back of the intake valve, at about 3–5 bar.", "fuel-injection");
   G("direct injection|GDI|gasoline direct injection", "Fuel injection straight into the combustion chamber at about 100–350 bar for petrol (over 2,000 bar in modern diesels).", "fuel-injection");
   G("pulse width|injection time", "How long the injector stays open on each cycle, in milliseconds; the fuel delivered is proportional to it.", "fuel-injection");
   G("duty cycle", "The fraction of each cycle an injector is held open; near 80–85 per cent a port injector has reached its limit.", "fuel-injection");
   G("fuel rail", "The pipe that feeds the injectors of all cylinders with fuel at the system pressure.", "fuel-injection");
-  G("oxygen sensor|lambda sensor|lambda probe", "A sensor in the exhaust that measures the oxygen left over, so the engine computer can correct the mixture towards λ = 1.", "fuel-injection");
+  G("oxygen sensor|lambda sensor|lambda probe", "A sensor in the exhaust that measures the oxygen left over, so the engine computer can correct the mixture towards λ = 1.", "air-fuel-ratio");
   G("air-mass meter|mass airflow sensor|MAF sensor", "A sensor in the intake that measures the mass of air flowing into the engine, usually from how much a heated wire or film is cooled.", "fuel-injection");
-  G("catalytic converter|three-way catalyst", "The exhaust part whose precious-metal coating turns carbon monoxide, unburnt fuel and nitrogen oxides into CO₂, water and nitrogen; it works well only near λ = 1.", "fuel-injection");
+  G("catalytic converter|three-way catalyst", "The exhaust part whose precious-metal coating turns carbon monoxide, unburnt fuel and nitrogen oxides into CO₂, water and nitrogen; it works well only near λ = 1.", "catalytic-converter");
   G("carburettor|carburetor", "The pre-injection way of mixing fuel: air speeding through a narrow throat sucks petrol from a jet roughly in proportion to the airflow.", "fuel-injection");
 
   G("ignition coil|coil-on-plug|coil pack", "A transformer with a primary winding of a few hundred turns and a secondary of tens of thousands: switching off its primary current makes the 20–40 kV that fires a spark plug.", "ignition-system");
@@ -438,6 +438,32 @@
   G("dual cycle|Sabathé cycle|mixed cycle", "An ideal engine cycle that adds part of the heat at constant volume and part at constant pressure, closer to a real diesel than either the Otto or the Diesel cycle.", "diesel-cycle");
   G("diesel particulate filter|DPF|particulate filter", "A ceramic filter in a diesel's exhaust that traps soot and burns it off from time to time (regeneration).", "diesel-cycle");
   G("selective catalytic reduction|SCR|AdBlue|diesel exhaust fluid|DEF", "A catalyst that turns a diesel's nitrogen oxides into nitrogen and water with ammonia made from AdBlue, a urea solution sprayed into the exhaust.", "diesel-cycle");
+
+  G("end gas", "The last part of the air–fuel mixture, ahead of the flame; it is squeezed and heated by the burning gas and can ignite by itself, which is knock.", "combustion-knock-octane");
+  G("octane number|octane rating|RON", "How well a petrol resists knock, on a scale where iso-octane is 100 and n-heptane is 0; European pumps show the research octane number (RON), American pumps the average of RON and MON.", "combustion-knock-octane");
+  G("motor octane number|MON", "An octane number measured under harder conditions than the RON (900 rpm and a preheated mixture); about 8–10 points lower.", "combustion-knock-octane");
+  G("pre-ignition", "Ignition of the charge by a hot spot before the spark fires; not the same as knock, and often more destructive.", "combustion-knock-octane");
+  G("tetraethyl lead|leaded petrol", "A poisonous lead compound once added to petrol to stop knock; it also ruins catalytic converters and has been banned from car petrol.", "combustion-knock-octane");
+  G("self-ignition delay|ignition delay time", "The time a hot mixture at a given pressure and temperature needs before it ignites without a spark; a higher octane number makes it longer.", "combustion-knock-octane");
+  G("air filter|filter element", "The pleated paper or cloth element that keeps dust out of the engine; a clogged one mainly costs full-throttle power.", "intake-throttle");
+  G("drive by wire|electronic throttle", "A throttle turned by an electric motor on the engine computer's command; the accelerator pedal is only a sensor.", "intake-throttle");
+  G("manifold vacuum", "How far the pressure in the intake manifold lies below the outside pressure; deepest with the throttle shut at high rpm.", "intake-throttle");
+  G("choked flow|sonic flow", "Flow through a gap that has reached the speed of sound; lowering the pressure behind the gap no longer increases it (for air, below 0.53 of the pressure ahead).", "intake-throttle");
+  G("rich mixture", "A mixture with more fuel than its air can burn (λ below 1); it leaves carbon monoxide and unburnt fuel.", "air-fuel-ratio");
+  G("lean mixture", "A mixture with more air than its fuel needs (λ above 1); it uses the fuel well, but burns more slowly and misfires when too lean.", "air-fuel-ratio");
+  G("equivalence ratio", "The inverse of lambda, φ = 1/λ: above 1 means rich, below 1 lean.", "air-fuel-ratio");
+  G("E10|E85", "Blends of petrol with ethanol: about 10 or 85 per cent ethanol by volume. E85 needs a car made for it.", "air-fuel-ratio");
+  G("carbon monoxide", "A colourless, odourless, poisonous gas from burning fuel with too little oxygen; an engine running in a closed garage can kill.", "air-fuel-ratio");
+  G("nitrogen oxides|NOx", "Poisonous gases (NO and NO₂) formed when nitrogen and oxygen of the air react in a very hot flame; they cause smog.", "air-fuel-ratio");
+  G("supercharger|Kompressor", "An air compressor driven by the engine itself, usually by a belt from the crankshaft; it gives boost without lag but takes power from the crank.", "supercharger");
+  G("Roots blower|Roots supercharger", "A supercharger in which two meshing rotors carry pockets of air around the outside of the housing without squeezing them inside.", "supercharger");
+  G("twin-screw|screw compressor|Lysholm compressor", "A supercharger with two screw-shaped rotors whose pockets shrink along the way, so the air is squeezed before it comes out.", "supercharger");
+  G("centrifugal supercharger", "A supercharger with a fast wheel that throws the air outwards, like the compressor half of a turbocharger; its boost grows with the square of the speed.", "supercharger");
+  G("pulley ratio", "How many turns a belt-driven part makes for one turn of the crankshaft, set by the sizes of the two pulleys.", "supercharger");
+  G("bypass valve", "A valve that lets the air circle around a supercharger when no boost is needed, so that it takes hardly any power.", "supercharger");
+  G("light-off temperature|light-off", "The temperature at which a catalyst converts half of a pollutant, about 250–300 °C for a three-way catalyst; below it the gases pass through almost unchanged.", "catalytic-converter");
+  G("oxygen storage|cerium oxide", "The ability of the cerium oxide in a catalyst's coating to soak up oxygen from lean exhaust and give it back in rich exhaust, which smooths the swings of the mixture.", "catalytic-converter");
+  G("rhodium", "A rare precious metal; in a catalytic converter it splits nitrogen oxides into nitrogen and oxygen.", "catalytic-converter");
 
   window.GLOSSARY = out;
 })();

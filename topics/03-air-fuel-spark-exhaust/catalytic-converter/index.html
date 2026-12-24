@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalytic converter</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="catalytic-converter">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A converter works at 400–800 °C. Don't park over dry grass, leaves or paper: it can set them alight. Never touch or work near a hot exhaust, and let it cool for hours. A <b>flashing</b> check-engine light means unburnt fuel is reaching the converter: ease off at once, avoid hard acceleration and have the car checked, because the converter can glow and melt. The catalyst removes most carbon monoxide only once it is hot, so never run an engine in a closed garage.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Three unwanted guests leave the engine: carbon monoxide (CO) and unburnt fuel (HC), which both lack oxygen, and nitrogen oxides (NOx), which have oxygen to give away. They could solve each other's problem, but in the short time they spend in the exhaust they would never get round to it. The converter is the matchmaker: a honeycomb whose walls are dusted with platinum, palladium and rhodium. The gases stick to the metal for a moment, swap their oxygen and leave as carbon dioxide, water and nitrogen. The metal itself is not used up. For the swap to come out even, the exhaust must carry neither too much oxygen nor too little, which is why the engine keeps its mixture so close to λ = 1.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Hot exhaust with about 1 per cent of pollutants enters a ceramic block with thousands of channels, each about 1 mm wide, so that every molecule soon touches a wall.</li>
+    <li>On rhodium, nitrogen oxides are pulled apart: the nitrogen atoms pair up and leave as N₂, and the oxygen stays on the surface.</li>
+    <li>On platinum and palladium, carbon monoxide and unburnt fuel pick up that oxygen and leave as CO₂ and water.</li>
+    <li>Cerium oxide in the coating works as an oxygen store: it soaks up oxygen when the exhaust is a little lean and hands it out when it is a little rich.</li>
+    <li>None of this happens cold. Below about 250–300 °C (the light-off temperature) the gases simply pass through.</li>
+    <li>One lambda sensor before the block steers the mixture around λ = 1; a second one behind it checks that the oxygen store still works.</li>
+  </ol>
+</div>
+<h2>Smog, lead and a Swedish car (1976)</h2>
+<p>In the 1950s Los Angeles choked in smog, and the French engineer Eugene Houdry, already famous for a way to make petrol with catalysts, developed the first converters for engines. Cars could not use them, because the lead then added to petrol against <a href="../../02-engine-basics/combustion-knock-octane/index.html">knock</a> quickly coated the metal. The United States' Clean Air Act of 1970 forced the change: from the 1975 model year most new American cars had a converter, and unleaded petrol appeared at the pumps. Those first converters only burned CO and HC. In 1976 Volvo presented a system that treated all three pollutants at once, and sold it on 1977 cars in California. The key was not only the catalyst but Bosch's lambda sensor, which let the engine hold its mixture precisely enough. In the European Union petrol cars have needed the system since about 1993.</p>
+$$ 2\,\text{NO} + 2\,\text{CO} \rightarrow \text{N}_2 + 2\,\text{CO}_2, \qquad 2\,\text{CO} + \text{O}_2 \rightarrow 2\,\text{CO}_2, \qquad \text{C}_3\text{H}_6 + 4.5\,\text{O}_2 \rightarrow 3\,\text{CO}_2 + 3\,\text{H}_2\text{O} $$
+<span class="fx"><b>In words:</b> the first reaction takes oxygen from nitrogen monoxide and gives it to carbon monoxide, so two poisons vanish together. The other two burn the remaining carbon monoxide and unburnt fuel with leftover oxygen. If there is spare oxygen (lean), CO and HC grab that instead, and nobody relieves the nitrogen oxides. If oxygen is short (rich), the nitrogen oxides are stripped completely, but CO and HC are left over.<span class="sym">NO — nitrogen monoxide, the main nitrogen oxide in the exhaust; CO — carbon monoxide; C₃H₆ — propene, standing in for unburnt fuel; N₂ — harmless nitrogen; CO₂ — carbon dioxide; H₂O — water</span></span>
+$$ \eta = 1 - \frac{c_{\text{out}}}{c_{\text{in}}} $$
+<span class="fx"><b>In words:</b> the conversion is the share of a gas that goes in and does not come out. A step from 98 to 96 per cent sounds small, but it means twice as much at the tailpipe, so read the bars as well as the percentages.<span class="sym">$\eta$ — conversion efficiency for one gas (0 to 1); $c_{\text{in}}$, $c_{\text{out}}$ — its concentration before and after the converter (ppm)</span></span>
+$$ 2\,\text{CeO}_2 \;\rightleftharpoons\; \text{Ce}_2\text{O}_3 + \tfrac{1}{2}\,\text{O}_2 $$
+<span class="fx"><b>In words:</b> cerium oxide can lose a part of its oxygen and take it back, again and again, like a sponge. Lambda control makes the mixture swing a per cent or two to each side about once a second; the sponge smooths this out, so the metal sees something very close to λ = 1 all the time. When the sponge wears out, the swings get through.<span class="sym">CeO₂ — cerium oxide full of oxygen; Ce₂O₃ — cerium oxide that has given some away; ⇌ — the reaction runs both ways</span></span>
+<h2>The first minute counts most</h2>
+<p>A cold converter does nothing, and a cold engine burns badly. That is why a large part of all the pollution of a trip leaves in the first minute or so. Engineers fight for seconds: the converter now sits right behind the engine or turbocharger instead of under the floor, walls have become thinner, and after a cold start the spark is fired late on purpose, which sends hot gas down the pipe. For the driver: a string of very short trips is the worst use of a petrol car.</p>
+<h2>How converters die</h2>
+<p><b>Heat.</b> A <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">misfire</a> sends unburnt fuel and air into the block, where they burn. Above roughly 1,000 °C the tiny metal grains melt together and lose surface, and in the worst case the ceramic itself melts and blocks the exhaust. <b>Poison.</b> Lead, and more slowly phosphorus and zinc from burnt engine oil, cover the metal. <b>Knocks.</b> A stone or a bad weld can crack the brittle block, which then rattles.</p>
+<p>The car watches for ageing with the second sensor. As long as the oxygen store works, the signal behind the block is calm; when it begins to swing like the one in front, the computer stores the <a href="../../14-maintenance-diagnostics/obd2-trouble-codes/index.html">code P0420</a>. Other signs are a loss of power at high rpm (a blocked block), a rattle, or a rotten-egg smell. Ask the workshop to look for the <i>cause</i> before fitting a new one, since a new converter behind a misfiring or oil-burning engine will die as well.</p>
+<div class="callout"><b>Common misconception</b>"Removing the converter frees a lot of power and does no harm." On a modern car the gain is small, the engine computer notices at once, and the car puts out many times more poison (15 to 40 times in the lab's numbers). It is illegal on the road in most countries. The few grams of precious metal inside are also why converters are stolen; a shield or a marked serial number helps.</div>
+<p>A normal <a href="../../02-engine-basics/diesel-cycle/index.html">diesel</a> always runs lean, so a three-way catalyst cannot remove its nitrogen oxides; it needs a separate system with AdBlue. And note what a converter does not do: the carbon dioxide stays. Only burning less fuel cuts that.</p>
+<p><b>About the model.</b> The conversion curves are smooth functions shaped after published measurements for typical three-way catalysts, not one product. The mixture swings by 1.6 per cent around the λ you set; the oxygen store hides up to 88 per cent of that swing, less when it is cool or old. "Age 100 %" has lost nearly all its store and lights off about 100 °C later. The raw emissions (6 g of CO, 1 g of HC and 1.6 g of NOx per kilometre at λ = 1) are typical of a warm petrol car. The cold start drives at 40 km/h, with exhaust that warms from 220 to 520 °C; the extra pollution of a cold engine and the heat made in the block itself are left out.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Hot (450 °C), fresh and at λ = 1.000, the converter removes 97 per cent of the CO, 94 of the HC and 97 of the NOx. Move λ by one hundredth to 1.010: NOx conversion collapses to 4 per cent. At 0.990 the NOx is gone, but only 20 per cent of the CO is converted. That is how narrow the window is.</li>
+  <li>Back at λ = 1.000, cool the block to 250 °C: 35 per cent of the CO, 15 of the HC and 19 of the NOx are converted. At 200 °C it is less than 3 per cent of each.</li>
+  <li>At 450 °C, raise the age to 100 %. The swing that reaches the metal grows from ±0.19 to ±1.49 per cent, and the conversion falls to 66 (CO), 71 (HC) and 58 per cent (NOx). The tailpipe NOx rises from 0.05 to 0.67 g/km, thirteen times as much, although the block is as hot as before.</li>
+  <li>Set the age back to 0 and press ▶ Cold start. The block needs 45 s to reach 300 °C. After one minute 73 per cent of the CO and 70 per cent of the NOx of a ten-minute drive have already left the tailpipe.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on pollutant formation and control; R. M. Heck, R. J. Farrauto and S. T. Gulati, "Catalytic Air Pollution Control" (3rd ed., Wiley, 2009); G. T. Engh and S. Wallman, SAE paper 770295 (1977); Volvo Cars, "30 years of Volvo's revolutionary Lambda sensor" (press release); Science History Institute, "Eugene Houdry" and "Clean Machine"; Texas Commission on Environmental Quality, "Understanding Fire Hazards with Catalyst-Equipped Cars".</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="pic"></canvas></div>
+  <div class="row2"><div class="viz"><canvas id="cv"></canvas></div><div class="viz"><canvas id="lo"></canvas></div></div>
+  <div class="viz"><canvas id="tp"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const GASES = [{ k: "co", nm: "CO", tone: "s8" }, { k: "hc", nm: "HC", tone: "s4" }, { k: "nox", nm: "NOx", tone: "s7" }];
+const RAW = { co: 6.0, hc: 1.0, nox: 1.6 };   // typical raw emissions of a warm petrol engine at lambda 1 (g/km)
+// light-off: half converted at T50 (deg C); ageing moves it up
+const T50 = { co: 250, hc: 280, nox: 265 }, T50AGED = { co: 95, hc: 110, nox: 105 }, WID = { co: 16, hc: 20, nox: 18 };
+const lightOff = (k, T, age) => 1 / (1 + Math.exp(-(T - T50[k] - T50AGED[k] * age) / (WID[k] * (1 + 0.5 * age))));
+// what a hot catalyst does with exhaust of one steady lambda (no oxygen storage)
+const steady = (k, la) => { const x = (la - 1) * 100; if (k === "nox") return 0.985 / (1 + Math.exp((x - 0.55) / 0.12)); if (k === "co") return 0.99 - 0.94 / (1 + Math.exp((x + 0.7) / 0.16)); return 0.97 - 0.6 / (1 + Math.exp((x + 0.9) / 0.3)); };
+// raw exhaust against lambda, relative to lambda 1
+const raw = (k, la) => { const x = (la - 1) * 100; if (k === "co") return x < 0 ? 1 + 0.55 * -x : Math.max(0.25, 1 - 0.25 * x); if (k === "hc") return Math.max(0.85, 1 - 0.03 * x); return Math.max(0.3, 1 + 0.018 * x - 0.0035 * (x < -1 ? (x + 1) ** 2 : 0)); };
+// lambda control makes the mixture swing around its mean; stored oxygen (OSC) hides most of the swing from the catalyst surface
+const SWING = 1.6;   // per cent, peak
+const osc = (age, T) => (1 - 0.92 * age) * L.clamp((T - 200) / 250, 0, 1);
+const SN = L.linspace(0, 2 * Math.PI * 15 / 16, 16).map(Math.sin);
+function conv(k, la, T, age) { const a = SWING * (1 - 0.88 * osc(age, T)) / 100; return lightOff(k, T, age) * L.mean(SN.map((s) => steady(k, la + a * s))); }
+function state(la, T, age) { const o = { la, T, age, in: {}, out: {}, eta: {} }; GASES.forEach(({ k }) => { o.in[k] = RAW[k] * raw(k, la); o.eta[k] = conv(k, la, T, age); o.out[k] = o.in[k] * (1 - o.eta[k]); }); return o; }
+// cold start at 40 km/h: the exhaust warms the brick; grams let out since the key was turned
+const TGAS = (t) => 220 + 300 * (1 - Math.exp(-t / 30)), KMS = 40 / 3600;
+function coldStart(la, age, tEnd) { const o = { t: [0], T: [20], cum: { co: [0], hc: [0], nox: [0] } }; let T = 20; const c = { co: 0, hc: 0, nox: 0 }, dt = 0.5;
+  for (let t = dt; t <= tEnd + 1e-9; t += dt) { T += (TGAS(t) - T) * dt / 32; const s = state(la, T, age); GASES.forEach(({ k }) => { c[k] += s.out[k] * KMS * dt; o.cum[k].push(c[k]); }); o.t.push(t); o.T.push(T); } return o; }
+// cutaway of the converter: gases enter on the left, change on the walls, leave on the right (pixels)
+function drawCat(c, col, x0, y0, w, h, s, ph) {
+  const xa = x0 + w * 0.27, xb = x0 + w * 0.73, cy = y0 + h * 0.5, R = h * 0.36, rp = h * 0.15, T = (t, x, y, size, tone, al, b) => { c.save(); c.font = (b ? "bold " : "") + size + "px sans-serif"; c.fillStyle = col(tone); c.textAlign = al || "center"; c.fillText(t, x, y); c.restore(); };
+  c.save(); c.beginPath(); c.moveTo(x0, cy - rp); c.lineTo(xa - w * 0.09, cy - rp); c.lineTo(xa - w * 0.015, cy - R); c.lineTo(xb + w * 0.015, cy - R); c.lineTo(xb + w * 0.09, cy - rp); c.lineTo(x0 + w, cy - rp); c.lineTo(x0 + w, cy + rp); c.lineTo(xb + w * 0.09, cy + rp); c.lineTo(xb + w * 0.015, cy + R); c.lineTo(xa - w * 0.015, cy + R); c.lineTo(xa - w * 0.09, cy + rp); c.lineTo(x0, cy + rp); c.closePath();
+  c.fillStyle = L.rgba(col("ink2"), 0.08); c.fill(); c.strokeStyle = col("ink"); c.lineWidth = 2.5; c.stroke();
+  const glow = L.clamp((s.T - 20) / 780, 0, 1), n = 11; c.fillStyle = L.rgba(col("s2"), 0.08 + 0.42 * glow); c.fillRect(xa, cy - R + 2, xb - xa, 2 * R - 4);
+  c.strokeStyle = L.rgba(col("ink2"), 0.75); c.lineWidth = 2; for (let k = 0; k <= n; k++) { const y = cy - R + 2 + (2 * R - 4) * k / n; c.beginPath(); c.moveTo(xa, y); c.lineTo(xb, y); c.stroke(); }
+  const N = 90, chan = (2 * R - 4) / n;
+  for (let k = 0; k < N; k++) {
+    const g = GASES[k % 3], u = (k * 0.5698 + ph) % 1, lane = ((k * 0.7549 + 0.1) % 1) * n, ch = Math.floor(lane), yin = cy - R + 2 + (ch + 0.25 + 0.5 * (lane - ch)) * chan, luck = (k * 0.3819 + 0.05) % 1, where = 0.32 + 0.3 * ((k * 0.913) % 1);
+    const x = x0 + u * w, q = x < xa ? L.clamp((x - (xa - w * 0.09)) / (w * 0.075), 0, 1) : L.clamp((xb + w * 0.09 - x) / (w * 0.075), 0, 1), y = cy + (yin - cy) * L.lerp(rp / R * 0.9, 1, q);
+    const share = Math.min(1, s.in[g.k] / RAW[g.k]) , eta = s.eta[g.k]; if (luck > share) continue; const done = u > where && luck / share < eta;
+    c.fillStyle = done ? L.rgba(col("s3"), 0.55) : col(g.tone); c.beginPath(); c.arc(x, y, done ? 2.6 : 3.6, 0, 7); c.fill();
+  }
+  c.restore();
+  T("from the engine", x0 + 4, cy - rp - 8, 11.5, "ink2", "left"); T("to the tailpipe", x0 + w - 4, cy - rp - 8, 11.5, "ink2", "right"); T("honeycomb at " + s.T.toFixed(0) + " °C", (xa + xb) / 2, cy - R - 8, 12.5, s.T >= 300 ? "s2" : "ink2", "center", true);
+}
+const PIC = new L.Plot("#pic", { height: 190, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const CV = new L.Plot("#cv", { height: 230, xlim: [0.96, 1.04], ylim: [0, 1.03], pad: { l: 44, b: 34, r: 8, t: 12 } });
+const LO = new L.Plot("#lo", { height: 230, xlim: [20, 700], ylim: [0, 1.03], pad: { l: 44, b: 34, r: 8, t: 12 } });
+const TP = new L.Plot("#tp", { height: 190, xlim: [0, 3], ylim: [0, 8], pad: { l: 44, b: 26, r: 8, t: 22 } });
+const ui = L.controls("#ctl", {
+  la: { label: "mean mixture λ", min: 0.96, max: 1.04, step: 0.001, value: 1, fmt: (v) => (+v).toFixed(3) },
+  T: { label: "catalyst temperature", min: 20, max: 700, step: 5, value: 450, fmt: (v) => v + " °C (" + Math.round(v * 1.8 + 32) + " °F)" },
+  age: { label: "catalyst age", min: 0, max: 100, step: 5, value: 0, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Cold start", primary: true, id: "play" }] },
+}, () => { cs = null; draw(); });
+let cs = null, tc = 0, ph = 0.13, memo = {};
+const LX = L.linspace(0.96, 1.04, 81), TX = L.linspace(20, 700, 69);
+const pctf = (v) => Math.round(v * 100) + " %";
+function draw() {
+  const v = ui.v, age = v.age / 100, s = state(+v.la, +v.T, age);
+  drawCat(PIC.clear().ctx, L.col, 6, 8, PIC.W - 12, PIC.H - 12, s, ph);
+  CV.clear().axes({ xlabel: "mean λ", ylabel: "converted", yfmt: pctf });
+  GASES.forEach(({ k, tone }) => { CV.line(LX, LX.map((x) => conv(k, x, +v.T, age)), { color: L.col(tone), width: 2.4 }); CV.dot(s.la, s.eta[k], { r: 5, color: L.col(tone) }); });
+  CV.vline(1, { color: L.col("ink2"), dash: [2, 3], width: 1 }); CV.text("rich", 0.962, 0.2, { size: 11, align: "left", color: L.col("ink2") }); CV.text("lean", 1.038, 0.2, { size: 11, align: "right", color: L.col("ink2") });
+  LO.clear().axes({ xlabel: "temperature (°C)", ylabel: "converted", yfmt: pctf });
+  GASES.forEach(({ k, tone }) => { LO.line(TX, TX.map((x) => conv(k, s.la, x, age)), { color: L.col(tone), width: 2.4 }); LO.dot(s.T, s.eta[k], { r: 5, color: L.col(tone) }); }); LO.vline(s.T, { color: L.col("ink2"), dash: [2, 3], width: 1 });
+  const m = Math.max(8, s.in.co * 1.1); TP.setLimits([0, 3], [0, m]); TP.clear().axes({ ylabel: "g per km", xticks: [] });
+  GASES.forEach(({ k, nm, tone }, i) => { TP.rect(i + 0.14, 0, i + 0.46, s.in[k], { fill: L.col(tone), alpha: 0.28, stroke: L.col(tone) }); TP.rect(i + 0.54, 0, i + 0.86, s.out[k], { fill: L.col(tone), alpha: 0.9 });
+    TP.text(L.fmt(s.in[k], 1), i + 0.3, s.in[k], { size: 11.5, align: "center", dy: -8 }); TP.text(L.fmt(s.out[k], 2), i + 0.7, s.out[k], { size: 11.5, align: "center", dy: -8, weight: "bold" }); TP.text(nm + ": engine out | tailpipe", i + 0.5, 0, { size: 11, align: "center", dy: 16, color: L.col("ink2") }); });
+  const ro = {}; GASES.forEach(({ k, nm }) => { ro[nm + " converted"] = L.pct(s.eta[k], 1); });
+  ro["mixture swing the metal sees"] = "±" + L.fmt(SWING * (1 - 0.88 * osc(age, s.T)), 2) + " %";
+  if (cs) { const i = Math.min(cs.t.length - 1, Math.round(tc * 2)), e = cs.t.length - 1; ro["time since cold start"] = L.fmt(tc, 0) + " s"; ro["CO let out so far"] = L.fmt(cs.cum.co[i], 2) + " g (" + L.pct(cs.cum.co[i] / cs.cum.co[e], 0) + " of 10 minutes' total)"; ro["NOx let out so far"] = L.fmt(cs.cum.nox[i], 2) + " g (" + L.pct(cs.cum.nox[i] / cs.cum.nox[e], 0) + ")"; }
+  else ro["verdict"] = s.T < 300 && s.eta.co < 0.5 ? "too cold: gases pass through" : s.eta.nox < 0.8 && s.eta.co >= 0.9 ? "too lean for NOx" : s.eta.co < 0.8 && s.eta.nox >= 0.9 ? "too rich for CO and HC" : Math.min(s.eta.co, s.eta.hc, s.eta.nox) >= 0.9 ? "clean: all three above 90 %" : "all three suffer";
+  L.readout("#ro", ro);
+}
+PIC.ondraw = draw; CV.ondraw = draw; LO.ondraw = draw; TP.ondraw = draw;
+L.legend("#leg", GASES.map(({ nm, tone }) => ({ label: { CO: "carbon monoxide CO", HC: "unburnt fuel HC", NOx: "nitrogen oxides NOx" }[nm], color: L.col(tone), kind: "line" })).concat([{ label: "converted (CO₂, water, nitrogen)", color: L.col("s3"), kind: "dot" }]));
+const loop = L.loop((dt) => {
+  if (!cs) { cs = coldStart(+ui.v.la, ui.v.age / 100, 600); tc = 0; }
+  tc += dt * 10; ph += dt * 0.22; const i = Math.min(cs.t.length - 1, Math.round(tc * 2)); ui.set("T", Math.round(cs.T[i] / 5) * 5, false); draw();
+  if (tc >= 120) return false;
+});
+L.playButton(ui.els.play, loop, ["▶ Cold start", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (cs && tc >= 120) cs = null; }, true);
+function init() { cs = null; tc = 0; }
+
+// mechanism flow: what happens on one piece of channel wall, with a few molecules
+(() => {
+  const col = (n) => L.col(n), f = (v, d = 0) => v.toFixed(d), hot = state(1, 450, 0), cold = state(1, 100, 0), old = state(1, 450, 1), cs0 = coldStart(1, 0, 600), t300 = cs0.t[cs0.T.findIndex((x) => x >= 300)];
+  const AT = { o: ["s1", 9], n: ["s7", 9], c: ["ink", 9], h: ["s4", 5] };
+  const mol = (g, list, x, y, a = 1) => list.forEach(([t, dx, dy]) => g.dot(x + dx, y + dy, AT[t][1], { tone: AT[t][0], alpha: a }));
+  const NO = [["n", -7, 0], ["o", 7, 0]], CO = [["c", -7, 0], ["o", 7, 0]], N2 = [["n", -7, 0], ["n", 7, 0]], CO2 = [["o", -14, 0], ["c", 0, 0], ["o", 14, 0]], O2 = [["o", -7, 0], ["o", 7, 0]];
+  const wall = (g, metal, tone) => { const y = g.H * 0.68; g.ctx.fillStyle = g.a("ink2", 0.16); g.ctx.fillRect(0, y, g.W, g.H * 0.17); g.text(g.W * 0.5, y + g.H * 0.135, "coating of the channel wall", { size: 11, color: "ink2", align: "center" }); if (metal) { g.ctx.fillStyle = g.a(tone, 0.55); g.ctx.beginPath(); g.ctx.ellipse(g.W * 0.5, y, g.W * 0.23, g.H * 0.055, 0, 0, 7); g.ctx.fill(); g.text(g.W * 0.5, y + 3, metal, { size: 12, bold: true, align: "center" }); } return y - g.H * 0.055; };
+  const key = (g, ks) => { const nm = { o: "oxygen", n: "nitrogen", c: "carbon" }; ks.forEach((k, i) => { const x = g.W * 0.5 + (i - (ks.length - 1) / 2) * 96; g.dot(x - 34, g.H - 13, 6, { tone: AT[k][0] }); g.text(x - 24, g.H - 13, nm[k], { size: 11, color: "ink2", align: "left" }); }); };
+  const lp = L.lerp;
+  const steps = [
+    { how: 0, title: "Into the honeycomb", dur: 5, text: "At 450 °C, λ = 1.000 and with a fresh block, " + f(100 * hot.eta.co) + " % of the CO, " + f(100 * hot.eta.hc) + " % of the HC and " + f(100 * hot.eta.nox) + " % of the NOx change on the way through. Coloured dots are pollutants, green ones are harmless.",
+      draw(g, p) { drawCat(g.ctx, col, 8, g.H * 0.08, g.W - 16, g.H * 0.84, hot, 0.13 + p * 0.55); } },
+    { how: 1, title: "Rhodium splits NO", dur: 5.5, text: "Two NO molecules land on a rhodium grain. The metal loosens the bond, the two nitrogen atoms find each other and fly off as N₂, the gas that makes up most of the air. Two oxygen atoms stay behind.",
+      draw(g, p) {
+        const y = wall(g, "rhodium", "s5"), cx = g.W * 0.5, a = g.seg(p, 0, 0.3), b = g.seg(p, 0.38, 0.6), d = g.seg(p, 0.65, 0.95), s = g.W * 0.1, ys = y - 10;
+        g.dot(lp(cx - s * 3.4, cx - s, a) + lp(8, -6, b), lp(g.H * 0.2, ys, a), 9, { tone: "s1" }); g.dot(lp(cx - s * 3.0, cx + s, a) + lp(8, 6, b), lp(g.H * 0.4, ys, a), 9, { tone: "s1" });
+        const n1 = [lp(cx - s * 3.4, cx - s, a) - 8, lp(g.H * 0.2, ys, a)], n2 = [lp(cx - s * 3.0, cx + s, a) - 8, lp(g.H * 0.4, ys, a)], m = [lp(cx, cx + s * 3, d), lp(ys - 6, g.H * 0.2, d)];
+        g.dot(lp(n1[0], m[0] - 7, b), lp(n1[1], m[1], b), 9, { tone: "s7" }); g.dot(lp(n2[0], m[0] + 7, b), lp(n2[1], m[1], b), 9, { tone: "s7" });
+        if (p < 0.3) g.text(cx - s * 3.4 + 2, g.H * 0.2 - 22, "2 NO", { size: 13, bold: true, color: "s7", align: "center" }); if (d > 0.3) g.text(m[0], m[1] - 22, "N₂", { size: 13, bold: true, color: "s3", align: "center" }); if (b > 0.9) g.text(cx, ys - 26, "oxygen stays", { size: 11.5, color: "ink2", align: "center", alpha: d }); key(g, ["n", "o"]);
+      } },
+    { how: 2, title: "CO takes the oxygen", dur: 5.5, text: "Carbon monoxide lands next to the oxygen on platinum or palladium, takes one atom and leaves as CO₂. Unburnt fuel does the same and becomes CO₂ and water. The metal is free again for the next pair, again and again.",
+      draw(g, p) {
+        const y = wall(g, "platinum, palladium", "s4"), cx = g.W * 0.5, a = g.seg(p, 0, 0.35), b = g.seg(p, 0.4, 0.55), d = g.seg(p, 0.6, 0.95), s = g.W * 0.1, ys = y - 10;
+        [-1, 1].forEach((q) => { const ox = cx + q * s, sx = lp(cx - s * 3.4 + (q > 0 ? s * 0.9 : 0), ox - 30, a), sy = lp(g.H * (q < 0 ? 0.18 : 0.34), ys, a), fx = lp(ox - 14, cx + s * (q < 0 ? 2.4 : 3.4), d), fy = lp(ys, g.H * (q < 0 ? 0.18 : 0.34), d); if (b < 0.5) { mol(g, CO, sx, sy); g.dot(ox, ys, 9, { tone: "s1" }); } else mol(g, CO2, fx, fy); if (d > 0.4) g.text(fx, fy - 20, "CO₂", { size: 12.5, bold: true, color: "s3", align: "center" }); else if (a < 0.3) g.text(sx, sy - 20, "CO", { size: 12.5, bold: true, color: "s8", align: "center" }); }); key(g, ["c", "o"]);
+      } },
+    { how: 3, title: "The oxygen sponge", dur: 6, text: "The mixture swings ±1.6 %. In the lean moments cerium oxide soaks up the spare oxygen, in the rich moments it hands it back, so the metal sees only about ±" + f(SWING * (1 - 0.88 * osc(0, 450)), 1) + " %.",
+      draw(g, p) {
+        const x0 = g.W * 0.13, w = g.W * 0.8, y1 = g.H * 0.25, A = g.H * 0.13, y2 = g.H * 0.68, a = [], b = [], sm = 1 - 0.88 * osc(0, 450); for (let t = 0; t <= p; t += 0.005) { a.push([x0 + w * t, y1 - A * Math.sin(t * 6 * Math.PI)]); b.push([x0 + w * t, y1 - A * sm * Math.sin(t * 6 * Math.PI)]); }
+        g.text(x0, y1 - A - 16, "λ", { size: 12, color: "ink2", align: "left" }); [["1.016", -A], ["1.000", 0], ["0.984", A]].forEach(([t, d]) => g.text(x0 - 6, y1 + d, t, { size: 10.5, color: "ink2", align: "right" })); g.line([[x0, y1], [x0 + w, y1]], { color: "axis", lw: 1, dash: [4, 4] }); if (a.length > 1) { g.line(a, { color: "ink2", lw: 2 }); g.line(b, { color: "s2", lw: 3 }); } g.text(x0 + w, y1 - A - 16, "engine: grey, at the metal: orange", { size: 11, color: "ink2", align: "right" });
+        const fill = 0.5 + 0.38 * -Math.cos(p * 6 * Math.PI) , lean = Math.sin(p * 6 * Math.PI) > 0; g.ctx.strokeStyle = g.c("ink"); g.ctx.lineWidth = 2; g.ctx.strokeRect(x0, y2, w, g.H * 0.13); g.ctx.fillStyle = g.a("s1", 0.5); g.ctx.fillRect(x0 + 1, y2 + 1, (w - 2) * fill, g.H * 0.13 - 2); g.text(x0, y2 - 12, "oxygen stored in the cerium oxide", { size: 11.5, color: "ink2", align: "left" }); if (p < 0.99) g.text(x0 + w, y2 - 12, lean ? "lean: soaking up" : "rich: handing out", { size: 12, bold: true, color: lean ? "s1" : "s8", align: "right" });
+      } },
+    { how: 4, title: "Cold: nothing happens", dur: 5, text: "At 100 °C the gases pass through untouched. In the lab's cold start it takes " + f(t300) + " s to reach 300 °C, and by then " + f(100 * cs0.cum.co[Math.round(t300 * 2)] / cs0.cum.co[1200]) + " % of the CO of a ten-minute drive is already out.",
+      draw(g, p) { drawCat(g.ctx, col, 8, g.H * 0.08, g.W - 16, g.H * 0.84, cold, 0.13 + p * 0.55); } },
+    { how: 5, title: "The second sensor checks", dur: 5.5, text: "Behind a healthy block the sensor's signal is calm; behind a worn one it swings like the sensor in front, and the computer stores P0420. In the lab an old block lets " + f((1 - old.eta.nox) * 100) + " % of the NOx through instead of " + f((1 - hot.eta.nox) * 100) + " %.",
+      draw(g, p) { const x0 = g.W * 0.36, w = g.W * 0.58, A = g.H * 0.075; [["sensor in front", 1, "ink2"], ["behind, healthy", 0.1, "s3"], ["behind, worn out", 0.85, "s8"]].forEach(([nm, k, t], i) => { const y = g.H * (0.2 + 0.29 * i), pts = []; for (let q = 0; q <= p; q += 0.004) pts.push([x0 + w * q, y - A * (k < 0.5 ? 0.55 + k * Math.sin(q * 10 * Math.PI) : k * Math.tanh(4 * Math.sin(q * 10 * Math.PI)))]); g.text(x0 - 40, y, nm, { size: 12, bold: true, color: t, align: "right" }); g.text(x0 - 6, y - A, "0.8 V", { size: 10.5, color: "ink2", align: "right" }); g.text(x0 - 6, y + A, "0.1 V", { size: 10.5, color: "ink2", align: "right" }); if (pts.length > 1) g.line(pts, { color: t, lw: 2.5 }); }); g.text(x0 + w, g.H * 0.93, "time →", { size: 11, color: "ink2", align: "right" }); } },
+  ];
+  L.flow({ title: "Watch the exhaust being cleaned", steps, height: (w) => Math.max(280, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

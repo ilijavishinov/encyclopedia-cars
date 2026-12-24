@@ -22,7 +22,7 @@ Bore, stroke, displacement & compression ratio | displacement is the volume all 
 The Otto cycle & thermal efficiency | the ideal petrol-engine cycle adds heat at constant volume, and its efficiency 1 − 1/r^(γ−1) rises with compression ratio r until knock sets the limit | otto-cycle
 Diesel engines & the Diesel cycle | a diesel squeezes air alone until it is hot enough to ignite injected fuel, runs without a throttle and uses a high compression ratio, which makes it more efficient | diesel-cycle
 Atkinson & Miller cycles | closing the intake valve late (or early, with boost) makes expansion longer than compression, gaining efficiency at the cost of power per litre; most hybrids use this
-Combustion, knock & octane | the flame needs time to cross the chamber so the spark fires early, and if the unburnt end gas self-ignites first it knocks; higher-octane fuel resists that
+Combustion, knock & octane | the flame needs time to cross the chamber so the spark fires early, and if the unburnt end gas self-ignites first it knocks; higher-octane fuel resists that | combustion-knock-octane
 Camshafts & the valvetrain | cam lobes push the valves open at the right crank angles; lift, duration and overlap shape how the engine breathes, and the cam turns at half crank speed | camshaft-valvetrain
 Timing belts, chains & valve timing | the belt or chain keeps the camshafts in step with the crankshaft; if it slips or snaps on an interference engine, valves hit pistons
 Variable valve timing & lift | cam phasers shift valve timing and switchable lobes change lift with rpm and load, widening the torque curve and cutting fuel use and emissions | variable-valve-timing
@@ -30,17 +30,17 @@ Torque & power curves | an engine's torque varies with rpm and power is torque �
 Engine layouts, firing order & balance | inline, V and flat engines differ in smoothness because their pistons' shaking forces cancel differently; firing order and balance shafts deal with the rest
 
 ## Air, fuel, spark & exhaust
-Air intake, filter & throttle | a petrol engine controls its power by throttling the air, and a nearly closed throttle leaves the manifold under vacuum and costs pumping work
-Air–fuel ratio & lambda | petrol burns completely at about 14.7 kg of air per kg of fuel (lambda 1); slightly rich gives most power, lean saves fuel until it misfires, and each side makes different pollutants
+Air intake, filter & throttle | a petrol engine controls its power by throttling the air, and a nearly closed throttle leaves the manifold under vacuum and costs pumping work | intake-throttle
+Air–fuel ratio & lambda | petrol burns completely at about 14.7 kg of air per kg of fuel (lambda 1); slightly rich gives most power, lean saves fuel until it misfires, and each side makes different pollutants | air-fuel-ratio
 Fuel tank, pump & rail pressure | an electric pump in the tank pushes fuel to the rail and a regulator holds the pressure steady, so each injector opening delivers a known amount
 Fuel injection: port & direct | the ECU meters fuel by how long each injector stays open; port injectors spray into the intake port, direct injectors spray into the cylinder at up to a few hundred bar | fuel-injection
 Diesel common-rail injection | a high-pressure pump keeps a shared rail at up to about 2,000 bar so the ECU can fire several precise injections per stroke, making diesels quieter and cleaner
 Ignition: coil, spark plug & timing | the coil builds a magnetic field and collapses it to make 20–40 kV, enough to jump the plug gap, and the ECU fires the spark earlier as rpm rises | ignition-system
 Turbochargers | exhaust gas spins a turbine that drives a compressor, pushing denser air into the engine; it needs exhaust flow to spool up (lag), and a wastegate caps the boost | turbocharger
-Superchargers | a belt-driven compressor gives instant boost but costs crank power; Roots and screw types move a fixed volume per turn, centrifugal types build boost with rpm
+Superchargers | a belt-driven compressor gives instant boost but costs crank power; Roots and screw types move a fixed volume per turn, centrifugal types build boost with rpm | supercharger
 Intercoolers & charge-air temperature | compressing air heats it, which cuts its density and invites knock; an intercooler cools the charge back down before it enters the engine
 Exhaust manifold, silencer & backpressure | the exhaust carries away pulses of hot gas; tuned pipes help pull gas out of the cylinder, and the silencer (muffler) cancels and absorbs sound at the cost of some backpressure
-Catalytic converter | a three-way catalyst turns CO, HC and NOx into CO₂, water and nitrogen, but only once it is hot and only in a narrow window around lambda 1
+Catalytic converter | a three-way catalyst turns CO, HC and NOx into CO₂, water and nitrogen, but only once it is hot and only in a narrow window around lambda 1 | catalytic-converter
 EGR, particulate filters & SCR | recirculated exhaust lowers flame temperature and NOx, a particulate filter traps soot and burns it off, and SCR uses urea (AdBlue) to turn NOx into nitrogen
 
 ## Oil, cooling & engine management

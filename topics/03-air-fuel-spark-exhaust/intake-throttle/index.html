@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air intake, filter &amp; throttle</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="intake-throttle">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Changing an engine air filter is an owner-level job on most cars: engine off and cold, key out, open the filter box, note which way round the old element sits, wipe out loose dirt so that none falls into the clean side, and close all the clips. Leave the throttle body to a workshop: its motor can snap the plate shut on a finger, and on many cars it needs a reset procedure after cleaning. Never run the engine with the intake open; it can swallow a loose object or a sleeve.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Try breathing through a drinking straw. You can still do it, but you get less air, and your chest has to work to pull it in. That is how a petrol engine is driven slowly. Petrol needs a fixed share of air to burn well, so the only simple way to ask for less power is to let in less air, and the engine computer then adds less fuel to match. The straw is the throttle, a round plate in the intake pipe. Nearly shut, it leaves a partial vacuum behind it, and at every intake stroke the pistons have to pull against that vacuum. A diesel has no such problem: it breathes freely and simply sprays in less fuel.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Air passes through a pleated paper filter that holds back dust; clean, it costs only about 1 per cent of the pressure, even at full power.</li>
+    <li>The pedal is just a sensor. The engine computer turns the throttle plate with a small electric motor to the angle that gives the torque you asked for.</li>
+    <li>The air squeezes through the crescent-shaped gaps beside the plate and arrives in the intake manifold at a lower pressure: about 0.25–0.35 bar at idle, close to 1 bar with the plate wide open.</li>
+    <li>Each cylinder fills at the manifold pressure. Half the pressure means about half the air, half the fuel and less than half the torque.</li>
+    <li>During the intake stroke the piston is pulled down against the vacuum, while the exhaust stroke pushes out at a little over 1 bar. The difference is pumping work, taken from the crankshaft.</li>
+  </ol>
+</div>
+<h2>From a wire to a sensor</h2>
+<p>For a century the accelerator pedal pulled a cable that turned the throttle plate directly. Since the late 1980s, and on almost every car since the 2000s, the link has been electronic ("drive by wire"): two sensors on the pedal, two on the plate and a motor in between. This lets the engine computer smooth your foot, cut the torque when a wheel spins (<a href="../../10-safety-systems/traction-control/index.html">traction control</a>), hold a speed (<a href="../../11-driver-assistance/adaptive-cruise-control/index.html">cruise control</a>), blip the engine for a gear change and hold the idle steady. If the two sensors of a pair disagree, a spring returns the plate to a small opening and the car limps along at reduced power.</p>
+$$ p_{\text{man}} \approx \frac{120 \, \dot m_a \, R \, T_{\text{man}}}{\eta_v \, V_d \, n} $$
+<span class="fx"><b>In words:</b> the engine is a pump that takes the same volume of gas on every cycle. If the throttle lets in only a little air each second, that air has to spread out to fill the volume, so its pressure drops. The same opening therefore gives a deep vacuum at high rpm, where the pump runs fast, and almost none at low rpm.<span class="sym">$p_{\text{man}}$ — pressure in the intake manifold (Pa; 1 bar = 100,000 Pa); $\dot m_a$ — air flow (kg/s); $R$ — gas constant of air, 287 J/(kg·K); $T_{\text{man}}$ — air temperature in the manifold (K); $\eta_v$ — volumetric efficiency relative to the manifold (about 0.9 at full load); $V_d$ — displacement (m³); $n$ — engine speed (rpm)</span></span>
+$$ \dot m_a = C_d \, A(\theta)\, \frac{p_0}{\sqrt{R\,T_0}}\; \Psi\!\left(\frac{p_{\text{man}}}{p_0}\right), \qquad A(\theta) = \frac{\pi D^2}{4}\left(1 - \frac{\cos\theta}{\cos\theta_0}\right) $$
+<span class="fx"><b>In words:</b> the air through the plate grows with the open area and with a flow factor Ψ that depends on the pressure ratio across it. The deeper the vacuum behind the plate, the faster the air rushes through, but only up to a point: once the manifold is below 0.53 of the outside pressure, the air in the gap moves at the speed of sound and cannot go any faster. Below that, only the angle sets the flow, however fast the engine turns.<span class="sym">$C_d$ — discharge coefficient, about 0.8 (no unit); $A$ — open area (m²); $D$ — throttle diameter, 60 mm in the lab; $\theta$ — plate angle, 90° is wide open; $\theta_0$ — angle at which it is shut, 7°; $p_0$, $T_0$ — pressure (Pa) and temperature (K) ahead of the plate; $\Psi$ — flow factor, at most 0.68 (no unit)</span></span>
+$$ \text{PMEP} = p_{\text{exh}} - p_{\text{man}}, \qquad W_{\text{pump}} = \text{PMEP} \times V_d $$
+<span class="fx"><b>In words:</b> the piston pushes the burnt gas out at a little more than 1 bar and pulls the fresh charge in at the manifold pressure. The gap between the two, times the swept volume, is work lost on every cycle. It is the lower loop of the pressure–volume diagram, traced the wrong way round.<span class="sym">PMEP — pumping mean effective pressure (Pa or bar); $p_{\text{exh}}$ — pressure in the exhaust (bar); $W_{\text{pump}}$ — pumping work per cycle (J)</span></span>
+<h2>Why light load is thirsty</h2>
+<p>At full throttle pumping is almost nothing. At a third of full torque it takes about a tenth of the work the gas does on the pistons, at a very light load a quarter, and at idle more than 40 per cent; friction takes most of the rest, and that is why the <a href="../../13-aero-fuel-economy/energy-flow-sankey/index.html">energy flow</a> of town driving looks so poor. Many ideas in modern engines are ways to throttle less: smaller <a href="../../03-air-fuel-spark-exhaust/turbocharger/index.html">turbocharged</a> engines that work with the plate further open, taller gears, valves that open a little or close early (<a href="../../02-engine-basics/variable-valve-timing/index.html">variable valve timing and lift</a>), cylinders that switch off, and exhaust gas recirculated into the intake to take up room without adding oxygen. <a href="../../02-engine-basics/diesel-cycle/index.html">Diesels</a> skip the problem because they need no fixed air–fuel ratio (see <a href="../../03-air-fuel-spark-exhaust/air-fuel-ratio/index.html">lambda</a>).</p>
+<p>The vacuum is useful too. It pulls the brake booster that multiplies your foot's force on the <a href="../../08-brakes/brake-hydraulics/index.html">brakes</a>, and it is part of engine braking: when you lift off, the fuel is cut and the pistons keep pumping against the shut throttle.</p>
+<div class="callout"><b>Common misconception</b>"A dirty air filter ruins the fuel economy." It did with carburettors. On cars with electronic injection, tests at Oak Ridge National Laboratory (2009) found no significant change even with a badly clogged filter, because the computer measures the air and you simply open the throttle a little further. What you lose is full-throttle power: the same tests saw 6–11 per cent slower acceleration. Change the filter at the interval in the service book, sooner on dusty roads.</div>
+<p><b>What to watch for.</b> A hiss and a high or hunting idle can mean an air leak after the air-flow sensor: unmeasured air makes the mixture lean (fault code <a href="../../14-maintenance-diagnostics/obd2-trouble-codes/index.html">P0171</a>). A sticky idle can be a carbon-coated plate. Sudden loss of power with a warning light can be the throttle's limp-home mode. All of these are for a mechanic to test.</p>
+<p><b>About the model.</b> A 2.0-litre four-cylinder engine (10.5 : 1) with a 60 mm throttle, in steady running at sea level. The throttle is an ideal nozzle (the shaft's thickness is ignored), the exhaust sits slightly above atmospheric pressure, and leftover burnt gas takes up some room in the cylinder, more so at low manifold pressure. Three quarters of the fuel's heat reaches the gas at full load and less at light load (the walls take a larger share); the spark stays at 25°, and friction, with the pumps and the alternator, is 1.0 bar plus 0.1 bar per 1,000 rpm of mean pressure. The pressure waves that tune real intakes are left out. A "100 % clogged" filter has a quarter of its area left.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At 13° and 2,000 rpm the manifold sits at 0.34 bar, the engine draws 9.8 g of air a second, and pumping eats 24 per cent of the work on the pistons; only 16 N·m reach the crank, at 11 per cent efficiency. Open the plate fully: 160 N·m, 32 per cent efficiency, and the pumping loop closes to 0.3 per cent.</li>
+  <li>Keep 13° and change the rpm: the manifold is at 0.70 bar at 800 rpm, 0.34 at 2,000 and 0.24 at 3,000. The air flow stays at 9.8 g/s from 2,000 rpm all the way to 6,000, because the air in the gap already moves at the speed of sound.</li>
+  <li>Press "Idle" (9° at 800 rpm): 0.24 bar and 2.6 g/s. Pumping takes 43 per cent of the piston work and friction the rest, so no torque is left: that is what idling is. Then "Lift off at 4,000 rpm": the vacuum is deepest, 0.07 bar, and the crank is held back by 35 N·m. That is engine braking.</li>
+  <li>Clog the filter to 100 % at 13° and 2,000 rpm: nothing changes (0.34 bar, 16 N·m). Now go to 90° and 6,000 rpm: 123 N·m instead of 146 with a clean filter. You notice a dirty filter only when you ask for everything.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), sections on flow past the throttle plate, volumetric efficiency and pumping work; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), air-intake systems and electronic throttle control; K. Norman, S. Huff and B. West, "Effect of Intake Air Filter Condition on Vehicle Fuel Economy", ORNL/TM-2009/021 (Oak Ridge National Laboratory, 2009); US Department of Energy, Vehicle Technologies Fact 568 (2009).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="pic"></canvas></div>
+  <div class="row2"><div class="viz"><canvas id="pv"></canvas></div><div class="viz"><canvas id="mp"></canvas></div></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const P0 = 1.013e5, T0 = 298, TM = 310, RG = 287, VDE = 2e-3, RCE = 10.5, DTB = 0.06, TH0 = 7, CDT = 0.8, GA = 1.4, LHV = 44e6, AFR = 14.7;
+const PCR = Math.pow(2 / (GA + 1), GA / (GA - 1));   // 0.528: below this pressure ratio the gap flows at the speed of sound
+const gap = (deg) => Math.PI / 4 * DTB * DTB * Math.max(0, 1 - Math.cos(deg * Math.PI / 180) / Math.cos(TH0 * Math.PI / 180));
+const psi = (r) => { r = Math.max(PCR, Math.min(1, r)); return Math.sqrt(2 * GA / (GA - 1) * (Math.pow(r, 2 / GA) - Math.pow(r, (GA + 1) / GA))); };
+const filterK = (clog) => 1.0e5 * (1 + 1 / Math.pow(1 - 0.75 * clog / 100, 2)) ;   // pressure drop (Pa) = K * (mass flow in kg/s)^2 : 1 kPa duct + 1 kPa clean filter at 0.1 kg/s
+const pex = (m) => P0 * 1.02 + 1.2e6 * m * m;
+function intake(o) {
+  const eng = (pm) => { const pe = pex(0.05); return 0.92 * (RCE - Math.pow(pe / pm, 1 / 1.3)) / (RCE - 1) * pm / (RG * TM) * VDE * o.rpm / 120; };
+  const K = filterK(o.clog); let a = 0.05 * P0, b = P0;
+  for (let k = 0; k < 40; k++) { const pm = (a + b) / 2, m = Math.max(0, eng(pm)), pu = P0 - K * m * m; const mt = pu <= pm ? 0 : CDT * gap(o.ang) * pu / Math.sqrt(RG * T0) * psi(pm / pu); if (mt > m) a = pm; else b = pm; }
+  const pm = (a + b) / 2, m = Math.max(0, eng(pm)), pu = P0 - K * m * m;
+  return { pm, m, pu, pe: pex(m), choked: pm / pu < PCR };
+}
+// pressure-volume loop of one of the four cylinders and the mean pressures
+const CRK = 0.043, RODL = 0.1435, APIS = Math.PI / 4 * 0.086 * 0.086, VCYL = APIS * 0.086, VCL = VCYL / (RCE - 1);
+const volume = (th) => { const t = th * Math.PI / 180; return VCL + APIS * (CRK + RODL - (CRK * Math.cos(t) + Math.sqrt(RODL * RODL - (CRK * Math.sin(t)) ** 2))); };
+function loopOf(st, rpm) {
+  const mc = st.m * 120 / rpm / 4, Q = mc / AFR * LHV * (0.75 - 0.3 * Math.exp(-st.pm / 0.25e5)), V = [], p = [], xw = (t) => (t <= -25 ? 0 : 1 - Math.exp(-5 * ((t + 25) / 50) ** 3));
+  let pp = st.pm, W = 0; const d = 0.5;
+  for (let th = -180; th < 180; th += d) {
+    const V0 = volume(th), V1 = volume(th + d), dp = ((1.3 - 1) * Q * (xw(th + d) - xw(th)) - 1.3 * pp * (V1 - V0)) / ((V0 + V1) / 2);
+    if (Math.abs(th % 2) < 1e-9) { V.push(V0 * 1e6); p.push(pp / 1e5); }
+    W += (pp + dp / 2) * (V1 - V0); pp += dp;
+  }
+  V.push(volume(180) * 1e6); p.push(pp / 1e5);
+  const imepg = W / VCYL / 1e5, pmep = (st.pe - st.pm) / 1e5, fmep = 1.0 + 0.1 * rpm / 1000, bmep = imepg - pmep - fmep;
+  return { V, p, imepg, pmep, fmep, bmep, torque: bmep * 1e5 * VDE / (4 * Math.PI), eff: bmep * 1e5 * VCYL / (mc / AFR * LHV), fuel: st.m / AFR };
+}
+const solve = (o) => { const st = intake(o); return { ...st, ...loopOf(st, o.rpm), o }; };
+
+// filter box, throttle, manifold with its gauge, and one cylinder on its intake stroke, in pixels
+function drawIntake(c, col, x0, y0, w, h, s, ph, o = {}) {
+  const yd = y0 + h * 0.46, hd = h * 0.2, xf = x0 + w * 0.13, xt = x0 + w * 0.36, xm = x0 + w * 0.5, xc = x0 + w * 0.79, bw = w * 0.15, r = hd / 2, pr = s.pm / 1.013e5, on = (k) => o.hl === undefined || o.hl === k;
+  const T = (t, x, y, size, tone, al, bold) => { c.save(); c.font = (bold ? "bold " : "") + size + "px sans-serif"; c.fillStyle = col(tone); c.textAlign = al || "center"; c.fillText(t, x, y); c.restore(); };
+  const top = yd - r, bot = yd + r, half = bw / 2, cylT = bot + h * 0.03, cylB = y0 + h * 0.97;
+  // gas: pale before the plate, paler still behind it when the pressure is low
+  c.save(); c.fillStyle = L.rgba(col("s1"), 0.24); c.fillRect(x0, top, xt - x0, hd); c.fillStyle = L.rgba(col("s1"), 0.03 + 0.21 * pr); c.fillRect(xt, top, xc + half - xt, hd);
+  const crown = L.lerp(cylT + h * 0.06, cylB - h * 0.16, 0.5 - 0.5 * Math.cos(2 * Math.PI * ((ph * 0.5) % 1))); const intakeStroke = (ph * 0.5) % 1 < 0.5;
+  c.fillRect(xc - half, bot, bw, crown - bot);
+  // parcels of air: as many per length as the pressure says
+  c.fillStyle = col("s1"); const v1 = 0.05 + 1.6 * s.m / 0.1, v2 = Math.min(1.6, v1 / Math.max(0.12, pr)), n1 = 34, n2 = Math.max(3, Math.round(44 * pr));
+  const plate = s.o.ang * Math.PI / 180, dy = r * Math.sin(Math.PI / 2 - plate) * 0.98;
+  for (let k = 0; k < n1; k++) { const u = (k * 0.5698 + ph * v1 * 0.22) % 1, lane = ((k * 0.7549) % 1) * 2 - 1, sq = L.clamp((u - 0.72) / 0.28, 0, 1), ye = lane < 0 ? -1 : 1, y = L.lerp(lane * 0.85, ye * Math.min(0.92, (dy / r + 1) / 2 * 0.95), sq * (1 - plate / (Math.PI / 2))); c.beginPath(); c.arc(x0 + u * (xt - x0), yd + y * r, 2.4, 0, 7); c.fill(); }
+  for (let k = 0; k < n2; k++) { const u = (k * 0.5698 + ph * v2 * 0.16) % 1, lane = ((k * 0.7549) % 1) * 2 - 1; c.beginPath(); c.arc(xt + 6 + u * (xc + half - xt - 10), yd + lane * r * 0.82, 2.4, 0, 7); c.fill(); }
+  for (let k = 0; k < Math.round(16 * pr * (crown - cylT) / (h * 0.3)); k++) { c.beginPath(); c.arc(xc - half + 6 + ((k * 0.5698) % 1) * (bw - 12), cylT + 5 + ((k * 0.7549 + 0.1) % 1) * Math.max(1, crown - cylT - 10), 2.4, 0, 7); c.fill(); }
+  c.restore();
+  // walls
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 2.5; c.beginPath(); c.moveTo(x0, top); c.lineTo(xc + half, top); c.lineTo(xc + half, bot); c.moveTo(x0, bot); c.lineTo(xc - half, bot); c.stroke();
+  c.beginPath(); c.moveTo(xc - half, bot); c.lineTo(xc - half, cylB); c.moveTo(xc + half, bot); c.lineTo(xc + half, cylB); c.stroke();
+  // intake valve (open on the intake stroke)
+  const vy = cylT + (intakeStroke ? h * 0.045 : 0); c.strokeStyle = col("s3"); c.lineWidth = 4; c.beginPath(); c.moveTo(xc - half * 0.72, vy); c.lineTo(xc + half * 0.72, vy); c.stroke(); c.lineWidth = 2; c.beginPath(); c.moveTo(xc, vy); c.lineTo(xc, top - h * 0.07); c.stroke();
+  // piston
+  c.fillStyle = col("ink2"); c.fillRect(xc - half + 2, crown, bw - 4, h * 0.09); c.restore();
+  // filter: pleats that darken as they clog
+  c.save(); c.fillStyle = col("surface"); c.fillRect(xf - 13, top - 12, 26, hd + 24); c.fillStyle = L.rgba(col("s4"), 0.18 + 0.5 * s.o.clog / 100); c.fillRect(xf - 13, top - 12, 26, hd + 24); c.strokeStyle = col("ink"); c.lineWidth = 1.5; c.strokeRect(xf - 13, top - 12, 26, hd + 24);
+  c.beginPath(); for (let k = 0; k <= 12; k++) c.lineTo(xf + (k % 2 ? 9 : -9), top - 8 + (hd + 16) * k / 12); c.stroke();
+  c.fillStyle = col("ink"); for (let k = 0; k < s.o.clog / 4; k++) { c.beginPath(); c.arc(xf - 10 + ((k * 0.5698) % 1) * 9, top - 8 + ((k * 0.7549) % 1) * (hd + 16), 1.6, 0, 7); c.fill(); } c.restore();
+  // throttle plate
+  c.save(); c.translate(xt, yd); c.rotate(-(Math.PI / 2 - plate)); c.strokeStyle = col("s2"); c.lineWidth = 5; c.lineCap = "round"; c.rotate(Math.PI / 2 * 0); c.beginPath(); c.moveTo(-r * 0.98, 0); c.lineTo(r * 0.98, 0); c.stroke(); c.fillStyle = col("ink"); c.beginPath(); c.arc(0, 0, 4, 0, 7); c.fill(); c.restore();
+  // manifold gauge: 0 to 1 bar over 240 degrees
+  const gx = xm + w * 0.05, R = Math.min(h * 0.17, w * 0.09), gy = y0 + R + 5, A = (p) => (150 + 240 * p) * Math.PI / 180;
+  c.save(); c.strokeStyle = col("ink2"); c.lineWidth = 2; c.beginPath(); c.moveTo(gx, gy + R); c.lineTo(gx, top); c.stroke(); c.fillStyle = col("surface"); c.beginPath(); c.arc(gx, gy, R, 0, 7); c.fill(); c.strokeStyle = col("ink"); c.stroke();
+  for (let k = 0; k <= 10; k++) { const a = A(k / 10), q = k % 5 ? 0.86 : 0.76; c.lineWidth = k % 5 ? 1 : 2; c.beginPath(); c.moveTo(gx + R * q * Math.cos(a), gy + R * q * Math.sin(a)); c.lineTo(gx + R * 0.95 * Math.cos(a), gy + R * 0.95 * Math.sin(a)); c.stroke(); }
+  const a = A(Math.min(1.05, s.pm / 1e5)); c.strokeStyle = col("s8"); c.lineWidth = 3; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + R * 0.72 * Math.cos(a), gy + R * 0.72 * Math.sin(a)); c.stroke(); c.restore();
+  T((s.pm / 1e5).toFixed(2) + " bar", gx + R + 8, gy + 5, 13, "s8", "left", true); T("manifold", gx + R + 8, gy - 11, 11, "ink2", "left");
+  T("air filter", xf, top - 20, 11.5, "ink2"); T("throttle " + (+s.o.ang).toFixed(1).replace(".0", "") + "°", xt, bot + 17, 11.5, "s2", "center", true);
+  T((s.m * 1000).toFixed(1) + " g/s of air", x0 + 2, bot + 34, 11.5, "s1", "left", true); const res = [gx, gy, R]; T("piston", xc + half + 7, crown + h * 0.06, 11, "ink2", "left"); T("intake valve", xc + half + 7, top - 6, 11, "s3", "left");
+  return res;
+}
+const lg = (p) => Math.log10(p);
+const PIC = new L.Plot("#pic", { height: 270, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const PV = new L.Plot("#pv", { height: 270, xlim: [0, 580], ylim: [-1.1, 2], pad: { l: 46, b: 34, r: 8, t: 12 } });
+const MP = new L.Plot("#mp", { height: 270, xlim: [0, 90], ylim: [0, 1.1], pad: { l: 42, b: 34, r: 8, t: 12 } });
+const ui = L.controls("#ctl", {
+  ang: { label: "throttle angle", min: 8, max: 90, step: 0.5, value: 13, fmt: (v) => (+v).toFixed(1) + "°" + (v >= 90 ? " (wide open)" : "") },
+  rpm: { label: "engine speed", min: 800, max: 6000, step: 100, value: 2000, fmt: (v) => v + " rpm" },
+  clog: { label: "air filter clogged", min: 0, max: 100, step: 5, value: 0, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Open the throttle", primary: true, id: "play" }, { label: "Idle", id: "idle", onClick: () => { ui.set("rpm", 800, false); ui.set("ang", 9, false); draw(); } }, { label: "Lift off at 4,000 rpm", id: "lift", onClick: () => { ui.set("rpm", 4000, false); ui.set("ang", 8, false); draw(); } }] },
+}, () => draw());
+let ph = 0.62, curves = {};
+const curve = (rpm, clog) => curves[rpm + "," + clog] || (curves[rpm + "," + clog] = L.linspace(8, 90, 60).map((a) => { const u = 8 + 82 * ((a - 8) / 82) ** 1.6; return [u, intake({ ang: u, rpm, clog }).pm / 1e5]; }));
+function drawLoop(P, s) {
+  P.clear().axes({ xlabel: "volume (cm³)", ylabel: "pressure (bar, log scale)", yticks: [-1, 0, 1, 2], yfmt: (v) => ({ "-1": "0.1", 0: "1", 1: "10", 2: "100" })[Math.round(v)] });
+  const pm = s.pm / 1e5, pe = s.pe / 1e5, V0 = s.V[0], Vc = VCL * 1e6;
+  P.rect(Vc, lg(pm), V0, lg(pe), { fill: L.col("s8"), alpha: 0.22 });
+  P.line(s.V, s.p.map(lg), { color: L.col("s2"), width: 2.4 });
+  P.polyline([[V0, lg(s.p[s.p.length - 1])], [V0, lg(pe)]], { color: L.col("s2"), width: 2.4 });
+  P.polyline([[V0, lg(pe)], [Vc, lg(pe)]], { color: L.col("s7"), width: 2.4 }); P.polyline([[Vc, lg(pe)], [Vc, lg(pm)]], { color: L.col("ink2"), width: 1.5 }); P.polyline([[Vc, lg(pm)], [V0, lg(pm)]], { color: L.col("s1"), width: 2.4 });
+  if (pe - pm > 0.25) P.text("pumping loop", 150, (lg(pm) + lg(pe)) / 2, { size: 11.5, align: "center", baseline: "middle", color: L.col("s8"), weight: "bold" });
+}
+function draw() {
+  const v = ui.v, s = solve({ ang: +v.ang, rpm: +v.rpm, clog: +v.clog });
+  drawIntake(PIC.clear().ctx, L.col, 6, 4, PIC.W - 12, PIC.H - 8, s, ph);
+  drawLoop(PV, s);
+  MP.clear().axes({ xlabel: "throttle angle (°)", ylabel: "manifold pressure (bar)" });
+  MP.hline(0.528 * s.pu / 1e5, { color: L.col("ink2"), dash: [4, 4], width: 1 }); MP.text("speed of sound below this line", 90, 0.528 * s.pu / 1e5, { size: 10.5, align: "right", dy: 13, color: L.col("ink2") });
+  [[1000, "s3"], [3000, "s4"], [6000, "s5"]].forEach(([n, c]) => MP.polyline(curve(n, +v.clog), { color: L.col(c), width: 1.8 }));
+  MP.dot(s.o.ang, s.pm / 1e5, { r: 6, color: L.col("s8") });
+  const pmax = s.imepg;
+  L.readout("#ro", {
+    "manifold pressure": L.fmt(s.pm / 1e5, 2) + " bar (" + L.fmt((s.pm - 1.013e5) / 1e5, 2) + " against outside)",
+    "air flow": L.fmt(s.m * 1000, 1) + " g/s" + (s.choked ? ", at the speed of sound in the gap" : ""),
+    "pressure lost in the filter and duct": L.fmt((1.013e5 - s.pu) / 1000, 1) + " kPa",
+    "work on the pistons (gross IMEP)": L.fmt(s.imepg, 2) + " bar",
+    "of which pumping": L.fmt(s.pmep, 2) + " bar (" + L.pct(s.pmep / pmax, 0) + ")",
+    "friction": L.fmt(s.fmep, 2) + " bar",
+    "torque at the crank": L.fmt(s.torque, 0) + " N·m",
+    "engine efficiency": s.bmep > 0.02 ? L.pct(s.eff, 1) : "none: no useful torque",
+  });
+}
+PIC.ondraw = draw; PV.ondraw = draw; MP.ondraw = draw;
+L.legend("#leg", [{ label: "compression and power", color: L.col("s2"), kind: "line" }, { label: "exhaust stroke", color: L.col("s7"), kind: "line" }, { label: "intake stroke", color: L.col("s1"), kind: "line" }, { label: "1,000 rpm", color: L.col("s3"), kind: "line" }, { label: "3,000 rpm", color: L.col("s4"), kind: "line" }, { label: "6,000 rpm", color: L.col("s5"), kind: "line" }, { label: "now", color: L.col("s8"), kind: "dot" }]);
+let tA = null;
+const loop = L.loop((dt) => {
+  if (tA === null) tA = 0; tA += dt; ph += dt;
+  ui.set("ang", Math.round(2 * (9 + 81 * Math.pow(Math.min(1, tA / 8), 2.2))) / 2, false); draw();
+  if (tA >= 8.6) { tA = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Open the throttle", "⏸ Pause"]);
+function init() { tA = null; }
+
+// mechanism flow: the 2.0-litre engine at 2,000 rpm, first cruising, then floored
+(() => {
+  const cr = solve({ ang: 13, rpm: 2000, clog: 0 }), wo = solve({ ang: 90, rpm: 2000, clog: 0 }), rated = solve({ ang: 90, rpm: 6000, clog: 0 }), col = (n) => L.col(n);
+  const f = (v, d = 0) => v.toFixed(d), mg = (s) => s.m * 1e6 * 60 / s.o.rpm / 2;
+  const pic = (g, s, ph) => drawIntake(g.ctx, col, 8, 8, g.W - 16, g.H - 16, s, ph);
+  const frameRing = (g, x, y, r) => g.ring(8 + (g.W - 16) * x, 8 + (g.H - 16) * y, r, { tone: "s2", lw: 2.5, dash: [6, 4] });
+  const pv = (g, s, p, x0, w, title) => {
+    const y0 = g.H * 0.14, h = g.H * 0.7, X = (v) => x0 + v / 570 * w, Y = (b) => y0 + h - (lg(b) + 1.0) / 3 * h, pm = s.pm / 1e5, pe = s.pe / 1e5, V0 = s.V[0], Vc = VCL * 1e6;
+    g.line([[x0, y0], [x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1.3 }); g.text(x0 + w / 2, y0 - 14, title, { size: 12, bold: true, align: "center" }); g.text(x0 + w / 2, y0 + h + 16, "cylinder volume →", { size: 10.5, color: "ink2", align: "center" });
+    [0.1, 1, 10].forEach((b) => g.text(x0 - 5, Y(b), b + "", { size: 10.5, color: "ink2", align: "right" }));
+    g.line(s.V.map((v, k) => [X(v), Y(s.p[k])]).concat([[X(V0), Y(pe)]]), { color: "s2", lw: 2 });
+    g.ctx.fillStyle = g.a("s8", 0.3 * p); g.ctx.fillRect(X(Vc), Y(pe), X(V0) - X(Vc), Y(pm) - Y(pe));
+    const u = g.seg(p, 0, 0.45), q = g.seg(p, 0.45, 0.9); g.line([[X(V0), Y(pe)], [X(L.lerp(V0, Vc, u)), Y(pe)]], { color: "s7", lw: 3 }); if (q > 0) g.line([[X(Vc), Y(pm)], [X(L.lerp(Vc, V0, q)), Y(pm)]], { color: "s1", lw: 3 });
+    g.text(x0 + w, y0 + 6, "push out: " + f(pe, 2) + " bar", { size: 11, color: "s7", align: "right" }); if (p > 0.45) g.text(x0 + w, y0 + 23, "pull in: " + f(pm, 2) + " bar", { size: 11, color: "s1", align: "right" });
+  };
+  const steps = [
+    { how: 0, title: "Through the filter", dur: 4, text: "At a gentle 2,000 rpm the engine draws " + f(cr.m * 1000, 1) + " g of air a second, about " + f(cr.m / 1.18 * 1000, 0) + " litres. The filter is no obstacle at all here; even at full power it and the duct take only about " + f((P0 - rated.pu) / 1000, 0) + " kPa (2 per cent).",
+      draw(g, p) { pic(g, cr, p * 2.4); frameRing(g, 0.13, 0.46, g.H * 0.19); } },
+    { how: 1, title: "The plate turns", dur: 4, text: "Your foot moves a sensor, and the computer's motor turns the plate: here from idle to 13°. The gap is small, about " + f(gap(13) * 1e4, 1) + " cm² of the pipe's " + f(gap(90) * 1e4, 0) + " cm².",
+      draw(g, p) { const a = L.lerp(9, 13, g.seg(p, 0.1, 0.8)); pic(g, solve({ ang: a, rpm: 2000, clog: 0 }), 2.4 + p * 2.4); frameRing(g, 0.36, 0.46, g.H * 0.17); } },
+    { how: 2, title: "A vacuum behind the plate", dur: 4, text: "The pistons want more air than the gap lets through, so the air behind the plate thins out until the two match, at " + f(cr.pm / 1e5, 2) + " bar. The gauge shows it. In the gap the air rushes at the speed of sound.",
+      draw(g, p) { const [x, y, R] = pic(g, cr, 4.8 + p * 3); g.ring(x, y, R + 5, { tone: "s2", lw: 2.5, dash: [6, 4] });  } },
+    { how: 3, title: "A small breath, a small push", dur: 4, text: "Each cylinder gets " + f(mg(cr), 0) + " mg of air instead of " + f(mg(wo), 0) + " mg with the plate wide open. The computer adds " + f(mg(cr) / 14.7, 0) + " mg of petrol to match, and the torque is " + f(cr.torque) + " N·m instead of " + f(wo.torque) + " N·m.",
+      draw(g, p) {
+        const x0 = g.W * 0.16, w = g.W * 0.68, y = g.H * 0.78, hm = g.H * 0.56, u = g.seg(p, 0.1, 0.7);
+        [["13° open", cr, 0], ["wide open", wo, 1]].forEach(([nm, s, k]) => { const xx = x0 + k * w * 0.55; [["air", mg(s), mg(wo), "s1", " mg"], ["torque", s.torque, wo.torque, "s2", " N·m"]].forEach(([q, v, m, tone, un], j) => { const bx = xx + j * w * 0.21, bw = w * 0.17, hh = hm * v / m * u; g.ctx.fillStyle = g.a(tone, 0.75); g.ctx.fillRect(bx, y - hh, bw, hh); g.text(bx + bw / 2, y - hh - 10, f(v) + un, { size: 12, bold: true, align: "center" }); g.text(bx + bw / 2, y + 13, q, { size: 11, color: "ink2", align: "center" }); }); g.text(xx + w * 0.19, y + 32, nm, { size: 12, bold: true, align: "center" }); });
+        g.line([[x0 - 10, y], [x0 + w + 10, y]], { color: "axis", lw: 1.5 });
+      } },
+    { how: 4, title: "The price: pumping work", dur: 5, text: "The piston pushes burnt gas out at " + f(cr.pe / 1e5, 2) + " bar and pulls fresh charge in at " + f(cr.pm / 1e5, 2) + " bar. The red loop is lost work: " + f(100 * cr.pmep / cr.imepg) + " % of what the gas gave. Wide open the loop all but closes (" + f(100 * wo.pmep / wo.imepg, 1) + " %).",
+      draw(g, p) { const w = g.W * 0.36; pv(g, cr, p, g.W * 0.09, w, "throttle at 13°"); pv(g, wo, p, g.W * 0.58, w, "wide open"); } },
+    { how: 2, title: "Floor it", dur: 5, text: "Open the plate and the manifold fills to nearly the outside pressure (" + f(wo.pm / 1e5, 2) + " bar). The torque follows the air. Beyond about 40° almost nothing changes at 2,000 rpm: the plate is no longer the bottleneck.",
+      draw(g, p) { const a = L.lerp(13, 90, Math.pow(g.seg(p, 0, 0.8), 2)); pic(g, solve({ ang: a, rpm: 2000, clog: 0 }), 8 + p * 3); } },
+  ];
+  L.flow({ title: "Watch the engine breathe", steps, height: (w) => Math.max(290, Math.min(360, w * 0.53)) });
+})();
+init(); draw();
+</script>
+</body></html>

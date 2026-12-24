@@ -202,6 +202,21 @@ window.TOPICS = [
   { slug: "magnetism-induction", cat: "phys", year: 1831, title: "Magnetism & induction",
     who: "Hans Christian Ørsted (1820); Michael Faraday (1831); Heinrich Lenz (1834)", paper: "Experimental Researches in Electricity (1832)",
     blurb: "A current makes a magnetic field, and a changing field makes a voltage: the idea behind starter solenoids, ignition coils, alternators, motors and the sensors that count a wheel's teeth." },
+  { slug: "combustion-knock-octane", cat: "engine", year: 1927, title: "Combustion, knock & octane",
+    who: "Graham Edgar (octane scale, 1927); Thomas Midgley and Charles Kettering (anti-knock research, 1916–1921)", paper: "G. Edgar, \"Measurement of knock characteristics of gasoline in terms of a standard fuel\", Industrial & Engineering Chemistry (1927)",
+    blurb: "The flame needs time to cross the cylinder; if the last of the mixture explodes on its own before the flame gets there, the engine knocks. Octane measures how well a fuel resists that." },
+  { slug: "intake-throttle", cat: "airfuel", year: null, title: "Air intake, filter & throttle",
+    who: "", paper: "",
+    blurb: "A petrol engine is controlled by strangling its air supply: the throttle lowers the pressure in the manifold, the cylinders fill with less, and the pistons pay for it with pumping work." },
+  { slug: "air-fuel-ratio", cat: "airfuel", year: null, title: "Air–fuel ratio & lambda",
+    who: "", paper: "",
+    blurb: "Petrol needs 14.7 times its own mass of air to burn completely. Lambda says how far the mixture is from that point: a little rich gives power, a little lean saves fuel, and each side makes its own pollution." },
+  { slug: "supercharger", cat: "airfuel", year: 1860, title: "Superchargers",
+    who: "Philander and Francis Roots (blower patent, 1860); Gottlieb Daimler (supercharging patent, 1885); Alf Lysholm (screw compressor, 1935)", paper: "P. H. and F. M. Roots, US patent on a rotary blower (1860)",
+    blurb: "A compressor driven by a belt from the crankshaft pushes extra air into the engine. The boost is there at once, but the engine has to pay for it in power." },
+  { slug: "catalytic-converter", cat: "airfuel", year: 1976, title: "Catalytic converter",
+    who: "Eugene Houdry (first car converters, 1950s); Volvo, Bosch and Engelhard (three-way catalyst with lambda sensor, 1976)", paper: "G. T. Engh and S. Wallman, \"Development of the Volvo Lambda-Sond System\", SAE paper 770295 (1977)",
+    blurb: "A hot ceramic honeycomb with a few grams of precious metal turns three poisonous gases into harmless ones, but only when it is warm and only when the mixture is almost exactly right." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

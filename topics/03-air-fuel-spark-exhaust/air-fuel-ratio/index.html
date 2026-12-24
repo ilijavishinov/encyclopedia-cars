@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air–fuel ratio &amp; lambda</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="air-fuel-ratio">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a dance with a fixed number of partners on each side. Every bit of fuel needs a certain amount of oxygen to pair up with. If the numbers match, everyone dances and nobody is left at the wall. Bring too much fuel (rich) and some of it finds no partner: it leaves half-burnt, as poisonous carbon monoxide. Bring too much air (lean) and oxygen is left over: nothing is wasted, but the fire is thinner, burns slower, and if you overdo it does not catch at all. Lambda (λ) is the score: exactly 1 when the numbers match, below 1 when there is too much fuel, above 1 when there is too much air.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The engine computer works out how much air is in the cylinder, from the air-flow or manifold-pressure sensor and the rpm.</li>
+    <li>It divides by the fuel's own ratio (14.7 for petrol) and injects that much fuel, which gives λ = 1.</li>
+    <li>In the flame every carbon atom takes two oxygen atoms and every pair of hydrogen atoms takes one: the products are carbon dioxide and water, with nothing left over.</li>
+    <li>Rich (λ ≈ 0.9): the oxygen runs out first. All of it is used, which gives the most power, but carbon monoxide and hydrogen are left.</li>
+    <li>Lean (λ ≈ 1.1 and up): the fuel runs out first. It is used well, but the hot gas with spare oxygen makes the most nitrogen oxides near 1.05–1.1, and beyond about 1.25 the engine misfires.</li>
+    <li>The lambda sensor in the exhaust reports which side the mixture is on, and the computer trims the fuel back towards λ = 1, about once a second.</li>
+  </ol>
+</div>
+<h2>Counting atoms</h2>
+<p>Petrol is a mix of hydrocarbons with nearly two hydrogen atoms for each carbon atom. Burning it is bookkeeping: count the atoms, add the oxygen they need, and remember that air is only 21 per cent oxygen, so every litre of oxygen drags 3.8 litres of nitrogen along.</p>
+$$ \text{C}_8\text{H}_{18} + 12.5\,(\text{O}_2 + 3.76\,\text{N}_2) \;\rightarrow\; 8\,\text{CO}_2 + 9\,\text{H}_2\text{O} + 47\,\text{N}_2 $$
+<span class="fx"><b>In words:</b> one molecule of iso-octane, a typical petrol molecule, needs twelve and a half molecules of oxygen. Weighed, that is 15.1 kg of air for 1 kg of iso-octane; pump petrol has a little less hydrogen and needs 14.7 kg. That air fills about 12,000 litres: a car swallows a small swimming pool of air for a few litres of fuel.<span class="sym">C₈H₁₈ — iso-octane; O₂ — oxygen; N₂ — nitrogen, which goes through almost unchanged; CO₂ — carbon dioxide; H₂O — water vapour</span></span>
+$$ \lambda = \frac{m_{\text{air}} / m_{\text{fuel}}}{L_{\text{st}}} $$
+<span class="fx"><b>In words:</b> take the kilograms of air you gave each kilogram of fuel and divide by the kilograms it needed. Because each fuel has its own need, the bare air–fuel ratio does not tell you much, but λ means the same for all of them. American texts often use its inverse, the equivalence ratio φ = 1/λ, or quote the ratio itself ("12.5 to 1").<span class="sym">$\lambda$ — excess-air ratio (no unit); $m_{\text{air}}$, $m_{\text{fuel}}$ — masses in the cylinder (mg); $L_{\text{st}}$ — stoichiometric air–fuel ratio: petrol 14.7, E10 about 14.1, E85 about 9.8, ethanol 9.0, diesel 14.5 (by mass)</span></span>
+<h2>Why not always the same λ?</h2>
+<p><b>Power.</b> At full throttle the air is the limit, so it pays to use every last bit of oxygen. In a real cylinder fuel and air are never perfectly mixed, and a little extra fuel makes sure no oxygen is missed: the power peaks at about λ = 0.85–0.9. Turbo engines have also used rich mixtures to cool the exhaust and hold off <a href="../../02-engine-basics/combustion-knock-octane/index.html">knock</a>, at the price of thirst and carbon monoxide.</p>
+<p><b>Economy.</b> Slightly lean, about λ = 1.1–1.15, the fuel is burned best and the engine needs the least of it. The gain is only a few per cent at full throttle and larger at part load, where the extra air lets the <a href="../../03-air-fuel-spark-exhaust/intake-throttle/index.html">throttle</a> open further.</p>
+<p><b>Clean exhaust.</b> Neither side wins. The three-way <a href="../../03-air-fuel-spark-exhaust/catalytic-converter/index.html">catalytic converter</a> can clean up all three pollutants only within a hair of λ = 1, so since the 1980s nearly every petrol car runs there almost all the time. That is also why a leak or a bad sensor shows up so quickly as a <a href="../../14-maintenance-diagnostics/obd2-trouble-codes/index.html">fault code</a> for "too lean" or "too rich".</p>
+<p><b>Other fuels.</b> Ethanol already carries oxygen in its molecule. It therefore needs less air and also gives less heat per kilogram, and the two almost cancel: a kilogram of air releases about 3 MJ with either fuel. An engine on E85 makes similar power but must inject about half as much fuel again, so only a flexible-fuel car, with bigger injectors, a fuel system made for alcohol and a computer that recognises the blend, may use it.</p>
+<p><b>Diesel</b> plays by other rules. The <a href="../../02-engine-basics/diesel-cycle/index.html">diesel engine</a> takes in all the air it can and changes only the fuel, so λ itself is the accelerator pedal: 5 or more at idle, about 1.3 at full load. Closer to 1 the spray cannot find its oxygen in time and turns into black smoke.</p>
+<div class="callout safety"><b>Safety first</b>Carbon monoxide is odourless and deadly, and a cold or rich-running engine makes plenty of it. Never run an engine in a garage, not even with the door open, and don't sit in a running car whose exhaust is blocked by snow. A headache, dizziness or nausea means: get into fresh air and call for help.</div>
+<div class="callout"><b>Common misconception</b>"Lean always runs hot and destroys engines." The flame is hottest close to λ = 1, not far lean of it. Damage happens when an engine at <i>full load</i>, designed to run rich, drifts lean towards that hottest, most knock-prone point. At light load, lean mixtures burn cooler and do no harm.</div>
+<p><b>About the model.</b> The exhaust composition is calculated: atoms are balanced for each fuel's make-up, and on the rich side the split between carbon monoxide and hydrogen follows the water–gas balance (constant 3.5) that is usual for engine exhaust. Small cylinder-wide differences in mixture (4 per cent) round off the corners. The curves for power, unburnt fuel (HC) and nitrogen oxides (NOx) are typical shapes for a warm spark-ignition engine with fixed best timing, not one particular engine; fuel use follows from power and λ. "Load" sets the air in the cylinder. For diesel, separate typical curves are used, and the load slider does nothing, because there λ is the load. Emissions are before the catalyst.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Petrol at λ = 1: 530 mg of air gets 36.1 mg of petrol, the CO is 0.6 per cent and the power 97 per cent of the best. Press "best power" (λ = 0.88): the last 3 per cent of power costs almost 10 per cent more fuel for the same work, and the CO jumps to 4.4 per cent.</li>
+  <li>Press "best economy" (λ = 1.14): the engine needs 4 per cent less fuel for the same work than at λ = 1, and CO almost disappears. NOx peaks on the way, at 3,600 ppm near λ = 1.05. Go on to 1.30 and the engine misfires: a third of the power is gone, and unburnt fuel climbs to 5,400 ppm.</li>
+  <li>Back at λ = 1, switch from petrol to E85: the ruler moves from 14.7 to 9.8, and the same air now needs 54.0 mg of fuel, half as much again. The curves hardly change, because they depend on λ, not on the bare ratio.</li>
+  <li>Choose diesel at λ = 2.2 and make it richer to raise the power. At 1.30 it makes 80 per cent of the scale's maximum with a smoke number of 1.8; at 1.10 it makes only 90 per cent, but the smoke number is 4.8. That is black smoke, and why diesels stop near 1.3.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapters on thermochemistry of fuel–air mixtures and pollutant formation; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), mixture formation and lambda control; US Department of Energy, Alternative Fuels Data Center, "Fuel Properties Comparison"; SAE J1829, "Stoichiometric Air-Fuel Ratios of Automotive Fuels"; US Centers for Disease Control and Prevention, "Carbon Monoxide Poisoning Basics".</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="pic"></canvas></div>
+  <div class="viz"><canvas id="pw"></canvas></div>
+  <div class="viz"><canvas id="em"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// fuels as C H_y O_z: ethanol blends by mass fraction of ethanol (volume shares converted with 0.745 and 0.789 kg/L)
+const MAIR = 138.2;   // grams of air that carry one mole of O2
+const mk = (name, we) => { const nG = (1 - we) / 13.967, nE = we / 23.035, n = nG + nE; return { name, y: (1.94 * nG + 3 * nE) / n, z: 0.5 * nE / n, lhv: 44 * (1 - we) + 26.9 * we }; };
+const FUELS = { petrol: mk("petrol", 0), e10: mk("E10", 0.105), e85: mk("E85", 0.857), diesel: { name: "diesel", y: 1.8, z: 0, lhv: 43 } };
+for (const k in FUELS) { const f = FUELS[k]; f.a = 1 + f.y / 4 - f.z / 2; f.mw = 12.011 + 1.008 * f.y + 15.999 * f.z; f.L = MAIR * f.a / f.mw; }
+// moles of products per mole of carbon at excess-air ratio la
+function burnt(f, la) {
+  const n2 = 3.773 * la * f.a; if (la >= 1) return { co2: 1, h2o: f.y / 2, co: 0, h2: 0, o2: (la - 1) * f.a, n2 };
+  const d = 2 * (1 - la) * f.a, K = 3.5; let a = 0, b = Math.min(1, d);
+  for (let i = 0; i < 50; i++) { const c = (a + b) / 2, g = c * (f.y / 2 - d + c) - K * (1 - c) * (d - c); if (g > 0) b = c; else a = c; }
+  const c = (a + b) / 2; return { co2: 1 - c, h2o: f.y / 2 - (d - c), co: c, h2: d - c, o2: 0, n2 };
+}
+// averaged over a cylinder whose mixture varies by 4 per cent
+const GW = L.linspace(-2.5, 2.5, 11).map((u) => [u, Math.exp(-u * u / 2)]), GS = L.sum(GW.map((w) => w[1]));
+function exhaust(f, la, sd) { const o = { co2: 0, h2o: 0, co: 0, h2: 0, o2: 0, n2: 0 }; GW.forEach(([u, w]) => { const b = burnt(f, la * (1 + (sd === undefined ? 0.04 : sd) * u)); for (const k in o) o[k] += b[k] * w / GS; }); return o; }
+const interp = (T, x) => { if (x <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (x <= T[i][0]) { const [x0, y0] = T[i - 1], [x1, y1] = T[i], m = (k) => (k <= 0 || k >= T.length - 1 ? (k <= 0 ? (T[1][1] - T[0][1]) / (T[1][0] - T[0][0]) : (T[k][1] - T[k - 1][1]) / (T[k][0] - T[k - 1][0])) : (T[k + 1][1] - T[k - 1][1]) / (T[k + 1][0] - T[k - 1][0])), h = x1 - x0, t = (x - x0) / h; return y0 * (1 + 2 * t) * (1 - t) ** 2 + h * m(i - 1) * t * (1 - t) ** 2 + y1 * t * t * (3 - 2 * t) + h * m(i) * t * t * (t - 1); } return T[T.length - 1][1]; };
+const SI = {
+  pw: [[0.7, 0.9], [0.75, 0.942], [0.8, 0.973], [0.85, 0.994], [0.88, 1], [0.92, 0.998], [1, 0.965], [1.05, 0.94], [1.1, 0.91], [1.15, 0.875], [1.2, 0.83], [1.25, 0.765], [1.3, 0.66], [1.35, 0.48], [1.4, 0.24], [1.45, 0.05], [1.5, 0], [1.6, 0]],
+  nox: [[0.7, 0.1], [0.8, 0.6], [0.9, 1.8], [0.95, 2.7], [1, 3.3], [1.05, 3.6], [1.1, 3.3], [1.15, 2.5], [1.2, 1.6], [1.3, 0.5], [1.4, 0.1], [1.6, 0]],
+  hc: [[0.7, 5.6], [0.8, 4], [0.9, 3], [1, 2.3], [1.1, 2], [1.15, 2.05], [1.2, 2.4], [1.25, 3.4], [1.3, 5.4], [1.35, 8], [1.4, 11], [1.6, 20]],
+};
+const CI = {
+  pw: [[1, 0.93], [1.1, 0.9], [1.2, 0.85], [1.3, 0.8], [1.5, 0.71], [2, 0.54], [3, 0.345], [4, 0.24], [5, 0.17]],
+  nox: [[1, 1.2], [1.2, 1.5], [1.4, 1.5], [2, 0.95], [3, 0.5], [4, 0.3], [5, 0.2]],
+  hc: [[1, 0.6], [1.2, 0.35], [1.5, 0.25], [2, 0.25], [3, 0.35], [5, 0.6]],
+  co: [[1, 2], [1.1, 1.1], [1.2, 0.5], [1.3, 0.2], [1.5, 0.08], [2, 0.05], [5, 0.08]],
+  soot: [[1, 6.5], [1.1, 4.8], [1.2, 3.1], [1.3, 1.8], [1.5, 0.7], [2, 0.2], [5, 0.05]],
+};
+const range = (key) => (key === "diesel" ? [1, 5] : [0.7, 1.6]);
+function state(key, la, load) {
+  const f = FUELS[key], ds = key === "diesel", T = ds ? CI : SI, [lo, hi] = range(key); la = L.clamp(la, lo, hi);
+  const e = exhaust(f, la), dry = e.co2 + e.co + e.h2 + e.o2 + e.n2, air = 530 * (ds ? 1 : load / 100), P = interp(T.pw, la), best = ds ? 1.0854 : 1.00658;
+  return { f, ds, la, air, fuel: air / (la * f.L), afr: la * f.L, power: Math.min(1, P), use: P > 0.02 ? best / (la * P) : Infinity, e,
+    co: ds ? interp(T.co, la) : 100 * e.co / dry + 0.05, o2: 100 * e.o2 / dry, nox: interp(T.nox, la) * (ds ? 1 : 0.2 + 0.8 * load / 100), hc: interp(T.hc, la) * (ds ? 1 : 1.25 - 0.25 * load / 100), soot: ds ? interp(T.soot, la) : 0 };
+}
+const GAS = [["n2", "nitrogen N₂", "ink2"], ["co2", "CO₂", "s3"], ["h2o", "water", "s1"], ["o2", "oxygen left", "s7"], ["co", "CO", "s8"], ["h2", "hydrogen", "s5"]];
+
+const PIC = new L.Plot("#pic", { height: 190, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const PW = new L.Plot("#pw", { height: 200, xlim: [0.7, 1.6], ylim: [0.4, 1.6], pad: { l: 48, b: 34, r: 10, t: 12 } });
+const EM = new L.Plot("#em", { height: 220, xlim: [0.7, 1.6], ylim: [0, 9], pad: { l: 48, b: 34, r: 10, t: 12 } });
+const ui = L.controls("#ctl", {
+  fuel: { type: "select", label: "fuel", options: { petrol: "petrol (E0)", e10: "E10 (10 % ethanol)", e85: "E85 (85 % ethanol)", diesel: "diesel" }, value: "petrol" },
+  la: { label: "lambda λ", min: 0.7, max: 1.6, step: 0.01, value: 1, fmt: (v) => (+v).toFixed(2) },
+  load: { label: "load (air in the cylinder)", min: 20, max: 100, step: 5, value: 100, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Sweep rich to lean", primary: true, id: "play" }, { label: "λ = 1", id: "one", onClick: () => { ui.set("la", 1, false); draw(); } }, { label: "best power", id: "bp", onClick: () => { ui.set("la", ui.v.fuel === "diesel" ? 1 : 0.88, false); draw(); } }, { label: "best economy", id: "be", onClick: () => { ui.set("la", ui.v.fuel === "diesel" ? 2.2 : 1.14, false); draw(); } }] },
+}, (k, v) => { if (k === "fuel") { fit(); ui.set("la", v === "diesel" ? 2.2 : 1, false); } draw(); });
+// one stacked bar of the exhaust gas; returns nothing
+function stack(c, col, x, y, w, h, e, zoom) {
+  const keys = zoom ? GAS.filter((g) => g[0] !== "n2") : GAS, tot = L.sum(GAS.map((g) => e[g[0]])), sum = L.sum(keys.map((g) => e[g[0]])); let q = x;
+  c.save(); c.font = "11.5px sans-serif"; c.textAlign = "center";
+  keys.forEach(([k, nm, tone]) => { const ww = w * e[k] / sum; if (ww < 0.4) return; c.fillStyle = L.rgba(col(tone), 0.35); c.fillRect(q, y, ww, h); c.strokeStyle = col(tone); c.lineWidth = 1.3; c.strokeRect(q, y, ww, h);
+    const t = nm + " " + (100 * e[k] / tot).toFixed(1) + " %"; c.fillStyle = col("ink"); if (c.measureText(t).width < ww - 6) c.fillText(t, q + ww / 2, y + h / 2 + 4); else if (c.measureText(nm).width < ww - 4) c.fillText(nm, q + ww / 2, y + h / 2 + 4); q += ww; });
+  c.restore();
+}
+function draw() {
+  const v = ui.v, [lo, hi] = range(v.fuel); const s = state(v.fuel, +v.la, +v.load), c = PIC.clear().ctx, W = PIC.W;
+  // ruler: kilograms of air per kilogram of fuel, with every fuel's own need
+  const m = s.ds ? 75 : 25, x0 = 16, w = W - 32, X = (a) => x0 + w * a / m, y = 62;
+  PIC.text("air given to 1 kg of fuel: " + L.fmt(s.afr, 1) + " kg", x0, 14, { px: true, size: 12.5, weight: "bold", align: "left" });
+  c.save(); c.fillStyle = L.rgba(L.col("s1"), 0.25); c.fillRect(X(0), y - 12, w * s.afr / m, 24); c.strokeStyle = L.col("s1"); c.strokeRect(X(0), y - 12, w * s.afr / m, 24);
+  c.strokeStyle = L.col("ink2"); c.lineWidth = 1; for (let a = 0; a <= m; a += m / 5) { c.beginPath(); c.moveTo(X(a), y + 12); c.lineTo(X(a), y + 18); c.stroke(); PIC.text(a + " kg", X(a), y + 29, { px: true, size: 10.5, align: a === 0 ? "left" : a === m ? "right" : "center", color: L.col("ink2") }); } c.restore();
+  const mark = (k, nm, dx, al) => { const f = FUELS[k], on = v.fuel === k; c.save(); c.strokeStyle = L.col(on ? "s2" : "ink2"); c.lineWidth = on ? 3 : 1.3; c.setLineDash(on ? [] : [3, 3]); c.beginPath(); c.moveTo(X(f.L), y - 20); c.lineTo(X(f.L), y + 12); c.stroke(); c.restore(); PIC.text(nm + " " + f.L.toFixed(1), X(f.L) + dx, y - 25, { px: true, size: 11, align: al, color: L.col(on ? "s2" : "ink2"), weight: on ? "bold" : "normal" }); };
+  if (s.ds) mark("diesel", "diesel needs", 0, "left"); else { mark("e85", "E85 needs", 0, "center"); mark("e10", "E10", -4, "right"); mark("petrol", "petrol", 4, "left"); }
+  PIC.text("exhaust without its nitrogen (shares of the whole gas)", x0, 122, { px: true, size: 11.5, align: "left", color: L.col("ink2") });
+  stack(c, L.col, x0, 132, w, 34, s.e, true);
+  const xs = L.linspace(lo, hi, 91), st = xs.map((x) => state(v.fuel, x, +v.load));
+  PW.setLimits([lo, hi], [s.ds ? 0 : 0.4, 1.6]); PW.clear().axes({ xlabel: "lambda λ", ylabel: "relative to the best" });
+  EM.setLimits([lo, hi], [0, s.ds ? 7 : 9]); EM.clear().axes({ xlabel: "lambda λ", ylabel: "in the raw exhaust" });
+  [PW, EM].forEach((P) => { P.vline(1, { color: L.col("ink2"), dash: [2, 3], width: 1 }); P.vline(s.la, { color: L.col("ink2"), width: 1.5 }); });
+  PW.clip(true); PW.line(xs, st.map((q) => q.power), { color: L.col("s2"), width: 2.5 }); PW.line(xs, st.map((q) => Math.min(9, q.use)), { color: L.col("s3"), width: 2.5 }); PW.clip(false);
+  PW.dot(s.la, s.power, { r: 5, color: L.col("s2") }); if (s.use < 1.6) PW.dot(s.la, s.use, { r: 5, color: L.col("s3") });
+  EM.clip(true); [["co", "s8"], ["nox", "s7"], ["hc", "s4"]].concat(s.ds ? [["soot", "ink"]] : []).forEach(([k, t]) => { EM.line(xs, st.map((q) => q[k]), { color: L.col(t), width: 2.3 }); EM.dot(s.la, Math.min(9, s[k]), { r: 4.5, color: L.col(t) }); }); EM.clip(false);
+  if (!s.ds && s.la < 1.25) EM.text("misfire", 1.45, 8.2, { size: 11.5, align: "center", color: L.col("ink2") });
+  if (!s.ds) EM.text("rich", 1, 8.4, { size: 11, align: "right", dx: -6, color: L.col("ink2") }); EM.text("lean", 1, s.ds ? 6.6 : 8.4, { size: 11, align: "left", dx: 6, color: L.col("ink2") });
+  L.readout("#ro", {
+    "air–fuel ratio": L.fmt(s.afr, 1) + " : 1 (needs " + L.fmt(s.f.L, 1) + ")",
+    "mixture": s.la < 0.995 ? "rich, " + L.pct(1 - s.la, 0) + " of the air missing" : s.la > 1.005 ? "lean, " + L.pct(s.la - 1, 0) + " spare air" : "exact (stoichiometric)",
+    "one cylinder gets": L.fmt(s.air, 0) + " mg air + " + L.fmt(s.fuel, 1) + " mg fuel",
+    "power from that air": L.pct(s.power, 0) + " of the best",
+    "fuel for the same work": s.use < 9 ? (s.use < 1.004 ? "the least" : "+" + L.pct(s.use - 1, 0)) : "no useful work",
+    "carbon monoxide CO": L.fmt(s.co, 2) + " %",
+    "nitrogen oxides NOx": L.fmt(s.nox * 1000, 0) + " ppm",
+    "unburnt fuel HC": L.fmt(s.hc * 1000, 0) + " ppm",
+    ...(s.ds ? { "smoke number": L.fmt(s.soot, 1) } : { "oxygen left": L.fmt(s.o2, 1) + " %" }),
+  });
+  L.legend("#leg", [{ label: "power from the same air", color: L.col("s2"), kind: "line" }, { label: "fuel for the same work", color: L.col("s3"), kind: "line" }, { label: "CO (%)", color: L.col("s8"), kind: "line" }, { label: "NOx (1,000 ppm)", color: L.col("s7"), kind: "line" }, { label: "HC (1,000 ppm of carbon)", color: L.col("s4"), kind: "line" }].concat(s.ds ? [{ label: "smoke number (FSN)", color: L.col("ink"), kind: "line" }] : []));
+}
+PIC.ondraw = draw; PW.ondraw = draw; EM.ondraw = draw;
+const fit = () => { const [lo, hi] = range(ui.v.fuel); ui.els.la.min = lo; ui.els.la.max = hi; };
+let sw = null;
+const loop = L.loop((dt) => { const [lo, hi] = range(ui.v.fuel), end = ui.v.fuel === "diesel" ? 5 : 1.4; if (sw === null) sw = 0; sw += dt / 8; ui.set("la", Math.round(100 * L.lerp(lo, end, Math.min(1, sw))) / 100, false); draw(); if (sw >= 1.05) { sw = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Sweep rich to lean", "⏸ Pause"]);
+function init() { sw = null; fit(); }
+
+// mechanism flow: one cylinder filled with 530 mg of air, and two molecules' worth of atom counting
+(() => {
+  const col = (n) => L.col(n), F = FUELS.petrol, AIR = 530, need = AIR / F.L, f = (v, d = 0) => v.toFixed(d);
+  // schematic: 4 carbon + 8 hydrogen atoms (CH2 units) need 6 O2; nO2 is what they get
+  const mol = (g, kind, x, y, al = 1) => {
+    const A = { co2: [["s", -11, 0], ["c", 0, 0], ["s", 11, 0]], h2o: [["h", -8, 5], ["s", 0, -1], ["h", 8, 5]], o2: [["s", -6, 0], ["s", 6, 0]], co: [["c", -6, 0], ["s", 6, 0]], h2: [["h", -4, 0], ["h", 4, 0]], ch2: [["h", -8, 5], ["c", 0, -1], ["h", 8, 5]] }[kind];
+    A.forEach(([t, dx, dy]) => g.dot(x + dx, y + dy, t === "h" ? 4 : 7, { tone: t === "s" ? "s1" : t === "c" ? "ink" : "s4", alpha: al }));
+  };
+  const key = (g) => { [["ink", "carbon"], ["s4", "hydrogen"], ["s1", "oxygen"]].forEach(([t, n], k) => { const x = g.W * 0.5 + (k - 1) * 90; g.dot(x - 32, g.H - 12, 5, { tone: t }); g.text(x - 22, g.H - 12, n, { size: 11, color: "ink2", align: "left" }); }); };
+  const react = (g, p, nO2, prod, note, tone) => {
+    const xl = g.W * 0.06, xr = g.W * 0.62, y0 = g.H * 0.2, mix = g.seg(p, 0.1, 0.45), out = g.seg(p, 0.5, 0.9);
+    g.text(xl, y0 - 26, "before: 4 CH₂ groups and " + nO2 + " O₂", { size: 12, bold: true, align: "left" }); g.text(xr - 20, y0 - 26, "after", { size: 12, bold: true, align: "left", alpha: out });
+    const fx = g.W * 0.5, fy = g.H * 0.45, al = 1 - out * 0.72;
+    for (let k = 0; k < 4; k++) { const x = xl + 20, y = y0 + 10 + k * g.H * 0.155; mol(g, "ch2", x + 34 * mix, y, al); }
+    for (let k = 0; k < nO2; k++) { const x = xl + 84 + (k % 2) * 40, y = y0 + 10 + Math.floor(k / 2) * g.H * 0.155; mol(g, "o2", x + 26 * mix, y, al); }
+    g.arrow(fx - 26, fy, fx + 34, fy, { p: g.seg(p, 0.4, 0.6), color: "s2", lw: 3 }); g.text(fx + 4, fy - 14, "burn", { size: 11.5, color: "s2", align: "center", alpha: g.seg(p, 0.35, 0.5) });
+    prod.forEach(([kd, hl], k) => { const x = xr + (k % 4) * 46, y = y0 + 12 + Math.floor(k / 4) * g.H * 0.2; if (hl && out > 0.5) g.ring(x, y, 19, { tone, lw: 2 }); mol(g, kd, x, y, out); });
+    g.text(g.W * 0.5, g.H * 0.84, note, { size: 12.5, bold: true, color: tone, align: "center", alpha: g.seg(p, 0.75, 0.95) }); key(g);
+  };
+  const s9 = state("petrol", 0.9, 100), s1 = state("petrol", 1, 100), s15 = state("petrol", 1.15, 100);
+  const steps = [
+    { how: 0, title: "Weigh the air", dur: 3.5, text: "One 0.5-litre cylinder at full load takes in about " + AIR + " mg of air: a little less than half a litre at outside pressure. The computer works this out from its sensors for every single cycle.",
+      draw(g, p) { const x = g.W * 0.12, w = g.W * 0.76, y = g.H * 0.4, u = g.seg(p, 0.1, 0.8); g.ctx.fillStyle = g.a("s1", 0.3); g.ctx.fillRect(x, y, w * u, 54); g.ctx.strokeStyle = g.c("s1"); g.ctx.strokeRect(x, y, w, 54); g.text(x + w / 2, y + 27, f(AIR * u) + " mg of air", { size: 15, bold: true, align: "center" }); g.text(x, y - 16, "air in the cylinder", { size: 12, color: "ink2", align: "left" }); } },
+    { how: 1, title: "Divide by 14.7", dur: 4, text: AIR + " mg ÷ 14.7 = " + f(need) + " mg of petrol, a drop about 4.5 mm across. That is λ = 1. With E85 it would be " + f(AIR / FUELS.e85.L) + " mg, because each kilogram of E85 needs only " + f(FUELS.e85.L, 1) + " kg of air.",
+      draw(g, p) { const x = g.W * 0.12, w = g.W * 0.76, y = g.H * 0.2; [["air", AIR, "s1"], ["petrol for λ = 1", need, "s2"], ["E85 for λ = 1", AIR / FUELS.e85.L, "s3"]].forEach(([nm, v, t], k) => { const u = g.seg(p, 0.05 + k * 0.25, 0.35 + k * 0.25), yy = y + k * g.H * 0.23, ww = Math.max(2, w * v / AIR * u); g.ctx.fillStyle = g.a(t, 0.4); g.ctx.fillRect(x, yy, ww, 28); g.ctx.strokeStyle = g.c(t); g.ctx.strokeRect(x, yy, ww, 28); g.text(x, yy - 11, nm, { size: 11.5, color: "ink2", align: "left", alpha: u }); g.text(k === 0 ? x + 10 : x + ww + 10, yy + 14, f(v) + " mg", { size: 13, bold: true, align: "left", alpha: u }); }); } },
+    { how: 2, title: "Exact: everyone pairs up", dur: 5, text: "Four CH₂ groups of petrol need six oxygen molecules. After the flame there are 4 CO₂ and 4 H₂O, and nothing is left over (nitrogen, not drawn, just passes through).",
+      draw(g, p) { react(g, p, 6, [["co2"], ["co2"], ["co2"], ["co2"], ["h2o"], ["h2o"], ["h2o"], ["h2o"]], "λ = 1: nothing left over", "s3"); } },
+    { how: 3, title: "Rich: oxygen runs out", dur: 5, text: "Take one oxygen away (λ = 5/6): two molecules leave half-burnt, here one CO and one H₂. In the lab's engine λ = 0.90 gives " + f(100 * s9.power) + " % of the best power (λ = 1 gives " + f(100 * s1.power) + " %), but " + f(s9.co, 1) + " % carbon monoxide.",
+      draw(g, p) { react(g, p, 5, [["co2"], ["co2"], ["co2"], ["co", 1], ["h2o"], ["h2o"], ["h2o"], ["h2", 1]], "λ = 0.83: CO and hydrogen left", "s8"); } },
+    { how: 4, title: "Lean: fuel runs out", dur: 5, text: "Add one oxygen (λ = 7/6): the fuel is used completely and one O₂ is left. At λ = 1.15 the engine needs " + f(100 * (1 - s15.use / s1.use)) + " % less fuel for the same work, but this lean mixture burns slowly, and a little leaner still it misfires.",
+      draw(g, p) { react(g, p, 7, [["co2"], ["co2"], ["co2"], ["co2"], ["h2o"], ["h2o"], ["h2o"], ["h2o"], ["o2", 1]], "λ = 1.17: oxygen left", "s7"); } },
+    { how: 5, title: "The sensor closes the loop", dur: 5.5, text: "The lambda sensor only has to tell \"oxygen left\" from \"none left\". The computer leans the mixture until the sensor flips, then enriches it until it flips back, so λ swings a per cent or two around 1.",
+      draw(g, p) {
+        const x0 = g.W * 0.12, w = g.W * 0.8, y1 = g.H * 0.3, y2 = g.H * 0.68, A = g.H * 0.13, pts = [], sv = [], per = 0.25, tri = (t) => { const q = ((t / per) % 1 + 1) % 1; return q < 0.5 ? 4 * q - 1 : 3 - 4 * q; };
+        for (let t = 0; t <= p; t += 0.004) { pts.push([x0 + w * t, y1 - A * tri(t)]); sv.push([x0 + w * t, y2 + A * 0.8 * Math.tanh(6 * tri(t - 0.03))]); }
+        [[y1, "λ of the mixture", "1.00", "s2"], [y2, "sensor signal", "", "s7"]].forEach(([y, nm, m]) => { g.line([[x0, y], [x0 + w, y]], { color: "axis", lw: 1, dash: [4, 4] }); g.text(x0, y - A - 14, nm, { size: 11.5, color: "ink2", align: "left" }); if (m) g.text(x0 - 6, y, m, { size: 11, color: "ink2", align: "right" }); });
+        g.text(x0 - 6, y1 - A, "1.02", { size: 10.5, color: "ink2", align: "right" }); g.text(x0 - 6, y1 + A, "0.98", { size: 10.5, color: "ink2", align: "right" }); g.text(x0 - 6, y2 - A * 0.8, "0.8 V", { size: 10.5, color: "ink2", align: "right" }); g.text(x0 - 6, y2 + A * 0.8, "0.1 V", { size: 10.5, color: "ink2", align: "right" });
+        if (pts.length > 1) { g.line(pts, { color: "s2", lw: 2.5 }); g.line(sv, { color: "s7", lw: 2.5 }); } g.text(x0 + w, g.H * 0.92, "time →", { size: 11, color: "ink2", align: "right" });
+      } },
+  ];
+  L.flow({ title: "Watch the mixture being weighed and burned", steps, height: (w) => Math.max(280, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

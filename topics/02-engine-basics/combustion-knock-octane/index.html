@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combustion, knock &amp; octane</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="combustion-knock-octane">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Light one edge of a dry field and the fire walks across it. In a healthy petrol engine the spark plug does the same: a flame starts at the plug and sweeps through the mixture in about two thousandths of a second. But the burnt gas behind the flame swells and squeezes the part that has not burned yet, the way a crowd pushing in at one door squashes the people at the far wall. Squeezed gas gets hot. If that last corner gets hot enough for long enough, it does not wait for the flame: it goes off all at once. That is knock, a sharp metallic rattle that can break pistons. A high-octane fuel is simply one that waits longer before going off on its own.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The spark fires before the piston reaches the top, because the flame needs 40–60 degrees of crank rotation to burn the charge.</li>
+    <li>The flame spreads outwards from the plug at tens of metres per second; the burnt gas behind it expands and pushes the pressure up.</li>
+    <li>The unburnt mixture ahead of the flame (the end gas) is squeezed and heated to 700–900 K, and slow reactions in it start a countdown to self-ignition.</li>
+    <li>Normal combustion: the flame arrives before the countdown ends, and the pressure peaks smoothly, best about 10–15° after top dead centre.</li>
+    <li>Knock: the countdown ends first. The end gas burns almost at once, and pressure waves bounce across the cylinder about 6,000 times a second.</li>
+    <li>A knock sensor on the block hears the ringing, and the engine computer fires the next sparks a few degrees later; a fuel with a higher octane number has a longer countdown and allows an earlier spark.</li>
+  </ol>
+</div>
+<h2>From a mystery noise to the octane number (1927)</h2>
+<p>In the 1910s engines were getting stronger, and many of them pinged. Harry Ricardo in England and Thomas Midgley, working for Charles Kettering in the United States, showed that the noise came from the fuel and not, as many believed, from the ignition system. On 9 December 1921 Midgley's group found that a trace of tetraethyl lead silenced it. Leaded petrol made high compression ratios possible, and it also spread a nerve poison along every road; it was removed from cars from the 1970s on, first because lead ruins <a href="../../03-air-fuel-spark-exhaust/catalytic-converter/index.html">catalytic converters</a>, and Algeria, the last country to sell it for cars, stopped in 2021.</p>
+<p>To compare fuels, Graham Edgar of the Ethyl Gasoline Corporation proposed in 1927 to use two pure liquids as a ruler: iso-octane, which resists knock very well (100), and n-heptane, which knocks at once (0). A petrol that knocks like a mix of 95 per cent iso-octane and 5 per cent heptane has an octane number of 95.</p>
+$$ \int_{t_0}^{t_{\text{knock}}} \frac{dt}{\tau(p, T_u)} = 1, \qquad \tau = 17.68 \left(\frac{\text{ON}}{100}\right)^{3.402} p^{-1.7}\, e^{\,3800/T_u} $$
+<span class="fx"><b>In words:</b> at any pressure and temperature the end gas would need a certain time τ to ignite by itself. As the engine compresses it, that time keeps shrinking, so we add up small shares: a tenth of a millisecond spent where τ is 1 ms uses up a tenth of the countdown. When the shares add up to 1, the gas goes off. High pressure and heat shorten τ steeply; a higher octane number lengthens it. This is the countdown bar in the lab.<span class="sym">$\tau$ — self-ignition delay (ms); $p$ — cylinder pressure (atm); $T_u$ — temperature of the unburnt end gas (K); ON — octane number; $t_0$ — start of compression; $t_{\text{knock}}$ — moment of self-ignition. The sum is due to Livengood and Wu (1955), the constants to Douaud and Eyzat (1978)</span></span>
+$$ T_u = T_1 \left(\frac{p}{p_1}\right)^{(n-1)/n} $$
+<span class="fx"><b>In words:</b> the end gas follows the pressure of the whole cylinder. The piston raises that pressure first, and then the burning gas raises it three to four times further, and with every bar the end gas gets hotter although no flame has touched it. That is why the last corner to burn is the one in danger, and why a higher <a href="../../02-engine-basics/displacement-compression-ratio/index.html">compression ratio</a> or turbo boost brings knock closer.<span class="sym">$T_1$, $p_1$ — temperature (K) and pressure (bar) at the start of compression; $p$ — pressure now (bar); $n$ — exponent of the compression, about 1.3 (no unit)</span></span>
+$$ f_{\text{knock}} \approx \frac{1.841\, c}{\pi B} $$
+<span class="fx"><b>In words:</b> the ringing is a sound wave sloshing from one side of the cylinder to the other, like water in a basin. Hot gas carries sound at about 950 m/s, so an 86 mm bore rings at about 6.5 kHz; a wider cylinder rings lower. The knock sensor is a small microphone tuned to this note.<span class="sym">$f_{\text{knock}}$ — frequency of the first sideways mode (Hz); $c$ — speed of sound in the burnt gas (m/s); $B$ — bore (m); 1.841 — a constant of round chambers, from the mathematics of drum-like vibrations</span></span>
+<h2>When should the spark fire?</h2>
+<p>Too late, and the gas burns while the piston is already running away from it. Too early, and the pressure builds against the rising piston. In between lies the timing that gives the most torque, called MBT (see <a href="../../03-air-fuel-spark-exhaust/ignition-system/index.html">ignition</a>). The catch: firing earlier also raises the peak pressure and heats the end gas. At full load and low rpm, knock usually arrives before MBT does, so the engine has to run a little later than it would like and gives up some torque. We say it is <i>knock-limited</i>. At light load the pressures are low and there is no knock at all; at high rpm the end gas simply has less time to go off.</p>
+<h2>Reading the number on the pump</h2>
+<p>Two tests use the same single-cylinder engine with an adjustable compression ratio. The research octane number (RON) is measured gently at 600 rpm; the motor octane number (MON) at 900 rpm with a preheated mixture, and it comes out about 8–10 points lower. European pumps show the RON (95, 98); American pumps show the average, (R + M)/2, so a European 95 is about the same fuel as an American 90–91. What the engine needs is printed in the owner's manual and often inside the fuel flap.</p>
+<div class="callout"><b>Common misconception</b>"Higher octane has more energy, so it gives more power in any car." The number only says how well the fuel resists knock. A car designed for 95 gains little or nothing from 98, because its spark already sits where it should. A car designed for 98 will usually run on 95 because the knock sensor pulls the spark back, but with a little less power and a higher fuel use.</div>
+<p>Knock has relatives. Pre-ignition is different: something hot, such as a glowing deposit, lights the charge before the spark does, and it can destroy an engine quickly. A diesel's clatter has yet another cause: the first fuel burns suddenly after a short delay (see <a href="../../02-engine-basics/diesel-cycle/index.html">the Diesel cycle</a>). If your car rattles under load and the right fuel does not cure it, or the <a href="../../14-maintenance-diagnostics/obd2-trouble-codes/index.html">check-engine light</a> comes on, ease off and have it checked: a failed knock sensor, carbon deposits, a lean mixture or an overheating engine can all be behind it.</p>
+<p><b>About the model.</b> One 0.5-litre cylinder (86 × 86 mm) with exact piston motion. The burn follows a Wiebe curve that takes 50° of crank angle at 2,000 rpm and full load, somewhat longer at high rpm and light load; three quarters of the fuel's heat reaches the gas. The end gas starts at 325 K and its compression exponent (1.29) was chosen so that the knock limit falls where it does in a typical modern port-injected engine, so read the trends rather than the exact degree. The slider treats the octane number as if RON and MON were equal. The chamber is drawn as a flat disc with the plug in the middle, and the size of the ringing is an estimate from the fuel left when the end gas goes off. The torque curve leaves out the extra heat loss that real knock causes.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Leave the defaults (spark at 25°, 95 octane, full load, 2,000 rpm): 81 per cent of the charge has burned when the end gas, now at 857 K, goes off 9.5° after the top. The pressure jumps to 85 bar and rings. Press "Set spark to the knock limit": at 15° the burn is clean, the peak falls to 57 bar, and the engine gives up only 2.6 per cent of its torque.</li>
+  <li>Change only the octane number. Knock starts at 14° of advance with 91, at 16° with 95, at 17° with 98 and at 21° with 105. The torque curve itself does not move: the fuel adds no power, it only moves the red zone.</li>
+  <li>Drop the compression ratio to 8 : 1 and knock starts only at 35°, well past the best timing of 26°. Raise it to 13 : 1 and the limit falls to 9°, which costs 7.3 per cent of the torque.</li>
+  <li>Close the throttle to 0.50 bar: no knock at any timing. Now boost to 1.60 bar at 9 : 1: the limit is 7°. Back at full load without boost, 5,000 rpm moves the limit to 39°, past the best timing of 32°, because the end gas has less time.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on combustion in spark-ignition engines (abnormal combustion, knock); A. M. Douaud and P. Eyzat, "Four-Octane-Number Method for Predicting the Anti-Knock Behavior of Fuels and Engines", SAE paper 780080 (1978); J. C. Livengood and P. C. Wu, "Correlation of autoignition phenomena in internal combustion engines and rapid compression machines", Symposium (International) on Combustion (1955); C. S. Draper, "Pressure waves accompanying detonation in the internal combustion engine", Journal of the Aeronautical Sciences (1938); G. Edgar, Industrial &amp; Engineering Chemistry (1927); ASTM D2699 (RON) and D2700 (MON).</div>
+</article>
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="ch"></canvas></div><div class="viz"><canvas id="pt"></canvas></div></div>
+  <div class="viz"><canvas id="sw"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const BORE = 0.086, STK = 0.086, CR = STK / 2, ROD = 0.1435, AREA = Math.PI / 4 * BORE * BORE, VD = AREA * STK;
+const GAM = 1.3, NU = 1.29, T1 = 325, LHV = 44e6, AFR = 14.7, ETAQ = 0.75, DTH = 0.25, CSND = 950, FK = 1.841 * CSND / (Math.PI * BORE);
+const sOf = (th) => { const t = th * Math.PI / 180; return CR + ROD - (CR * Math.cos(t) + Math.sqrt(ROD * ROD - (CR * Math.sin(t)) ** 2)); };
+// compression and power stroke; th = crank angle from top dead centre of the power stroke (-180..180)
+function cyc(o, trace) {
+  const VC = VD / (o.rc - 1), V = (th) => VC + AREA * sOf(th), pm = o.pm * 1e5, burn = 50 * Math.pow(o.rpm / 2000, 0.25) * Math.pow(o.pm, -0.2);
+  const xw = (t) => (t <= -o.adv ? 0 : 1 - Math.exp(-5 * ((t + o.adv) / burn) ** 3));
+  const m = pm * V(-180) / (287 * T1), Q = m / AFR * LHV * ETAQ, dt = DTH / (6 * o.rpm) * 1000;
+  let p = pm, W = 0, pk = 0, thpk = 0, I = 0, kn = null, xk = 1, x = 0, amp = 0, Tk = 0, tmax = T1;
+  const tr = trace ? { th: [], p: [], x: [], I: [], Tu: [] } : null;
+  for (let k = 0; k < 360 / DTH; k++) {
+    const th = -180 + k * DTH;
+    let dx = xw(th + DTH) - xw(th); if (kn !== null) dx = Math.min(1 - x, (1 - xk) * DTH / 1.5);   // the end gas burns within 1.5 degrees
+    const V0 = V(th), V1 = V(th + DTH), dp = ((GAM - 1) * Q * dx - GAM * p * (V1 - V0)) / ((V0 + V1) / 2);
+    W += (p + dp / 2) * (V1 - V0); p += dp; x += dx;
+    if (p > pk) { pk = p; thpk = th + DTH; }
+    const Tu = T1 * Math.pow(p / pm, (NU - 1) / NU);
+    if (kn === null && x < 0.95) {
+      I += dt / (17.68 * Math.pow(o.on / 100, 3.402) * Math.pow(p / 101325, -1.7) * Math.exp(3800 / Tu)); tmax = Tu;
+      if (I >= 1 && x > 0) { kn = th + DTH; xk = x; Tk = Tu; amp = (1 - xk) * Q * (GAM - 1) / V1; }
+    }
+    if (tr) { tr.th.push(th + DTH); tr.p.push(p / 1e5); tr.x.push(x); tr.I.push(Math.min(1, I)); tr.Tu.push(Tu); }
+  }
+  return { W, imep: W / VD / 1e5, pk: pk / 1e5, thpk, kn, xk, I: Math.min(1, I), Tu: kn !== null ? Tk : tmax, amp: amp / 1e5, burn, tr, o };
+}
+const at = (r, th, f) => { const i = L.clamp((th + 180) / DTH - 1, 0, r.tr.th.length - 1.001), k = Math.floor(i); return r.tr[f][k] + (r.tr[f][k + 1] - r.tr[f][k]) * (i - k); };
+const ring = (r, th) => (r.kn === null || th < r.kn ? 0 : r.amp * Math.exp(-(th - r.kn) / (6 * r.o.rpm) / 0.0009) * Math.sin(2 * Math.PI * FK * (th - r.kn) / (6 * r.o.rpm)));
+// torque against spark advance, and where knock begins
+function sweep(o) {
+  const a = L.linspace(0, 45, 46), W = a.map((adv) => cyc({ ...o, adv }).kn), clean = a.map((adv) => cyc({ ...o, adv, on: 1e4 }).imep);
+  const i = W.findIndex((v) => v !== null), b = L.argmax(clean);
+  return { a, clean, lim: i < 0 ? null : a[i], mbt: a[b], best: clean[b] };
+}
+
+// the combustion chamber from above, drawn in pixels
+function drawChamber(c, col, cx, cy, R, r, th, o = {}) {
+  const x = at(r, th, "x"), I = at(r, th, "I"), knocked = r.kn !== null && th >= r.kn, y = x / (x + (1 - x) / 3.5);
+  const xf = knocked ? r.xk : x, yf = xf / (xf + (1 - xf) / 3.5), rf = R * Math.sqrt(yf);
+  c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.clip();
+  c.fillStyle = L.rgba(col("s1"), 0.22); c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  c.fillStyle = L.rgba(col("s8"), knocked ? 0.75 * Math.exp(-(th - r.kn) / 40) + 0.12 : 0.5 * I); c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  if (rf > 1) {
+    const path = (q) => { c.beginPath(); for (let k = 0; k <= 72; k++) { const a = k * Math.PI / 36, w = xf > 0.98 ? 0 : 0.035 * (Math.sin(7 * a + th / 5) + Math.sin(11 * a - th / 7) + Math.sin(17 * a)); c.lineTo(cx + rf * q * (1 + w) * Math.cos(a), cy + rf * q * (1 + w) * Math.sin(a)); } c.closePath(); };
+    path(1); c.fillStyle = col("surface"); c.fill(); c.fillStyle = L.rgba(col("s4"), 0.45); c.fill();
+    if (x < 0.985) { c.strokeStyle = col("s2"); c.lineWidth = 4; c.stroke(); }
+  }
+  if (knocked && th < r.kn + 45) {   // pressure waves crossing the chamber
+    c.strokeStyle = col("ink"); c.lineWidth = 1.6; const ph = (th - r.kn) * 0.12;
+    for (let k = -4; k <= 4; k++) { const xx = cx + ((k + (ph % 1)) * R) / 3.2; c.globalAlpha = 0.75 * Math.exp(-(th - r.kn) / 25); c.beginPath(); c.moveTo(xx, cy - R); c.quadraticCurveTo(xx + 9, cy, xx, cy + R); c.stroke(); }
+  }
+  c.restore();
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
+  c.fillStyle = col("ink"); c.beginPath(); c.arc(cx, cy, 5, 0, 2 * Math.PI); c.fill();
+  if (th >= -r.o.adv && th < -r.o.adv + 8) { c.fillStyle = col("s4"); c.beginPath(); for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6, rr = q % 2 ? 6 : 15; c.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } c.closePath(); c.fill(); }
+  c.restore();
+}
+// countdown bar: how much of the self-ignition delay is used up
+function drawBar(c, col, x, y, w, h, I, label) {
+  c.save(); c.fillStyle = L.rgba(col("ink2"), 0.15); c.fillRect(x, y, w, h); c.fillStyle = col(I >= 1 ? "s8" : "s2"); c.fillRect(x, y, w * Math.min(1, I), h);
+  c.strokeStyle = col("ink2"); c.lineWidth = 1; c.strokeRect(x, y, w, h); c.fillStyle = col("ink"); c.font = "11.5px sans-serif"; c.textAlign = "left"; c.fillText(label, x, y - 5); c.restore();
+}
+
+const CH = new L.Plot("#ch", { height: 330, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const PT = new L.Plot("#pt", { height: 330, xlim: [-60, 90], ylim: [0, 120], pad: { l: 46, b: 34, r: 8, t: 12 } });
+const SW = new L.Plot("#sw", { height: 210, xlim: [0, 45], ylim: [0, 15], pad: { l: 46, b: 34, r: 10, t: 14 } });
+const ui = L.controls("#ctl", {
+  adv: { label: "spark advance", min: 0, max: 45, step: 1, value: 25, fmt: (v) => v + "° before top" },
+  rc: { label: "compression ratio", min: 7, max: 14, step: 0.5, value: 10.5, fmt: (v) => (+v).toFixed(1) + " : 1" },
+  on: { label: "fuel octane number", min: 70, max: 105, step: 1, value: 95 },
+  pm: { label: "load (manifold pressure)", min: 0.3, max: 1.6, step: 0.05, value: 1, fmt: (v) => (+v).toFixed(2) + " bar" + (v > 1.01 ? " (boosted)" : "") },
+  rpm: { label: "engine speed", min: 1000, max: 6000, step: 250, value: 2000, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [{ label: "▶ Burn one charge", primary: true, id: "play" }, { label: "Set spark to the knock limit", id: "lim", onClick: () => { const s = calc().s; ui.set("adv", Math.min(s.mbt, s.lim === null ? 99 : s.lim - 1), false); thNow = null; draw(); } }] },
+}, () => { thNow = null; draw(); });
+let thNow = null, cache = {};
+function calc() {
+  const { rc, on, pm, rpm, adv } = ui.v, k = [rc, on, pm, rpm].join();
+  if (cache.k !== k) cache = { k, s: sweep({ rc, on, pm, rpm }) };
+  if (cache.adv !== adv) { cache.adv = adv; cache.r = cyc({ rc, on, pm, rpm, adv }, true); }
+  return cache;
+}
+const restAngle = (r) => { if (r.kn !== null) return r.kn + 2; const i = r.tr.x.findIndex((x) => x >= 0.45); return r.tr.th[i]; };
+function draw() {
+  const { r, s } = calc(), th = thNow === null ? restAngle(r) : thNow, end = thNow === null ? 90 : thNow, c = CH.clear().ctx;
+  const R = Math.min(CH.W * 0.4, 112);
+  drawChamber(c, L.col, CH.W / 2, 34 + R, R, r, th);
+  CH.text("combustion chamber from above", CH.W / 2, 16, { px: true, size: 12, align: "center", color: L.col("ink2") });
+  const I = at(r, th, "I");
+  drawBar(c, L.col, 14, 34 + 2 * R + 34, CH.W - 28, 13, I, "self-ignition countdown: " + Math.round(I * 100) + " % used");
+  CH.text((th < 0 ? L.fmt(-th, 0) + "° before" : L.fmt(th, 0) + "° after") + " top dead centre", 14, CH.H - 12, { px: true, size: 11.5, align: "left", color: L.col("ink2") });
+  const ymax = Math.max(60, Math.ceil((r.pk + r.amp) / 20 + 0.3) * 20);
+  PT.setLimits([-60, 90], [0, ymax]); PT.clear().axes({ xlabel: "crank angle (° after top dead centre)", ylabel: "pressure (bar)" });
+  PT.vline(0, { color: L.col("ink2"), dash: [2, 3], width: 1 }); PT.vline(-r.o.adv, { color: L.col("s4"), dash: [5, 3], width: 1.5 });
+  PT.text("spark", -r.o.adv, ymax * 0.95, { size: 11, align: "right", dx: -4, color: L.col("ink2") });
+  if (r.kn !== null && end >= r.kn) PT.text("end gas ignites", r.kn, ymax * 0.95, { size: 11.5, dx: 8, color: L.col("s8"), weight: "bold" });
+  const xs = [], ys = []; for (let t = -60; t <= end; t += 0.1) { xs.push(t); ys.push(Math.max(0, at(r, t, "p") + ring(r, t))); }
+  PT.line(xs, ys, { color: L.col(r.kn !== null ? "s8" : "s2"), width: 2 });
+  SW.setLimits([0, 45], [Math.floor(Math.min(...s.clean) * 0.95), s.best * 1.08]);
+  SW.clear().axes({ xlabel: "spark advance (° before top dead centre)", ylabel: "IMEP (bar) ~ torque" });
+  if (s.lim !== null) { SW.rect(s.lim - 0.5, SW.ylim[0], 45, s.best * 1.08, { fill: L.col("s8"), alpha: 0.14 }); SW.text("knock", (s.lim + 45) / 2, s.best * 1.045, { size: 12, align: "center", color: L.col("s8"), weight: "bold" }); }
+  SW.line(s.a, s.clean, { color: L.col("s1"), width: 2.5 }); SW.vline(s.mbt, { color: L.col("s3"), dash: [5, 4], width: 1.5 });
+  SW.dot(r.o.adv, s.clean[r.o.adv], { r: 6, color: L.col(r.kn !== null ? "s8" : "s2") });
+  const lim = s.lim === null ? s.mbt : Math.min(s.mbt, s.lim - 1);
+  L.readout("#ro", {
+    "result": r.kn !== null ? "KNOCK at " + L.fmt(Math.abs(r.kn), 1) + "° " + (r.kn < 0 ? "before" : "after") + " top" : "clean burn",
+    "burnt when the end gas ignites": r.kn !== null ? L.pct(r.xk, 0) : "—",
+    "hottest end gas": L.fmt(r.Tu, 0) + " K (" + L.fmt(r.Tu - 273.15, 0) + " °C)",
+    "peak pressure (smooth part)": L.fmt(r.pk, 0) + " bar at " + L.fmt(r.thpk, 0) + "°",
+    "best timing (MBT)": s.mbt + "° before top",
+    "knock starts at": s.lim === null ? "no knock up to 45°" : s.lim + "° of advance",
+    "torque given up to stay clean": L.pct(1 - s.clean[lim] / s.best, 1),
+  });
+}
+CH.ondraw = draw; PT.ondraw = draw; SW.ondraw = draw;
+L.legend("#leg", [{ label: "pressure, clean burn", color: L.col("s2"), kind: "line" }, { label: "pressure with knock", color: L.col("s8"), kind: "line" }, { label: "torque without knock", color: L.col("s1"), kind: "line" }, { label: "best timing (MBT)", color: L.col("s3"), kind: "dash" }]);
+const loop = L.loop((dt) => {
+  if (thNow === null) thNow = -45;
+  thNow += dt * (calc().r.kn !== null && thNow > calc().r.kn && thNow < calc().r.kn + 25 ? 12 : 26);
+  if (thNow >= 90) { thNow = null; draw(); return false; }
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Burn one charge", "⏸ Pause"]);
+function init() { thNow = null; }
+
+// mechanism flow: the same cylinder with a spark just inside and well beyond the knock limit
+(() => {
+  const base = { rc: 10.5, on: 95, pm: 1, rpm: 2000 }, s = sweep(base), aOK = s.lim - 1, aKN = 26;
+  const ok = cyc({ ...base, adv: aOK }, true), kn = cyc({ ...base, adv: aKN }, true), hi = cyc({ ...base, adv: aKN, on: 1000 }, true), col = (n) => L.col(n);
+  const plot = (g, r, th, tone, ghost) => {
+    const x0 = g.W * 0.5, w = g.W * 0.46, y0 = g.H * 0.1, h = g.H * 0.74, X = (t) => x0 + (t + 50) / 120 * w, Y = (p) => y0 + h - p / 110 * h;
+    g.line([[x0, y0], [x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1.3 });
+    g.line([[X(0), y0 + 14], [X(0), y0 + h]], { color: "ink2", lw: 1, dash: [3, 3] }); g.text(X(0) + 30, y0 + 4, "top dead centre", { size: 10.5, color: "ink2", align: "center" });
+    [40, 80].forEach((v) => g.text(x0 - 5, Y(v), v + "", { size: 10.5, color: "ink2", align: "right" })); g.text(x0 + w, y0 + h + 16, "crank angle →", { size: 11, color: "ink2", align: "right" }); g.text(x0 + 2, y0 - 12, "pressure (bar)", { size: 11, color: "ink2", align: "left" });
+    const tr = (q, e, t, lw, a) => { const pts = []; for (let z = -50; z <= e; z += 0.2) pts.push([X(z), Y(Math.max(0, at(q, z, "p") + ring(q, z)))]); if (pts.length > 1) g.line(pts, { color: g.a(t, a), lw }); };
+    if (ghost) tr(ghost, 70, "s2", 1.8, 0.45);
+    tr(r, th, tone, 2.4, 1);
+    g.line([[X(-r.o.adv), Y(0)], [X(-r.o.adv), Y(0) - 26]], { color: "s4", lw: 3 }); g.text(X(-r.o.adv), Y(0) + 14, "spark", { size: 10.5, color: "ink2", align: "center" });
+  };
+  const ch = (g, r, th) => { const R = Math.min(g.W * 0.18, g.H * 0.34), cx = g.W * 0.22, cy = g.H * 0.42; drawChamber(g.ctx, col, cx, cy, R, r, th); drawBar(g.ctx, col, g.W * 0.04, g.H * 0.91, g.W * 0.36, 11, at(r, th, "I"), "countdown to self-ignition: " + Math.round(100 * at(r, th, "I")) + " %"); };
+  const f = (v, d = 0) => v.toFixed(d), x50 = ok.tr.th[ok.tr.x.findIndex((x) => x >= 0.5)], x99 = ok.tr.th[ok.tr.x.findIndex((x) => x >= 0.97)];
+  const steps = [
+    { how: 0, title: "The spark fires early", dur: 3.5, text: "At 2,000 rpm the spark comes " + aOK + "° before the top. The charge is already squeezed to " + f(at(ok, -aOK, "p")) + " bar, and the flame is still a tiny ball.",
+      draw(g, p) { const th = L.lerp(-45, -aOK + 6, p); ch(g, ok, th); plot(g, ok, th, "s2"); } },
+    { how: 1, title: "The flame spreads", dur: 4, text: "The flame grows outwards from the plug. At " + f(x50) + "° after the top half the charge has burned, although the hot burnt gas already fills three quarters of the space.",
+      draw(g, p) { const th = L.lerp(-aOK + 6, x50, p); ch(g, ok, th); plot(g, ok, th, "s2"); } },
+    { how: 2, title: "The end gas is squeezed", dur: 4, text: "The unburnt ring at the edge has not met the flame, but the rising pressure has heated it to " + f(at(ok, x50 + 6, "Tu")) + " K. Its countdown to self-ignition is running: " + f(100 * at(ok, x50 + 6, "I")) + " % is used up.",
+      draw(g, p) { const th = L.lerp(x50, x50 + 6, p); ch(g, ok, th); plot(g, ok, th, "s2"); g.ring(g.W * 0.22, g.H * 0.42, Math.min(g.W * 0.18, g.H * 0.34) + 7, { tone: "s8", lw: 2, dash: [5, 4] }); } },
+    { how: 3, title: "The flame wins", dur: 4, text: "The flame reaches the wall before the countdown ends. The pressure peaks smoothly at " + f(ok.pk) + " bar, " + f(ok.thpk) + "° after the top, and pushes the piston down.",
+      draw(g, p) { const th = L.lerp(x50 + 6, 70, p); ch(g, ok, th); plot(g, ok, th, "s2"); } },
+    { how: 4, title: "Too early: knock", dur: 5.5, text: "Same engine, spark at " + aKN + "°. The pressure climbs while the piston is still near the top, the end gas gets hotter, and at " + f(kn.kn) + "° after the top, with " + f(100 * (1 - kn.xk)) + " % of the charge unburnt, it all goes off at once. The pressure rings at " + f(FK / 1000, 1) + " kHz.",
+      draw(g, p) { const th = p < 0.45 ? L.lerp(-30, kn.kn, p / 0.45) : L.lerp(kn.kn, kn.kn + 32, (p - 0.45) / 0.55); ch(g, kn, th); plot(g, kn, th, "s8", ok); } },
+    { how: 5, title: "The knock sensor answers", dur: 5, text: "The sensor hears the ringing and the computer fires the next sparks later, from " + aKN + "° back to " + aOK + "°, which costs " + f(100 * (1 - ok.imep / hi.imep), 1) + " % of the torque. When the engine stays quiet, it creeps forward again.",
+      draw(g, p) {
+        const x0 = g.W * 0.12, w = g.W * 0.8, y0 = g.H * 0.16, h = g.H * 0.6, Y = (a) => y0 + h - (a - 8) / 22 * h, lim = s.lim - 0.5, seq = [26, 22, 18, 14, 14, 15, 15, 15];
+        g.ctx.fillStyle = g.a("s8", 0.13); g.ctx.fillRect(x0, y0, w, Y(lim) - y0); g.text(x0 + w - 8, y0 + 14, "knock", { size: 12.5, bold: true, color: "s8", align: "right" });
+        g.line([[x0, y0], [x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1.3 }); g.line([[x0, Y(lim)], [x0 + w, Y(lim)]], { color: "s8", lw: 1.3, dash: [5, 4] });
+        const n = Math.floor(g.lerp(1, 8.99, p));
+        for (let k = 0; k < Math.min(8, n); k++) { const x = x0 + w * (k + 0.6) / 8.2, bad = seq[k] >= lim; g.line([[x, Y(8)], [x, Y(seq[k])]], { color: bad ? "s8" : "s2", lw: 5 }); g.dot(x, Y(seq[k]), 6, { tone: bad ? "s8" : "s2" }); g.text(x, y0 + h + 14, seq[k].toFixed(0) + "°", { size: 11, bold: true, align: "center" }); }
+        g.text(x0, y0 - 12, "spark advance of each firing", { size: 11.5, color: "ink2", align: "left" }); g.text(x0 + w / 2, y0 + h + 34, "one firing after another →", { size: 11.5, color: "ink2", align: "center" });
+      } },
+  ];
+  L.flow({ title: "Watch a clean burn, then a knocking one", steps, height: (w) => Math.max(290, Math.min(370, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superchargers</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="supercharger" data-noterms="pitch">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>An engine's power is set by how much air it gets, so a pump that pushes in more air makes more power. A <a href="../../03-air-fuel-spark-exhaust/turbocharger/index.html">turbocharger</a> drives that pump with the exhaust and has to wait until enough of it flows. A supercharger is bolted to the engine with a belt, like a bicycle dynamo pressed against the tyre: whenever the crankshaft turns, the pump turns, and a harder pull is there the moment you ask. The bill comes with it. The belt takes its power from the same crankshaft you are trying to help, so the engine first works for the pump and only then for you. It is still a good deal: in the lab's engine the pump takes about one unit of power for every five that the extra air brings in.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A belt from the crankshaft turns the supercharger at a fixed multiple of the engine speed, typically two to three times.</li>
+    <li>In a Roots blower two meshing rotors carry pockets of air around the outside of the housing: the same volume on every turn, whatever the rpm.</li>
+    <li>The pockets deliver more air than the cylinders take, so the air piles up in the manifold until the pressure there makes the two match. That extra pressure is the boost.</li>
+    <li>A twin-screw also squeezes the air between its rotors before letting it out; a centrifugal type throws it off a fast wheel, so its boost grows with the square of the speed.</li>
+    <li>Squeezed air is hot, so an intercooler takes the heat out before the air enters the cylinders.</li>
+    <li>The denser air burns more fuel and gives more power; subtract what the belt takes, and the rest reaches the wheels.</li>
+  </ol>
+</div>
+<h2>From blast furnaces to the first boosted cars</h2>
+<p>The brothers Philander and Francis Roots of Connersville, Indiana, patented their rotary blower in 1860. It was meant to move air for foundries, furnaces and mines, not for engines. Gottlieb Daimler received a German patent on forcing extra charge into an engine in 1885, and aircraft of the First World War made the idea practical, because an engine at altitude starves for air. In 1921 Mercedes showed the first supercharged cars built in series at the Berlin motor show, with Roots blowers that the driver engaged for short bursts by flooring the pedal. In the 1930s superchargers ruled Grand Prix racing. The Swedish engineer Alf Lysholm patented his twin-screw compressor in 1935. Today turbochargers have taken over nearly all of the market, and superchargers survive where instant response and sound matter more than fuel use.</p>
+$$ \frac{p_{\text{man}}}{p_0} \approx \frac{2\, i \, V_b}{\eta_v V_d} \cdot \frac{T_{\text{man}}}{T_0} \cdot \eta_b $$
+<span class="fx"><b>In words:</b> for Roots and screw types the pressure follows from simple counting. The blower pushes in its own volume on every turn; the engine swallows half its displacement per turn of the crank. The ratio of the two is the pressure ratio, whatever the rpm. Turn the pulley faster or fit a bigger blower, and the boost goes up. Warm air takes more room, which raises the pressure without adding any oxygen, and leakage past the rotors takes a little away, most of all at low speed.<span class="sym">$p_{\text{man}}$ — manifold pressure; $p_0$ — outside pressure (same unit); $i$ — pulley ratio, turns of the supercharger per turn of the crank; $V_b$ — volume the blower moves per turn (L); $V_d$ — engine displacement (L); $\eta_v$ — volumetric efficiency of the engine (0.9); $T_{\text{man}}$, $T_0$ — air temperature in the manifold and outside (K); $\eta_b$ — share of the blower's volume that does not leak back (no unit)</span></span>
+$$ P_{\text{Roots}} \approx \Delta p \, V_b \, \frac{N}{60}, \qquad P_{\text{ideal}} = \dot m \, c_p T_0 \left[\left(\frac{p_{\text{man}}}{p_0}\right)^{0.286} - 1\right] $$
+<span class="fx"><b>In words:</b> a Roots blower does not squeeze anything inside. It opens a pocket at outside pressure to the manifold, air rushes back in, and the rotor then has to push the whole pocket out against the full boost. An ideal compressor raises the pressure gradually and needs less work for the same air. The gap grows with the boost: that is why Roots types are happiest at gentle boost, up to about half a bar.<span class="sym">$P$ — power needed (W); $\Delta p$ — boost (Pa); $N$ — supercharger speed (rpm); $\dot m$ — air flow (kg/s); $c_p$ — heat capacity of air, 1,005 J/(kg·K)</span></span>
+$$ \Delta p \propto U^2, \qquad U = \pi D \, \frac{N_{\text{wheel}}}{60} $$
+<span class="fx"><b>In words:</b> a centrifugal supercharger is the compressor half of a turbocharger with a gearbox instead of a turbine. The wheel gives the air speed, and the housing turns speed into pressure. The pressure depends on the square of the rim speed: at half the rpm you get only about a quarter of the boost.<span class="sym">$U$ — speed of the wheel's rim (m/s); $D$ — wheel diameter, 0.09 m in the lab; $N_{\text{wheel}}$ — wheel speed (rpm), here 4.4 times the pulley speed</span></span>
+<h2>Which type for which job?</h2>
+<p><b>Roots:</b> simple, sturdy, full boost from just above idle, but it heats the air most. Modern versions have three or four twisted lobes, which quiets them and helps their efficiency. <b>Twin-screw:</b> similar punch at low rpm, cooler air, costlier rotors; because it always squeezes its pockets, it wastes some work even when no boost is wanted. <b>Centrifugal:</b> small, efficient at high speed and easy to add to an engine, but there is little boost at low rpm, so the torque keeps climbing with the revs.</p>
+<p>At a steady cruise nobody needs boost. A bypass valve then lets the air circle around the rotors, so the blower hardly works, and some cars disconnect it with an electromagnetic clutch, like an air-conditioning compressor. The small remaining drag is one reason why a supercharged car uses more fuel than a similar turbocharged one: the turbo lives partly on exhaust energy that would be wasted anyway.</p>
+<p>More air and heat in the cylinder also bring <a href="../../02-engine-basics/combustion-knock-octane/index.html">knock</a> closer, so boosted petrol engines use a lower <a href="../../02-engine-basics/displacement-compression-ratio/index.html">compression ratio</a>, a later spark, or a higher-octane fuel, and the <a href="../../03-air-fuel-spark-exhaust/fuel-injection/index.html">injectors</a> must be able to keep up with the extra air.</p>
+<div class="callout"><b>Common misconception</b>"A smaller pulley gives free power." It raises the boost, but also the drive power, the air temperature and the pressure on pistons and bearings. Without more fuel and a new spark map the engine can run lean and knock itself to pieces. On a car on the road it can also void the type approval and the insurance.</div>
+<div class="callout safety"><b>Safety first</b>The belt and pulleys of a running engine take fingers, hair and sleeves in an instant: keep away from them. Things to have a workshop check: a whine or rattle that is new, a squealing or frayed belt, oil at the supercharger's seals, or a sudden loss of boost. Many units have their own small oil filling; ask whether yours has a change interval.</div>
+<p><b>About the model.</b> A 2.0-litre petrol engine at full throttle and λ = 1 with 90 per cent volumetric efficiency, 36 per cent of the fuel's energy as piston work and realistic friction. The Roots blower moves 0.75 litres per turn, the twin-screw 0.70 (with a built-in pressure ratio of 1.35), both with a leak that grows with the pressure; the centrifugal wheel is 90 mm wide, geared 4.4 : 1 and 75 per cent efficient. An intercooler removes 70 per cent of the heating, and the belt drive loses 8 per cent. No bypass, belt slip, choking or knock limit is modelled, so at high boost a real engine would gain less. The Roots rotors are drawn with their exact rolling curves (two lobes for clarity); the screw rotors are simplified to a cross-section.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Roots blower, pulley ratio 2.00, 3,000 rpm: 0.57 bar of boost. The belt takes 5.6 kW, and the crank still delivers 74 kW instead of 50. Slide down to 1,000 rpm: there is already 0.29 bar, and 204 N·m instead of 165.</li>
+  <li>Choose the centrifugal type at the same ratio. At 1,000 rpm the boost is 0.01 bar, at 3,000 rpm 0.13, but at 6,000 rpm 0.59 bar and 148 kW, almost as much as the Roots blower's 152 kW.</li>
+  <li>Set the ratio to 2.50 at 6,000 rpm. The Roots blower makes 1.21 bar, but takes 29.6 kW and blows air at 156 °C. The twin-screw makes less boost (1.07 bar) with 21.4 kW and 123 °C, and the engine delivers the same 185 kW: cooler air is worth as much as pressure.</li>
+  <li>Press ▶ with the Roots type and then with the centrifugal one, both at 2.00, and watch the torque: from 204 to 243 N·m between 1,000 and 6,000 rpm with the first, from 167 to 236 with the second. One pulls from the start, the other rewards revs.</li>
+</ul></div>
+<div class="refs">References: J. B. Heywood, "Internal Combustion Engine Fundamentals" (2nd ed., McGraw-Hill, 2018), chapter on supercharging and turbocharging; H. Hiereth and P. Prenninger, "Charging the Internal Combustion Engine" (Springer, 2007); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), superchargers and turbochargers; Mercedes-Benz Classic archive, supercharged 6/25/40 hp and 10/40/65 hp models (1921); A. J. R. Lysholm, patents on screw compressors (1935).</div>
+</article>
+<aside class="lab">
+  <div class="row2"><div class="viz"><canvas id="pic"></canvas></div><div class="viz"><canvas id="bo"></canvas></div></div>
+  <div class="viz"><canvas id="pw"></canvas></div>
+  <div id="leg"></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const PA = 1.013e5, TA = 298, RG = 287, CP = 1005, VD = 2e-3, VE = 0.9, AFR = 14.7, LHV = 44e6, ETAI = 0.36, ICE = 0.7, KAP = 0.2857;
+const TYPES = { roots: { name: "Roots", V: 0.75e-3, slip: 0.012, tone: "s2" }, screw: { name: "twin-screw", V: 0.7e-3, slip: 0.006, pi: 1.35, tone: "s3" }, cent: { name: "centrifugal", D: 0.09, gear: 4.4, tone: "s7" } };
+const fric = (rpm) => (0.9 + 0.15 * rpm / 1000 + 0.004 * (rpm / 1000) ** 2) * 1e5;   // friction mean pressure (Pa)
+// crank power (W) of the engine with manifold pressure pm and air temperature Tm, before the drive of the supercharger
+function engine(rpm, pm, Tm) { const m = VE * pm / (RG * Tm) * VD * rpm / 120; return { m, P: m / AFR * LHV * ETAI + (pm - 1.05 * PA) * VD * rpm / 120 - fric(rpm) * VD * rpm / 120 }; }
+// what the compressor delivers and needs at pressure ratio r
+function blower(type, N, r) {
+  const t = TYPES[type], rho = PA / (RG * TA), rps = N / 60;
+  if (type === "cent") { const U = Math.PI * t.D * rps * t.gear, dT = 0.9 * U * U / CP; return { r: Math.pow(1 + 0.75 * dT / TA, 1 / KAP), w: CP * dT, U, wheel: N * t.gear }; }
+  const Vd = t.V * rps, m = Math.max(1e-4, rho * (Vd - t.slip * Math.sqrt(Math.max(0, r - 1)))), pi = t.pi || 1;
+  // work per second on the gas: squeeze inside to the built-in ratio pi, then push out against the manifold
+  const inner = Vd * PA * ((Math.pow(pi, KAP) - 1) / KAP / 1), out = Vd * PA * (r - pi) * Math.pow(pi, -1 / 1.4) ;
+  return { m, Pg: Math.max(0, (inner + out) * (type === "screw" ? 1.25 : 1.2)) };
+}
+function run(type, rpm, ratio) {
+  const N = rpm * ratio, na = engine(rpm, PA, TA); let r, Pg, m, T2, Tm;
+  if (type === "cent") { const b = blower(type, N, 1); r = b.r; T2 = TA + b.w / CP; Tm = T2 - ICE * (T2 - TA); m = engine(rpm, r * PA, Tm).m; Pg = m * b.w; }
+  else {
+    let a = 1, z = 4; const f = (x) => { const b = blower(type, N, x), t2 = TA + b.Pg / (b.m * CP), tm = t2 - ICE * (t2 - TA); return { d: b.m - engine(rpm, x * PA, tm).m, b, t2, tm }; };
+    if (f(1).d <= 0) z = 1; else for (let k = 0; k < 40; k++) { const c = (a + z) / 2; if (f(c).d > 0) a = c; else z = c; }
+    r = (a + z) / 2; const q = f(r); Pg = q.b.Pg; m = q.b.m; T2 = q.t2; Tm = q.tm;
+  }
+  const e = engine(rpm, r * PA, Tm), Pd = Pg / 0.92;   // belt, gears and bearings lose 8 per cent
+  const is = m * CP * TA * (Math.pow(r, KAP) - 1);
+  return { type, rpm, N, r, boost: (r - 1) * PA / 1e5, T2, Tm, m, Pd, gross: e.P, net: e.P - Pd, na: na.P, eta: r > 1.02 ? is / Pg : NaN, wheel: type === "cent" ? N * TYPES.cent.gear : N };
+}
+// rotor outlines from rolling circles, pitch radius 1: lobes outside (epicycloid) and flutes inside (hypocycloid)
+const epi = (r, a0, a1, n) => L.linspace(a0, a1, n).map((f) => [(1 + r) * Math.cos(f) - r * Math.cos((1 + r) / r * f), (1 + r) * Math.sin(f) - r * Math.sin((1 + r) / r * f)]);
+const hyp = (r, a0, a1, n) => L.linspace(a0, a1, n).map((f) => [(1 - r) * Math.cos(f) + r * Math.cos((1 - r) / r * f), (1 - r) * Math.sin(f) - r * Math.sin((1 - r) / r * f)]);
+const turn = (pts, a) => pts.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+const Q = Math.PI / 2;
+const ROOTS = [].concat(epi(0.25, 0, Q, 24), turn(hyp(0.25, 0, Q, 24), Q), turn(epi(0.25, 0, Q, 24), 2 * Q), turn(hyp(0.25, 0, Q, 24), 3 * Q));   // lobes at 45 and 225 degrees
+const MALE = epi(0.25, 0, 4 * Q, 120), FEMALE = hyp(1 / 6, 0, 4 * Q, 150);   // 4 lobes, 6 flutes, rolled with the same circle
+// type, supercharger angle (rad, already slowed down), manifold colour strength s = boost/1.5, in pixels
+function drawBlower(c, col, x0, y0, w, h, type, ang, boost, o = {}) {
+  const deep = L.clamp(0.15 + boost * 0.45, 0.15, 0.85), cx = x0 + w / 2, T = (t, x, y, s = 11.5, tone = "ink2", al = "center", b) => { c.save(); c.font = (b ? "bold " : "") + s + "px sans-serif"; c.fillStyle = col(tone); c.textAlign = al; c.fillText(t, x, y); c.restore(); };
+  const poly = (pts, X, Y, R, a, tone) => { c.save(); c.translate(X, Y); c.rotate(a); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x * R, y * R) : c.moveTo(x * R, y * R))); c.closePath(); c.fillStyle = col("surface"); c.fill(); c.fillStyle = L.rgba(col(tone), 0.45); c.fill(); c.strokeStyle = col(tone); c.lineWidth = 2; c.stroke(); c.restore(); c.save(); c.fillStyle = col("ink"); c.beginPath(); c.arc(X, Y, 4, 0, 7); c.fill(); c.restore(); };
+  const dots = (list) => { c.save(); c.fillStyle = col("s1"); list.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); }); c.restore(); };
+  const J = (k) => [(k * 0.7549 + 0.3) % 1, (k * 0.5698 + 0.1) % 1], air = (a) => L.rgba(col("s1"), a);
+  if (type === "cent") {
+    const R = Math.min(w * 0.23, h * 0.27), cy = y0 + h * 0.52, sp = (t) => R * (1.15 + 0.45 * t / (2 * Math.PI));
+    c.save(); c.beginPath(); for (let t = 0; t <= 2 * Math.PI + 0.01; t += 0.08) c.lineTo(cx + sp(t) * Math.cos(t), cy + sp(t) * Math.sin(t)); c.lineTo(cx + sp(2 * Math.PI), y0 + h * 0.9); c.lineTo(cx + R * 1.15, y0 + h * 0.9); c.lineTo(cx + R * 1.15, cy); c.closePath(); c.fillStyle = air(deep); c.fill(); c.strokeStyle = col("ink"); c.lineWidth = 2.5; c.stroke();
+    c.fillStyle = col("surface"); c.beginPath(); c.arc(cx, cy, R * 1.05, 0, 7); c.fill(); c.fillStyle = air(0.13); c.fill(); c.strokeStyle = col("s7"); c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+    for (let k = 0; k < 10; k++) { const a = ang + k * Math.PI / 5; c.beginPath(); c.moveTo(cx + R * 0.3 * Math.cos(a), cy + R * 0.3 * Math.sin(a)); c.quadraticCurveTo(cx + R * 0.7 * Math.cos(a + 0.05), cy + R * 0.7 * Math.sin(a + 0.05), cx + R * Math.cos(a - 0.35), cy + R * Math.sin(a - 0.35)); c.stroke(); }
+    c.fillStyle = col("ink"); c.beginPath(); c.arc(cx, cy, 5, 0, 7); c.fill(); c.restore();
+    const pts = []; for (let k = 0; k < 26; k++) { const [u, v] = J(k), q = (u + ang * 0.09) % 1, a = v * 6.28 + ang + q * 0.4; pts.push([cx + R * (0.28 + 0.7 * q) * Math.cos(a), cy + R * (0.28 + 0.7 * q) * Math.sin(a)]); }
+    for (let k = 0; k < 14 + 26 * boost; k++) { const [u, v] = J(k + 40), q = (u + ang * 0.05) % 1, t = q * 2 * Math.PI, rr = L.lerp(R * 1.09, sp(t) - 4, v); pts.push([cx + rr * Math.cos(t), cy + rr * Math.sin(t)]); } dots(pts);
+    T("air in at the eye", cx, cy - R * 1.62); T("boosted air out", cx + R * 1.36, y0 + h * 0.9 + 15, 11.5, "s1", "center", true); return;
+  }
+  const scr = type === "screw", R = scr ? Math.min(w * 0.13, h * 0.19) : Math.min(w * 0.158, h * 0.2), cy = y0 + h * 0.5, Rf = 1.5 * R;
+  const xL = scr ? cx - 0.95 * R * 1.3 : cx - R, xR = scr ? xL + R + Rf : cx + R, OL = 1.5 * R + 2.5, OR = scr ? Rf + 2.5 : OL;
+  // housing: two bores, inlet above, manifold below
+  const pw = R * (scr ? 1.1 : 1.0), mid = scr ? xL + R : cx, top = y0 + h * 0.09, bot = y0 + h * 0.91;
+  c.save(); c.fillStyle = air(0.13); c.fillRect(mid - pw, top, 2 * pw, cy - top);
+  [[xL, OL], [xR, OR]].forEach(([x, r]) => { c.fillStyle = col("surface"); c.beginPath(); c.arc(x, cy, r, 0, 7); c.fill(); c.fillStyle = air(0.13); c.fill(); });
+  c.beginPath(); c.rect(mid - pw, cy + R * 0.45, 2 * pw, bot - cy - R * 0.45); c.clip(); c.beginPath(); [[xL, OL], [xR, OR]].forEach(([x, r]) => { c.moveTo(x + r, cy); c.arc(x, cy, r, 0, 2 * Math.PI); }); c.rect(mid - pw, cy + R * 0.9, 2 * pw, bot - cy); c.fillStyle = air(deep); c.fill(); c.restore();
+  c.save(); c.strokeStyle = col("ink"); c.lineWidth = 2.5; const wall = (x, r, side) => { const yy = Math.sqrt(Math.max(0, r * r - (mid + side * pw - x) ** 2)), a = Math.atan2(yy, mid + side * pw - x); c.beginPath(); c.moveTo(mid + side * pw, top); c.lineTo(mid + side * pw, cy - yy); c.arc(x, cy, r, -a, a, side < 0); c.lineTo(mid + side * pw, bot); c.stroke(); }; wall(xL, OL, -1); wall(xR, OR, 1); c.restore();
+  // the left rotor turns so that its outer side moves down, the right one mirrors it
+  const pts = [];
+  if (!scr) {
+    poly(ROOTS, xL, cy, R, -ang - Math.PI / 4, "s2"); poly(ROOTS, xR, cy, R, ang - Math.PI / 4 + Q, "s4");
+    for (let s = 0; s < 2; s++) for (let n = 0; n < 2; n++) { let a = s === 0 ? -ang + Q + n * Math.PI : ang + n * Math.PI; a = Math.atan2(Math.sin(a), Math.cos(a)); const out = s === 0 ? Math.cos(a) < 0.35 : Math.cos(a) > -0.35; if (out) for (let k = 0; k < 11; k++) { const [u, v] = J(k), b = a + (u - 0.5) * 0.95, rr = R * (0.72 + 0.68 * v); pts.push([(s ? xR : xL) + rr * Math.cos(b), cy + rr * Math.sin(b)]); } }
+  } else {
+    poly(MALE, xL, cy, R, -ang, "s2"); poly(FEMALE, xR, cy, Rf, ang * 2 / 3 + Math.PI, "s3");
+    for (let n = 0; n < 4; n++) { let a = -ang + n * Q; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.cos(a) < 0.3) { const sq = L.clamp(0.5 - Math.sin(-a) * 0.5, 0, 1); for (let k = 0; k < 6; k++) { const [u, v] = J(k), b = a + (u - 0.5) * 0.5 * (1 - 0.45 * sq), rr = R * (1.22 + 0.24 * v * (1 - 0.4 * sq)); pts.push([xL + rr * Math.cos(b), cy + rr * Math.sin(b)]); } } }
+    for (let n = 0; n < 6; n++) { let a = ang * 2 / 3 + Math.PI + Math.PI / 6 + n * Math.PI / 3; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.cos(a) > -0.3) for (let k = 0; k < 6; k++) { const [u, v] = J(k), b = a + (u - 0.5) * 0.42, rr = Rf * (0.8 + 0.16 * v); pts.push([xR + rr * Math.cos(b), cy + rr * Math.sin(b)]); } }
+  }
+  for (let k = 0; k < 9; k++) { const [u, v] = J(k); pts.push([mid + (u - 0.5) * 1.8 * pw, top + ((v + ang * 0.12) % 1) * (cy - R * 0.95 - top)]); }
+  const nb = Math.round(9 * (1 + 1.6 * boost)); for (let k = 0; k < nb; k++) { const [u, v] = J(k + 20), yb = cy + R * 1.0; pts.push([mid + (u - 0.5) * 1.8 * pw, yb + ((v + ang * 0.12 / (1 + boost)) % 1) * (bot - yb)]); }
+  dots(pts);
+  T("air in", mid + pw + 8, top + 10, 11.5, "ink2", "left"); T("to the engine", mid + pw + 8, bot - 4, 11.5, "s1", "left", true);
+}
+const PIC = new L.Plot("#pic", { height: 300, pad: { l: 0, r: 0, t: 0, b: 0 } });
+const BO = new L.Plot("#bo", { height: 300, xlim: [1000, 6500], ylim: [0, 1.6], pad: { l: 42, b: 34, r: 8, t: 12 } });
+const PW = new L.Plot("#pw", { height: 220, xlim: [1000, 6500], ylim: [0, 200], pad: { l: 48, b: 34, r: 10, t: 12 } });
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "type", options: { roots: "Roots blower", screw: "twin-screw", cent: "centrifugal" }, value: "roots" },
+  ratio: { label: "pulley ratio (turns per crank turn)", min: 1.5, max: 2.5, step: 0.05, value: 2, fmt: (v) => (+v).toFixed(2) + " : 1" },
+  rpm: { label: "engine speed (full throttle)", min: 1000, max: 6500, step: 100, value: 3000, fmt: (v) => v + " rpm" },
+  btns: { type: "buttons", items: [{ label: "▶ Pull from 1,000 to 6,500 rpm", primary: true, id: "play" }] },
+}, () => draw());
+const RP = L.linspace(1000, 6500, 45); let memo = {}, ang = 0.35;
+const curve = (type, ratio) => memo[type + ratio] || (memo[type + ratio] = RP.map((n) => run(type, n, ratio)));
+function draw() {
+  const { type, ratio, rpm } = ui.v, s = run(type, +rpm, +ratio), me = curve(type, +ratio);
+  drawBlower(PIC.clear().ctx, L.col, 4, 4, PIC.W - 8, PIC.H - 8, type, ang, s.boost);
+  PIC.text(TYPES[type].name + (type === "screw" ? " (cross-section)" : ""), 10, 16, { px: true, size: 12.5, weight: "bold", align: "left" });
+  const ymax = Math.max(1, Math.ceil((Math.max(...["roots", "screw", "cent"].map((t) => curve(t, +ratio)[44].boost)) + 0.05) * 5) / 5);
+  BO.setLimits([1000, 6500], [0, ymax]); BO.clear().axes({ xlabel: "engine speed (rpm)", ylabel: "boost (bar)" });
+  ["roots", "screw", "cent"].forEach((t) => BO.line(RP, curve(t, +ratio).map((q) => q.boost), { color: L.col(TYPES[t].tone), width: t === type ? 3.2 : 1.6, alpha: t === type ? 1 : 0.7 }));
+  BO.vline(rpm, { color: L.col("ink2"), dash: [3, 3], width: 1 }); BO.dot(rpm, s.boost, { r: 6, color: L.col(TYPES[type].tone) });
+  const pm = Math.ceil(Math.max(...me.map((q) => q.gross)) / 1000 / 40 + 0.1) * 40;
+  PW.setLimits([1000, 6500], [0, pm]); PW.clear().axes({ xlabel: "engine speed (rpm)", ylabel: "power (kW)" });
+  PW.band(RP, me.map((q) => q.net / 1000), me.map((q) => q.gross / 1000), { color: L.col("s8"), alpha: 0.28 });
+  PW.line(RP, me.map((q) => q.gross / 1000), { color: L.col("s8"), width: 1.5, dash: [5, 4] }); PW.line(RP, me.map((q) => q.net / 1000), { color: L.col("s1"), width: 2.8 }); PW.line(RP, me.map((q) => q.na / 1000), { color: L.col("ink2"), width: 1.8, dash: [6, 4] });
+  PW.vline(rpm, { color: L.col("ink2"), dash: [3, 3], width: 1 }); PW.dot(rpm, s.net / 1000, { r: 6, color: L.col("s1") });
+  const nm = (P) => L.fmt(P / (rpm * Math.PI / 30), 0), kw = (P, d = 0) => L.fmt(P / 1000, d) + " kW (" + L.fmt(P / 745.7, 0) + " hp)";
+  L.readout("#ro", {
+    "supercharger speed": (Math.round(s.wheel / 100) * 100).toLocaleString("en-US") + " rpm",
+    "boost": L.fmt(s.boost, 2) + " bar (" + L.fmt(s.boost * 14.504, 1) + " psi)",
+    "air: out of the compressor → after cooling": L.fmt(s.T2 - 273.15, 0) + " → " + L.fmt(s.Tm - 273.15, 0) + " °C",
+    "compressor efficiency": isNaN(s.eta) ? "—" : L.pct(s.eta, 0),
+    "taken by the belt": kw(s.Pd, 1),
+    "power at the crank": kw(s.net),
+    "without supercharger": kw(s.na),
+    "net gain": "+" + kw(s.net - s.na),
+    "torque (without)": nm(s.net) + " N·m (" + nm(s.na) + ")",
+  });
+}
+PIC.ondraw = draw; BO.ondraw = draw; PW.ondraw = draw;
+L.legend("#leg", [{ label: "Roots", color: L.col("s2"), kind: "line" }, { label: "twin-screw", color: L.col("s3"), kind: "line" }, { label: "centrifugal", color: L.col("s7"), kind: "line" }, { label: "power at the crank", color: L.col("s1"), kind: "line" }, { label: "taken by the belt", color: L.col("s8"), kind: "box" }, { label: "same engine without", color: L.col("ink2"), kind: "dash" }]);
+let tA = null;
+const loop = L.loop((dt) => { if (tA === null) tA = 0; tA += dt; const n = Math.min(6500, 1000 + 5500 * tA / 9); ang += dt * n * ui.v.ratio / 60 * 2 * Math.PI / 80; ui.set("rpm", Math.round(n / 100) * 100, false); draw(); if (tA > 10) { tA = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Pull from 1,000 to 6,500 rpm", "⏸ Pause"]);
+function init() { tA = null; }
+
+// mechanism flow: the Roots blower on the 2.0-litre engine at 3,000 rpm, pulley ratio 2
+(() => {
+  const s = run("roots", 3000, 2), sc = run("screw", 3000, 2), c3 = run("cent", 3000, 2), c6 = run("cent", 6000, 2), col = (n) => L.col(n), f = (v, d = 0) => v.toFixed(d);
+  const mid = (g, type, a, b, w = 0.62) => drawBlower(g.ctx, col, g.W * (0.5 - w / 2), 6, g.W * w, g.H - 12, type, a, b);
+  const thr = 0.75 * 6000 / 60, eng = 0.9 * 2 * 3000 / 120;
+  const steps = [
+    { how: 0, title: "The belt sets the pace", dur: 4, text: "At 3,000 rpm the crank pulley, twice as wide as the supercharger's, drives it at 6,000 rpm. There is no waiting: the ratio is fixed by the pulleys.",
+      draw(g, p) {
+        const y = g.H * 0.52, r1 = g.H * 0.26, r2 = r1 / 2, x1 = g.W * 0.28, x2 = g.W * 0.7, a = p * 2 * Math.PI * 1.5, be = Math.asin((r1 - r2) / (x2 - x1));
+        const t = (x, r, s) => [x + r * Math.sin(be), y + s * r * Math.cos(be)];
+        g.line([t(x1, r1, -1), t(x2, r2, -1)], { color: "ink", lw: 5 }); g.line([t(x1, r1, 1), t(x2, r2, 1)], { color: "ink", lw: 5 });
+        const c = g.ctx; c.save(); c.strokeStyle = g.c("ink"); c.lineWidth = 5; c.beginPath(); c.arc(x1, y, r1, Math.PI / 2 - be, -Math.PI / 2 + be); c.stroke(); c.beginPath(); c.arc(x2, y, r2, -Math.PI / 2 + be, Math.PI / 2 - be); c.stroke(); c.restore();
+        [[x1, r1 - 5, a, "s1", "crankshaft", "3,000 rpm"], [x2, r2 - 5, 2 * a, "s2", "supercharger", "6,000 rpm"]].forEach(([x, r, q, tone, nm, v]) => { g.dot(x, y, r, { tone, alpha: 0.35 }); for (let k = 0; k < 3; k++) g.line([[x, y], [x + r * 0.9 * Math.cos(q + k * 2.094), y + r * 0.9 * Math.sin(q + k * 2.094)]], { color: tone, lw: 4 }); g.dot(x, y, 5, { tone: "ink" }); g.text(x, y + r1 + 24, nm, { size: 12, color: "ink2", align: "center" }); g.text(x, y - r1 - 18, v, { size: 14, bold: true, color: tone, align: "center" }); });
+      } },
+    { how: 1, title: "Pockets around the outside", dur: 6, text: "The rotors never touch. Air drops into the hollow of a rotor, is trapped against the wall, and is carried round to the other side: 0.75 litres for every turn, " + f(thr) + " litres each second.",
+      draw(g, p) { mid(g, "roots", 0.35 + p * 5, s.boost); } },
+    { how: 2, title: "The air piles up", dur: 4.5, text: "The blower brings " + f(thr) + " L/s of outside air, but without boost the cylinders would take only " + f(eng) + " L/s. So the air crowds together in the manifold until the engine keeps up and the leaks grow: at " + f(s.boost, 2) + " bar of boost.",
+      draw(g, p) { const x0 = g.W * 0.14, w = g.W * 0.72, y = g.H * 0.22; [["blower brings", thr, "s2"], ["cylinders take, no boost", eng, "s1"]].forEach(([nm, v, t], k) => { const u = g.seg(p, k * 0.2, 0.3 + k * 0.2), yy = y + k * g.H * 0.22; g.text(x0, yy - 11, nm, { size: 11.5, color: "ink2", align: "left" }); g.ctx.fillStyle = g.a(t, 0.5); g.ctx.fillRect(x0, yy, w * v / 80 * u, 24); g.text(x0 + w * v / 80 * u + 8, yy + 12, f(v) + " L/s", { size: 12.5, bold: true, align: "left", alpha: u }); }); const u = g.seg(p, 0.55, 0.95), yy = y + g.H * 0.5; g.text(x0, yy - 11, "boost in the manifold", { size: 11.5, color: "ink2", align: "left" }); g.ctx.strokeStyle = g.c("axis"); g.ctx.strokeRect(x0, yy, w, 24); g.ctx.fillStyle = g.a("s8", 0.6); g.ctx.fillRect(x0, yy, w * s.boost * u, 24); g.text(x0 + w * s.boost * u + 8, yy + 12, f(s.boost * u, 2) + " bar", { size: 12.5, bold: true, align: "left" }); } },
+    { how: 3, title: "Twin-screw: squeeze inside", dur: 5, text: "The screw's pockets shrink as they travel along the rotors, so the air is already squeezed when it comes out. For " + f(sc.boost, 2) + " bar it needs " + f(sc.Pd / 1000, 1) + " kW; the Roots blower needs " + f(s.Pd / 1000, 1) + " kW for " + f(s.boost, 2) + " bar.",
+      draw(g, p) { mid(g, "screw", p * 5, sc.boost); } },
+    { how: 3, title: "Centrifugal: speed is everything", dur: 5, text: "The wheel throws the air outwards and the snail-shaped housing turns its speed into pressure. At 3,000 rpm that gives only " + f(c3.boost, 2) + " bar, at 6,000 rpm " + f(c6.boost, 2) + " bar.",
+      draw(g, p) { mid(g, "cent", p * 9, L.lerp(c3.boost, c6.boost, p)); g.text(g.W * 0.14, g.H * 0.46, "engine", { size: 11.5, color: "ink2", align: "center" }); g.text(g.W * 0.14, g.H * 0.52, (Math.round(L.lerp(3000, 6000, p) / 10) * 10).toLocaleString("en-US") + " rpm", { size: 14, bold: true, color: "s7", align: "center" }); } },
+    { how: 4, title: "Cool it down", dur: 4, text: "The Roots blower heats the air from 25 to " + f(s.T2 - 273.15) + " °C. The intercooler brings it back to " + f(s.Tm - 273.15) + " °C, which packs " + f(100 * (s.T2 / s.Tm - 1)) + " % more oxygen into every litre at the same pressure.",
+      draw(g, p) { const x = g.W * 0.1, w = g.W * 0.8, y = g.H * 0.4, h = g.H * 0.24, u = p; const gr = g.ctx.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0.35, g.a("s8", 0.45)); gr.addColorStop(0.65, g.a("s1", 0.35)); g.ctx.fillStyle = gr; g.ctx.fillRect(x, y, w, h); g.ctx.strokeStyle = g.c("ink"); g.ctx.lineWidth = 2; g.ctx.strokeRect(x, y, w, h); for (let k = 0; k < 9; k++) g.line([[x + w * (0.36 + k * 0.035), y - 16], [x + w * (0.36 + k * 0.035), y + h + 16]], { color: "ink2", lw: 2 }); for (let k = 0; k < 26; k++) { const q = ((k * 0.618) + u * 0.8) % 1; g.dot(x + w * q, y + h * (0.12 + 0.76 * ((k * 0.7549) % 1)), 3, { tone: "s1" }); } g.text(x + w * 0.16, y - 16, f(s.T2 - 273.15) + " °C", { size: 14, bold: true, color: "s8", align: "center" }); g.text(x + w * 0.84, y - 16, f(s.Tm - 273.15) + " °C", { size: 14, bold: true, color: "s1", align: "center" }); g.text(x + w * 0.5, y + h + 34, "intercooler", { size: 12, color: "ink2", align: "center" }); } },
+    { how: 5, title: "The balance", dur: 5, text: "The extra air lifts the engine from " + f(s.na / 1000) + " to " + f(s.gross / 1000) + " kW. The belt takes " + f(s.Pd / 1000, 1) + " kW of that, so " + f(s.net / 1000) + " kW reach the clutch: " + f(100 * (s.net / s.na - 1)) + " % more than without.",
+      draw(g, p) { const x0 = g.W * 0.2, y0 = g.H * 0.82, h = g.H * 0.62, m = s.gross * 1.08, bw = g.W * 0.15, bar = (x, v, tone, b = 0, al = 0.6) => { g.ctx.fillStyle = g.a(tone, al); g.ctx.fillRect(x, y0 - h * (v + b) / m, bw, h * v / m); }; const u1 = g.seg(p, 0, 0.25), u2 = g.seg(p, 0.25, 0.55), u3 = g.seg(p, 0.6, 0.9); [["without", s.na, u1], ["with, gross", s.gross, u2], ["at the crank", s.net, u3]].forEach(([nm, v, u], k) => { const x = x0 + k * g.W * 0.225; bar(x, v * u, k === 0 ? "ink2" : "s1"); if (k === 2 && u > 0.95) bar(x, s.Pd, "s8", s.net); g.text(x + bw / 2, y0 + 15, nm, { size: 11.5, color: "ink2", align: "center" }); g.text(x + bw / 2, y0 - h * v * u / m + 15, f(v / 1000) + " kW", { size: 13, bold: true, color: "ink", align: "center", alpha: u }); }); g.text(x0 + 2 * g.W * 0.225 + bw / 2, y0 - h * s.gross / m - 11, "belt: " + f(s.Pd / 1000, 1) + " kW", { size: 11.5, color: "s8", align: "center", alpha: u3 }); g.line([[x0 - 14, y0], [x0 + 0.65 * g.W, y0]], { color: "axis", lw: 1.4 }); } },
+  ];
+  L.flow({ title: "Watch a supercharger work", steps, height: (w) => Math.max(290, Math.min(350, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>
