@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brake fade &amp; fluid boiling</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="brake-fade">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Use a lower gear on long descents and change brake fluid at the interval in the handbook: it absorbs water. Pick the gear before the descent starts, one in which the engine holds the car near the speed you want, and brake firmly now and then instead of dragging the brakes all the way down. If the pedal goes hard and the car slows less (fade), or the pedal goes soft and travels further (boiling fluid), slow down with the gears, find a safe place to stop and let the brakes cool down; never pour water on hot brakes. A burning smell, smoke from a wheel or a brake warning light means: stop and have the car checked. Changing the brake fluid and bleeding the brakes are jobs for a garage.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Driving down a mountain, gravity keeps pushing the car downhill. To hold a steady speed, something has to take away the energy the hill gives the car, every second, for many minutes. A single stop from motorway speed is over in seconds and warms the discs by tens of degrees; a long descent is like braking for a quarter of an hour without a pause, and the brakes can only get rid of the heat as fast as the air carries it away. So they get hotter and hotter until the cooling catches up. Two things can then go wrong: the pads, too hot, start to slip on the disc (fade: a hard pedal, but the car runs on), or the brake fluid in the calipers, which has soaked up water over the years, starts to boil and the pedal goes soft.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>On a 12 per cent slope gravity pushes an 1,800 kg car downhill with $m g \sin\theta$: at 80 km/h the hill feeds it 47 kW.</li>
+    <li>Air drag, rolling resistance and the engine's braking take part of it: 13 kW in top gear, 24 kW in a lower gear.</li>
+    <li>The brakes must turn the rest into heat, 34 kW in top gear, most of it in the two front discs.</li>
+    <li>The discs heat up until the air and their glow carry heat away as fast as it comes in: here at about 380 °C.</li>
+    <li>Very hot pads lose friction (fade): the driver must push harder for the same braking, and at some point cannot stop the car speeding up.</li>
+    <li>The heat soaks through the pads into the caliper and its fluid, most of all when the car stops at the bottom and the cooling air stops. Fluid with 3 per cent water boils at about 161 °C: vapour bubbles make the pedal soft.</li>
+  </ol>
+</div>
+<h2>Why long descents are hard on brakes</h2>
+<p>Going downhill at a steady speed, the car loses height: its potential energy $m g h$ has to go somewhere every second. A car descending 1,000 m of height, which is a normal alpine pass, loses 18 MJ (for 1,800 kg): as much energy as about 25 hard stops from 100 km/h. Spread over a quarter of an hour, that is a steady 20 to 50 kW of heat, depending on the slope and the speed. Air drag and rolling resistance take a small part at low speed; the engine can take much more if a low gear keeps it spinning fast with the throttle closed, because pumping air against a closed throttle and turning against its own friction costs it power (engine braking). The brakes must take the rest.</p>
+$$ P_\text{brakes} = m\, g\, v \sin\theta - P_\text{drag} - P_\text{roll} - P_\text{engine} $$
+<span class="fx"><b>In words:</b> the power the brakes must burn is what the hill delivers, the weight times the speed times the slope, minus what air drag, rolling resistance and the engine take away. For 1,800 kg at 80 km/h (22.2 m/s) on a 12 per cent slope the hill delivers 47 kW; drag and rolling take 8 kW, the engine in top gear 4 kW, and the brakes 34 kW. In a lower gear the engine spins at 4,400 rpm instead of 2,000 and takes 16 kW, leaving the brakes 23 kW.<span class="sym">$P_\text{brakes}$ — heat the brakes must produce per second (W); $m$ — mass of the car (kg); $g$ — 9.81 m/s²; $v$ — speed (m/s); $\theta$ — angle of the slope (12 per cent = 6.8°, $\sin\theta$ = 0.119); $P_\text{drag}$, $P_\text{roll}$, $P_\text{engine}$ — power taken by air drag, rolling resistance and engine braking (W)</span></span>
+$$ m_\text{disc}\, c\, \frac{dT}{dt} = P_\text{disc} - hA\,(T - T_\text{air}) - \varepsilon \sigma A\,(T^4 - T_\text{air}^4) $$
+<span class="fx"><b>In words:</b> the disc's temperature rises as long as more heat comes in than goes out. Heat leaves by the air flowing over it, in proportion to how much hotter it is than the air, and by glowing (radiation), which grows with the fourth power of the absolute temperature and matters above a few hundred degrees. When the two balance, the temperature stops rising: the steady temperature of the descent. It takes a few minutes to get there, because 9 kg of iron hold a lot of heat.<span class="sym">$m_\text{disc} c$ — heat the disc holds per degree (J/K; 9 kg × 460 J/(kg·K) = 4.1 kJ/K); $T$ — disc temperature (K); $P_\text{disc}$ — heat into one front disc (W); $hA$ — cooling by the air (W/K; about 26 W/K at 80 km/h here); $\varepsilon$ — emissivity of the iron (about 0.55); $\sigma$ — Stefan–Boltzmann constant (5.67 × 10⁻⁸ W/(m²·K⁴)); $A$ — the disc's radiating area (m²)</span></span>
+<h2>Fade: when the pads give up</h2>
+<p>A pad's friction coefficient stays roughly constant over its working range, typically up to 300 to 400 °C for a road pad, and then falls as the resin that binds it starts to break down and gases form between pad and disc. The driver feels it as a pedal that stays firm but stops slowing the car: to get the same braking they must push harder and harder. Disc brakes fade much less than drum brakes, because a hot drum also swells away from its shoes, but any brake fades if it is overheated, and fade is the reason trucks and coaches have retarders and every mountain road has signs telling drivers to use a low gear. Pads recover once they have cooled, though repeated overheating glazes them and can leave the disc with uneven deposits.</p>
+<h2>Boiling fluid: when the pedal goes soft</h2>
+<p>Ordinary brake fluid (glycol-based DOT 3, 4 and 5.1) is <i>hygroscopic</i>: it draws water from the air through the reservoir's vent and the rubber hoses, and over the years it collects a few per cent of water. Water lowers its boiling point a lot. The US standard FMVSS 116 asks DOT 4 to boil at no less than 230 °C when fresh ("dry") and 155 °C "wet", after it has absorbed about 3.7 per cent water; DOT 3: 205 and 140 °C; DOT 5.1: 260 and 180 °C. When the fluid in a caliper boils, it forms vapour, which, unlike liquid, squashes easily: the pedal goes soft and can travel almost to the floor before the brakes bite (see <a href="../../08-brakes/brake-hydraulics/index.html">brake hydraulics</a>). The worst moment is often after the descent: when the car stops at the bottom, the airflow stops too, and the heat stored in the discs keeps soaking into the calipers for minutes. That is why makers ask for a fluid change, typically every two years, and why fluid that looks clean can still be dangerous: only a boiling-point or water-content tester tells.</p>
+<div class="callout"><b>Common misconception</b>"Fade and a soft pedal are the same thing." They feel opposite. Fade is the pads slipping: the pedal stays firm and high, but the car does not slow. Boiling fluid is vapour in the hydraulics: the pedal goes soft and long. Both come from too much heat, and both are prevented in the same way: let the engine do more of the braking.</div>
+<p><b>About the model.</b> An 1,800 kg car (a loaded family car) with $C_d A$ = 0.66 m² and a rolling-resistance coefficient of 0.010 holds a steady speed down a constant slope, then parks for 5 minutes at the bottom. Engine braking comes from a 2.0-litre petrol engine with a closed throttle, whose drag (friction and pumping) rises with the speed: about 4 kW at 2,000 rpm, 16 kW at 4,400 rpm; top gear turns 25 rpm per km/h, the lower gear (third) 55 rpm per km/h. The brakes share the work with each axle in proportion to its load, so the two front discs take about 60 per cent. Each front disc is the 9 kg, 300 mm vented disc of <a href="../../08-brakes/disc-brakes/index.html">disc brakes</a>, one lump at one temperature (the rubbing surface runs hotter than this average), cooled by the air (more at higher speed: 26 W/K at 80 km/h, 4 W/K standing still) and by radiation. The caliper fluid is warmed by the disc through the pad and cooled by the air around the caliper, much less when the car stands still. The pad's friction coefficient is 0.40 up to 350 °C, falling to 0.28 at 550 °C and 0.25 at 650 °C, a typical road pad. The fluid's boiling point falls from 260 °C (fresh, a typical DOT 4) to 155 °C at 3.7 per cent water along a smooth curve through the FMVSS 116 wet minimum. Real fluid temperatures depend strongly on the caliper, the pad and the wheel's airflow: the numbers show the trends, not one car.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (10 km down a 12 per cent slope at 80 km/h, top gear, fluid with 3 per cent water) and press ▶ Drive down: the brakes take 34 kW, the front discs climb to about 380 °C, the pad's grip starts to fall (μ 0.38), and while parked at the bottom the fluid creeps up from 114 °C past its 161 °C boiling point, a minute and a half after stopping: a soft pedal waiting for you.</li>
+  <li>Tick "lower gear": the engine now takes 16 kW instead of 4 kW, the brakes 23 kW, the discs stay near 260 °C with the pad's grip intact, and the fluid peaks at 135 °C, 26 °C below boiling.</li>
+  <li>Back in top gear, set the water to 0 per cent (fresh fluid, boiling at 260 °C): the same descent, the same hot discs, and the fluid stays far from boiling.</li>
+  <li>Make it a steep 15 per cent for 20 km at 100 km/h, top gear: the brakes take 53 kW, the discs pass 510 °C, the pad's friction falls to 0.30 and the driver needs about a third more pedal force for the same braking: fade.</li>
+</ul></div>
+<div class="refs">References: R. Limpert, "Brake Design and Safety" (3rd ed., SAE International, 2011), chapters on brake temperatures, fade and brake fluid; US FMVSS 116, motor vehicle brake fluids (dry and wet equilibrium reflux boiling points of DOT 3, DOT 4 and DOT 5.1); K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014); Robert Bosch GmbH, "Bosch Automotive Handbook" (Wiley), chapters on brake fluids and road-load equations; J. B. Heywood, "Internal Combustion Engine Fundamentals" (McGraw-Hill, 1988), chapter on engine friction and pumping losses.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas></div>
+<div class="viz"><canvas id="tmp"></canvas></div>
+<div class="viz"><canvas id="mu"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const GRAV = 9.81, MASS = 1800, CDA = 0.66, RHO_AIR = 1.2, CR = 0.010, PSI = 0.58, CHI = 0.55 / 2.70, VD = 0.002;
+const MD = 9, C_IRON = 460, T_AIR = 20, EPS = 0.55, SIGMA = 5.67e-8, A_RAD = 2 * Math.PI * (0.15 ** 2 - 0.08 ** 2), V100 = 100 / 3.6;
+const G_DF = 1 / 300, G_FA = 1 / 100, PARK = 300, DT = 0.5, MU0 = 0.40;
+const hA = (v) => 4 + 26 * Math.pow(v / V100, 0.8);                  // disc to air (W/K)
+const gFA = (v) => G_FA * (0.17 + 0.83 * Math.pow(v / V100, 0.8));    // caliper fluid to air (1/s)
+const boil = (w) => 150 + 110 * Math.exp(-w / 1.3);                    // boiling point (°C) vs water (%)
+function mu(T) { if (T <= 350) return 0.40; if (T <= 550) return 0.40 - 0.12 * (T - 350) / 200; return Math.max(0.25, 0.28 - 0.03 * (T - 550) / 100); }
+function powers(o) {   // o: { len (km), grade (%), v (km/h), low (bool), water (%) }
+  const v = o.v / 3.6, th = Math.atan(o.grade / 100), rpm = Math.min(6000, o.v * (o.low ? 55 : 25));
+  const Pg = MASS * GRAV * v * Math.sin(th), Pr = CR * MASS * GRAV * Math.cos(th) * v, Pa = 0.5 * RHO_AIR * CDA * v ** 3;
+  const fmep = (0.6 + 0.35 * rpm / 1000) * 1e5, Pe = fmep * VD * rpm / 120;
+  const Pb = Math.max(0, Pg - Pr - Pa - Pe), front = PSI + CHI * (Pb / (MASS * v)) / GRAV;
+  return { v, th, rpm, Pg, Pr, Pa, Pe, Pb, front, Pdisc: front * Pb / 2, tDown: o.len * 1000 / v, drop: o.len * 1000 * Math.sin(th) };
+}
+let cacheKey = "", cacheRun = null;
+function descend(o) {
+  const key = [o.len, o.grade, o.v, o.low, o.water].join(); if (key === cacheKey) return cacheRun;
+  const W = powers(o), tEnd = W.tDown + PARK, t = [], Td = [], Tf = [], M = [];
+  let d = T_AIR + 30, f = T_AIR + 20, peakD = d, peakF = f, tBoil = null, muMin = MU0;
+  const bp = boil(o.water);
+  for (let k = 0; k * DT <= tEnd; k++) {
+    const tt = k * DT, driving = tt < W.tDown, v = driving ? W.v : 0, Pin = driving ? W.Pdisc : 0;
+    t.push(tt); Td.push(d); Tf.push(f); M.push(mu(d));
+    peakD = Math.max(peakD, d); peakF = Math.max(peakF, f); muMin = Math.min(muMin, mu(d));
+    if (tBoil === null && f >= bp) tBoil = tt;
+    const Kd = d + 273.15, out = hA(v) * (d - T_AIR) + EPS * SIGMA * A_RAD * (Kd ** 4 - (T_AIR + 273.15) ** 4);
+    const dd = (Pin - out) * DT / (MD * C_IRON), df = (G_DF * (d - f) - gFA(v) * (f - T_AIR)) * DT;
+    d += dd; f += df;
+  }
+  const kb = Math.min(t.length - 1, Math.round(W.tDown / DT));
+  cacheKey = key; cacheRun = { W, t, Td, Tf, M, tEnd, peakD, peakF, tBoil, bp, muMin, dBottom: Td[kb], fBottom: Tf[kb] };
+  return cacheRun;
+}
+// slope with the car, the power budget and two thermometers
+function drawScene(cx, col, x0, y0, w, h, o, R, k, hl) {
+  const rgba = (c, a) => L.rgba(col(c), a), W = R.W, tt = R.t[k], driving = tt < W.tDown;
+  const txt = (s, x, y, op) => { op = op || {}; cx.font = (op.bold ? "600 " : "") + (op.size || 11) + "px system-ui, sans-serif"; cx.fillStyle = col(op.color || "ink"); cx.textAlign = op.align || "center"; cx.textBaseline = "middle"; cx.fillText(s, x, y); };
+  cx.save(); cx.lineCap = "round";
+  // slope (drawn 2.5 times steeper than it is)
+  const sx0 = x0 + 10, sx1 = x0 + w * 0.34, sy0 = y0 + 44, slope = Math.min(0.9, Math.tan(W.th) * 2.5), sy1 = Math.min(y0 + h - 22, sy0 + (sx1 - sx0) * slope);
+  cx.beginPath(); cx.moveTo(sx0, sy0); cx.lineTo(sx1, sy1); cx.lineTo(sx1 + 26, sy1); cx.lineTo(sx1 + 26, y0 + h - 6); cx.lineTo(sx0, y0 + h - 6); cx.closePath(); cx.fillStyle = rgba("ink2", 0.14); cx.fill();
+  cx.strokeStyle = col("ink2"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(sx0, sy0); cx.lineTo(sx1, sy1); cx.lineTo(sx1 + 26, sy1); cx.stroke();
+  const u = Math.min(1, tt / W.tDown), carx = driving ? sx0 + (sx1 - sx0) * u : sx1 + 14, cary = driving ? sy0 + (sy1 - sy0) * u : sy1;
+  cx.save(); cx.translate(carx, cary); cx.rotate(driving ? Math.atan(slope) : 0); cx.fillStyle = col("s1"); cx.fillRect(-13, -12, 26, 9); cx.fillRect(-7, -18, 14, 7);
+  cx.fillStyle = col("ink"); cx.beginPath(); cx.arc(-8, -3, 3.5, 0, 7); cx.arc(8, -3, 3.5, 0, 7); cx.fill(); cx.restore();
+  txt(o.grade + " % for " + o.len + " km", sx0, y0 + 10, { align: "left", bold: true });
+  txt(driving ? o.v + " km/h, " + (o.low ? "lower gear " : "top gear ") + Math.round(W.rpm) + " rpm" : "parked at the bottom", sx0, y0 + h - 14 - 0, { align: "left", color: "ink2" });
+  // power budget: what the hill delivers and who takes it
+  const bx = x0 + w * 0.42, bw = w * 0.2, by = y0 + 30, bh = h - 52, tot = Math.max(W.Pg, 1);
+  txt("power from the hill " + (W.Pg / 1000).toFixed(0) + " kW", bx + bw / 2, y0 + 12, { bold: hl === 0, color: hl === 0 ? "s1" : "ink" });
+  const parts = [["air + rolling", W.Pa + W.Pr, "s7", 1], ["engine", Math.min(W.Pe, W.Pg - W.Pa - W.Pr), "s3", 1], ["brakes", W.Pb, "s8", 2]];
+  let yy = by;
+  parts.forEach(([name, P, tone, hk]) => { const hh = bh * Math.max(0, P) / tot; if (hh <= 0) return;
+    cx.fillStyle = rgba(tone, (hl === hk || hl === null || hl === undefined) ? 0.85 : 0.35); cx.fillRect(bx, yy, bw, hh);
+    if (hh > 13) txt(name + " " + (P / 1000).toFixed(0) + " kW", bx + bw / 2, yy + hh / 2, { bold: true, color: "ink" });
+    yy += hh; });
+  cx.strokeStyle = col("ink2"); cx.lineWidth = 1; cx.strokeRect(bx, by, bw, bh);
+  // thermometers: front disc, caliper fluid with boiling point
+  const therm = (x, T, Tmax, tone, label, mark, hot) => {
+    const tw = 16, ty0 = by + 6, ty1 = by + bh - 4, hgt = (ty1 - ty0) * L.clamp((T - T_AIR) / (Tmax - T_AIR), 0, 1);
+    cx.fillStyle = rgba(tone, 0.85); cx.fillRect(x - tw / 2, ty1 - hgt, tw, hgt); cx.strokeStyle = col("ink2"); cx.strokeRect(x - tw / 2, ty0, tw, ty1 - ty0);
+    txt(label, x, y0 + 12, { bold: hot, color: hot ? tone : "ink" });
+    txt(Math.round(T) + " °C", x, ty1 - hgt - 9, { bold: true, color: "ink" });
+    if (mark) { const ym = ty1 - (ty1 - ty0) * L.clamp((mark[0] - T_AIR) / (Tmax - T_AIR), 0, 1);
+      cx.strokeStyle = col("s7"); cx.lineWidth = 2; cx.setLineDash([4, 3]); cx.beginPath(); cx.moveTo(x - 20, ym); cx.lineTo(x + 20, ym); cx.stroke(); cx.setLineDash([]);
+      txt(mark[1], x + 23, ym, { align: "left", color: "s7", bold: true }); }
+  };
+  const xa = x0 + w * 0.7, xb = x0 + w * 0.86;
+  therm(xa, R.Td[k], 700, "s8", "front disc", [350, "fade"], hl === 3 || hl === 4);
+  therm(xb, R.Tf[k], 300, "s1", "fluid", [R.bp, "boils " + Math.round(R.bp)], hl === 5);
+  const m = R.M[k];
+  txt("pad μ " + m.toFixed(2) + (m < MU0 - 0.005 ? ", pedal +" + Math.round((MU0 / m - 1) * 100) + " %" : ""), xa, y0 + h - 8, { color: m < MU0 - 0.005 ? "s2" : "ink2", bold: hl === 4 });
+  if (R.Tf[k] >= R.bp) txt("vapour: soft pedal", xb, y0 + h - 8, { color: "s8", bold: true, align: "center" });
+  cx.restore();
+}
+const PS = new L.Plot("#scene", { height: 200, xlim: [0, 1], ylim: [0, 1] });
+const PT = new L.Plot("#tmp", { height: 230, xlim: [0, 15], ylim: [0, 500], pad: { l: 56, b: 32, r: 10 } });
+const PM = new L.Plot("#mu", { height: 130, xlim: [0, 15], ylim: [0.2, 0.45], pad: { l: 56, b: 32, r: 10 } });
+const ui = L.controls("#ctl", {
+  len: { label: "length of the descent", min: 1, max: 25, step: 1, value: 10, fmt: (x) => x + " km (" + (x / 1.609).toFixed(1) + " mi)" },
+  grade: { label: "gradient", min: 2, max: 15, step: 0.5, value: 12, fmt: (x) => x + " %" },
+  v: { label: "speed", min: 30, max: 100, step: 5, value: 80, fmt: (x) => x + " km/h (" + Math.round(x / 1.609) + " mph)" },
+  water: { label: "water in the brake fluid", min: 0, max: 4, step: 0.1, value: 3, fmt: (x) => x.toFixed(1) + " % (boils at " + Math.round(boil(x)) + " °C)" },
+  low: { type: "check", label: "lower gear (engine braking)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Drive down", primary: true, id: "play" }] },
+}, () => { simT = null; draw(); });
+let simT = null;
+function draw() {
+  const o = ui.v, R = descend(o), W = R.W, t = simT === null ? R.tEnd : simT, k = Math.min(R.t.length - 1, Math.round(t / DT));
+  PS.clear(); drawScene(PS.ctx, L.col, 0, 0, PS.W, PS.H, o, R, k, null);
+  const mins = R.t.map((x) => x / 60), tm = R.tEnd / 60, ymax = Math.max(300, Math.ceil(R.peakD / 100) * 100 + 50);
+  PT.setLimits([0, tm], [0, ymax]);
+  PT.clear().axes({ xlabel: "time (min)", ylabel: "temperature (°C)", grid: true });
+  PT.rect(W.tDown / 60, 0, tm, ymax, { color: L.col("ink2"), alpha: 0.08 });
+  PT.text("parked", (W.tDown / 60 + tm) / 2, ymax, { dy: 10, size: 10.5, color: L.col("ink2") });
+  PT.hline(R.bp, { color: L.col("s7"), dash: [6, 4], width: 1.5 });
+  PT.text("fluid boils at " + Math.round(R.bp) + " °C", 0, R.bp, { align: "left", dx: 4, dy: -8, size: 10.5, color: L.col("s7") });
+  PT.line(mins, R.Td, { color: L.col("s8"), width: 2.5 });
+  PT.line(mins, R.Tf, { color: L.col("s1"), width: 2.5 });
+  if (R.tBoil !== null) PT.dot(R.tBoil / 60, R.bp, { r: 6, color: L.col("s7") });
+  if (simT !== null) PT.vline(t / 60, { color: L.col("ink2"), dash: [3, 3] });
+  PM.setLimits([0, tm], [0.2, 0.45]);
+  PM.clear().axes({ xlabel: "time (min)", ylabel: "pad μ", grid: true });
+  PM.line(mins, R.M, { color: L.col("s2"), width: 2.5 });
+  if (simT !== null) PM.vline(t / 60, { color: L.col("ink2"), dash: [3, 3] });
+  L.readout("#ro", {
+    "power from the hill": (W.Pg / 1000).toFixed(1) + " kW",
+    "engine braking": (W.Pe / 1000).toFixed(1) + " kW at " + Math.round(W.rpm) + " rpm",
+    "brakes must burn": (W.Pb / 1000).toFixed(1) + " kW (" + (W.Pdisc / 1000).toFixed(1) + " kW per front disc)",
+    "front disc, hottest": Math.round(R.peakD) + " °C",
+    "lowest pad μ": R.muMin.toFixed(2) + (R.muMin < MU0 - 0.005 ? " (pedal +" + Math.round((MU0 / R.muMin - 1) * 100) + " %)" : " (no fade)"),
+    "fluid, hottest": Math.round(R.peakF) + " °C (bottom: " + Math.round(R.fBottom) + " °C)",
+    "fluid": R.tBoil === null ? "stays " + Math.round(R.bp - R.peakF) + " °C below boiling" : "boils after " + (R.tBoil / 60).toFixed(1) + " min" + (R.tBoil > W.tDown ? " (parked)" : ""),
+  });
+}
+PS.ondraw = draw; PT.ondraw = draw; PM.ondraw = draw;
+L.legend("#leg", [{ label: "front disc", color: L.col("s8"), kind: "line" }, { label: "brake fluid in the caliper", color: L.col("s1"), kind: "line" }, { label: "fluid's boiling point", color: L.col("s7"), kind: "dash" }, { label: "pad friction μ", color: L.col("s2"), kind: "line" }]);
+const loop = L.loop((dt) => {
+  const R = descend(ui.v); if (simT === null) simT = 0;
+  simT = Math.min(R.tEnd, simT + dt * R.tEnd / 10); draw();
+  if (simT >= R.tEnd) { simT = null; draw(); return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Drive down", "⏸ Pause"]);
+function init() { simT = null; }
+
+// mechanism flow: the default descent in top gear
+(() => {
+  const o = { len: 10, grade: 12, v: 80, low: false, water: 3 }, R = descend(o), W = R.W, Rl = descend(Object.assign({}, o, { low: true }));
+  const N = R.t.length - 1, kAt = (t) => Math.min(N, Math.round(t / DT));
+  const pic = (g, k, hl, oo, RR) => drawScene(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, oo || o, RR || R, k, hl);
+  const kHot = kAt(W.tDown - DT), kB = R.tBoil === null ? N : kAt(R.tBoil);
+  const steps = [
+    { how: 0, title: "The hill feeds the car energy", dur: 3.5, text: "1,800 kg at 80 km/h down a 12 per cent slope: $m g v \\sin\\theta$ = " + (W.Pg / 1000).toFixed(0) + " kW must be taken away to hold the speed.",
+      draw(g, p) { pic(g, kAt(W.tDown * 0.05 * p), 0); } },
+    { how: 1, title: "Drag and the engine take a little", dur: 4, text: "Air drag and rolling take " + ((W.Pa + W.Pr) / 1000).toFixed(0) + " kW. In top gear the engine turns at " + Math.round(W.rpm) + " rpm and brakes with only " + (W.Pe / 1000).toFixed(0) + " kW; in third gear, at " + Math.round(Rl.W.rpm) + " rpm, it would take " + (Rl.W.Pe / 1000).toFixed(0) + " kW.",
+      draw(g, p) { p < 0.6 ? pic(g, kAt(W.tDown * 0.08), 1) : pic(g, kAt(W.tDown * 0.08), 1, Object.assign({}, o, { low: true }), Rl); } },
+    { how: 2, title: "The brakes take the rest", dur: 3.5, text: "In top gear the brakes must burn " + (W.Pb / 1000).toFixed(0) + " kW, without a pause: each front disc gets " + (W.Pdisc / 1000).toFixed(1) + " kW, like a big electric heater.",
+      draw(g, p) { pic(g, kAt(W.tDown * (0.08 + 0.2 * p)), 2); } },
+    { how: 3, title: "The discs heat up until cooling catches up", dur: 4.5, text: "After a few minutes the air and the disc's glow carry away as much as comes in: the front discs settle near " + Math.round(R.Td[kHot]) + " °C at the bottom of the hill.",
+      draw(g, p) { pic(g, kAt(W.tDown * (0.28 + 0.72 * g.seg(p, 0, 0.85))), 3); } },
+    { how: 4, title: "Hot pads begin to fade", dur: 3.5, text: "Above about 350 °C this pad loses grip: at " + Math.round(R.Td[kHot]) + " °C its μ is " + R.M[kHot].toFixed(2) + " instead of 0.40, so the same braking needs " + Math.round((MU0 / R.M[kHot] - 1) * 100) + " per cent more pedal force. Hotter still, and the car would run on.",
+      draw(g, p) { pic(g, kHot, 4); } },
+    { how: 5, title: "Parked: the fluid boils", dur: 5, text: "At the bottom the car stops and the cooling air stops too. Heat from the discs soaks into the calipers: " + (R.tBoil === null ? "the fluid peaks at " + Math.round(R.peakF) + " °C." : "the fluid passes its " + Math.round(R.bp) + " °C boiling point " + ((R.tBoil - W.tDown) / 60).toFixed(1) + " min after stopping. Vapour bubbles: a soft pedal on the way off."),
+      draw(g, p) { pic(g, kAt(W.tDown + (Math.min(R.t[kB] + 30, R.tEnd) - W.tDown) * g.seg(p, 0, 0.85)), 5); } },
+  ];
+  L.flow({ title: "Watch the brakes on a long descent", steps, height: (w) => Math.max(240, Math.min(290, w * 0.42)) });
+})();
+init(); draw();
+</script>
+</body></html>

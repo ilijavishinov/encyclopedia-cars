@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiring, fuses, relays &amp; grounds</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="wiring-fuses-relays">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Never fit a bigger fuse than specified: the fuse is what stops the wire catching fire. Never bridge a fuse with wire or foil either. Replacing a blown fuse with a new one of the same rating and type, with the ignition and the circuit switched off, is an owner-level job: the handbook and the lid of the fuse box show which fuse is which. If the new fuse blows again, there is a fault (often a chafed wire touching the body): have it found by an auto electrician instead of trying more fuses. A 12 V battery can push hundreds of amperes through a spanner or a ring; before working near wiring, switch everything off and, where the handbook says so, disconnect the negative (−) terminal first. The orange cables of hybrid and electric cars carry hundreds of volts and are for trained professionals only.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Electricity only flows round a closed loop. In a car the loop has a trick: only the outward half is a wire. The return half is the car's own steel body, so every lamp, motor and pump has one wire going to it and a short strap or screw back to the metal; the battery's negative terminal is bolted to the body as well. Along the outward wire sit two guards. A fuse is a deliberately weak link that melts before the wire behind it can overheat. A relay is a switch worked by an electromagnet: the small switch on the dashboard only has to feed a thin coil, and the relay's heavy contacts, close to the load, carry the big current. And because the body is part of every loop, a rusty or loose ground connection is a resistance in the loop where nobody looks for it.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Every circuit is a loop: battery +, fuse, relay contacts, feed wire, load, ground wire, ground point, car body and back to battery −.</li>
+    <li>The dashboard switch sends only 0.15 A through the relay's coil; the coil becomes a magnet and pulls the contacts closed: the click you hear.</li>
+    <li>The closed contacts let the big current, here 9.4 A, flow from the fuse through the feed wire to the load.</li>
+    <li>The current comes back through the ground point and the body. Every part of the loop takes a share of the voltage, its resistance times the current: a corroded ground of 0.3 Ω takes 2.3 V away from the load.</li>
+    <li>The wire warms with $I^2 R$ until the air carries the heat away as fast as it is made: 1.0 mm² at 9.4 A settles about 20 °C above the air around it.</li>
+    <li>If the current is too big, from an overload or a fault, the fuse's thin link melts and opens the loop before the wire's insulation gets too hot.</li>
+  </ol>
+</div>
+<h2>A car's wiring: loops, fuses and relays</h2>
+<p>A modern car has a few kilometres of wire in its wiring harness, the bundled looms that run behind the trim, weighing a few tens of kilograms. Each wire is sized for the current of its circuit: 0.35 to 0.5 mm² (about AWG 22 to 20) for sensors and signals, 1 to 2.5 mm² for lamps, fans and motors, 16 to 35 mm² or more for the starter and the battery. Fuses sit together in fuse boxes, one in the cabin and one under the bonnet (hood), so they can be checked and replaced. The circuits are named by the terminal numbers of the German standard DIN 72552 that every mechanic knows: 30 is the permanent battery feed, 15 the feed that is live with the ignition on, 31 the ground. A standard relay has the coil between terminals 85 and 86 and the switched contact from 30 to 87 (87a is the contact that opens when the relay pulls in).</p>
+$$ R = \rho\,\frac{L}{A}, \qquad V_\text{load} = V_\text{battery} - I\,(R_\text{wire} + R_\text{ground} + \dots) $$
+<span class="fx"><b>In words:</b> a wire's resistance grows with its length and shrinks with its cross-section; every resistance in the loop takes its share of the battery's voltage, its resistance times the current, and leaves that much less for the load. With 3 m of 1.0 mm² copper out and 0.5 m back to the ground point, a 10 A load loses only about 0.6 V in the wiring. A corroded ground of 0.3 Ω is as much resistance as 17 m of the same wire: it takes 2.3 V for itself, and the current falls.<span class="sym">$R$ — resistance (Ω); $\rho$ — resistivity of copper (1.72 × 10⁻⁸ Ω·m at 20 °C, 0.39 per cent more per °C); $L$ — length (m); $A$ — cross-section (m²; 1 mm² = 10⁻⁶ m²); $V$ — voltages (V); $I$ — current in the loop (A)</span></span>
+$$ \Delta T = \frac{I^2 R'}{h\,\pi\,D} $$
+<span class="fx"><b>In words:</b> each metre of wire is heated by the current squared times its resistance per metre, and cooled by the air in proportion to its outer surface and to how much hotter it is than the air. Twice the current gives four times the heat, so the temperature rise quadruples; a wire of half the cross-section has twice the resistance and a thinner surface, so it runs much hotter. Insulation is rated for a highest temperature: 85 °C for the common class A of ISO 6722, up to 125 °C or more for wires near the engine.<span class="sym">$\Delta T$ — steady rise of the wire above the air (K); $R'$ — resistance per metre ($\rho/A$, Ω/m); $h$ — heat transfer to still air including radiation (about 15 W/(m²·K) for a single wire); $D$ — outer diameter of the insulated wire (m)</span></span>
+<h2>Why the fuse protects the wire</h2>
+<p>The fuse is chosen for the wire, not for the gadget at the end of it. A blade fuse (ISO 8820) carries its rated current indefinitely and opens faster the bigger the overload: in about 20 seconds at 1.5 times its rating, in about a second at twice it, in milliseconds in a short circuit (see <a href="../../01-physics-for-drivers/voltage-current-resistance/index.html">voltage, current and resistance</a>). The wire behind it heats up slowly, over a minute or more, so a fuse matched to the wire opens long before the insulation gets hot. A bigger fuse breaks that match: the wire can now carry a current it was never sized for, for as long as it likes, until the insulation softens, melts, shorts against the body and sets the loom on fire. A fuse that keeps blowing is the symptom, not the problem.</p>
+<p>Relays exist for the same reason. A headlamp pair, a heated rear window or a radiator fan draws 10 to 30 A. Taking that current through the dashboard switch would need thick wires to the dashboard and back and a heavy switch whose contacts would burn. With a relay, the thin wire to the switch carries the coil's 0.1 to 0.2 A, and the short, thick wire from the fuse box through the relay to the load carries the rest. Today many relays have been replaced by transistors inside electronic control units, which do the same job silently and can also measure the current.</p>
+<h2>Bad grounds and strange faults</h2>
+<p>Most electrical faults on older cars are not broken parts but resistance where there should be none: corrosion at a ground point where a strap is bolted to the body, a loose or rusty screw, a green connector. A bad ground takes voltage away from its load, so lamps glow dim and motors run slowly. Worse, it lifts the ground point above the body's voltage, so the current looks for other ways home: through a neighbouring bulb's filament, a gauge or a sensor that shares the ground. Then the indicator flashes in time with the brake lights, the tail lamps glow faintly when the indicators are on, or the fuel gauge reads wrong with the headlamps on. A mechanic tracks these down with a voltage-drop test: with the circuit working, a voltmeter between the load's ground and the battery's negative terminal should read close to zero.</p>
+<div class="callout"><b>Common misconception</b>"A blown fuse means the fuse was faulty." Fuses almost never fail on their own: one that blows has done its job. Either the current is too big for the circuit (an extra accessory, a stalled motor) or there is a short somewhere. And a fuse that looks fine can be loose or corroded in its holder, which adds a resistance just like a bad ground.</div>
+<p><b>About the model.</b> One circuit fed by a 12.6 V battery with 6 milliohms inside (engine off), through a blade fuse (0.08 V at its rated current), the relay's contacts (5 milliohms), 3 m of copper feed wire, the load, 0.5 m of ground wire of the same size, the ground point (the slider) and 1 milliohm of body. The load is a fixed resistance that would draw the chosen current at 12.6 V with perfect wiring, so with real wiring it draws a little less. The wire is a single PVC-insulated copper wire in still air at 25 °C (0.3 mm of insulation, 15 W/(m²·K) of cooling including radiation); in a bundle, or next to the engine, it runs hotter. Copper's resistance rises 0.39 per cent per degree, which the model includes; above 400 °C it stops, because the insulation would long have failed. The fuse's blowing time follows the same typical curve inside the ISO 8820 limits as on <a href="../../01-physics-for-drivers/voltage-current-resistance/index.html">voltage, current and resistance</a>. The relay's coil is 85 Ω, connected to a separate, good ground.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (10 A load, 1.0 mm² wire, 15 A fuse, clean ground) and press ▶ Switch on: the relay clicks with only 0.15 A in its coil, 9.4 A flows (the wiring takes 0.58 V), the load gets 11.9 V and the wire settles 20 °C above the air, at 45 °C. The fuse holds, at 63 per cent of its rating.</li>
+  <li>Set the ground point to 0.30 Ω (a rusty bolt): the current falls to 7.7 A, the ground point now sits 2.4 V above the battery's negative terminal and the load gets only 9.7 V, three fifths of its power.</li>
+  <li>Clean ground again: raise the load to 30 A with the 15 A fuse: 25.3 A flows, 1.7 times the rating. The fuse blows after about 6 seconds, while the wire has only reached 38 °C: the fuse protected it.</li>
+  <li>Now "fix" it with a 30 A fuse: the fuse holds, but the 1.0 mm² wire passes 85 °C (its insulation's limit) after 33 s and climbs to about 225 °C. With 0.5 mm² wire and the same 30 A fuse it runs away past 400 °C: the fire the right fuse would have prevented.</li>
+</ul></div>
+<div class="refs">References: Robert Bosch GmbH, "Automotive Electrics and Automotive Electronics" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapters on vehicle electrical systems, wiring harnesses, fuses and relays; Robert Bosch GmbH, "Bosch Automotive Handbook" (Wiley), chapter on electrical systems and terminal designations; ISO 8820-3, road vehicles, fuse-links, blade-type fuse-links; ISO 6722-1, road vehicles, 60 V and 600 V single-core cables (temperature classes); DIN 72552, terminal designations in motor vehicles; T. Denton, "Automobile Electrical and Electronic Systems" (5th ed., Routledge, 2017), chapters on wiring, circuit protection and fault finding.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="cir"></canvas></div>
+<div class="viz"><canvas id="tmp"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const VB = 12.6, RB = 0.006, RRELAY = 0.005, RBODY = 0.001, RHO = 1.72e-8, ALPHA = 0.00393, LFEED = 3, LGND = 0.5;
+const T_AIR = 25, H_AIR = 15, INS = 0.3e-3, T_CAP = 400, T_CLASS = 85, TEND = 300, R_COIL = 85;
+const GAUGES = { "0.35": "0.35 mm² (AWG 22)", "0.5": "0.5 mm² (AWG 20)", "0.75": "0.75 mm² (AWG 18)", "1": "1.0 mm² (AWG 17)", "1.5": "1.5 mm² (AWG 16)", "2.5": "2.5 mm² (AWG 14)", "4": "4 mm² (AWG 12)", "6": "6 mm² (AWG 10)" };
+const FUSES = { "5": "5 A (tan)", "7.5": "7.5 A (brown)", "10": "10 A (red)", "15": "15 A (blue)", "20": "20 A (yellow)", "25": "25 A (natural)", "30": "30 A (green)" };
+const FUSE_PTS = [[1.25, 3600], [1.35, 60], [2, 1], [3.5, 0.15], [6, 0.05]];   // overload ratio, seconds (typical, inside ISO 8820)
+function tBlow(x) {
+  if (x < 1.25) return Infinity;
+  if (x >= 6) return 0.05 * Math.pow(6 / x, 2);
+  for (let k = 0; k < 4; k++) { const [a, ta] = FUSE_PTS[k], [b, tb] = FUSE_PTS[k + 1];
+    if (x <= b) { const u = Math.log(x / a) / Math.log(b / a); return Math.exp(Math.log(ta) + u * (Math.log(tb) - Math.log(ta))); } }
+}
+function wireProps(Amm) {   // per metre of one insulated copper wire
+  const A = Amm * 1e-6, dc = Math.sqrt(4 * A / Math.PI), D = dc + 2 * INS;
+  return { A, D, G: H_AIR * Math.PI * D, C: 8960 * 385 * A + 1400 * 1000 * Math.PI / 4 * (D * D - dc * dc) };
+}
+function circuit(o, Tw) {   // o: { I (A nominal), A (mm²), rg (Ω), fuse (A) }; Tw: wire temperature (°C)
+  const Rl = VB / o.I, rpm = RHO * (1 + ALPHA * (Tw - 20)) / (o.A * 1e-6), Rf = 0.08 / o.fuse, Rw = rpm * LFEED, Rgw = rpm * LGND;
+  const R = RB + Rf + RRELAY + Rw + Rl + Rgw + o.rg + RBODY, I = VB / R;
+  return { I, Rl, rpm, Rf, Rw, Rgw, Vload: I * Rl, Vgnd: I * (Rgw + o.rg + RBODY), dVw: I * Rw, dVg: I * o.rg, Pl: I * I * Rl, Pnom: VB * o.I, q: I * I * rpm };
+}
+let cacheKey = "", cacheRun = null;
+function switchOn(o) {   // wire temperature and fuse over TEND seconds after switching on
+  const key = [o.I, o.A, o.rg, o.fuse].join(); if (key === cacheKey) return cacheRun;
+  const W = wireProps(o.A), t = [], T = [], I = [];
+  let tt = 0, Tw = T_AIR, melt = 0, blownAt = null, hit85 = null, next = 0;
+  while (tt < TEND) {
+    const c = blownAt === null ? circuit(o, Tw) : null, cur = c ? c.I : 0, tb = c ? tBlow(cur / o.fuse) : Infinity;
+    const dt = Math.min(0.05, isFinite(tb) ? Math.max(1e-4, tb / 200) : 0.05);
+    if (tt >= next) { t.push(tt); T.push(Tw); I.push(cur); next += 0.5; }
+    if (c) { melt += dt / tb; if (melt >= 1) { blownAt = tt; t.push(tt); T.push(Tw); I.push(0); } }
+    const q = cur * cur * (c ? c.rpm : 0);
+    Tw = Math.min(T_CAP, Tw + (q - W.G * (Tw - T_AIR)) * dt / W.C);
+    if (hit85 === null && Tw >= T_CLASS) hit85 = tt;
+    tt += dt;
+  }
+  t.push(TEND); T.push(Tw); I.push(blownAt === null ? circuit(o, Tw).I : 0);
+  const Tmax = Math.max(...T), c0 = circuit(o, T_AIR);
+  cacheKey = key; cacheRun = { t, T, I, blownAt, hit85, Tmax, Tend: Tw, tau: W.C / W.G, c0, capped: Tmax >= T_CAP - 1e-6 };
+  return cacheRun;
+}
+const kOf = (R, tt) => { let k = 0; while (k < R.t.length - 1 && R.t[k + 1] <= tt) k++; return k; };
+// circuit drawing; st = { T (wire °C), on (relay closed), blown, ph (animation phase), coil (0..1 armature travel) }
+function drawCircuit(cx, col, x0, y0, w, h, o, st, hl) {
+  const rgba = (c, a) => L.rgba(col(c), a), c = circuit(o, st.T), live = st.on && !st.blown, I = live ? c.I : 0;
+  const txt = (s, x, y, op) => { op = op || {}; cx.font = (op.bold ? "600 " : "") + (op.size || 11) + "px system-ui, sans-serif"; cx.textAlign = op.align || "center"; cx.textBaseline = "middle";
+    if (op.bg) { const tw = cx.measureText(s).width, xl = op.align === "left" ? x : op.align === "right" ? x - tw : x - tw / 2; cx.fillStyle = rgba("surface", 0.85); cx.fillRect(xl - 3, y - 8, tw + 6, 16); }
+    cx.fillStyle = col(op.color || "ink"); cx.fillText(s, x, y); };
+  const seg = (pts, color, lw, dash) => { cx.strokeStyle = color; cx.lineWidth = lw; cx.setLineDash(dash || []); cx.beginPath(); pts.forEach(([x, y], k) => k ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.stroke(); cx.setLineDash([]); };
+  cx.save(); cx.lineCap = "round"; cx.lineJoin = "round";
+  const Lx = x0 + 34, Rx = x0 + w - 40, T0 = y0 + 46, B0 = y0 + h - 34, my = (T0 + B0) / 2;
+  const fx = x0 + w * 0.2, rx0 = x0 + w * 0.33, rx1 = x0 + w * 0.47, wx0 = rx1 + 8, wx1 = Rx - 6, gy = B0 - 40;
+  const ink2 = col("ink2"), heat = L.clamp((st.T - T_AIR) / 150, 0, 1), hot = L.rgbStr(L.mix(L.hex2rgb(ink2), L.hex2rgb(col("s8")), heat));
+  const lwW = L.clamp(1.5 + 2.2 * Math.sqrt(o.A), 2.5, 8);
+  // battery
+  cx.fillStyle = col("ink"); cx.fillRect(Lx - 14, my - 14, 28, 4); cx.fillRect(Lx - 8, my + 10, 16, 4);
+  txt("battery", Lx + 12, my - 30, { bold: true, align: "left" }); txt("+", Lx + 20, my - 12, { bold: true }); txt("−", Lx + 20, my + 12, { bold: true });
+  // top rail: battery + to fuse to relay contacts
+  seg([[Lx, my - 14], [Lx, T0], [fx - 16, T0]], ink2, 3);
+  // fuse
+  cx.strokeStyle = col(hl === 5 ? "s8" : "ink"); cx.lineWidth = hl === 5 ? 2.5 : 1.5; cx.strokeRect(fx - 16, T0 - 8, 32, 16);
+  if (!st.blown) seg([[fx - 16, T0], [fx + 16, T0]], L.rgbStr(L.mix(L.hex2rgb(ink2), L.hex2rgb(col("s8")), L.clamp(st.melt || 0, 0, 1))), 2);
+  else { seg([[fx - 16, T0], [fx - 5, T0]], ink2, 2); seg([[fx + 5, T0], [fx + 16, T0]], ink2, 2); txt("blown", fx, T0 - 18, { color: "s8", bold: true }); }
+  txt("fuse " + o.fuse + " A", fx, T0 + 20, { color: hl === 5 ? "s8" : "ink" });
+  seg([[fx + 16, T0], [rx0 + 10, T0]], ink2, 3);
+  // relay: box, contacts on the top rail, coil below
+  cx.strokeStyle = col(hl === 1 ? "s7" : "ink2"); cx.lineWidth = hl === 1 ? 2 : 1; cx.setLineDash([4, 3]); cx.strokeRect(rx0, T0 - 20, rx1 - rx0, 92); cx.setLineDash([]);
+  txt("relay", (rx0 + rx1) / 2, T0 - 30, { bold: true, color: hl === 1 ? "s7" : "ink" });
+  const cA = rx0 + 10, cB = rx1 - 6, blade = (1 - st.coil) * 0.35;
+  cx.beginPath(); cx.arc(cA, T0, 3, 0, 7); cx.arc(cB, T0, 3, 0, 7); cx.fillStyle = col("ink"); cx.fill();
+  seg([[cA, T0], [cA + (cB - cA) * Math.cos(blade), T0 - (cB - cA) * Math.sin(blade)]], col(live ? "s2" : "ink"), 3);
+  txt("30", cA - 2, T0 + 12, { size: 10.5, color: "ink2" }); txt("87", cB, T0 + 12, { size: 10.5, color: "ink2" });
+  const kx0 = rx0 + 14, kx1 = rx1 - 14, ky = T0 + 46;
+  cx.fillStyle = rgba("s7", 0.15 + 0.6 * st.coil); cx.fillRect(kx0, ky - 10, kx1 - kx0, 20); cx.strokeStyle = col("s7"); cx.lineWidth = 1.5; cx.strokeRect(kx0, ky - 10, kx1 - kx0, 20);
+  for (let xx = kx0 + 5; xx < kx1 - 3; xx += 7) seg([[xx, ky - 10], [xx + 4, ky + 10]], col("s7"), 1);
+  seg([[(kx0 + kx1) / 2, ky - 10], [(kx0 + kx1) / 2, T0 - 4 + 6 * (1 - st.coil)]], rgba("s7", 0.8), 1.5, [2, 2]);
+  txt("coil 85 Ω", (kx0 + kx1) / 2, ky + 18, { size: 10.5, color: "s7" });
+  if (st.coil > 0.95 && hl === 1) txt("click", rx1 + 8, T0 - 22, { color: "s7", bold: true, align: "left" });
+  // control circuit: battery + tap, dashboard switch, coil, its own ground
+  const sx = x0 + w * 0.2, swOn = st.coil > 0;
+  seg([[Lx, T0 + 0], [Lx + 8, T0], [Lx + 8, ky], [sx - 14, ky]], rgba("s7", 0.85), 1.5);
+  seg([[sx - 14, ky], [sx + (swOn ? 14 : 10), ky - (swOn ? 0 : 10)]], col("s7"), 2);
+  cx.beginPath(); cx.arc(sx - 14, ky, 2.5, 0, 7); cx.arc(sx + 14, ky, 2.5, 0, 7); cx.fillStyle = col("s7"); cx.fill();
+  txt("dash switch", sx, ky + 16, { size: 10.5, color: "s7" });
+  seg([[sx + 14, ky], [kx0, ky]], rgba("s7", 0.85), 1.5);
+  seg([[kx1, ky], [kx1 + 12, ky], [kx1 + 12, B0]], rgba("s7", 0.85), 1.5);
+  if (swOn) txt((VB / R_COIL).toFixed(2) + " A", sx + 30, ky - 10, { size: 10.5, color: "s7", bold: hl === 1, align: "left" });
+  // feed wire, coloured by its temperature
+  seg([[cB, T0], [wx0, T0]], ink2, 3);
+  seg([[wx0, T0], [wx1, T0], [Rx, T0], [Rx, my - 20]], live || st.T > T_AIR + 1 ? hot : ink2, lwW);
+  txt("feed wire " + o.A + " mm², 3 m: " + Math.round(st.T) + " °C", (wx0 + wx1) / 2, T0 - 14, { bold: hl === 4, color: hl === 4 ? "s8" : "ink" });
+  if (live) txt("−" + c.dVw.toFixed(2) + " V", (wx0 + wx1) / 2, T0 + 14, { size: 10.5, color: "ink2" });
+  // load: a lamp whose glow follows its power
+  const b = live ? L.clamp(c.Pl / c.Pnom, 0, 1.2) : 0;
+  if (b > 0) { cx.fillStyle = rgba("s4", 0.15 + 0.45 * b); cx.beginPath(); cx.arc(Rx, my, 12 + 14 * b, 0, 7); cx.fill(); }
+  cx.fillStyle = col("surface"); cx.strokeStyle = col("ink"); cx.lineWidth = 2; cx.beginPath(); cx.arc(Rx, my, 14, 0, 7); cx.fill(); cx.stroke();
+  seg([[Rx - 7, my + 7], [Rx + 7, my - 7]], col("ink"), 1.5); seg([[Rx - 7, my - 7], [Rx + 7, my + 7]], col("ink"), 1.5);
+  txt("load " + (live ? c.Vload.toFixed(1) + " V" : "off"), Rx - 22, my - 4, { align: "right", bold: true, bg: true });
+  if (live) txt(Math.round(c.Pl / c.Pnom * 100) + " % power", Rx - 22, my + 12, { align: "right", size: 10.5, color: "ink2", bg: true });
+  // ground wire and ground point
+  seg([[Rx, my + 14], [Rx, gy]], live || st.T > T_AIR + 1 ? hot : ink2, lwW);
+  const bad = o.rg > 0.02;
+  cx.fillStyle = bad ? rgba("s3", 0.7) : col("ink2"); cx.beginPath(); cx.arc(Rx, gy + 6, 7, 0, 7); cx.fill();
+  if (bad) for (let k = 0; k < 6; k++) { const an = k * 1.05; cx.fillStyle = rgba("s6", 0.8); cx.beginPath(); cx.arc(Rx + Math.cos(an) * 9, gy + 6 + Math.sin(an) * 9, 2.2, 0, 7); cx.fill(); }
+  seg([[Rx, gy + 13], [Rx, B0]], ink2, 3);
+  txt("ground point " + (bad ? o.rg.toFixed(2) + " Ω (corroded)" : "(clean)"), Rx - 14, gy + 4, { align: "right", bold: hl === 3, color: hl === 3 && bad ? "s8" : "ink", bg: true });
+  if (live) txt("sits " + c.Vgnd.toFixed(2) + " V above battery −", Rx - 14, gy + 20, { align: "right", size: 10.5, color: c.Vgnd > 0.5 ? "s8" : "ink2", bg: true });
+  // body: thick hatched return
+  seg([[Rx, B0], [Lx, B0], [Lx, my + 14]], ink2, 5);
+  for (let xx = Lx + 6; xx < Rx; xx += 12) seg([[xx, B0 + 3], [xx - 6, B0 + 10]], rgba("ink2", 0.6), 1);
+  txt("car body (ground, terminal 31)", (Lx + Rx) / 2, B0 + 18, { color: hl === 0 || hl === 3 ? "ink" : "ink2", bold: hl === 0 || hl === 3 });
+  // moving charges (speed grows with the current, compressed scale)
+  if (live && I > 0) {
+    const path = [[Lx, my - 14], [Lx, T0], [Rx, T0], [Rx, B0], [Lx, B0], [Lx, my + 14]];
+    const segL = path.slice(1).map((p, k) => Math.hypot(p[0] - path[k][0], p[1] - path[k][1])), tot = segL.reduce((a, q) => a + q, 0);
+    cx.fillStyle = col(hl === 0 || hl === 2 ? "s1" : "s1");
+    for (let k = 0; k < 28; k++) { let d = ((k / 28) * tot + 30 * Math.log10(1 + I) * (st.ph || 0)) % tot;
+      for (let j = 0; j < segL.length; j++) { if (d <= segL[j]) { const u = d / segL[j]; cx.beginPath(); cx.arc(path[j][0] + (path[j + 1][0] - path[j][0]) * u, path[j][1] + (path[j + 1][1] - path[j][1]) * u, 3, 0, 7); cx.fill(); break; } d -= segL[j]; } }
+    txt(I.toFixed(1) + " A", Lx + 30, T0 - 14, { bold: true, color: "s1", bg: true });
+  }
+  cx.restore();
+}
+const PC = new L.Plot("#cir", { height: 300, xlim: [0, 1], ylim: [0, 1] });
+const PT = new L.Plot("#tmp", { height: 210, xlim: [0, TEND], ylim: [0, 150], pad: { l: 56, b: 32, r: 10 } });
+const ui = L.controls("#ctl", {
+  I: { label: "load current (with perfect wiring)", min: 1, max: 40, step: 1, value: 10, fmt: (x) => x + " A (" + Math.round(x * VB) + " W)" },
+  A: { type: "select", label: "wire size", options: GAUGES, value: "1" },
+  rg: { label: "ground-point resistance", min: 0, max: 0.5, step: 0.01, value: 0, fmt: (x) => x.toFixed(2) + " Ω" },
+  fuse: { type: "select", label: "fuse rating", options: FUSES, value: "15" },
+  btns: { type: "buttons", items: [{ label: "▶ Switch on", primary: true, id: "play" }] },
+}, () => { simT = null; draw(); });
+const opts = () => ({ I: ui.v.I, A: +ui.v.A, rg: ui.v.rg, fuse: +ui.v.fuse });
+let simT = null, ph = 0;
+function draw() {
+  const o = opts(), R = switchOn(o), tt = simT === null ? TEND : simT, k = kOf(R, tt), blown = R.blownAt !== null && tt >= R.blownAt;
+  PC.clear(); drawCircuit(PC.ctx, L.col, 0, 0, PC.W, PC.H, o, { T: R.T[k], on: true, blown, ph, coil: 1, melt: R.blownAt ? Math.min(1, tt / R.blownAt) : 0 }, null);
+  const ymax = Math.max(100, Math.ceil(R.Tmax / 50) * 50 + 20);
+  PT.setLimits([0, TEND], [0, ymax]);
+  PT.clear().axes({ xlabel: "time after switching on (s)", ylabel: "wire temperature (°C)", grid: true });
+  PT.hline(T_CLASS, { color: L.col("s7"), dash: [6, 4], width: 1.5 });
+  PT.text("insulation limit 85 °C (ISO 6722 class A)", TEND, T_CLASS, { align: "right", dy: -9, size: 10.5, color: L.col("s7") });
+  PT.line(R.t, R.T, { color: L.col("s8"), width: 2.5 });
+  if (R.blownAt !== null) { PT.vline(R.blownAt, { color: L.col("s2"), width: 2 }); PT.text("fuse blows after " + (R.blownAt < 1 ? (R.blownAt * 1000).toFixed(0) + " ms" : R.blownAt.toFixed(1) + " s"), R.blownAt, ymax, { align: "left", dx: 5, dy: 10, size: 10.5, color: L.col("s2") }); }
+  if (simT !== null) { PT.vline(tt, { color: L.col("ink2"), dash: [3, 3] }); PT.dot(tt, R.T[k], { r: 5, color: L.col("s1") }); }
+  const c = circuit(o, R.T[k]), cEnd = circuit(o, R.Tend);
+  L.readout("#ro", {
+    "current": R.blownAt !== null && tt >= R.blownAt ? "0 A (fuse blown)" : c.I.toFixed(1) + " A (coil: " + (VB / R_COIL).toFixed(2) + " A)",
+    "voltage at the load": R.c0.Vload.toFixed(2) + " V (" + Math.round(R.c0.Pl / R.c0.Pnom * 100) + " % power)",
+    "ground point above battery −": R.c0.Vgnd.toFixed(2) + " V",
+    "lost in the feed wire": R.c0.dVw.toFixed(2) + " V",
+    "wire, hottest": Math.round(R.Tmax) + " °C" + (R.capped ? " or more: insulation fails" : R.hit85 !== null ? " (85 °C after " + Math.round(R.hit85) + " s)" : ""),
+    "fuse": R.blownAt === null ? "holds (" + Math.round(cEnd.I / o.fuse * 100) + " % of rating)" : "blows after " + (R.blownAt < 1 ? (R.blownAt * 1000).toFixed(0) + " ms" : R.blownAt.toFixed(1) + " s"),
+  });
+}
+PC.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "wire temperature", color: L.col("s8"), kind: "line" }, { label: "insulation limit", color: L.col("s7"), kind: "dash" }, { label: "fuse blows", color: L.col("s2"), kind: "line" }, { label: "now", color: L.col("s1"), kind: "dot" }]);
+const loop = L.loop((dt) => {
+  if (simT === null) simT = 0;
+  simT = Math.min(TEND, simT + dt * TEND / 10); ph += dt; draw();
+  if (simT >= TEND) { simT = null; draw(); return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Switch on", "⏸ Pause"]);
+function init() { simT = null; }
+
+// mechanism flow: switching on the default circuit, then a corroded ground and an overload
+(() => {
+  const o = { I: 10, A: 1, rg: 0, fuse: 15 }, R = switchOn(o), c = circuit(o, R.Tend), og = Object.assign({}, o, { rg: 0.3 }), cg = circuit(og, R.Tend);
+  const ov = Object.assign({}, o, { I: 30 }), Rv = switchOn(ov), cv = circuit(ov, T_AIR);
+  const pic = (g, oo, st, hl) => drawCircuit(g.ctx, (cc) => g.c(cc), 4, 4, g.W - 8, g.H - 8, oo, Object.assign({ T: T_AIR, on: false, blown: false, ph: 0, coil: 0, melt: 0 }, st), hl);
+  const steps = [
+    { how: 0, title: "One loop, half of it the car body", dur: 3.5, text: "Battery +, the 15 A fuse, the relay, 3 m of 1.0 mm² feed wire, the load, the ground point and back through the steel body to battery −. Nothing flows yet: the relay is open.",
+      draw(g, p) { pic(g, o, {}, 0); } },
+    { how: 1, title: "A small current works the relay", dur: 3.5, text: "Closing the dashboard switch sends " + (VB / R_COIL).toFixed(2) + " A through the relay's 85 Ω coil. It becomes a magnet and pulls the contact from 30 to 87 closed: click.",
+      draw(g, p) { pic(g, o, { coil: g.seg(p, 0.2, 0.6) }, 1); } },
+    { how: 2, title: "The big current flows", dur: 3.5, text: "Through the relay's contacts " + c.I.toFixed(1) + " A now flows from the fuse box to the load, " + Math.round(c.I / (VB / R_COIL)) + " times the coil's current, with no heavy switch on the dashboard.",
+      draw(g, p) { pic(g, o, { coil: 1, on: true, ph: p * 3, T: T_AIR }, 2); } },
+    { how: 3, title: "Back through the ground", dur: 4.5, text: "With a clean ground the load gets " + c.Vload.toFixed(1) + " V. Corrode the ground point to 0.3 Ω and it takes " + cg.dVg.toFixed(1) + " V: the load gets only " + cg.Vload.toFixed(1) + " V and " + Math.round(cg.Pl / cg.Pnom * 100) + " per cent of its power.",
+      draw(g, p) { pic(g, p < 0.5 ? o : og, { coil: 1, on: true, ph: p * 3, T: R.Tend }, 3); } },
+    { how: 4, title: "The wire warms, then levels off", dur: 4, text: "$I^2 R$ heats each metre of the 1.0 mm² wire by " + (c.q).toFixed(2) + " W; it settles at " + Math.round(R.Tend) + " °C, " + Math.round(R.Tend - T_AIR) + " °C above the air, well below its 85 °C limit.",
+      draw(g, p) { const k = kOf(R, TEND * g.seg(p, 0, 0.9)); pic(g, o, { coil: 1, on: true, ph: p * 3, T: R.T[k] }, 4); } },
+    { how: 5, title: "Overload: the fuse opens first", dur: 4.5, text: "A 30 A load draws " + cv.I.toFixed(1) + " A, " + (cv.I / 15).toFixed(1) + " times the fuse's rating. After " + Rv.blownAt.toFixed(1) + " s the link melts, while the wire has only reached " + Math.round(Rv.T[kOf(Rv, Rv.blownAt)]) + " °C.",
+      draw(g, p) { const tt = Rv.blownAt * g.seg(p, 0, 0.8), k = kOf(Rv, tt); pic(g, ov, { coil: 1, on: true, ph: p * 3, T: Rv.T[k], blown: p >= 0.8, melt: tt / Rv.blownAt }, 5); } },
+  ];
+  L.flow({ title: "Watch a relay circuit switch on", steps, height: (w) => Math.max(280, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

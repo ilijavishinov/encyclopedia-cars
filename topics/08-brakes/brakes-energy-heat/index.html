@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakes turn motion into heat</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="brakes-energy-heat">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Brakes do not destroy the car's motion: they convert it. A moving car carries energy, and to stop it that energy has to go somewhere. Rub your hands together hard and they get warm; brakes do the same with a pad of friction material pressed on a spinning iron disc, so a single firm stop from motorway speed leaves the front discs tens of degrees hotter. Because the energy grows with the square of the speed, a stop from 130 km/h has to get rid of almost 70 per cent more heat than a stop from 100 km/h. And because the car pitches forward as it slows, the front tyres carry more of the weight and the front brakes do most of the work.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A moving car stores kinetic energy, $E = \tfrac12 m v^2$: a 1,500 kg car at 100 km/h holds 579 kJ.</li>
+    <li>When you brake, the pads press on the discs and friction turns that energy into heat. The brakes' power, $P = m\,a\,v$, is largest at the start of the stop, when the car is fastest.</li>
+    <li>Slowing down shifts weight onto the front wheels. The front tyres can then take more braking force, so the front brakes do about three quarters of the work in a hard stop.</li>
+    <li>The heat soaks into the iron of the discs: in one hard stop from 100 km/h each front disc warms by about 50 °C, each smaller rear disc by about 30 °C.</li>
+    <li>Over the next minutes the air flowing past carries the heat away; if the next hard stop comes first, the heat piles up.</li>
+  </ol>
+</div>
+<h2>Where the energy goes</h2>
+<p>Every brake on a car, from the first wooden block pressed against a cart wheel to a modern ventilated disc, is a machine for making heat. James Prescott Joule showed in the 1840s that mechanical work and heat are two forms of the same thing, at a fixed exchange rate, and that is exactly what a brake does: the work of the friction force on the disc appears as heat in the disc and the pads. A brake cannot store the energy; it can only warm up and then lose the heat to the air. Only an electric or hybrid car can win part of it back, by running its motor as a generator (<a href="../../08-brakes/regenerative-braking/index.html">regenerative braking</a>). How the pedal force reaches the pads is the subject of <a href="../../08-brakes/brake-hydraulics/index.html">brake hydraulics</a>; how the pads and disc turn clamping force into a braking torque, of <a href="../../08-brakes/disc-brakes/index.html">disc brakes</a>.</p>
+$$ E = \tfrac12\, m\, v^2 $$
+<span class="fx"><b>In words:</b> the energy of motion grows in proportion to the mass and with the square of the speed. A car twice as heavy carries twice the energy; a car twice as fast carries four times the energy, and its brakes must turn all of it into heat. 579 kJ, the energy of a 1,500 kg car at 100 km/h, would heat 1.7 litres of water from 20 °C to boiling.<span class="sym">$E$ — kinetic energy (J; 1 kJ = 1,000 J); $m$ — mass of the car (kg); $v$ — speed (m/s; km/h divided by 3.6)</span></span>
+$$ P = F\, v = m\, a\, v $$
+<span class="fx"><b>In words:</b> power is force times speed. With a steady deceleration the braking force stays the same during the stop, so the power is largest at the very start and falls to zero as the car stops. A hard stop from 100 km/h at 8 m/s² begins at 333 kW (447 hp), more than most car engines can deliver: brakes are by far the most powerful machine in a car.<span class="sym">$P$ — braking power (W; 1 kW = 1.34 hp); $F$ — total braking force at the tyres (N); $a$ — deceleration (m/s²; 9.81 m/s² = 1 g); $v$ — speed (m/s)</span></span>
+<h2>Why the front brakes are bigger</h2>
+<p>When a car brakes, the tyres pull back on it at road level while its mass, whose centre of gravity sits about half a metre higher, wants to carry on. That pair of forces tips the car forward: the nose dives, the front tyres are pressed harder onto the road and the rear tyres are lightened (see <a href="../../01-physics-for-drivers/weight-transfer/index.html">weight transfer</a>). A tyre's grip grows with the load on it, so a well-designed car makes each axle brake about in proportion to the load it carries at that moment. That is why front discs are larger and thicker than rear ones, why front pads usually wear out first, and why cars have a proportioning valve or, today, electronic brake-force distribution that holds the rear brakes back in a hard stop: if the rear wheels locked first, the car would spin.</p>
+$$ \phi_f = \psi + \frac{a}{g}\,\frac{h}{l} $$
+<span class="fx"><b>In words:</b> the front axle's share of the braking is its share of the weight at rest, plus a part that grows with the deceleration and with how tall the car is compared with its length. For the lab's car, 58 per cent of the weight rests on the front axle at standstill; at 8 m/s² the front axle carries, and brakes, 75 per cent.<span class="sym">$\phi_f$ — front axle's share of the braking (with each axle braking in proportion to its load); $\psi$ — front share of the weight at rest (0.58 here); $a$ — deceleration (m/s²); $g$ — 9.81 m/s²; $h$ — height of the centre of gravity (0.55 m here); $l$ — wheelbase (2.70 m here)</span></span>
+$$ \Delta T = \frac{E_\text{disc}}{m_\text{disc}\, c} $$
+<span class="fx"><b>In words:</b> the temperature rise of a disc is the heat it takes in, divided by how much heat its iron can soak up per degree: its mass times the specific heat capacity of cast iron. A short stop is over before much heat can escape, so the disc simply warms like a pot on a stove. Each 9 kg front disc takes 216 kJ in the default stop and rises by 52 °C.<span class="sym">$\Delta T$ — temperature rise of one disc (K, the same step size as °C); $E_\text{disc}$ — heat into that disc (J); $m_\text{disc}$ — its mass (kg); $c$ — specific heat capacity of grey cast iron (about 460 J per kg and K at room temperature, more when hot)</span></span>
+<div class="callout"><b>Common misconception</b>"Brakes stop the car." The brakes stop the wheels; the tyres stop the car. The brakes can only slow the car as hard as the tyres' grip allows, about 1 g on a dry road. Bigger brakes do not shorten a single stop if the tyres already lock or ABS is already working: what they add is the capacity to take stop after stop without overheating (see <a href="../../08-brakes/brake-fade/index.html">brake fade</a>).</div>
+<p>The heat does not stay in the discs. In the minutes after a stop the air flowing over the disc, and through the vanes of a ventilated disc, carries it away, and a little is radiated. A single stop is harmless. Trouble begins when stops come faster than the cooling can keep up with, on a long mountain descent or on a track: then the disc, pads and calipers climb to hundreds of degrees, the pads can lose their grip and the brake fluid can boil. That is the subject of <a href="../../08-brakes/brake-fade/index.html">brake fade</a>.</p>
+<p><b>About the model.</b> A car with 58 per cent of its weight on the front axle at rest, its centre of gravity 0.55 m high and a wheelbase of 2.70 m stops at a constant deceleration, with each axle braking in exact proportion to its load at that deceleration (the ideal distribution, which real cars approach with a proportioning valve or electronic brake-force distribution). All the kinetic energy goes into four cast-iron discs, 9 kg each at the front and 5 kg at the rear, starting at 30 °C, with a constant specific heat of 460 J/(kg·K); in reality about a tenth of the heat goes into the pads, a little energy goes into air drag and rolling resistance, and the hotter iron takes more heat per degree, so the real rises are somewhat smaller. No heat is lost during the stop itself, which lasts only a few seconds. The deceleration is limited to 9.5 m/s², about what good tyres give on a dry road.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (1,500 kg, 100 km/h, 8 m/s²) and press ▶ Stop: 579 kJ disappear into the brakes in 3.5 s over 48 m. The braking power starts at 333 kW, the front axle does 75 per cent of the work, and each front disc warms by 52 °C, each rear disc by 32 °C.</li>
+  <li>Set the speed to 130 km/h: the energy rises to 978 kJ, 1.69 times as much for 30 per cent more speed, and each front disc now warms by 88 °C. At 200 km/h it is 4 times the energy of 100 km/h and 209 °C.</li>
+  <li>Back at 100 km/h, brake gently at 3 m/s²: the energy is the same 579 kJ, but the front share falls to 64 per cent (the car hardly pitches) and the braking power starts at only 125 kW, spread over 9.3 s.</li>
+  <li>Load the car to 2,500 kg: at the same speed and deceleration it carries 965 kJ, and with the same discs every temperature rise grows by two thirds, to 87 °C at the front.</li>
+</ul></div>
+<div class="refs">References: J. P. Joule, "On the mechanical equivalent of heat" (Philosophical Transactions of the Royal Society, 1850); R. Limpert, "Brake Design and Safety" (3rd ed., SAE International, 2011), chapters on braking energy, brake force distribution and brake temperatures; K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014); Robert Bosch GmbH, "Bosch Automotive Handbook" (Wiley), chapters on vehicle dynamics and braking systems; T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE, 1992), chapter on braking performance.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas></div>
+<div class="viz"><canvas id="en"></canvas></div>
+<div class="viz"><canvas id="tmp"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const GRAV = 9.81, PSI = 0.58, HCG = 0.55, WB = 2.70, C_IRON = 460, MDF = 9, MDR = 5, T_START = 30;
+function stopOf(o) {   // o: { v (km/h), m (kg), a (m/s²) }
+  const v = o.v / 3.6, E = 0.5 * o.m * v * v, front = PSI + (o.a / GRAV) * HCG / WB;
+  const Ef = E * front / 2, Er = E * (1 - front) / 2;
+  return { v, m: o.m, a: o.a, E, ts: v / o.a, d: v * v / (2 * o.a), Pmax: o.m * o.a * v, front, Ef, Er,
+    dTf: Ef / (MDF * C_IRON), dTr: Er / (MDR * C_IRON), Ff: o.m * o.a * front, Fr: o.m * o.a * (1 - front),
+    Nf: o.m * GRAV * front, Nr: o.m * GRAV * (1 - front) };
+}
+function stateAt(S, t) {   // speed, distance and share of the energy already turned into heat at time t
+  const tt = L.clamp(t, 0, S.ts), v = S.v - S.a * tt;
+  return { t: tt, v, x: S.v * tt - 0.5 * S.a * tt * tt, frac: 1 - (v / S.v) ** 2, P: S.m * S.a * v };
+}
+// side view: energy bar, car with front and rear discs, braking forces at the tyres
+function drawScene(cx, col, x0, y0, w, h, S, st, hl) {
+  const rgba = (c, a) => L.rgba(col(c), a);
+  const txt = (s, x, y, o) => { o = o || {}; cx.font = (o.bold ? "600 " : "") + (o.size || 11) + "px system-ui, sans-serif"; cx.fillStyle = col(o.color || "ink"); cx.textAlign = o.align || "center"; cx.textBaseline = "middle"; cx.fillText(s, x, y); };
+  cx.save(); cx.lineCap = "round";
+  // energy bar
+  const bx = x0 + 12, bw = Math.max(46, Math.min(70, w * 0.1)), bt = y0 + 34, bh = h - 70;
+  const keH = bh * (1 - st.frac), hf = bh * st.frac * S.front, hr = bh * st.frac * (1 - S.front);
+  cx.fillStyle = rgba("s1", 0.85); cx.fillRect(bx, bt + bh - keH, bw, keH);
+  cx.fillStyle = rgba("s2", 0.85); cx.fillRect(bx, bt, bw, hf);
+  cx.fillStyle = rgba("s3", 0.85); cx.fillRect(bx, bt + hf, bw, hr);
+  cx.strokeStyle = col("ink2"); cx.lineWidth = 1; cx.strokeRect(bx, bt, bw, bh);
+  txt("energy", bx + bw / 2, bt - 22, { bold: true, color: hl === 0 ? "s1" : "ink" });
+  txt(Math.round(S.E / 1000) + " kJ", bx + bw / 2, bt - 9, { color: "ink2" });
+  if (keH > 16) txt(Math.round(S.E * (1 - st.frac) / 1000), bx + bw / 2, bt + bh - keH / 2, { bold: true });
+  if (hf > 16) txt(Math.round(S.E * st.frac * S.front / 1000), bx + bw / 2, bt + hf / 2, { bold: true });
+  if (hr > 16) txt(Math.round(S.E * st.frac * (1 - S.front) / 1000), bx + bw / 2, bt + hf + hr / 2, { bold: true });
+  // road with dashes that move with the distance driven
+  const rx0 = bx + bw + 20, rx1 = x0 + w - 6, ry = y0 + h - 32;
+  cx.strokeStyle = col("ink2"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(rx0, ry); cx.lineTo(rx1, ry); cx.stroke();
+  const pxm = 9, off = (st.x * pxm) % 40;
+  cx.strokeStyle = rgba("ink2", 0.6); cx.lineWidth = 3;
+  for (let xx = rx1 + 40 - off; xx > rx0; xx -= 40) { const a = Math.max(rx0, xx - 18); if (xx > a) { cx.beginPath(); cx.moveTo(a, ry + 9); cx.lineTo(Math.min(xx, rx1), ry + 9); cx.stroke(); } }
+  // car body, pitched forward a little in proportion to the deceleration (exaggerated)
+  const cw = Math.min(rx1 - rx0 - 70, 330), cxm = (rx0 + rx1) / 2 + 10, wr = Math.max(17, Math.min(24, cw * 0.075));
+  const xr = cxm - cw * 0.33, xf = cxm + cw * 0.33, wy = ry - wr, braking = st.t > 0 && st.t < S.ts;
+  const pitch = braking ? S.a / GRAV * 0.035 : 0;
+  cx.save(); cx.translate(cxm, wy); cx.rotate(pitch);
+  const bl = -cw / 2, br = cw / 2, top = -wr * 3.0, belt = -wr * 1.9, bot = -wr * 0.35;
+  cx.beginPath(); cx.moveTo(bl, bot); cx.lineTo(bl, belt + 4); cx.lineTo(bl + cw * 0.2, belt - 2); cx.lineTo(bl + cw * 0.36, top); cx.lineTo(br - cw * 0.3, top); cx.lineTo(br - cw * 0.14, belt); cx.lineTo(br, belt + 6); cx.lineTo(br, bot); cx.closePath();
+  cx.fillStyle = rgba("ink2", 0.16); cx.fill(); cx.strokeStyle = col("ink2"); cx.lineWidth = 1.5; cx.stroke();
+  cx.restore();
+  // wheels with discs coloured by temperature
+  const tF = T_START + S.dTf * st.frac, tR = T_START + S.dTr * st.frac;
+  const wheel = (x, T, tone, label) => {
+    cx.beginPath(); cx.arc(x, wy, wr, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.globalAlpha = 0.75; cx.fill(); cx.globalAlpha = 1;
+    const heat = L.clamp((T - T_START) / 150, 0, 1);
+    cx.beginPath(); cx.arc(x, wy, wr * 0.62, 0, 2 * Math.PI); cx.fillStyle = col("surface"); cx.fill();
+    cx.beginPath(); cx.arc(x, wy, wr * 0.62, 0, 2 * Math.PI); cx.fillStyle = rgba("s8", 0.12 + 0.78 * heat); cx.fill();
+    cx.strokeStyle = col(tone); cx.lineWidth = 2.5; cx.stroke();
+    // spokes turn with the distance driven
+    const ang = st.x / 0.31;
+    cx.strokeStyle = rgba("ink", 0.5); cx.lineWidth = 1.5;
+    for (let k = 0; k < 3; k++) { const an = ang + k * 2.094; cx.beginPath(); cx.moveTo(x, wy); cx.lineTo(x + Math.cos(an) * wr * 0.55, wy + Math.sin(an) * wr * 0.55); cx.stroke(); }
+    txt(label + " disc " + Math.round(T) + " °C", x, wy - wr * 3.0 - 14, { bold: hl === 3, color: hl === 3 ? "s8" : tone });
+  };
+  wheel(xr, tR, "s3", "rear"); wheel(xf, tF, "s2", "front");
+  // braking forces at the contact patches, pointing back (the car drives to the right)
+  if (braking || hl === 2) {
+    const sc = cw * 0.4 / 20000;   // pixels per newton
+    const arrowL = (x, F, tone) => { const L1 = Math.max(10, F * sc); cx.strokeStyle = col(tone); cx.fillStyle = col(tone); cx.lineWidth = 4;
+      cx.beginPath(); cx.moveTo(x, ry); cx.lineTo(x - L1, ry); cx.stroke();
+      cx.beginPath(); cx.moveTo(x - L1 - 9, ry); cx.lineTo(x - L1 + 2, ry - 6); cx.lineTo(x - L1 + 2, ry + 6); cx.closePath(); cx.fill();
+      txt((F / 1000).toFixed(1) + " kN", x - L1 / 2, ry + 20, { color: tone, bold: hl === 2 }); };
+    arrowL(xr, S.Fr, "s3"); arrowL(xf, S.Ff, "s2");
+    txt("front axle brakes " + Math.round(S.front * 100) + " %, rear " + Math.round((1 - S.front) * 100) + " %", cxm, wy - wr * 3.0 - 34, { bold: hl === 2, color: hl === 2 ? "s2" : "ink2" });
+  }
+  // top line: speed and power now
+  txt(Math.round(st.v * 3.6) + " km/h", rx0 + 4, y0 + 12, { align: "left", bold: true, size: 13 });
+  txt(st.t < S.ts ? "braking power " + Math.round(st.P / 1000) + " kW" : "stopped after " + S.d.toFixed(0) + " m", rx0 + 74, y0 + 12, { align: "left", color: hl === 1 ? "s8" : "ink2", bold: hl === 1 });
+  cx.restore();
+  return { xr, xf, wy, wr };
+}
+const PS = new L.Plot("#scene", { height: 230, xlim: [0, 1], ylim: [0, 1] });
+const PE = new L.Plot("#en", { height: 200, xlim: [0, 4], ylim: [0, 600], pad: { l: 56, b: 32 } });
+const PT = new L.Plot("#tmp", { height: 170, xlim: [0, 4], ylim: [0, 100], pad: { l: 56, b: 32 } });
+const ui = L.controls("#ctl", {
+  v: { label: "speed at the start", min: 20, max: 200, step: 5, value: 100, fmt: (x) => x + " km/h (" + Math.round(x / 1.609) + " mph)" },
+  m: { label: "car mass", min: 1000, max: 2500, step: 50, value: 1500, fmt: (x) => x.toLocaleString("en") + " kg" },
+  a: { label: "deceleration", min: 1, max: 9.5, step: 0.1, value: 8, fmt: (x) => x.toFixed(1) + " m/s² (" + (x / GRAV).toFixed(2) + " g)" },
+  btns: { type: "buttons", items: [{ label: "▶ Stop", primary: true, id: "play" }] },
+}, () => { simT = null; draw(); });
+let simT = null;   // null = show the finished stop
+function draw() {
+  const S = stopOf(ui.v), t = simT === null ? S.ts : simT, st = stateAt(S, t);
+  PS.clear(); drawScene(PS.ctx, L.col, 0, 0, PS.W, PS.H, S, st, null);
+  const ts = L.linspace(0, S.ts, 80), sts = ts.map((u) => stateAt(S, u)), kJ = S.E / 1000;
+  PE.setLimits([0, S.ts * 1.02], [0, kJ * 1.08]);
+  PE.clear().axes({ xlabel: "time since the brakes went on (s)", ylabel: "energy (kJ)", grid: true });
+  PE.line(ts, sts.map((s) => kJ * (1 - s.frac)), { color: L.col("s1"), width: 2.5 });
+  PE.line(ts, sts.map((s) => kJ * s.frac * S.front), { color: L.col("s2"), width: 2.5 });
+  PE.line(ts, sts.map((s) => kJ * s.frac * (1 - S.front)), { color: L.col("s3"), width: 2.5 });
+  PE.vline(st.t, { color: L.col("ink2"), dash: [3, 3] });
+  const tmax = T_START + Math.max(S.dTf, 10) * 1.12;
+  PT.setLimits([0, S.ts * 1.02], [T_START - 2, tmax]);
+  PT.clear().axes({ xlabel: "time since the brakes went on (s)", ylabel: "disc temperature (°C)", grid: true });
+  PT.line(ts, sts.map((s) => T_START + S.dTf * s.frac), { color: L.col("s2"), width: 2.5 });
+  PT.line(ts, sts.map((s) => T_START + S.dTr * s.frac), { color: L.col("s3"), width: 2.5, dash: [6, 4] });
+  PT.vline(st.t, { color: L.col("ink2"), dash: [3, 3] });
+  L.readout("#ro", {
+    "kinetic energy": Math.round(S.E / 1000) + " kJ (" + Math.round(S.E / 3600) + " Wh)",
+    "stop": S.ts.toFixed(1) + " s over " + S.d.toFixed(1) + " m",
+    "braking power at the start": Math.round(S.Pmax / 1000) + " kW (" + Math.round(S.Pmax / 745.7) + " hp)",
+    "front axle's share": Math.round(S.front * 100) + " %",
+    "heat per front / rear disc": Math.round(S.Ef / 1000) + " / " + Math.round(S.Er / 1000) + " kJ",
+    "rise per front / rear disc": "+" + S.dTf.toFixed(0) + " / +" + S.dTr.toFixed(0) + " °C",
+  });
+}
+PS.ondraw = draw; PE.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "energy of motion left", color: L.col("s1"), kind: "line" }, { label: "heat in front brakes (disc temperature: solid)", color: L.col("s2"), kind: "line" }, { label: "heat in rear brakes (disc temperature: dashed)", color: L.col("s3"), kind: "line" }]);
+const loop = L.loop((dt) => {
+  const S = stopOf(ui.v), rate = Math.max(1, S.ts / 6);
+  if (simT === null) simT = 0;
+  simT = Math.min(S.ts, simT + dt * rate); draw();
+  if (simT >= S.ts) { simT = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Stop", "⏸ Pause"]);
+function init() { simT = null; }
+
+// mechanism flow: one hard stop of the default car
+(() => {
+  const S = stopOf({ v: 100, m: 1500, a: 8 });
+  const pic = (g, t, hl) => drawScene(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, S, stateAt(S, t), hl);
+  const steps = [
+    { how: 0, title: "A moving car stores energy", dur: 3.5, text: "1,500 kg at 100 km/h (27.8 m/s): $E = \\tfrac12 m v^2$ = " + Math.round(S.E / 1000) + " kJ, the blue bar. All of it must leave the car as heat to stop it.",
+      draw(g, p) { pic(g, 0, 0); } },
+    { how: 1, title: "Friction turns it into heat", dur: 4, text: "The pads clamp the discs. At 8 m/s² the braking power starts at $m a v$ = " + Math.round(S.Pmax / 1000) + " kW and falls as the car slows; in " + S.ts.toFixed(1) + " s the energy bar turns from blue to brake heat.",
+      draw(g, p) { pic(g, S.ts * g.seg(p, 0.05, 0.95), 1); } },
+    { how: 2, title: "The weight moves forward", dur: 4, text: "Braking pitches the car onto its nose: the front tyres now carry " + Math.round(S.front * 100) + " per cent of the weight, so the front brakes push back with " + (S.Ff / 1000).toFixed(1) + " kN, the rear with " + (S.Fr / 1000).toFixed(1) + " kN.",
+      draw(g, p) { pic(g, S.ts * 0.35, 2); } },
+    { how: 3, title: "The discs soak up the heat", dur: 4, text: "Each 9 kg front disc takes " + Math.round(S.Ef / 1000) + " kJ and warms by " + S.dTf.toFixed(0) + " °C; each 5 kg rear disc takes " + Math.round(S.Er / 1000) + " kJ, +" + S.dTr.toFixed(0) + " °C.",
+      draw(g, p) { pic(g, S.ts * (0.35 + 0.65 * g.seg(p, 0, 0.8)), 3); } },
+    { how: 4, title: "The air takes the heat away", dur: 4, text: "Stopped after " + S.d.toFixed(0) + " m. Over the next minutes the air carries the heat off the discs; a second hard stop before then starts from a hotter disc.",
+      draw(g, p) { const Lw = pic(g, S.ts, 4);
+        [Lw.xr, Lw.xf].forEach((x) => { for (let k = 0; k < 3; k++) { const u = (p * 2 + k / 3) % 1, y = Lw.wy - Lw.wr - 6 - 50 * u;
+          g.dot(x + (k - 1) * 10 + 4 * Math.sin(u * 9), y, 3.5, { tone: "s8", alpha: 1 - u }); } });
+        g.chip((Lw.xr + Lw.xf) / 2, Lw.wy - Lw.wr * 3.0 - 56, "heat leaves the discs into the air", { tone: "s8" }); } },
+  ];
+  L.flow({ title: "Watch one hard stop", steps, height: (w) => Math.max(260, Math.min(320, w * 0.48)) });
+})();
+init(); draw();
+</script>
+</body></html>

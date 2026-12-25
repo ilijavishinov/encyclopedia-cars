@@ -177,9 +177,9 @@
   G("load transfer|weight transfer", "The shift of load between the tyres when a car brakes, accelerates or corners: in a bend the outer tyres carry more and the inner ones less.", "weight-transfer");
   G("master cylinder|tandem master cylinder", "The cylinder at the pedal end of the brake system, where pistons pushed by the pedal turn force into fluid pressure; a tandem one has two pistons feeding two separate circuits.", "brake-hydraulics");
   G("brake booster|vacuum booster|brake servo", "A large round chamber between pedal and master cylinder that uses the pressure difference between engine vacuum and outside air (or an electric pump) to multiply the driver's force several times.", "brake-hydraulics");
-  G("brake caliper|caliper|floating caliper", "The clamp around a brake disc: fluid pressure pushes its piston or pistons, which press the pads onto both faces of the disc.", "brake-hydraulics");
-  G("brake pad", "A friction block that the caliper presses onto the disc; pads wear down and are replaced at services.", "brake-hydraulics");
-  G("brake disc|brake rotor|disc brake", "The steel disc that turns with the wheel and is squeezed by the pads; it turns the car's movement into heat.", "brake-hydraulics");
+  G("brake caliper|caliper|floating caliper", "The clamp around a brake disc: fluid pressure pushes its piston or pistons, which press the pads onto both faces of the disc.", "disc-brakes");
+  G("brake pad", "A friction block that the caliper presses onto the disc; pads wear down and are replaced at services.", "disc-brakes");
+  G("brake disc|brake rotor|disc brake", "The steel disc that turns with the wheel and is squeezed by the pads; it turns the car's movement into heat.", "disc-brakes");
   G("brake fluid", "The glycol-based liquid (DOT 3, 4 or 5.1) that carries the pressure to the brakes; it absorbs water over the years, which lowers its boiling point, so it is replaced about every two years.", "brake-hydraulics");
   G("dual-circuit brakes|dual circuit|diagonal split", "Brakes split into two independent hydraulic circuits (front and rear, or diagonally), so that a single leak still leaves half of the braking.", "brake-hydraulics");
   G("pedal ratio", "The lever ratio of the brake pedal: how many times larger the force on the pushrod is than the force of your foot (about 4).", "brake-hydraulics");
@@ -319,7 +319,7 @@
   G("Willans line", "The nearly straight-line relation between an engine's fuel use and its output power: fuel is needed for the output plus a roughly fixed amount for friction and pumping, so light loads are inefficient.", "energy-flow-sankey");
   G("tank-to-wheels efficiency|tank-to-wheels", "The share of the energy in the fuel (or taken from the charging plug) that ends up as work at the wheels; about 12–30 per cent for a petrol car depending on the drive cycle.", "energy-flow-sankey");
   G("well-to-wheels", "A comparison that also counts the energy lost in producing and delivering the fuel or electricity, not only the losses in the car.", "energy-flow-sankey");
-  G("regenerative braking|regen", "Braking by running the electric motor as a generator, which turns part of the car's motion back into electricity stored in the battery instead of brake heat.", "energy-flow-sankey");
+  G("regenerative braking|regen", "Braking by running the electric motor as a generator, which turns part of the car's motion back into electricity stored in the battery instead of brake heat.", "regenerative-braking");
   G("heating value|lower heating value", "The heat released by burning a fuel completely, without counting the heat in the water vapour: about 43 MJ per kg of petrol or diesel, 32 MJ per litre of petrol and 36 MJ per litre of diesel.", "energy-flow-sankey");
   G("drive cycle|driving cycle|test cycle", "A fixed speed-versus-time schedule driven on a test bench to measure consumption and emissions, such as the EPA city (FTP-75) and highway tests or Europe's WLTP.", "energy-flow-sankey");
   G("parasitic losses", "Energy an engine spends driving its own helpers, such as the water, oil and fuel pumps and the alternator.", "energy-flow-sankey");
@@ -417,10 +417,10 @@
   G("Ohm's law", "V = I·R: the current through a conductor is the voltage across it divided by its resistance.", "voltage-current-resistance");
   G("voltage drop", "The part of a circuit's voltage used up by one piece of it, such as a wire, a connector or a fuse: its resistance times the current.", "voltage-current-resistance");
   G("voltage-drop test", "A workshop check: with the circuit working, a voltmeter across one cable or connection shows how many volts it is wasting.", "voltage-current-resistance");
-  G("blade fuse|fuse", "A plug-in strip of metal in a plastic body that melts and opens the circuit when the current stays too high, protecting the wiring; colour-coded by rating (10 A red, 15 A blue, 20 A yellow).", "voltage-current-resistance");
+  G("blade fuse|fuse", "A plug-in strip of metal in a plastic body that melts and opens the circuit when the current stays too high, protecting the wiring; colour-coded by rating (10 A red, 15 A blue, 20 A yellow).", "wiring-fuses-relays");
   G("short circuit|short to ground", "An unintended path with almost no resistance, such as a chafed wire touching the body: the current becomes huge until a fuse blows.", "voltage-current-resistance");
   G("resistivity", "How strongly a material resists current, whatever its shape: 1.72 × 10⁻⁸ Ω·m for copper. A wire's resistance is resistivity times length divided by cross-section.", "voltage-current-resistance");
-  G("chassis ground|body ground|earth return|ground strap", "The car's metal body used as the return path of most circuits to the battery's negative terminal; a corroded ground strap adds resistance to every circuit that uses it.", "voltage-current-resistance");
+  G("chassis ground|body ground|earth return|ground strap", "The car's metal body used as the return path of most circuits to the battery's negative terminal; a corroded ground strap adds resistance to every circuit that uses it.", "wiring-fuses-relays");
   G("electromagnetic induction|Faraday's law|Faraday's law of induction|induced voltage", "A voltage appears in a coil whenever the magnetic flux through it changes; the faster the change and the more turns, the larger the voltage.", "magnetism-induction");
   G("magnetic flux", "The amount of magnetic field passing through an area, such as one turn of a coil; measured in webers (Wb = T·m²).", "magnetism-induction");
   G("Lenz's law", "The induced current always flows so as to oppose the change that produced it: the minus sign in Faraday's law.", "magnetism-induction");
@@ -585,6 +585,31 @@
   G("roll stiffness|roll stiffness distribution", "How hard an axle's springs and anti-roll bar resist the body's roll, in N·m per degree; the front-to-rear split decides which axle takes more of the load transfer in a bend.", "anti-roll-bars");
   G("rolling moment|roll moment", "The turning effect that leans a cornering car outwards: its mass times the sideways acceleration times the height of the centre of gravity.", "anti-roll-bars");
   G("drop link|anti-roll bar link|stabiliser link", "The short rod with a ball joint at each end that connects an end of the anti-roll bar to the suspension; worn ones knock over uneven roads.", "anti-roll-bars");
+
+  G("specific heat capacity|specific heat", "How much heat one kilogram of a material takes to warm by one degree: about 460 J/(kg·K) for the cast iron of brake discs, 4,186 J/(kg·K) for water.", "brakes-energy-heat");
+  G("electronic brake-force distribution|EBD|brake-force distribution|proportioning valve", "Holding back the rear brakes as the car brakes harder (by a valve, or today by the ABS unit), so that each axle brakes about in proportion to its load and the rear wheels never lock first.", "brakes-energy-heat");
+  G("braking power", "How fast the brakes turn the car's energy into heat: braking force times speed, largest at the start of a stop (over 300 kW in a hard stop from 100 km/h).", "brakes-energy-heat");
+
+  G("effective radius", "The radius at which a brake pad's friction acts on the disc, about the middle of the pad's rubbing band; braking torque is friction force times this radius.", "disc-brakes");
+  G("ventilated disc|vented disc", "A brake disc made of two rubbing plates joined by radial vanes, which pump air outwards and cool it much faster than a solid disc.", "disc-brakes");
+  G("drum brake|drum brakes", "A brake in which curved shoes press outwards on the inside of a drum turning with the wheel; still used at the rear of some small cars.", "disc-brakes");
+  G("wear indicator|pad wear indicator|pad-wear sensor", "A metal tab that squeals on the disc, or a wire that triggers a dashboard light, when a brake pad is nearly worn out.", "disc-brakes");
+  G("disc thickness variation|brake judder", "Uneven thickness of a brake disc by a few hundredths of a millimetre, felt as a pulsing pedal or a shaking steering wheel when braking; often blamed on \"warped discs\".", "disc-brakes");
+
+  G("brake fade", "The loss of braking when pads get too hot and their friction coefficient falls: the pedal stays firm but the car slows less, so the driver must push ever harder.", "brake-fade");
+  G("engine braking", "The slowing effect of an engine turning with the throttle closed, from its friction and from pumping air against the closed throttle; a lower gear spins it faster and makes it stronger.", "brake-fade");
+  G("hygroscopic", "Drawing water out of the air; glycol brake fluid is hygroscopic, which is why it slowly takes up water and must be changed.", "brake-fade");
+  G("wet boiling point|dry boiling point", "The boiling point of brake fluid when fresh (dry) and after it has taken up about 3.7 per cent water (wet): for DOT 4 at least 230 °C and 155 °C (FMVSS 116).", "brake-fade");
+
+  G("brake blending|blended braking", "Sharing one braking request between the regenerating motor and the friction brakes, so the driver feels a steady deceleration whatever the motor can take at that moment.", "regenerative-braking");
+  G("one-pedal driving", "Driving an electric car with strong regenerative braking as soon as the accelerator is lifted, so that in town the brake pedal is hardly needed.", "regenerative-braking");
+  G("brake-by-wire|brake by wire", "A brake system in which the pedal is mainly a sensor and an electric pump or motor makes the brake pressure; used in many hybrid and electric cars to blend friction and regenerative braking.", "regenerative-braking");
+
+  G("relay|relays", "A switch worked by an electromagnet: a small current through its coil (terminals 85 and 86) pulls its contacts closed (30 to 87), so a light switch can control a heavy current.", "wiring-fuses-relays");
+  G("wiring harness|wiring loom", "The bundles of wires, with their connectors, that run through a car to every electrical part; a few kilometres of wire in a modern car.", "wiring-fuses-relays");
+  G("ground point", "The place where a ground wire or strap is bolted to the car body; corrosion or a loose screw there adds resistance to every circuit that returns through it.", "wiring-fuses-relays");
+  G("fuse box", "The box, usually one in the cabin and one under the bonnet, that holds the car's fuses and often its relays; the lid or the handbook shows which fuse protects what.", "wiring-fuses-relays");
+  G("wire gauge|wire size|AWG", "The size of a wire's copper: given in mm² of cross-section in Europe, or as an AWG number in America, where a smaller number means a thicker wire (AWG 14 is about 2.1 mm²).", "wiring-fuses-relays");
 
   window.GLOSSARY = out;
 })();

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regenerative braking</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="regenerative-braking">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a trained professional</b>pro-only: hybrid and EV brake systems can pressurise themselves; servicing needs the maker's disable procedure. Many hybrid and electric cars brake by wire: an electric pump and a pressure store make the brake pressure, and the system can wake up and clamp the pads when a door opens or the car is unlocked, with enough force to injure a hand. The motor, the inverter and the orange cables carry 400 to 800 V direct current, which can kill, and the system can stay charged after it is switched off. This page explains how regenerative braking works and how to recognise problems; it gives no instructions for working on these systems. Warning signs to take to a qualified workshop: a red or yellow brake warning light, a message that regenerative braking is limited or the brake system needs service, a pedal that feels different from usual, or grinding and scraping from discs that have rusted because the friction brakes are so rarely used.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>An electric motor and an electric generator are the same machine. Feed current in and the shaft turns; turn the shaft and current comes out. So when the driver of an electric or hybrid car lifts off or presses the brake pedal, the car can let its moving wheels drive the motor and take current from it. Taking current makes the motor hard to turn, like a bicycle's dynamo pressed on the tyre, and that drag slows the car. Instead of becoming heat in the brake discs, part of the car's energy of motion goes back into the battery. The friction brakes are still there and step in, smoothly and automatically, whenever the motor cannot take all the braking: at high speed, in a hard stop, with a full or cold battery, and at the very end of the stop.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The driver asks for a deceleration with the pedal. The brake controller turns it into a braking force: 2 m/s² for an 1,800 kg car is 3.6 kN, of which air drag and rolling resistance already give about 0.45 kN.</li>
+    <li>The inverter makes the motor run as a generator: the wheels turn it, the current it sends back makes a magnetic drag on the rotor, and that drag slows the car.</li>
+    <li>The regenerative force is limited by the motor's power ($F \le P/v$, so it is weakest at high speed), by its torque, and by how much charge the battery can take. Whatever is missing, the friction brakes add.</li>
+    <li>The battery stores what comes back: about 85 per cent of the regenerative braking work, after the losses in motor, inverter and battery.</li>
+    <li>At walking pace the regeneration fades out and the friction brakes finish the stop and hold the car still.</li>
+    <li>In a gentle stop from 100 km/h about three quarters of the energy of motion goes back into the battery; in a hard stop most of it still becomes heat in the discs.</li>
+  </ol>
+</div>
+<h2>Braking that charges the battery</h2>
+<p>Electric trams and trains used their motors as brakes, feeding current back into the overhead line, long before cars did. In cars, regenerative braking became an everyday technology with the hybrids that followed Toyota's Prius of 1997, and today every hybrid and electric car has it. In town, where a car brakes every few hundred metres, it is the main reason electric and hybrid cars use so much less energy than petrol cars there (see <a href="../../13-aero-fuel-economy/energy-flow-sankey/index.html">where the fuel's energy goes</a>). The motor works as a generator through the same <a href="../../12-hybrid-electric/inverter/index.html">inverter</a> that drives it: by shifting the timing of its switching, the inverter makes the <a href="../../12-hybrid-electric/electric-motors/index.html">motor</a> produce braking torque instead of driving torque, and the current flows back to the battery. Many electric cars brake noticeably as soon as the driver lifts off the accelerator, enough to drive in town almost without touching the brake pedal ("one-pedal driving").</p>
+$$ F_\text{regen} \le \min\!\left(F_\text{torque},\ \frac{P_\text{motor}}{v},\ \frac{P_\text{battery}}{\eta\, v}\right) $$
+<span class="fx"><b>In words:</b> the regenerative braking force can be no larger than the smallest of three limits. The motor's torque sets a fixed largest force at the wheels, here 5.3 kN (0.3 g). Its power limit allows a force of power divided by speed, so at high speed only a small force is possible: 80 kW at 100 km/h (27.8 m/s) gives only 2.9 kN, at 50 km/h twice as much. And the battery can only take so much charging power, much less when it is nearly full or cold.<span class="sym">$F_\text{regen}$ — regenerative braking force at the wheels (N); $F_\text{torque}$ — largest force the motor's torque allows (N); $P_\text{motor}$ — the motor's power limit as a generator (W); $P_\text{battery}$ — the charging power the battery accepts (W); $\eta$ — efficiency from wheel to battery terminals (0.9 here); $v$ — speed (m/s)</span></span>
+$$ F_\text{friction} = m\,a - F_\text{road} - F_\text{regen}, \qquad E_\text{battery} = \eta_\text{total} \int F_\text{regen}\, v \, dt $$
+<span class="fx"><b>In words:</b> the friction brakes make up the rest of the braking force the driver asked for, after air drag, rolling resistance and regeneration. This is called blending, and the driver should not feel it: the controller keeps the total deceleration steady. The energy that reaches the battery is the regenerative force times the distance it acted over, times the efficiency of the whole chain.<span class="sym">$F_\text{friction}$ — force of the friction brakes (N); $m$ — mass (kg); $a$ — requested deceleration (m/s²); $F_\text{road}$ — air drag plus rolling resistance (N); $E_\text{battery}$ — energy stored (J; 1 kWh = 3.6 MJ); $\eta_\text{total}$ — wheel-to-stored-energy efficiency (0.9 × 0.95 = 0.855 here)</span></span>
+<h2>Why the friction brakes are still needed</h2>
+<p>Regeneration can never replace the friction brakes. It is too weak for an emergency stop: a hard stop asks for 8 to 10 m/s², several times what the motor can give, and only the friction brakes and the tyres' grip can deliver that (with <a href="../../08-brakes/abs/index.html">ABS</a> working on them). It brakes only the driven wheels, so carmakers limit it to keep the car stable on slippery roads. It fades out at walking pace, where the motor's voltage becomes too small, and it cannot hold a car still on a hill. And it depends on the battery: a full battery, after charging to 100 per cent at home, or a very cold one can take little or no charge, and then the car brakes with its discs alone until the battery has room. Because the friction brakes are used so little, their discs can rust; some cars apply them now and then on their own to keep them clean, and the discs and fluid still need regular checks. How the discs turn motion into heat is the subject of <a href="../../08-brakes/brakes-energy-heat/index.html">brakes turn motion into heat</a>.</p>
+<div class="callout"><b>Common misconception</b>"Regeneration recovers all the braking energy." Even in the best case the motor, inverter and battery lose about 15 per cent of it on the way in, and more on the way out again. And in a hard stop, at high speed or with a full battery, most of the energy still becomes heat in the discs. Regeneration pays off most in town, with many gentle stops from moderate speeds.</div>
+<p><b>About the model.</b> An 1,800 kg electric car with front-wheel drive ($C_d A$ = 0.60 m², rolling-resistance coefficient 0.010) stops at a constant requested deceleration. The motor as a generator gives at most 5.3 kN at the wheels (0.3 g) and at most the power set by the slider; the battery takes up to 150 kW of charge below 70 per cent state of charge, falling in a straight line to nothing at 100 per cent (real limits also fall in the cold, which the model leaves out). Regeneration fades out in a straight line between 15 and 5 km/h. From wheel to battery terminals 90 per cent of the regenerative work arrives, and the battery stores 95 per cent of that. The battery's charge level does not change noticeably during one stop and is held fixed. The friction brakes make up the difference exactly, with no delay.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (100 km/h, 2 m/s², battery at 50 per cent, 80 kW motor) and press ▶ Brake: above 90 km/h the motor's power limit holds regeneration back and the friction brakes add a little; then it is all regeneration down to 15 km/h. 0.148 kWh of the 0.193 kWh of motion reach the battery, 77 per cent, worth almost a kilometre of driving (0.93 km); drag and rolling took 9 per cent and the discs only 1 per cent.</li>
+  <li>Set the battery to 95 per cent: it accepts only 25 kW, so at 100 km/h regeneration gives just 1.0 kN and the discs take most of the work at high speed. The battery now gets 0.077 kWh, 40 per cent, and the discs turn 45 per cent into heat.</li>
+  <li>Back at 50 per cent, brake hard at 6 m/s²: regeneration is capped at 5.3 kN (and less at high speed), the friction brakes do 59 per cent of the work, and only 33 per cent of the energy comes back.</li>
+  <li>Give the motor 200 kW: at 2 m/s² the whole stop above 15 km/h is now regeneration, but the gain is tiny (77 per cent either way), because the power limit only mattered above 90 km/h. At 6 m/s² the share rises from 33 to 42 per cent, and now the 5.3 kN torque limit holds regeneration back.</li>
+</ul></div>
+<div class="refs">References: K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapter on regenerative braking systems; M. Ehsani, Y. Gao, S. Longo and K. Ebrahimi, "Modern Electric, Hybrid Electric, and Fuel Cell Vehicles" (3rd ed., CRC Press, 2018), chapter on regenerative braking; J. Larminie and J. Lowry, "Electric Vehicle Technology Explained" (2nd ed., Wiley, 2012); Robert Bosch GmbH, "Bosch Automotive Handbook" (Wiley), chapters on hybrid drives and braking systems.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="sys"></canvas></div>
+<div class="viz"><canvas id="frc"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const GRAV = 9.81, MASS = 1800, CDA = 0.60, RHO_AIR = 1.2, CR = 0.010, F_TORQUE = 5300, ETA_W = 0.90, ETA_B = 0.95, DT = 0.01;
+const battMax = (soc) => soc <= 70 ? 150000 : Math.max(0, 150000 * (100 - soc) / 30);   // W the battery accepts
+const lowFade = (v) => L.clamp((v * 3.6 - 5) / 10, 0, 1);                                 // 0 below 5 km/h, 1 above 15 km/h
+function forcesAt(o, v) {   // o: { a (m/s²), v0 (km/h), soc (%), pm (kW) }
+  const Froad = CR * MASS * GRAV + 0.5 * RHO_AIR * CDA * v * v, need = Math.max(0, MASS * o.a - Froad), vv = Math.max(v, 0.1);
+  const lim = { torque: F_TORQUE, "motor power": o.pm * 1000 / vv, battery: battMax(o.soc) / (ETA_W * vv) };
+  let which = "torque"; for (const k in lim) if (lim[k] < lim[which]) which = k;
+  const fade = lowFade(v), avail = lim[which] * fade;
+  if (fade < 1 && avail < need) which = "low speed";
+  const reg = Math.min(need, avail);
+  return { Froad: Math.min(Froad, MASS * o.a), need, avail, reg, fric: need - reg, which: reg >= need - 1e-6 && fade >= 1 ? "none" : which };
+}
+let cacheKey = "", cacheRun = null;
+function stopRun(o) {
+  const key = [o.a, o.v0, o.soc, o.pm].join(); if (key === cacheKey) return cacheRun;
+  const v0 = o.v0 / 3.6, ts = v0 / o.a, t = [], v = [], reg = [], fric = [], road = [], avail = [];
+  let Ereg = 0, Efric = 0, Eroad = 0;
+  for (let k = 0; ; k++) {
+    const tt = k * DT, vv = Math.max(0, v0 - o.a * tt), F = forcesAt(o, vv);
+    if (k % 10 === 0 || vv === 0) { t.push(tt); v.push(vv); reg.push(F.reg); fric.push(F.fric); road.push(F.Froad); avail.push(Math.min(F.avail, MASS * o.a * 1.3)); }
+    if (vv === 0) break;
+    const ds = vv * DT; Ereg += F.reg * ds; Efric += F.fric * ds; Eroad += F.Froad * ds;
+  }
+  const KE = 0.5 * MASS * v0 * v0, Ebatt = Ereg * ETA_W * ETA_B;
+  cacheKey = key; cacheRun = { t, v, reg, fric, road, avail, ts, KE, Ereg, Efric, Eroad, Ebatt, share: Ebatt / KE, dist: v0 * v0 / (2 * o.a) };
+  return cacheRun;
+}
+// wheel with disc and caliper, motor, inverter and battery; power arrows sized by what flows now; a stacked bar of the braking force
+function drawSys(cx, col, x0, y0, w, h, o, R, k, hl) {
+  const rgba = (c, a) => L.rgba(col(c), a), vv = R.v[k], F = forcesAt(o, vv);
+  const txt = (s, x, y, op) => { op = op || {}; cx.font = (op.bold ? "600 " : "") + (op.size || 11) + "px system-ui, sans-serif"; cx.fillStyle = col(op.color || "ink"); cx.textAlign = op.align || "center"; cx.textBaseline = "middle"; cx.fillText(s, x, y); };
+  const box = (x, y, bw, bh, tone, label, sub, on) => { cx.fillStyle = rgba(tone, on ? 0.35 : 0.14); cx.fillRect(x, y, bw, bh); cx.strokeStyle = col(on ? tone : "ink2"); cx.lineWidth = on ? 2.5 : 1; cx.strokeRect(x, y, bw, bh);
+    txt(label, x + bw / 2, y + bh / 2 - (sub ? 7 : 0), { bold: true }); if (sub) txt(sub, x + bw / 2, y + bh / 2 + 8, { color: "ink" }); };
+  const flowArrow = (xa, xb, y, P, tone, label) => { const lw = 2 + Math.min(12, P / 6000); cx.strokeStyle = rgba(tone, P > 50 ? 0.9 : 0.25); cx.lineWidth = lw; cx.beginPath(); cx.moveTo(xa, y); cx.lineTo(xb - 8, y); cx.stroke();
+    cx.fillStyle = rgba(tone, P > 50 ? 0.9 : 0.25); cx.beginPath(); cx.moveTo(xb, y); cx.lineTo(xb - 12, y - lw / 2 - 5); cx.lineTo(xb - 12, y + lw / 2 + 5); cx.closePath(); cx.fill();
+    txt(label, (xa + xb) / 2, y - lw / 2 - 10, { color: P > 50 ? tone : "ink2", bold: true }); };
+  cx.save();
+  const right = x0 + w - 92, cyy = y0 + h * 0.5, wr = Math.min(h * 0.3, 52), wx = x0 + 16 + wr;
+  // wheel with friction brake (disc glows with friction power)
+  const Pf = F.fric * vv, Pr = F.reg * vv, Pb = Pr * ETA_W;
+  cx.beginPath(); cx.arc(wx, cyy, wr, 0, 2 * Math.PI); cx.fillStyle = rgba("ink", 0.7); cx.fill();
+  cx.beginPath(); cx.arc(wx, cyy, wr * 0.62, 0, 2 * Math.PI); cx.fillStyle = col("surface"); cx.fill();
+  cx.beginPath(); cx.arc(wx, cyy, wr * 0.62, 0, 2 * Math.PI); cx.fillStyle = rgba("s8", 0.1 + 0.8 * L.clamp(Pf / 60000, 0, 1)); cx.fill(); cx.strokeStyle = col("ink2"); cx.lineWidth = 1; cx.stroke();
+  cx.fillStyle = col(hl === 2 || hl === 4 ? "s8" : "s4"); cx.fillRect(wx - 9, cyy - wr * 0.62 - 4, 18, 16);
+  txt(Math.round(vv * 3.6) + " km/h", wx, cyy + wr + 12, { bold: true });
+  txt("friction brake " + (Pf / 1000).toFixed(0) + " kW heat", wx, y0 + 10, { color: Pf > 50 ? "s8" : "ink2", bold: hl === 2 || hl === 4 });
+  // motor, inverter, battery in a row
+  const gap = (right - (wx + wr) - 30) / 3, bw = Math.max(64, gap * 0.62), bh = 46;
+  const mx = wx + wr + 22 + (gap - bw) * 0.2, ix = mx + gap + 4, bx = ix + gap + 4;
+  cx.strokeStyle = col("ink2"); cx.lineWidth = 4; cx.beginPath(); cx.moveTo(wx, cyy); cx.lineTo(mx, cyy); cx.stroke();
+  box(mx, cyy - bh / 2, bw, bh, "s1", "motor", Pr > 50 ? "as generator" : "", hl === 1);
+  box(ix, cyy - bh / 2, bw, bh, "s7", "inverter", "", hl === 1);
+  const socW = bw;
+  box(bx, cyy - bh / 2, socW, bh, "s3", "battery", o.soc + " % full", hl === 3);
+  cx.fillStyle = rgba("s3", 0.6); cx.fillRect(bx + 3, cyy + bh / 2 - 6, (socW - 6) * o.soc / 100, 3);
+  flowArrow(mx + bw, ix, cyy - bh / 2 - 14, Pr, "s3", (Pr / 1000).toFixed(0) + " kW");
+  flowArrow(ix + bw, bx, cyy - bh / 2 - 14, Pb, "s3", (Pb / 1000).toFixed(0) + " kW");
+  txt(F.which === "none" ? "regeneration: all of it" : "regeneration limited by " + F.which, (mx + bx + bw) / 2, cyy + bh / 2 + 18, { color: F.which === "none" ? "s3" : "s2", bold: hl === 2 || hl === 4 });
+  // stacked bar of the braking force now
+  const sx = right + 22, sw = 34, st = y0 + 24, sb = y0 + h - 22, Fmax = Math.max(MASS * o.a, 1000), sc = (sb - st) / Fmax;
+  let yy = sb;
+  [[F.Froad, "s7", "drag"], [F.reg, "s3", "regen"], [F.fric, "s8", "friction"]].forEach(([f, tone, name]) => { const hh = f * sc; if (hh < 0.5) return;
+    cx.fillStyle = rgba(tone, 0.85); cx.fillRect(sx, yy - hh, sw, hh); if (hh > 13) txt((f / 1000).toFixed(1), sx + sw / 2, yy - hh / 2, { bold: true }); yy -= hh; });
+  cx.strokeStyle = col("ink2"); cx.lineWidth = 1; cx.strokeRect(sx, st, sw, sb - st);
+  txt("force kN", sx + sw / 2, y0 + 10, { bold: hl === 0, color: hl === 0 ? "s1" : "ink" });
+  txt((MASS * o.a / 1000).toFixed(1) + " asked", sx + sw / 2, sb + 12, { color: "ink2" });
+  cx.restore();
+}
+const PS = new L.Plot("#sys", { height: 200, xlim: [0, 1], ylim: [0, 1] });
+const PF = new L.Plot("#frc", { height: 250, xlim: [0, 14], ylim: [0, 4], pad: { l: 52, b: 32, r: 10 } });
+const ui = L.controls("#ctl", {
+  a: { label: "requested deceleration", min: 0.5, max: 8, step: 0.1, value: 2, fmt: (x) => x.toFixed(1) + " m/s² (" + (x / GRAV).toFixed(2) + " g)" },
+  v0: { label: "speed at the start", min: 30, max: 150, step: 5, value: 100, fmt: (x) => x + " km/h (" + Math.round(x / 1.609) + " mph)" },
+  soc: { label: "battery state of charge", min: 10, max: 100, step: 1, value: 50, fmt: (x) => x + " %" },
+  pm: { label: "motor's power limit as a generator", min: 20, max: 200, step: 5, value: 80, fmt: (x) => x + " kW (" + Math.round(x * 1.341) + " hp)" },
+  btns: { type: "buttons", items: [{ label: "▶ Brake", primary: true, id: "play" }] },
+}, () => { simT = null; draw(); });
+let simT = null;
+function draw() {
+  const o = ui.v, R = stopRun(o), t = simT === null ? R.ts * 0.25 : simT, k = Math.min(R.t.length - 1, Math.round(t / (DT * 10)));
+  PS.clear(); drawSys(PS.ctx, L.col, 0, 0, PS.W, PS.H, o, R, k, null);
+  const kN = (a) => a.map((x) => x / 1000), road = kN(R.road), rr = R.road.map((x, i) => (x + R.reg[i]) / 1000), all = R.road.map((x, i) => (x + R.reg[i] + R.fric[i]) / 1000);
+  const ymax = MASS * o.a / 1000 * 1.25;
+  PF.setLimits([0, R.ts * 1.02], [0, ymax]);
+  PF.clear().axes({ xlabel: "time since braking began (s)", ylabel: "braking force (kN)", grid: true });
+  PF.band(R.t, all.map(() => 0), road, { color: L.col("s7"), alpha: 0.55 });
+  PF.band(R.t, road, rr, { color: L.col("s3"), alpha: 0.6 });
+  PF.band(R.t, rr, all, { color: L.col("s8"), alpha: 0.6 });
+  PF.line(R.t, R.avail.map((x, i) => Math.min(ymax, (x + R.road[i]) / 1000)), { color: L.col("s3"), width: 1.6, dash: [5, 4] });
+  PF.hline(MASS * o.a / 1000, { color: L.col("ink"), width: 1.5, dash: [2, 3] });
+  PF.vline(R.t[k], { color: L.col("ink2"), dash: [3, 3] });
+  PF.text(Math.round(R.v[k] * 3.6) + " km/h", R.t[k], ymax, { dy: 10, dx: 4, align: "left", size: 10.5, color: L.col("ink2") });
+  L.readout("#ro", {
+    "stop": R.ts.toFixed(1) + " s over " + R.dist.toFixed(0) + " m",
+    "energy of motion": (R.KE / 3.6e6).toFixed(3) + " kWh (" + Math.round(R.KE / 1000) + " kJ)",
+    "into the battery": (R.Ebatt / 3.6e6).toFixed(3) + " kWh (" + Math.round(R.share * 100) + " %)",
+    "heat in the friction brakes": Math.round(R.Efric / 1000) + " kJ (" + Math.round(R.Efric / R.KE * 100) + " %)",
+    "drag and rolling": Math.round(R.Eroad / 1000) + " kJ (" + Math.round(R.Eroad / R.KE * 100) + " %)",
+    "worth of driving (16 kWh/100 km)": (R.Ebatt / 3.6e6 / 0.16).toFixed(2) + " km",
+  });
+}
+PS.ondraw = draw; PF.ondraw = draw;
+L.legend("#leg", [{ label: "drag + rolling", color: L.col("s7"), kind: "box" }, { label: "regeneration", color: L.col("s3"), kind: "box" }, { label: "friction brakes", color: L.col("s8"), kind: "box" }, { label: "regeneration available", color: L.col("s3"), kind: "dash" }, { label: "force asked for", color: L.col("ink"), kind: "dash" }]);
+const loop = L.loop((dt) => {
+  const R = stopRun(ui.v); if (simT === null) simT = 0;
+  simT = Math.min(R.ts, simT + dt * Math.max(1, R.ts / 8)); draw();
+  if (simT >= R.ts) { simT = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Brake", "⏸ Pause"]);
+function init() { simT = null; }
+
+// mechanism flow: the default stop from 100 km/h
+(() => {
+  const o = { a: 2, v0: 100, soc: 50, pm: 80 }, R = stopRun(o), N = R.t.length - 1;
+  const kAtV = (kmh) => { let k = 0; while (k < N && R.v[k] * 3.6 > kmh) k++; return k; };
+  const F0 = forcesAt(o, R.v[0]), F60 = forcesAt(o, 60 / 3.6), k60 = kAtV(60), k10 = kAtV(10);
+  const pic = (g, k, hl, oo, RR) => drawSys(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, oo || o, RR || R, k, hl);
+  const o95 = Object.assign({}, o, { soc: 95 }), R95 = stopRun(o95), F95 = forcesAt(o95, R.v[0]);
+  const steps = [
+    { how: 0, title: "The driver asks for 2 m/s²", dur: 3.5, text: "The pedal asks for 2 m/s². For 1,800 kg that is 3.6 kN of braking force; at 100 km/h air drag and rolling resistance already give " + (F0.Froad / 1000).toFixed(2) + " kN.",
+      draw(g, p) { pic(g, 0, 0); } },
+    { how: 1, title: "The motor becomes a generator", dur: 4, text: "The inverter reverses the motor's job: the wheels now turn it, and the current it sends back drags on the rotor. At 60 km/h it brakes with " + (F60.reg / 1000).toFixed(1) + " kN and sends " + (F60.reg * 60 / 3.6 * ETA_W / 1000).toFixed(0) + " kW to the battery.",
+      draw(g, p) { pic(g, k60, 1); } },
+    { how: 2, title: "Too fast for the motor's power", dur: 4, text: "At 100 km/h the 80 kW limit allows only $P/v$ = " + (80000 / R.v[0] / 1000).toFixed(2) + " kN of regeneration, so the friction brakes add " + (F0.fric / 1000).toFixed(2) + " kN. With the battery 95 per cent full they would have to add " + (F95.fric / 1000).toFixed(1) + " kN.",
+      draw(g, p) { p < 0.55 ? pic(g, 0, 2) : pic(g, 0, 2, o95, R95); } },
+    { how: 3, title: "The battery stores the energy", dur: 4, text: "From 90 km/h down to 15 km/h the motor does all the braking. About 85 per cent of its work arrives in the battery.",
+      draw(g, p) { pic(g, Math.round(kAtV(90) + (kAtV(16) - kAtV(90)) * g.seg(p, 0, 0.9)), 3); } },
+    { how: 4, title: "The discs finish the stop", dur: 3.5, text: "Below 15 km/h regeneration fades out; by 5 km/h the friction brakes do it all, bring the car to rest and hold it still.",
+      draw(g, p) { pic(g, Math.round(k10 + (N - 1 - k10) * g.seg(p, 0, 0.9)), 4); } },
+    { how: 5, title: "Most of the energy comes back", dur: 4, text: "Of the " + Math.round(R.KE / 1000) + " kJ of motion, " + Math.round(R.Ebatt / 1000) + " kJ (" + (R.Ebatt / 3.6e6).toFixed(3) + " kWh, " + Math.round(R.share * 100) + " per cent) are back in the battery; the discs turned only " + Math.round(R.Efric / 1000) + " kJ into heat.",
+      draw(g, p) { pic(g, kAtV(40), 5); g.chip(g.W * 0.42, g.H - 16, Math.round(R.share * 100) + " % back in the battery", { tone: "s3" }); } },
+  ];
+  L.flow({ title: "Watch an electric car brake", steps, height: (w) => Math.max(220, Math.min(260, w * 0.38)) });
+})();
+init(); draw();
+</script>
+</body></html>

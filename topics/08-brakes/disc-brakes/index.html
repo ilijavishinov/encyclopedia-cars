@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disc brakes &amp; pads</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="disc-brakes">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Squealing, grinding or a pulsing pedal means worn pads or discs: have them checked before metal reaches metal. A high-pitched squeal when braking is often the pads' metal wear indicator touching the disc; a grinding or scraping noise means the friction material may be gone and the steel backing plate is cutting into the disc, which brakes poorly and can overheat. A pedal or steering wheel that pulses or shakes under braking usually means a disc of uneven thickness. A car that pulls to one side, a burning smell or one wheel much hotter than the others can mean a sticking caliper. The brake warning light, or a pad-wear light, needs a garage visit soon. What an owner can safely do: look through the wheel spokes at the pads' thickness and listen; never drive with brakes that grind.</div>
+<div class="callout pro"><b>Job for a qualified mechanic</b>Changing pads and discs, freeing a sticking caliper and anything that opens the hydraulic system are safety-critical work: a pad fitted wrongly or a caliper bolt left loose can take the brakes away. This page explains how a disc brake works and how to recognise its problems; it is not a guide to repairing it. Ask the mechanic to measure the pad thickness and the disc thickness against the minimum stamped on the disc, and whether the discs need replacing with the pads.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A disc brake works like a hand squeezing a spinning plate between finger and thumb. The plate is an iron disc bolted to the wheel hub, so it turns with the wheel. The hand is the caliper, a clamp that sits astride the disc and does not turn. When you brake, fluid pressure pushes the caliper's piston, which squeezes a pad of friction material onto each face of the disc. Friction drags on the disc in the opposite direction to its spin, and because that drag acts some distance from the centre, it makes a twisting effect, a torque, that slows the wheel. The pads stay put and the disc carries the heat away with it, out into the air.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Brake-fluid pressure pushes the caliper's piston against the inner pad; the floating caliper slides on its pins and pulls the outer pad onto the other face: both faces are clamped with the same force, here 10 kN.</li>
+    <li>Friction on each face drags against the disc's spin with $\mu F$: 0.4 × 10 kN = 4 kN per face.</li>
+    <li>That drag acts at the pads' effective radius, here 123 mm, on two faces: the braking torque is $T = 2\,\mu\,F\,r_\text{eff}$ = 984 N·m.</li>
+    <li>The tyre turns the torque into a force on the road, $T / r$: 3.2 kN at each front wheel; with the rear brakes helping, the car slows at 6 m/s².</li>
+    <li>All the energy of the stop becomes heat at the rubbing faces and soaks into the disc's iron: each 9 kg front disc warms by about 50 °C per stop from 100 km/h.</li>
+    <li>Between stops the air flowing over the disc, and through its vanes, carries the heat away; stop after stop, the disc settles at a higher temperature.</li>
+  </ol>
+</div>
+<h2>From a 1902 patent to every car</h2>
+<p>Frederick W. Lanchester, an English engineer and car maker, patented a disc brake in 1902, but with the friction materials of the time it was noisy and wore fast, and cars kept using drum brakes, in which shoes press outwards inside a drum turning with the wheel, for another half century. Discs came back by way of aircraft and racing: Jaguar won the 1953 Le Mans 24 Hours with Dunlop disc brakes on its C-type, braking later and harder than its rivals lap after lap, and in 1955 the Citroën DS brought front discs to a car made in large numbers. A disc has decisive advantages over a drum. Its rubbing faces lie open to the air, so it cools quickly; it throws off water and dirt by spinning; and when it gets hot it expands towards the pads instead of away from them, so it fades far less than a drum, whose drum swells away from its shoes. Today nearly every car has discs at the front, most at all four wheels, with drums surviving mainly at the rear of small cars, where they also serve as a simple parking brake.</p>
+$$ T = 2\, \mu\, F\, r_\text{eff} $$
+<span class="fx"><b>In words:</b> the braking torque of one disc is the friction coefficient times the clamping force, times the radius at which the pads rub, times two because both faces are rubbed. With μ = 0.4, a clamp of 10 kN and an effective radius of 123 mm, one front disc brakes with 984 N·m. A bigger disc brakes harder with the same clamp, because the friction acts further out: that is why sporty cars have large wheels, to make room for large discs.<span class="sym">$T$ — braking torque of one disc (N·m); $\mu$ — friction coefficient between pad and disc (about 0.35–0.5 for road pads); $F$ — clamping force on each pad (N); $r_\text{eff}$ — effective radius, about the middle of the pad's rubbing band (m)</span></span>
+$$ F_\text{road} = \frac{T}{r_\text{tyre}} $$
+<span class="fx"><b>In words:</b> the wheel is a lever: the disc's torque at the axle becomes a force where the tyre meets the road, smaller the bigger the tyre. 984 N·m on a tyre of 0.31 m rolling radius pushes back on the road with 3.2 kN. The tyre can only pass this force on while it grips; beyond about 1 g on a dry road the wheel would lock, and that is the job of <a href="../../08-brakes/abs/index.html">ABS</a>.<span class="sym">$F_\text{road}$ — braking force of one wheel at the road (N); $r_\text{tyre}$ — rolling radius of the tyre (m)</span></span>
+$$ \Delta T_\text{stop} = \frac{Q}{m_\text{disc}\, c}, \qquad \tau = \frac{m_\text{disc}\, c}{h A} $$
+<span class="fx"><b>In words:</b> the first formula says how much one stop warms the disc: its share of the stop's energy divided by the disc's mass times the specific heat of cast iron. The second says how quickly it cools afterwards: the time constant is the heat the disc holds per degree divided by how much heat the air takes away per degree. A heavy disc warms less per stop but also cools more slowly; a disc with more surface, or more air flowing over it, cools faster. After one time constant, about two thirds of the extra temperature has gone.<span class="sym">$\Delta T_\text{stop}$ — rise per stop (K); $Q$ — heat into one disc per stop (J); $m_\text{disc}$ — mass of the disc (kg); $c$ — specific heat of cast iron (about 460 J/(kg·K)); $\tau$ — cooling time constant (s); $hA$ — heat the air carries away per second and per degree of temperature difference (W/K; about 30 W/K for a 300 mm vented disc at 100 km/h)</span></span>
+<h2>What is inside a disc brake</h2>
+<p>Most cars use a <b>floating caliper</b>: a single piston on the inner side, and a caliper body that slides on two greased pins so that it pulls the outer pad on as hard as the piston pushes the inner one. Sports and heavy cars often use <b>fixed calipers</b> with pistons on both sides. Front discs are usually <b>ventilated</b>: two rubbing plates joined by radial vanes, which pump air from the hub outwards like a fan and cool the disc much faster than a solid one. The pads are a friction material, a mix of fibres, metals, fillers and a resin binder, bonded to a steel backing plate. New pads have about 10 to 12 mm of friction material; they are worn out at about 2 to 3 mm, and many have a metal tab or an electric sensor that warns before then. Discs wear too: each has a minimum thickness stamped on it. The friction coefficient of road pads is about 0.35 to 0.5, and it stays fairly steady only up to a few hundred degrees: beyond that, the pads fade (see <a href="../../08-brakes/brake-fade/index.html">brake fade</a>).</p>
+<div class="callout"><b>Common misconception</b>"Warped discs" cause the pulsing pedal. Discs rarely bend; what pulses is a disc whose thickness has become uneven by a few hundredths of a millimetre, from uneven pad deposits or wear after a disc has run slightly out of true. Each time the thicker part passes the pads, the pistons are pushed back and the pedal and steering wheel twitch.</div>
+<p>How the clamping force is made, from the pedal through the booster and master cylinder to the caliper piston, is the subject of <a href="../../08-brakes/brake-hydraulics/index.html">brake hydraulics</a>; where the energy of a stop comes from and why the front brakes do most of the work, of <a href="../../08-brakes/brakes-energy-heat/index.html">brakes turn motion into heat</a>.</p>
+<p><b>About the model.</b> One front corner of a 1,500 kg car. The pads' rubbing band is 54 mm tall and reaches the disc's edge, so the effective radius is the disc radius minus 27 mm; the tyre's rolling radius is 0.31 m. The rear brakes are taken to help so that each axle brakes in proportion to its load at that deceleration (58 per cent of the weight on the front at rest, centre of gravity 0.55 m high, wheelbase 2.70 m), and the deceleration is capped at 9.5 m/s², the tyres' grip on a dry road. The test: 10 stops from 100 km/h, one every 45 seconds, accelerating back at 2 m/s² and cruising at 100 km/h in between. All the heat goes into the disc (in reality about a tenth goes into the pad), the disc is one lump at a single temperature, and its cooling grows with the speed and the disc's area: about 30 W/K for a 300 mm disc at 100 km/h and 4 W/K standing still, plus radiation. The friction coefficient is held constant: real pads lose some of it when very hot.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (10 kN clamp, μ = 0.40, 300 mm disc, 9 kg): 984 N·m of torque per front disc, 3.2 kN at each front tyre and 6.0 m/s² (0.61 g) for the car. Press ▶ Run 10 stops: each stop adds about 50 °C, the air takes away about two thirds of it before the next, and after 10 stops the disc peaks at about 210 °C.</li>
+  <li>Change only the disc diameter from 300 to 360 mm: the effective radius grows from 123 to 153 mm and the torque by 24 per cent, to 1,224 N·m, with the same clamp. The car now stops at 7.2 m/s², and the bigger disc, with more surface to cool, peaks at only 172 °C after 10 stops.</li>
+  <li>Back at 300 mm, swap the pads for a grippier compound, μ = 0.50: the torque rises by a quarter to 1,230 N·m, as much as the bigger disc gave, without any extra pressure. But the disc is still the small one, and it peaks at 219 °C.</li>
+  <li>Make the disc lighter, 5 kg instead of 9: each stop now warms it by about 89 °C instead of 49 °C. It also cools faster (time constant 77 s instead of 138 s), so after 10 stops it peaks at 241 °C instead of 212 °C.</li>
+</ul></div>
+<div class="refs">References: F. W. Lanchester, British patent for a disc brake (1902); R. Limpert, "Brake Design and Safety" (3rd ed., SAE International, 2011), chapters on disc brakes, brake torque and brake temperatures; K. Reif (ed.), "Brakes, Brake Control and Driver Assistance Systems" (Bosch Professional Automotive Information, Springer Vieweg, 2014), chapter on wheel brakes; Robert Bosch GmbH, "Bosch Automotive Handbook" (Wiley), chapter on braking systems; R. C. Dante, "Handbook of Friction Materials and their Applications" (Woodhead, 2016).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="disc"></canvas></div>
+<div class="viz"><canvas id="tmp"></canvas></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const GRAV = 9.81, MASS = 1500, PSI = 0.58, CHI = 0.55 / 2.70, R_TYRE = 0.31, C_IRON = 460, PAD_H = 0.054, AMAX = 9.5;
+const V0 = 100 / 3.6, NSTOP = 10, CYCLE = 45, A_UP = 2, T_AIR = 20, T_START = 40, EPS = 0.55, SIGMA = 5.67e-8, DT = 0.1;
+function brakeOf(o) {   // o: { F (kN), mu, D (mm), md (kg) }
+  const reff = o.D / 2000 - PAD_H / 2, T = 2 * o.mu * o.F * 1000 * reff, Fw = T / R_TYRE;
+  let a = 6; for (let k = 0; k < 30; k++) a = Math.min(AMAX, 2 * Fw / (MASS * (PSI + CHI * a / GRAV)));
+  const front = PSI + CHI * a / GRAV, Q = front * 0.5 * MASS * V0 * V0 / 2;
+  return { reff, T, Fw, a, front, limited: 2 * Fw / (MASS * front) > AMAX + 1e-9, Q, dT: Q / (o.md * C_IRON), dist: V0 * V0 / (2 * a), fFace: o.mu * o.F * 1000 };
+}
+const hA = (v, D) => (4 + 26 * Math.pow(v / V0, 0.8)) * (D / 300) ** 2;   // W/K, convection
+const aRad = (D) => 2 * Math.PI * ((D / 2000) ** 2 - (D / 2000 - 0.07) ** 2);
+let cacheKey = "", cacheRun = null;
+function runStops(o) {   // the 10-stop test: arrays of time, speed and disc temperature
+  const key = [o.F, o.mu, o.D, o.md].join(); if (key === cacheKey) return cacheRun;
+  const B = brakeOf(o), ts = V0 / B.a, cyc = Math.max(CYCLE, ts + V0 / A_UP + 2), tEnd = NSTOP * cyc + 60;
+  const t = [], v = [], T = []; let temp = T_START, peak = T_START, peakAt = 0;
+  for (let k = 0; k * DT <= tEnd; k++) {
+    const tt = k * DT, n = Math.floor(tt / cyc), u = tt - n * cyc;
+    let sp, Pin = 0;
+    if (n >= NSTOP) sp = V0; else if (u < ts) { sp = V0 - B.a * u; Pin = B.front * MASS * B.a * sp / 2; }
+    else if (u < ts + V0 / A_UP) sp = A_UP * (u - ts); else sp = V0;
+    const Tk = temp + 273.15, Pout = hA(sp, o.D) * (temp - T_AIR) + EPS * SIGMA * aRad(o.D) * (Tk ** 4 - (T_AIR + 273.15) ** 4);
+    t.push(tt); v.push(sp); T.push(temp);
+    if (temp > peak) { peak = temp; peakAt = tt; }
+    temp += (Pin - Pout) * DT / (o.md * C_IRON);
+  }
+  cacheKey = key; cacheRun = { t, v, T, peak, peakAt, ts, cyc, tEnd, tau100: o.md * C_IRON / hA(V0, o.D) };
+  return cacheRun;
+}
+// front view of the disc with pad and caliper, plus a cut through the caliper
+function drawDisc(cx, col, x0, y0, w, h, o, B, st, hl) {
+  const rgba = (c, a) => L.rgba(col(c), a);
+  const txt = (s, x, y, op) => { op = op || {}; cx.font = (op.bold ? "600 " : "") + (op.size || 11) + "px system-ui, sans-serif"; cx.textAlign = op.align || "center"; cx.textBaseline = "middle";
+    if (op.bg) { const tw = cx.measureText(s).width, xl = op.align === "left" ? x : op.align === "right" ? x - tw : x - tw / 2; cx.fillStyle = rgba("surface", 0.85); cx.fillRect(xl - 3, y - 8, tw + 6, 16); }
+    cx.fillStyle = col(op.color || "ink"); cx.fillText(s, x, y); };
+  const arrow = (xa, ya, xb, yb, c, lw) => { cx.strokeStyle = col(c); cx.fillStyle = col(c); cx.lineWidth = lw; cx.beginPath(); cx.moveTo(xa, ya); cx.lineTo(xb, yb); cx.stroke();
+    const an = Math.atan2(yb - ya, xb - xa); cx.beginPath(); cx.moveTo(xb + 3 * Math.cos(an), yb + 3 * Math.sin(an)); cx.lineTo(xb - 10 * Math.cos(an - 0.45), yb - 10 * Math.sin(an - 0.45)); cx.lineTo(xb - 10 * Math.cos(an + 0.45), yb - 10 * Math.sin(an + 0.45)); cx.closePath(); cx.fill(); };
+  cx.save(); cx.lineCap = "round";
+  const split = x0 + w * 0.6, Rmax = Math.min(h * 0.4, (split - x0) * 0.4), m = Rmax / 0.19;   // px per metre (0.19 m = biggest disc radius)
+  const ccx = x0 + (split - x0) * 0.5, ccy = y0 + h * 0.54, Ro = m * o.D / 2000, Ri = m * (o.D / 2000 - 0.07), Re = m * B.reff;
+  const heat = L.clamp((st.T - T_AIR) / 400, 0, 1);
+  // disc friction ring, coloured by temperature
+  cx.beginPath(); cx.arc(ccx, ccy, Ro, 0, 2 * Math.PI); cx.arc(ccx, ccy, Ri, 0, 2 * Math.PI, true); cx.fillStyle = rgba("ink2", 0.3); cx.fill();
+  cx.beginPath(); cx.arc(ccx, ccy, Ro, 0, 2 * Math.PI); cx.arc(ccx, ccy, Ri, 0, 2 * Math.PI, true); cx.fillStyle = rgba("s8", 0.85 * heat); cx.fill();
+  cx.strokeStyle = col(hl === 4 ? "s8" : "ink2"); cx.lineWidth = hl === 4 ? 2.5 : 1.5; cx.beginPath(); cx.arc(ccx, ccy, Ro, 0, 2 * Math.PI); cx.stroke();
+  // hat and wheel bolts
+  cx.beginPath(); cx.arc(ccx, ccy, Ri * 0.92, 0, 2 * Math.PI); cx.fillStyle = rgba("ink2", 0.18); cx.fill(); cx.strokeStyle = col("ink2"); cx.lineWidth = 1; cx.stroke();
+  for (let k = 0; k < 5; k++) { const an = st.ang + k * 2 * Math.PI / 5; cx.beginPath(); cx.arc(ccx + Math.cos(an) * Ri * 0.55, ccy + Math.sin(an) * Ri * 0.55, Math.max(2.5, Ri * 0.08), 0, 2 * Math.PI); cx.fillStyle = col("ink2"); cx.fill(); }
+  // slots that show the disc turning (clockwise: the car drives to the right)
+  cx.strokeStyle = rgba("ink", 0.45); cx.lineWidth = 2;
+  for (let k = 0; k < 8; k++) { const an = st.ang + k * Math.PI / 4; cx.beginPath(); cx.moveTo(ccx + Math.cos(an) * (Ri + 4), ccy + Math.sin(an) * (Ri + 4)); cx.lineTo(ccx + Math.cos(an + 0.25) * (Ro - 4), ccy + Math.sin(an + 0.25) * (Ro - 4)); cx.stroke(); }
+  // caliper body and pad at the top of the disc
+  const pa = 0.42, aTop = -Math.PI / 2;
+  cx.beginPath(); cx.arc(ccx, ccy, Ro + 8, aTop - pa - 0.12, aTop + pa + 0.12); cx.arc(ccx, ccy, Ro - m * PAD_H - 8, aTop + pa + 0.12, aTop - pa - 0.12, true); cx.closePath();
+  cx.fillStyle = rgba("ink2", 0.35); cx.fill(); cx.strokeStyle = col(hl === 0 ? "s1" : "ink2"); cx.lineWidth = hl === 0 ? 2.5 : 1; cx.stroke();
+  cx.beginPath(); cx.arc(ccx, ccy, Ro - 1, aTop - pa, aTop + pa); cx.arc(ccx, ccy, Ro - m * PAD_H, aTop + pa, aTop - pa, true); cx.closePath();
+  cx.fillStyle = rgba("s4", 0.55 + 0.4 * st.clamp); cx.fill(); cx.strokeStyle = col("s4"); cx.lineWidth = 1.5; cx.stroke();
+  txt("caliper and pad", ccx, ccy - Ro - 20, { color: hl === 0 ? "s1" : "ink2", bold: hl === 0 });
+  // effective radius
+  const px = ccx, py = ccy - Re;
+  cx.setLineDash([4, 3]); cx.strokeStyle = col(hl === 2 ? "s7" : "ink2"); cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(ccx, ccy); cx.lineTo(px, py); cx.stroke(); cx.setLineDash([]);
+  txt("r_eff " + Math.round(B.reff * 1000) + " mm", ccx + 6, ccy - Re * 0.62, { align: "left", color: hl === 2 ? "s7" : "ink", bold: hl === 2, bg: true });
+  // friction drag on the disc (to the left, against the clockwise spin)
+  if (st.clamp > 0.01) {
+    const Lf = 18 + 40 * Math.min(1, B.fFace / 8000) * st.clamp;
+    arrow(px + 4, py, px - Lf, py, "s2", 3.5);
+    txt("μF = " + (B.fFace / 1000).toFixed(1) + " kN per face", px - Lf - 6, py - 14, { align: "right", color: "s2", bold: hl === 1, bg: true });
+    // torque: curved arrow, anticlockwise, round the hat
+    const ra = Ri * 0.92 + 6, a0 = Math.PI * 0.15, a1 = Math.PI * 0.15 + 1.6 * st.clamp;
+    cx.strokeStyle = col("s7"); cx.lineWidth = hl === 2 ? 4 : 3; cx.beginPath(); cx.arc(ccx, ccy, ra, -a0, -a1, true); cx.stroke();
+    const ex = ccx + Math.cos(-a1) * ra, ey = ccy + Math.sin(-a1) * ra, tg = -a1 - Math.PI / 2;
+    cx.fillStyle = col("s7"); cx.beginPath(); cx.moveTo(ex + 9 * Math.cos(tg), ey + 9 * Math.sin(tg)); cx.lineTo(ex + 6 * Math.cos(tg + 2.2), ey + 6 * Math.sin(tg + 2.2)); cx.lineTo(ex + 6 * Math.cos(tg - 2.2), ey + 6 * Math.sin(tg - 2.2)); cx.closePath(); cx.fill();
+    txt("T = " + Math.round(B.T * st.clamp) + " N·m", ccx + ra * 0.72 + 4, ccy + ra * 0.72 + 6, { align: "left", color: "s7", bold: hl === 2, bg: true });
+  }
+  // the road force under the disc
+  if (hl === 3) { const yb = ccy + Ro + 18; arrow(ccx + 30, yb, ccx - 40, yb, "s3", 4); txt("road force " + (B.Fw / 1000).toFixed(1) + " kN", ccx, yb + 16, { color: "s3", bold: true }); }
+  txt(Math.round(st.T) + " °C", ccx, ccy, { bold: true, size: 13, color: hl === 4 || hl === 5 ? "s8" : "ink" });
+  txt("disc Ø " + o.D + " mm, " + o.md + " kg", x0 + 6, y0 + 12, { color: "ink2", align: "left" });
+  // cut through the floating caliper (right part)
+  const sx0 = split + 10, sx1 = x0 + w - 8, scx = (sx0 + sx1) / 2, sy0 = y0 + 40, sy1 = y0 + h - 34, thick = Math.max(14, (sx1 - sx0) * 0.13);
+  const gap = 5 * (1 - st.clamp), padW = Math.max(9, thick * 0.6), back = 4;
+  txt("cut through the caliper", scx, y0 + 12, { color: "ink2", bold: true });
+  // disc edge (vented: two plates with vanes)
+  cx.fillStyle = rgba("ink2", 0.35); cx.fillRect(scx - thick / 2, sy0 + 10, thick, sy1 - sy0 - 10);
+  cx.fillStyle = rgba("s8", 0.85 * heat); cx.fillRect(scx - thick / 2, sy0 + 10, thick, sy1 - sy0 - 10);
+  cx.fillStyle = col("surface"); for (let yy = sy0 + 20; yy < sy1 - 6; yy += 14) cx.fillRect(scx - thick * 0.18, yy, thick * 0.36, 7);
+  txt("disc", scx, sy1 + 12, { color: "ink2" });
+  const padTop = sy0 + 14, padBot = padTop + (sy1 - sy0) * 0.45;
+  const xiL = scx + thick / 2 + gap, xoR = scx - thick / 2 - gap;   // inner pad left face, outer pad right face
+  cx.fillStyle = rgba("s4", 0.9); cx.fillRect(xiL, padTop, padW, padBot - padTop); cx.fillRect(xoR - padW, padTop, padW, padBot - padTop);
+  cx.fillStyle = col("ink2"); cx.fillRect(xiL + padW, padTop - 2, back, padBot - padTop + 4); cx.fillRect(xoR - padW - back, padTop - 2, back, padBot - padTop + 4);
+  // caliper body: bore with piston on the inner side, fingers on the outer side
+  const bx1 = xiL + padW + back, bodyR = Math.min(sx1, bx1 + 34), fx = xoR - padW - back;
+  cx.fillStyle = rgba("s1", 0.25 + 0.6 * st.clamp); cx.fillRect(bx1 + 14, padTop + 6, bodyR - bx1 - 20, padBot - padTop - 12);
+  cx.fillStyle = col("ink2"); cx.fillRect(bx1, padTop + 8, 14, padBot - padTop - 16);
+  cx.strokeStyle = col(hl === 0 ? "s1" : "ink"); cx.lineWidth = hl === 0 ? 3 : 2;
+  cx.beginPath(); cx.moveTo(fx, padBot); cx.lineTo(fx - 10, padBot); cx.lineTo(fx - 10, sy0); cx.lineTo(bodyR, sy0); cx.lineTo(bodyR, padBot); cx.lineTo(bx1 + 10, padBot); cx.stroke();
+  if (st.clamp > 0.01) {
+    const La = 10 + 18 * st.clamp; arrow(bodyR + La + 4, (padTop + padBot) / 2, bodyR + 2, (padTop + padBot) / 2, "s1", 3);
+    arrow(fx - 10 - La - 6, padBot + 14, fx - 12, padBot + 14, "s1", 3);
+    txt("clamp F = " + (o.F * st.clamp).toFixed(0) + " kN", bodyR + 4, padBot + 28, { color: "s1", bold: hl === 0, align: "right", bg: true });
+  }
+  txt("piston", bodyR + 4, padBot + 12, { color: "ink2", align: "right" });
+  txt("pads", xoR - padW - back - 14, (padTop + padBot) / 2, { color: "s4", bold: true, align: "right" });
+  cx.restore();
+}
+const PD = new L.Plot("#disc", { height: 300, xlim: [0, 1], ylim: [0, 1] });
+const PT = new L.Plot("#tmp", { height: 220, xlim: [0, 500], ylim: [0, 300], pad: { l: 56, b: 32, r: 12 } });
+const ui = L.controls("#ctl", {
+  F: { label: "clamp force per pad", min: 3, max: 25, step: 0.5, value: 10, fmt: (x) => x.toFixed(1) + " kN" },
+  mu: { label: "pad friction coefficient μ", min: 0.25, max: 0.55, step: 0.01, value: 0.4, fmt: (x) => x.toFixed(2) },
+  D: { label: "disc diameter", min: 240, max: 380, step: 10, value: 300, fmt: (x) => x + " mm" },
+  md: { label: "disc mass", min: 4, max: 16, step: 0.5, value: 9, fmt: (x) => x + " kg" },
+  btns: { type: "buttons", items: [{ label: "▶ Run 10 stops", primary: true, id: "play" }] },
+}, () => { simT = null; draw(); });
+let simT = null, ang = 0;
+function draw() {
+  const o = ui.v, B = brakeOf(o), Rn = runStops(o), t = simT === null ? Rn.tEnd : simT, k = Math.min(Rn.t.length - 1, Math.round(t / DT));
+  const v = Rn.v[k], braking = k < Rn.t.length && Math.floor(t / Rn.cyc) < NSTOP && (t - Math.floor(t / Rn.cyc) * Rn.cyc) < Rn.ts;
+  PD.clear(); drawDisc(PD.ctx, L.col, 0, 0, PD.W, PD.H, o, B, { T: Rn.T[k], ang, clamp: simT === null || braking ? 1 : 0 }, null);
+  const ymax = Math.max(150, Math.ceil(Rn.peak / 50) * 50 + 50);
+  PT.setLimits([0, Rn.tEnd], [0, ymax]);
+  PT.clear().axes({ xlabel: "time (s), a stop from 100 km/h every " + Math.round(Rn.cyc) + " s", ylabel: "disc temperature (°C)", grid: true });
+  const vs = Rn.v.map((x) => x / V0 * ymax * 0.25);
+  PT.area(Rn.t, vs, { color: L.col("s1"), alpha: 0.18 });
+  PT.line(Rn.t, Rn.T, { color: L.col("s8"), width: 2.5 });
+  PT.dot(Rn.peakAt, Rn.peak, { r: 5, color: L.col("s8") });
+  PT.text("peak " + Math.round(Rn.peak) + " °C", Rn.peakAt, Rn.peak, { dy: -12, size: 11, color: L.col("ink") });
+  if (simT !== null) { PT.vline(t, { color: L.col("ink2"), dash: [3, 3] }); PT.dot(t, Rn.T[k], { r: 5, color: L.col("s2") }); }
+  L.readout("#ro", {
+    "brake torque per front disc": Math.round(B.T).toLocaleString("en") + " N·m (" + Math.round(B.T / 1.356) + " lb·ft)",
+    "force at each front tyre": (B.Fw / 1000).toFixed(2) + " kN",
+    "car's deceleration": B.a.toFixed(1) + " m/s² (" + (B.a / GRAV).toFixed(2) + " g)" + (B.limited ? ", tyre limit" : ""),
+    "stop from 100 km/h": B.dist.toFixed(0) + " m",
+    "rise per stop": "+" + B.dT.toFixed(0) + " °C",
+    "peak after 10 stops": Math.round(Rn.peak) + " °C",
+    "cooling time constant at 100 km/h": Math.round(Rn.tau100) + " s",
+  });
+}
+PD.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "disc temperature", color: L.col("s8"), kind: "line" }, { label: "car speed (0–100 km/h, not to scale)", color: L.col("s1"), kind: "box" }, { label: "now", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => {
+  const Rn = runStops(ui.v); if (simT === null) simT = 0;
+  simT = Math.min(Rn.tEnd, simT + dt * Rn.tEnd / 10);
+  const k = Math.min(Rn.t.length - 1, Math.round(simT / DT)); ang += dt * Rn.v[k] / R_TYRE * 0.15;
+  draw(); if (simT >= Rn.tEnd) { simT = null; draw(); return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Run 10 stops", "⏸ Pause"]);
+function init() { simT = null; }
+
+// mechanism flow: one stop of the default brake, then the cooling between stops
+(() => {
+  const o = { F: 10, mu: 0.4, D: 300, md: 9 }, B = brakeOf(o), Rn = runStops(o);
+  const at = (t) => Rn.T[Math.min(Rn.T.length - 1, Math.round(t / DT))];
+  const pic = (g, st, hl) => drawDisc(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, o, B, st, hl);
+  const steps = [
+    { how: 0, title: "The caliper clamps the disc", dur: 3.5, text: "Fluid pressure pushes the piston onto the inner pad; the floating caliper slides on its pins and pulls the outer pad on just as hard: 10 kN on each face.",
+      draw(g, p) { pic(g, { T: T_START, ang: p * 2, clamp: g.seg(p, 0.1, 0.7) }, 0); } },
+    { how: 1, title: "Friction drags on both faces", dur: 3.5, text: "The disc keeps turning under the pads. Friction pulls back on each face with $\\mu F$ = 0.4 × 10 kN = " + (B.fFace / 1000).toFixed(1) + " kN, against the spin.",
+      draw(g, p) { pic(g, { T: T_START, ang: p * 1.5, clamp: 1 }, 1); } },
+    { how: 2, title: "Drag times radius makes torque", dur: 4, text: "The drag acts " + Math.round(B.reff * 1000) + " mm from the centre on two faces: $T = 2 \\mu F r_\\text{eff}$ = " + Math.round(B.T) + " N·m, slowing the wheel.",
+      draw(g, p) { pic(g, { T: T_START, ang: p * 1.2, clamp: g.seg(p, 0, 0.6) }, 2); } },
+    { how: 3, title: "The tyre pushes on the road", dur: 3.5, text: "On a 0.31 m tyre, " + Math.round(B.T) + " N·m becomes " + (B.Fw / 1000).toFixed(1) + " kN against the road. With both front brakes and the rear ones helping, the 1,500 kg car slows at " + B.a.toFixed(1) + " m/s².",
+      draw(g, p) { pic(g, { T: T_START, ang: p, clamp: 1 }, 3); } },
+    { how: 4, title: "The disc soaks up the heat", dur: 4, text: "One stop from 100 km/h puts " + Math.round(B.Q / 1000) + " kJ into each front disc: its 9 kg of iron warm from " + T_START + " to " + Math.round(at(Rn.ts)) + " °C.",
+      draw(g, p) { pic(g, { T: at(Rn.ts * g.seg(p, 0, 0.8)), ang: p * 1.5 * (1 - p), clamp: 1 }, 4); } },
+    { how: 5, title: "The air cools it, but not fully", dur: 4.5, text: "In the 45 s to the next stop the air takes the disc down to " + Math.round(at(Rn.cyc - DT)) + " °C. The next stop starts warmer, and after 10 stops the disc peaks at " + Math.round(Rn.peak) + " °C.",
+      draw(g, p) { const t = Rn.ts + (Rn.cyc - Rn.ts) * g.seg(p, 0, 0.5), t2 = p > 0.55 ? Rn.ts + (Rn.peakAt - Rn.ts) * g.seg(p, 0.55, 1) : t;
+        pic(g, { T: at(p > 0.55 ? t2 : t), ang: p * 6, clamp: 0 }, 5); g.chip(g.W * 0.3, g.H - 26, p > 0.55 ? "stop " + Math.min(10, 1 + Math.floor(t2 / Rn.cyc)) + " of 10" : "cooling between stops", { tone: "s8" }); } },
+  ];
+  L.flow({ title: "Watch the disc brake work", steps, height: (w) => Math.max(280, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>
