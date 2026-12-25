@@ -88,12 +88,12 @@ Shock absorbers (dampers) | a damper forces oil through valves to turn motion in
 Suspension types | solid axles, MacPherson struts, double wishbones, multi-links and twist beams trade cost, space and how well they keep the tyre upright as the wheel moves | suspension-types
 Rack-and-pinion steering | the steering wheel turns a pinion that slides a toothed rack and tie rods to swing the wheels, and the steering ratio sets the turns from lock to lock | rack-and-pinion
 Power steering: hydraulic & electric | a torsion bar senses how hard you twist and a hydraulic valve or electric motor adds assist, more when parking and less at speed | power-steering
-Ackermann steering geometry | in a turn the inside wheel must steer more than the outside one so both roll around the same centre, and angled steering arms do this approximately
-Camber | tilting the wheel in at the top changes how the contact patch is loaded; a little negative camber helps cornering, too much wears the inner edge
-Caster & trail | tilting the steering axis back puts the contact patch behind it, like a shopping-trolley wheel, so the wheels self-centre and the car runs straight
-Toe & thrust angle | wheels pointing slightly in or out change straight-line stability and scrub the tyres, and a misaligned rear axle makes the car crab with the steering wheel off-centre
+Ackermann steering geometry | in a turn the inside wheel must steer more than the outside one so both roll around the same centre, and angled steering arms do this approximately | ackermann-steering
+Camber | tilting the wheel in at the top changes how the contact patch is loaded; a little negative camber helps cornering, too much wears the inner edge | camber
+Caster & trail | tilting the steering axis back puts the contact patch behind it, like a shopping-trolley wheel, so the wheels self-centre and the car runs straight | caster-trail
+Toe & thrust angle | wheels pointing slightly in or out change straight-line stability and scrub the tyres, and a misaligned rear axle makes the car crab with the steering wheel off-centre | toe-thrust-angle
 Understeer & oversteer | if the front tyres need more slip angle than the rears the car runs wide (understeer); if the rears need more, the tail swings out (oversteer) | understeer-oversteer
-Anti-roll bars & body roll | a bar twisted between left and right wheels resists body roll, and the front-to-rear stiffness split decides which end runs out of grip first
+Anti-roll bars & body roll | a bar twisted between left and right wheels resists body roll, and the front-to-rear stiffness split decides which end runs out of grip first | anti-roll-bars
 Adaptive & active suspension | air springs level the car, electronic dampers change stiffness in milliseconds and skyhook control damps the body against the sky instead of the road
 
 ## Brakes

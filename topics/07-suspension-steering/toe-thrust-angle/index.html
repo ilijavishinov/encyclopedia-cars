@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toe &amp; thrust angle</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="toe-thrust-angle">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand with your toes turned slightly inwards and walk: every step drags your feet a little sideways. Car wheels can be set the same way. Seen from above, the two wheels of an axle can point slightly towards each other at the front (toe-in) or away from each other (toe-out). A few tenths of a degree are normal and deliberate, but every tenth drags the tyres sideways over the road. The rear wheels have a second job: they decide which way the back of the car pushes. If the rear axle points slightly to one side, the car tries to drive in a circle, and the driver has to hold the steering wheel a little off-centre to go straight.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Toe is the angle, seen from above, between each wheel and the car's centreline: toe-in when the fronts of an axle's wheels point towards each other, toe-out when they point apart. Settings are a few tenths of a degree, about a millimetre or two.</li>
+    <li>Driving straight, each toed wheel runs at a small slip angle: its tyre is dragged sideways all the time, and the two wheels of the axle push against each other.</li>
+    <li>On the road the wheels are pushed and pulled on their rubber mounts by rolling drag and driving force, which changes their toe; the static setting is chosen so that they run nearly parallel on the move.</li>
+    <li>The rear wheels set the thrust line, the direction in which the rear axle pushes. If it is not along the centreline, the angle between them is the thrust angle, and with the steering held straight the car drives in a circle.</li>
+    <li>To go straight the driver steers by the thrust angle: the steering wheel sits off-centre and the car runs slightly sideways, crabbing. An alignment corrects the rear toe or sets the front toe to the thrust line.</li>
+  </ol>
+</div>
+<h2>Small angles, measured in millimetres</h2>
+<p>Toe has been set on cars since the beginning, first with a measuring bar between the tyres, today with cameras or lasers on an alignment rig. Workshops quote it either in degrees or as the difference, in millimetres, between the distances across the front and the back of the wheels; with tyres about 0.58 m across, 1 mm is close to 0.1°. Typical settings for a modern car are a total toe of about 0° to +0.3° at the front and +0.1° to +0.4° at the rear (toe-in), with a tolerance of about a tenth of a degree. The thrust angle should be close to zero, within about ±0.2°. Toe changes as the suspension moves too (called bump steer and roll steer), which engineers design in on purpose: see <a href="../../07-suspension-steering/suspension-types/index.html">suspension types</a>.</p>
+$$ \alpha = \tfrac{1}{2}\,\text{toe}_\text{total}, \qquad s = 1000\,\sin\alpha $$
+<span class="fx"><b>In words:</b> with the car driving straight, each wheel of an evenly set axle points half the total toe away from the direction of travel, so each tyre runs at that slip angle and is dragged sideways by the sine of the angle for every metre it rolls. A total toe of 0.3° means 0.15° per wheel: 2.6 m sideways for every kilometre.<span class="sym">$\alpha$ — slip angle of each wheel (degrees); $\text{toe}_\text{total}$ — the angle between the two wheels of an axle, positive for toe-in (degrees); $s$ — sideways drag per kilometre driven (m)</span></span>
+$$ F_y = C_\alpha\,\alpha, \qquad \frac{W}{s} = F_y \sin\alpha $$
+<span class="fx"><b>In words:</b> the tyre answers the slip angle with a sideways force, growing in proportion to the angle (see <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a>); the two forces of an axle cancel, so the car still runs straight. The work spent dragging the tread sideways is the force times the sideways part of each metre. It is small in energy, but it is all spent as sliding in the tread, which wears it: a typical sign is a feathered edge on the tread blocks, sharp on one side and rounded on the other.<span class="sym">$F_y$ — sideways force on one tyre (N); $C_\alpha$ — cornering stiffness (about 52 kN/rad for a front tyre of this car, 42 kN/rad for a rear); $W/s$ — scrub work per metre driven (J/m)</span></span>
+<h2>Why not just zero?</h2>
+<p>Static toe is set for the wheels as they run on the road. Rolling drag pulls each undriven wheel backwards, and its rubber mounts give a little, which turns the front of the wheel outwards: towards toe-out. Driven front wheels are pulled forwards and go the other way. So many rear-wheel-drive cars get a little toe-in at the front, many front-wheel-drive cars nearly zero. Toe also changes the feel: front toe-in is usually set for a calm straight-line feel, while toe-out sharpens turn-in at the price of a car that wanders. At the rear, toe-in steadies the car and toe-out makes it nervous, so rear axles are always set and designed to stay at or towards toe-in.</p>
+$$ \theta = \tfrac{1}{2}\left(\text{toe}_\text{right} - \text{toe}_\text{left}\right), \qquad R = \frac{L + K v^2}{\theta} $$
+<span class="fx"><b>In words:</b> the thrust angle is the direction the rear axle points, the average of the two rear wheels' directions: zero when both have the same toe. A rear axle that points 0.3° to the left acts like rear-wheel steering. With the steering wheel held at its centre the car drives in a circle whose radius is the wheelbase (plus the understeer term at speed) divided by the thrust angle: 0.3° gives about 1 km at 100 km/h, enough to move the car 4.9 m sideways in 100 m. To go straight, the driver has to steer the front wheels by the same angle, which through a 15:1 steering means 4.5° off-centre at the steering wheel.<span class="sym">$\theta$ — thrust angle (radians in the formula, degrees in the lab; positive = the rear axle points left); $\text{toe}_\text{left}$, $\text{toe}_\text{right}$ — individual toe-in of each rear wheel; $R$ — radius of the circle with the steering held centred (m); $L$ — wheelbase (m); $K$ — understeer gradient (rad per m/s²); $v$ — speed (m/s)</span></span>
+<div class="callout"><b>Common misconception</b>"An off-centre steering wheel means the steering wheel is on the wrong spline." Occasionally, but more often it is the alignment: a thrust angle at the rear, or front toe set unevenly left and right. Taking the steering wheel off and refitting it hides the symptom and leaves the car crabbing and scrubbing.</div>
+<div class="callout pro"><b>Job for a workshop with an alignment rig</b>Toe and thrust angle are measured to a few hundredths of a degree on an alignment rig, with the car on a level surface, the steering centred and the tyres at the right pressures; toe is adjusted at the tie rods and, on many rear axles, with eccentric bolts. This page explains what the angles do; it is not a guide to setting them, and "string alignments" at home cannot measure the thrust angle. Ask for an alignment check after new tyres, steering or suspension parts, or a hard knock against a kerb, and whenever you see a steering wheel that is off-centre on a straight road, a car that pulls to one side, or tyres worn on one edge or with feathered tread blocks. A good workshop gives you a printout of the values before and after.</div>
+<p><b>About the model.</b> The 1,500 kg car of the neighbouring pages (58 per cent on the front, 2.65 m wheelbase, 15:1 steering, understeer gradient 2° per g) driving straight at 100 km/h. Each wheel's slip angle is its toe angle relative to the direction the car is travelling; the tyres are linear (52 kN/rad at the front, 42 kN/rad at the rear, from 50 kN/rad at 4 kN growing as load$^{0.7}$, as on the slip-angle page). Toe is set evenly left and right at the front; the thrust angle tilts both rear wheels the same way. The drift with the steering held centred uses the steady circle in the formula above. Rubber mounts, bump steer and road camber are left out. In the top view all toe and thrust angles are drawn ten times larger.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (front +0.2°, that is 2.0 mm of toe-in, rear +0.3°, no thrust angle): each front tyre runs at 0.10° and pushes against its partner with 91 N; each rear tyre at 0.15° with 109 N, dragged 2.62 m sideways per kilometre. All four together spend 0.89 kJ per kilometre scrubbing, and the steering wheel is centred.</li>
+  <li>Set the front toe to +0.6° (or toe-out, −0.6°: the scrub is the same): the front tyres are dragged 5.24 m per kilometre with 274 N, and the scrub work of the four tyres rises to 3.44 kJ per kilometre. Three times the toe gives each front tyre nine times the scrub work (1.43 against 0.16 J per metre): it grows with the square of the angle.</li>
+  <li>Back at the defaults, set the thrust angle to +0.3°: the scrub does not change, but the steering wheel has to be held 4.5° to the left, the body crabs 0.3° and the rear wheels run 14 mm to one side of the front tracks. Untick "driver steers": the car curves right on a 1.03 km circle and is 4.9 m off its lane after 100 m, 19.6 m after 200 m (press ▶ Drive 200 m).</li>
+  <li>A thrust angle of 0.1°, inside a typical tolerance, needs only 1.5° at the steering wheel and drifts 1.6 m in 100 m: hard to notice. At 0.6° it is 9.0° and 9.8 m: the kind of offset drivers complain about after hitting a kerb.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapters on steering and suspension (toe, compliance steer); J. Reimpell, H. Stoll and J. W. Betzler, "The Automotive Chassis: Engineering Principles" (2nd ed., Butterworth-Heinemann, 2001), chapter on wheel alignment (toe, thrust angle, typical values); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), chapter on suspension geometry (toe effects on stability); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), wheel alignment.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="top"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const DEG = Math.PI / 180, M = 1500, G = 9.81, FRONT = 0.58, LB = 2.65, TRK = 1.55, N = 15, KUS = 2 * DEG / G, V = 100 / 3.6, EXA = 10, TYD = 0.58;
+const ca = (Fz) => 50000 * Math.pow(Fz / 4000, 0.7), CF = ca(M * G * FRONT / 2), CR = ca(M * G * (1 - FRONT) / 2);
+// state driving straight: tf, tr = total toe (deg, + = in), th = thrust angle (deg, + = rear axle points left)
+function align(tf, tr, th) {
+  const wheels = [   // steering angles relative to the body (deg, + = points left) and cornering stiffness
+    { k: "front left", d: -tf / 2, C: CF }, { k: "front right", d: tf / 2, C: CF },
+    { k: "rear left", d: -tr / 2 + th, C: CR }, { k: "rear right", d: tr / 2 + th, C: CR }];
+  // corrected driving: the body points −th from the road, the front wheels are steered +th; every wheel's slip is its toe about its axle's mean
+  const ws = wheels.map((w, j) => { const a = (j < 2 ? w.d : w.d - th) * DEG, F = w.C * a; return Object.assign(w, { a, F, side: 1000 * Math.abs(Math.sin(a)), work: Math.abs(F * Math.sin(a)) }); });
+  const drag = L.sum(ws.map((w) => w.work)), R = th !== 0 ? (LB + KUS * V * V) / (Math.abs(th) * DEG) : Infinity;
+  const drift = (x) => isFinite(R) ? Math.sign(th) * -1 * (R - Math.sqrt(Math.max(0, R * R - x * x))) : 0;   // + = to the left; a left-pointing rear axle turns the car right
+  return { tf, tr, th, ws, drag, R, drift, sw: N * th, crab: th, track: LB * Math.sin(Math.abs(th) * DEG) };
+}
+const PT = new L.Plot("#top", { height: 330, xlim: [0, 1], ylim: [0, 1] });
+const PC = new L.Plot("#c", { height: 220, xlim: [0, 200], ylim: [-10, 10], pad: { l: 48, b: 34 } });
+const f2 = (v) => (v > 0.0049 ? "+" : v < -0.0049 ? "−" : "") + Math.abs(v).toFixed(2) + "°";
+const ui = L.controls("#ctl", {
+  tf: { label: "front total toe (+ = toe-in)", min: -1, max: 1, step: 0.05, value: 0.2, fmt: (v) => f2(v) + " (" + (v * DEG * TYD * 1000).toFixed(1) + " mm)" },
+  tr: { label: "rear total toe (+ = toe-in)", min: -1, max: 1, step: 0.05, value: 0.3, fmt: (v) => f2(v) + " (" + (v * DEG * TYD * 1000).toFixed(1) + " mm)" },
+  th: { label: "rear thrust angle (+ = rear axle points left)", min: -0.6, max: 0.6, step: 0.05, value: 0, fmt: f2 },
+  fix: { type: "check", label: "driver steers to go straight", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Drive 200 m", primary: true, id: "play" }] },
+}, () => draw());
+let dist = 200;
+// top view of the car; angles ×EXA; mode "fix": body crabbed, front wheels steered, travel straight up; else: steering centred
+function scene(cx, col, x0, y0, w, h, st, o = {}) {
+  const hl = o.hl, fix = o.fix !== false, text = (t, x, y, c, al, b, sz) => { cx.font = (b ? "bold " : "") + (sz || 11.5) + "px sans-serif"; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.lineWidth = 3; cx.strokeStyle = col("surface"); cx.strokeText(t, x, y); cx.fillStyle = c; cx.fillText(t, x, y); };
+  const s = Math.min((w * 0.55) / 3.2, (h - 40) / 4.6), ox = x0 + w * 0.34, oy = y0 + h * 0.5 + 0.2 * s, yaw = (fix ? -st.th : (o.yaw || 0)) * EXA * DEG;
+  const B = (x, y) => { const c = Math.cos(yaw), sn = Math.sin(yaw); return [ox + (x * c - y * sn) * s, oy - (x * sn + y * c) * s]; };   // body → screen; yaw + = turned left
+  const ln = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  cx.save();
+  // lane lines
+  [-1.75, 1.75].forEach((x) => ln([[ox + x * s, y0 + 4], [ox + x * s, y0 + h - 4]], col("grid"), 2, [12, 10]));
+  // body: rear axle at y = −LB/2, front at +LB/2
+  const body = [[-0.88, -LB / 2 - 0.8], [0.88, -LB / 2 - 0.8], [0.88, LB / 2 + 0.85], [-0.88, LB / 2 + 0.85]].map(([x, y]) => B(x, y));
+  cx.beginPath(); body.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.closePath(); cx.fillStyle = col("s1"); cx.globalAlpha = 0.12; cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = col("s1"); cx.lineWidth = 1.5; cx.stroke();
+  ln([B(0, -LB / 2 - 1.1), B(0, LB / 2 + 1.3)], col("ink2"), 1, [4, 4]);
+  // thrust line from the middle of the rear axle
+  const ta = st.th * EXA * DEG; ln([B(0, -LB / 2), B(-Math.sin(ta) * 4.2, -LB / 2 + Math.cos(ta) * 4.2)], col(hl === 3 ? "s8" : "s7"), hl === 3 ? 3 : 2);
+  // wheels
+  st.ws.forEach((wh, j) => {
+    const xw = (j % 2 ? 1 : -1) * TRK / 2, yw = j < 2 ? LB / 2 : -LB / 2, d = (wh.d + (j < 2 && fix ? st.th : 0)) * EXA * DEG;
+    const pts = [[-0.1, 0.32], [0.1, 0.32], [0.1, -0.32], [-0.1, -0.32]].map(([u, v]) => B(xw + u * Math.cos(d) - v * Math.sin(d), yw + u * Math.sin(d) + v * Math.cos(d)));
+    cx.beginPath(); pts.forEach(([p, q], k) => k ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.closePath(); cx.fillStyle = col("ink"); cx.globalAlpha = hl === 0 ? 0.8 : 0.6; cx.fill(); cx.globalAlpha = 1;
+    // scrub force on the tyre (sideways, in the tyre's frame)
+    if (Math.abs(wh.F) > 5 && o.forces !== false) { const k = Math.min(1.3, Math.abs(wh.F) / 220) * Math.sign(wh.F), [px, py] = B(xw, yw), [qx, qy] = B(xw - k * 0.9 * Math.cos(d), yw - k * 0.9 * Math.sin(d)); ln([[px, py], [qx, qy]], col("s5"), hl === 1 ? 3.5 : 2.5); cx.beginPath(); cx.arc(qx, qy, 3, 0, 2 * Math.PI); cx.fillStyle = col("s5"); cx.fill(); }
+    const lx = xw + (j % 2 ? 0.55 : -0.55); const [tx, ty] = B(lx, yw);
+    const tv = j % 2 ? wh.d : -wh.d; text(Math.abs(tv).toFixed(2) + "°" + (Math.abs(tv) < 0.005 ? "" : tv > 0 ? " in" : " out"), tx, ty, col("ink"), j % 2 ? "left" : "right", false, 11);
+  });
+  // travel direction
+  const bendR = fix || Math.abs(st.th) < 1e-6 ? 0 : Math.sign(st.th) * 0.7 * s, path = L.linspace(0, 1, 21).map((u) => [ox + 2.3 * s + bendR * u * u, oy + 1.2 * s - 2.4 * s * u]);
+  ln(path, col(fix ? "s3" : "s8"), 2.5); { const [ax, ay] = path[20], [bx, by] = path[18], an = Math.atan2(ay - by, ax - bx); cx.beginPath(); cx.moveTo(ax + 8 * Math.cos(an), ay + 8 * Math.sin(an)); cx.lineTo(ax + 5 * Math.cos(an + 1.57), ay + 5 * Math.sin(an + 1.57)); cx.lineTo(ax + 5 * Math.cos(an - 1.57), ay + 5 * Math.sin(an - 1.57)); cx.closePath(); cx.fillStyle = col(fix ? "s3" : "s8"); cx.fill(); }
+  text(fix ? "travel" : Math.abs(st.th) < 1e-6 ? "travel" : "car turns " + (st.th > 0 ? "right" : "left"), ox + 2.3 * s + bendR, oy - 1.2 * s - 18, col(fix ? "s3" : "s8"), "center", false, 11);
+  // steering wheel (real angle)
+  const swx = x0 + w - 70, swy = y0 + 52, r = 26, sa = (fix ? st.sw : 0) * DEG;
+  cx.beginPath(); cx.arc(swx, swy, r, 0, 2 * Math.PI); cx.strokeStyle = col(hl === 4 ? "s2" : "ink"); cx.lineWidth = 5; cx.stroke();
+  [0, 2 * Math.PI / 3, 4 * Math.PI / 3].forEach((b) => { const a = -Math.PI / 2 - sa + b; ln([[swx, swy], [swx + Math.cos(a) * r, swy + Math.sin(a) * r]], col("ink2"), 2.5); });
+  text("steering wheel " + (fix && Math.abs(st.sw) > 0.05 ? Math.abs(st.sw).toFixed(1) + "° " + (st.sw > 0 ? "left" : "right") : "centred"), x0 + w - 6, swy + r + 14, col(hl === 4 ? "s2" : "ink"), "right", hl === 4, 11);
+  text("top view · angles drawn ×" + EXA, x0 + 6, y0 + 12, col("ink2"), "left", false, 11);
+  cx.restore();
+}
+function draw() {
+  const st = align(ui.v.tf, ui.v.tr, ui.v.th), fix = ui.v.fix;
+  PT.clear(); scene(PT.ctx, L.col, 0, 0, PT.W, PT.H, st, { fix });
+  const xs = L.linspace(0, 200, 101), ys = xs.map((x) => st.drift(x)), ext = Math.max(2, Math.ceil(Math.max(...ys.map(Math.abs)) / 2) * 2);
+  PC.setLimits([0, 200], [-ext, ext]);
+  PC.clear().axes({ xlabel: "distance driven (m)", ylabel: "sideways (m, + left)", grid: true });
+  PC.hline(0, { color: L.col("s3"), width: 2 });
+  PC.line(xs, ys, { color: L.col("s8"), width: 2.5, dash: fix ? [6, 4] : null });
+  const xd = Math.min(dist, 200); PC.dot(xd, fix ? 0 : st.drift(xd), { r: 6, color: L.col(fix ? "s3" : "s8") });
+  const sideMax = Math.max(...st.ws.map((w) => w.side));
+  L.readout("#ro", {
+    "front toe per wheel": f2(st.tf / 2), "rear toe left / right": f2(st.tr / 2 - st.th) + " / " + f2(st.tr / 2 + st.th),
+    "sideways drag, worst tyre": sideMax.toFixed(1) + " m per km", "fighting force, front / rear tyre": Math.round(Math.abs(st.ws[0].F)) + " / " + Math.round(Math.max(Math.abs(st.ws[2].F), Math.abs(st.ws[3].F))) + " N",
+    "scrub work, 4 tyres": (st.drag * 1000 / 1000).toFixed(2) + " kJ per km",
+    "steering-wheel offset to go straight": Math.abs(st.sw) < 0.05 ? "none" : Math.abs(st.sw).toFixed(1) + "° " + (st.sw > 0 ? "left" : "right"),
+    "crab angle / rear track offset": Math.abs(st.th).toFixed(2) + "° / " + Math.round(st.track * 1000) + " mm",
+    "drift in 100 m, steering centred": Math.abs(st.drift(100)).toFixed(1) + " m" + (st.th > 0 ? " right" : st.th < 0 ? " left" : ""),
+  });
+}
+PT.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "thrust line", color: L.col("s7"), kind: "line" }, { label: "centreline", color: L.col("ink2"), kind: "dash" }, { label: "scrub force on a tyre", color: L.col("s5"), kind: "line" }, { label: "direction of travel", color: L.col("s3"), kind: "line" }]);
+L.legend("#leg2", [{ label: "driver steers: straight", color: L.col("s3"), kind: "line" }, { label: "steering held centred, 100 km/h", color: L.col("s8"), kind: "line" }]);
+let run = null;
+const loop = L.loop((dt) => { if (run === null) { run = 0; } run = Math.min(200, run + 60 * dt); dist = run; draw(); if (run >= 200) { run = null; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Drive 200 m", "⏸ Pause"]);
+function init() { run = null; dist = 200; }
+
+// mechanism flow: 0.2° front toe-in, 0.3° rear toe-in, then a rear axle that points 0.3° to the left
+(() => {
+  const a0 = align(0, 0, 0), a1 = align(0.2, 0.3, 0), a2 = align(0.2, 0.3, 0.3);
+  const pic = (g, st, hl, o) => scene(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, st, Object.assign({ hl }, o || {}));
+  const steps = [
+    { how: 0, title: "Toe: the wheels point slightly inwards", dur: 3.5, text: "Seen from above, the front wheels are set 0.2° apart (toe-in, " + (0.2 * DEG * TYD * 1000).toFixed(1) + " mm) and the rear wheels 0.3° (" + (0.3 * DEG * TYD * 1000).toFixed(1) + " mm). The picture draws the angles ten times larger.",
+      draw(g, p) { const q = g.seg(p, 0, 0.7); pic(g, align(0.2 * q, 0.3 * q, 0), 0, { forces: false }); } },
+    { how: 1, title: "Driving straight, the tyres scrub", dur: 4, text: "Each front tyre runs at 0.10° to the road and pushes against its partner with " + Math.round(Math.abs(a1.ws[0].F)) + " N; each rear tyre at 0.15° with " + Math.round(Math.abs(a1.ws[2].F)) + " N. The rear tyres are dragged " + a1.ws[2].side.toFixed(1) + " m sideways in every kilometre.",
+      draw(g, p) { pic(g, a1, 1); } },
+    { how: 2, title: "On the move the mounts give", dur: 4, text: "Rolling drag pulls each wheel back on its rubber mounts, which turns its front outwards. A small static toe-in leaves the wheels close to parallel when the car is rolling; driven front wheels are pulled the other way, so they get less.",
+      draw(g, p) { pic(g, align(0.2 * (1 - 0.8 * g.seg(p, 0.2, 0.8)), 0.3 * (1 - 0.5 * g.seg(p, 0.2, 0.8)), 0), 2, { forces: false }); } },
+    { how: 3, title: "A crooked rear axle steers", dur: 4.5, text: "Now the rear axle points 0.3° to the left (a thrust angle, after a knock against a kerb). With the steering held centred at 100 km/h, the car drives on a " + (a2.R / 1000).toFixed(2) + " km circle to the right: " + Math.abs(a2.drift(100)).toFixed(1) + " m sideways after 100 m.",
+      draw(g, p) { pic(g, align(0.2, 0.3, 0.3 * g.seg(p, 0, 0.5)), 3, { fix: false }); } },
+    { how: 4, title: "The driver steers, the car crabs", dur: 4.5, text: "To go straight, the driver steers the front wheels 0.3° to the left: " + a2.sw.toFixed(1) + "° at the steering wheel. The body runs 0.3° askew, the rear wheels " + Math.round(a2.track * 1000) + " mm to one side of the fronts' tracks.",
+      draw(g, p) { pic(g, a2, 4, { fix: true }); } },
+  ];
+  L.flow({ title: "Watch toe and thrust angle at work", steps, height: (w) => Math.max(300, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

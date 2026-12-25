@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camber</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="camber">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand on the edges of your feet and you feel how much worse you grip and how quickly one edge of your shoes would wear. A tyre is the same: it grips best when its tread stands flat and presses evenly on the road. Camber is the lean of the wheel seen from the front or rear. In a bend the car's body leans outwards and takes the wheels with it, and the hard-working outer tyre ends up standing on its outer shoulder. Giving the wheels a small inward lean to start with, negative camber, keeps that tyre flatter in the bend. A cyclist leans into a bend for a related reason.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Camber is the angle between the wheel and the vertical, seen from the front or rear: negative when the top of the wheel leans in towards the car, positive when it leans out.</li>
+    <li>A leaning wheel presses one shoulder of its tread harder than the other: driving straight with −1.5° the inner shoulder carries about 1.3 times the load of the outer one.</li>
+    <li>In a bend the body rolls outwards and leans the outer wheel outwards with it, just as that tyre takes most of the load; the side force also rolls the tyre over onto its outer shoulder.</li>
+    <li>Negative static camber cancels part of that: the outer tyre stands flatter, presses more evenly and grips more, and a wheel leaning into the bend adds a little camber thrust.</li>
+    <li>On the straight the same lean keeps loading the inner shoulder, which wears faster: so road cars use a compromise of about −0.5° to −1.5°, racing cars much more.</li>
+  </ol>
+</div>
+<h2>From crowned roads to cornering grip</h2>
+<p>Early cars had positive camber: their front wheels leaned out at the top. Roads were steeply crowned (higher in the middle so the rain runs off), and on a solid front axle with heavy, unassisted steering, a wheel leaning out brought the tyre's contact point closer to the steering pivot, which made the steering lighter. As roads got flatter, tyres wider and speeds higher, the emphasis moved to grip in bends, and with independent front suspension (see <a href="../../07-suspension-steering/suspension-types/index.html">suspension types</a>) camber became something engineers design and set. Most cars today run a small negative camber at the front and a little more at the rear; it is part of the wheel alignment, together with <a href="../../07-suspension-steering/toe-thrust-angle/index.html">toe</a> and <a href="../../07-suspension-steering/caster-trail/index.html">caster</a>.</p>
+$$ \gamma_\text{outer} = \gamma_0 + k\,\varphi, \qquad \gamma_\text{inner} = \gamma_0 - k\,\varphi $$
+<span class="fx"><b>In words:</b> in a bend each wheel's camber against the road is its static camber plus or minus the share of the body's roll that the suspension passes on. The outer wheel is tipped outwards (towards positive), the inner one inwards. A MacPherson strut passes on most of the roll (here 80 per cent), a double wishbone less (here 50 per cent), because its shorter upper arm pulls the top of a rising wheel inwards. With −1.5° static, 3° of roll and a strut, the outer wheel ends up at +0.9° against the road.<span class="sym">$\gamma_\text{outer}$, $\gamma_\text{inner}$ — camber of the outer and inner wheel against the road (degrees; negative = top leaning towards the car); $\gamma_0$ — static camber, set at the alignment (degrees); $k$ — share of the body roll passed on to the wheel (no unit, 0 to 1); $\varphi$ — roll angle of the body (degrees)</span></span>
+<h2>Why the tread needs to stand flat</h2>
+<p>The <a href="../../06-wheels-tyres/contact-patch-grip/index.html">contact patch</a> carries the whole cornering force of the tyre. When it is loaded evenly every part of the tread works at the same, moderate pressure. When the wheel leans, one shoulder is pressed hard and the other lightly. Rubber grips a little less per newton when it is pressed harder (the same load sensitivity that makes <a href="../../01-physics-for-drivers/weight-transfer/index.html">weight transfer</a> cost grip), the hard-pressed shoulder heats up, and if the lean is large the light shoulder lifts and part of the patch does nothing. The side force adds to this: it drags the tread towards the inside of the bend while the rim is pushed outwards, so the tyre rolls onto its outer shoulder, as if it leaned out by another degree or two.</p>
+$$ q(y) = \bar q\left(1 + s\,\frac{2y}{w}\right), \qquad s = \frac{\tan\gamma_\text{eff}}{\tan\gamma_\text{lift}} $$
+<span class="fx"><b>In words:</b> across the width of the tread the load rises steadily from one shoulder to the other, more steeply the more the tyre leans. When the lean reaches the angle at which one shoulder just lifts, the light shoulder carries nothing and the heavy one twice the average. The lab uses a lift angle of 12°, so −3° of camber on a straight road loads the inner shoulder about 1.7 times as much as the outer one.<span class="sym">$q(y)$ — load per millimetre of tread width at a distance $y$ from its centre (N/mm); $\bar q$ — average load per millimetre, the wheel load divided by the tread width; $w$ — width of the tread in contact (m); $\gamma_\text{eff}$ — lean of the tyre, including the roll-over from the side force (degrees); $\gamma_\text{lift}$ — the lean at which one shoulder lifts</span></span>
+$$ F_\gamma \approx C_\gamma\,F_z\,\gamma $$
+<span class="fx"><b>In words:</b> a leaning tyre also pushes sideways towards the side its top leans to: camber thrust, the force that lets a motorcycle lean into a bend. For a car tyre it is small, about 1 per cent of the load per degree here, but on the outer wheel in a bend negative camber points it towards the inside of the bend, where it helps.<span class="sym">$F_\gamma$ — camber thrust (N); $C_\gamma$ — camber thrust coefficient (per degree); $F_z$ — load on the wheel (N); $\gamma$ — camber against the road (degrees)</span></span>
+<h2>The compromise</h2>
+<p>The best camber for a bend depends on how far the body rolls and how hard the car corners, and the inner wheel, tipped the other way, always loses a little. Most of the time a road car drives straight, and then any lean just loads one shoulder. Typical road settings are about −0.5° to −1.5° at the front and −1° to −2° at the rear, within a tolerance of about half a degree; sports cars use more, racing cars −3° or more, and they accept that their tyres wear on the inner shoulder. Stiffer roll control (see <a href="../../07-suspension-steering/anti-roll-bars/index.html">anti-roll bars</a>) or a double wishbone, which passes on less of the roll, needs less static camber for the same result.</p>
+<div class="callout"><b>Common misconception</b>"Negative camber means more grip, so more is better." Only up to a point, and only in bends. On the straight the inner shoulder carries extra load, wears faster and, under braking, the tyre has less flat tread on the road. Past the best value the outer tyre leans in too far even in a bend, and the inner tyre is on its edge.</div>
+<div class="callout pro"><b>Job for a workshop with an alignment rig</b>Camber is measured with the car on a level alignment rig, loaded normally, with the steering straight; a fraction of a degree matters, and on many cars camber can only be changed with special eccentric bolts or parts. This page explains what camber does; it is not a guide to setting it. What you can watch for: a tyre worn much more on its inner or outer shoulder, a car that pulls to one side, or a wheel that visibly leans after a kerb strike or a pothole (a bent strut or arm). Ask the workshop for an alignment printout showing camber before and after, within the maker's range.</div>
+<p><b>About the model.</b> The 1,500 kg car of the neighbouring pages: 58 per cent of the weight on the front axle, centre of gravity 0.55 m high, 1.55 m track, sideways load transfer shared in proportion to the axle loads. Body roll is a separate knob, so you can see its effect alone (real cars roll about 3 to 7° per g). The tread is 164 mm wide; its load rises linearly across the width and one shoulder lifts at 12° of lean; the side force rolls the tyre over by the equivalent of 2° of outward lean per g. Grip falls with the square of the unevenness (5 per cent at 3.6° of lean, more once a shoulder lifts) and with the load (10 per cent from 4 to 8 kN), and the camber thrust is 0.8 per cent of the load per degree. Wear on the straight is taken as proportional to the local load, and the tyre is worn out when its heavier shoulder is: that gives the "tyre life" curve. These are smooth, typical trends chosen to show the trade-off, not one measured tyre. The camber and roll in the picture are drawn twice as large.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (−1.5° static, 3° of roll, 0.8 g, strut): the outer wheel stands at +0.9° against the road and the inner one at −3.9°; with the roll-over the outer tyre leans +2.5°. The front axle grips 7.68 kN, 99.4 per cent of the best this bend allows, which comes at −2.6°.</li>
+  <li>Set the static camber to 0: the outer wheel leans +2.4°, the load piles onto its outer shoulder, and the grip drops to 7.48 kN (96.9 per cent). At +1° it is 94.1 per cent. A few per cent is the difference between making a bend and running wide.</li>
+  <li>Back at −1.5°, switch to the double wishbone, which passes on only half the roll: the outer wheel is now upright (0.0°) and the axle grips 7.90 kN, 99.8 per cent; the best camber for this bend moves to −2.2°. Raise the roll to 6° on the strut instead: the best camber is −3.8°.</li>
+  <li>Now set roll and cornering to zero, a straight road: at −1° the inner shoulders carry 1.18 times the load of the outer ones and the tyres last 92 per cent as long as upright ones; at −3° it is 1.65 times and 80 per cent, at −5° 2.40 times and 71 per cent. That is the price of camber.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapters on tyres (camber thrust) and suspensions (roll camber); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), chapters on tyre camber behaviour and suspension geometry; J. Reimpell, H. Stoll and J. W. Betzler, "The Automotive Chassis: Engineering Principles" (2nd ed., Butterworth-Heinemann, 2001), chapter on wheel alignment (camber values and tolerances); H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), camber stiffness; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), chassis and wheel alignment.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const M = 1500, G = 9.81, H = 0.55, TR = 1.55, FRONT = 0.58, TW = 0.164, LIFT = 12, ROLLOVER = 2, PEN = 1.74, CG = 0.008, EX = 2;
+const KS = { strut: 0.8, wish: 0.5 };
+// load across the tread: q(y) = qbar (1 + s 2y/w), cut at zero and renormalised; returns samples over the width (inner shoulder first)
+function tread(Fz, lean, n = 41) {
+  const s = Math.tan(lean * Math.PI / 180) / Math.tan(LIFT * Math.PI / 180), raw = L.range(n).map((j) => Math.max(0, 1 + s * (2 * j / (n - 1) - 1)));
+  const m = L.mean(raw), q = raw.map((r) => m > 0 ? r / m * Fz / (TW * 1000) : 0);   // N per mm of width
+  const mq = L.mean(q), cv = mq > 0 ? Math.sqrt(L.mean(q.map((x) => (x - mq) ** 2))) / mq : 0;
+  return { q, cv, s };
+}
+const mu = (Fz) => 1.0 * (1 - 0.1 * (Fz - 4000) / 4000);
+// one front tyre: lean = tilt towards the outside of the bend (degrees, against the road), side = +1 outer / −1 inner
+function tyre(Fz, lean, ay) {
+  const eff = lean + ROLLOVER * ay, t = tread(Fz, eff), base = Math.max(0, mu(Fz) * Fz * (1 - PEN * t.cv * t.cv)), thrust = -CG * Fz * lean;
+  return { Fz, lean, eff, t, base, thrust, grip: Math.max(0, base + thrust) };
+}
+function state(g0, roll, ay, k) {
+  const Fs = M * G * FRONT / 2, d = M * ay * G * H / TR * FRONT, Fo = Fs + d, Fi = Math.max(0, Fs - d);
+  const lo = g0 + k * roll, li = -g0 + k * roll;               // leans towards the outside of the bend
+  const o = tyre(Fo, lo, ay), i = tyre(Fi, li, ay), need = M * FRONT * ay * G;
+  const straight = tread(Fs, -g0);                             // left wheel on the straight: lean towards the car = −camber; q[0] is the outer shoulder side
+  return { g0, roll, ay, k, o, i, camO: lo, camI: -li, grip: o.grip + i.grip, thrust: o.thrust + i.thrust, need,
+    wear: straight.q[straight.q.length - 1] / Math.max(1e-9, straight.q[0]), life: 100 * L.mean(straight.q) / Math.max(...straight.q), straight };
+}
+function bestCamber(roll, ay, k) { let b = { g: -Infinity, c: 0 }; for (let c = -6; c <= 3.001; c += 0.1) { const g = state(c, roll, ay, k).grip; if (g > b.g) b = { g, c }; } return b; }
+const PS = new L.Plot("#scene", { height: 330, xlim: [0, 1], ylim: [0, 1] });
+const PC = new L.Plot("#c", { height: 240, xlim: [-6, 3], ylim: [60, 102], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  g0: { label: "static camber (negative = top leans in)", min: -5, max: 2, step: 0.1, value: -1.5, fmt: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "°" },
+  roll: { label: "body roll", min: 0, max: 6, step: 0.5, value: 3, fmt: (v) => v.toFixed(1) + "°" },
+  ay: { label: "cornering (sideways acceleration)", min: 0, max: 0.9, step: 0.05, value: 0.8, fmt: (v) => v.toFixed(2) + " g" },
+  sus: { type: "select", label: "front suspension", options: { strut: "MacPherson strut (wheel keeps 80 % of the roll)", wish: "double wishbone (keeps 50 %)" }, value: "strut" },
+  btns: { type: "buttons", items: [{ label: "▶ Drive into the bend", primary: true, id: "play" }] },
+}, () => draw());
+const sgn = (v, d = 1) => (v > 0.0499 ? "+" : v < -0.0499 ? "−" : "") + Math.abs(v).toFixed(d) + "°";
+// rear view of the front axle in a left-hand bend (outer wheel on the right), angles drawn EX times larger
+function scene(cx, col, x0, y0, w, h, st, o = {}) {
+  const s = Math.min(w / 2.5, (h * 0.62) / 1.5), cxm = x0 + w / 2, road = y0 + h * 0.66;
+  const R = (a) => a * EX * Math.PI / 180, hl = o.hl;
+  const text = (t, x, y, c, al, b, sz) => { cx.font = (b ? "bold " : "") + (sz || 11.5) + "px sans-serif"; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.lineWidth = 3; cx.strokeStyle = col("surface"); cx.strokeText(t, x, y); cx.fillStyle = c; cx.fillText(t, x, y); };
+  cx.save();
+  // road
+  cx.strokeStyle = col("ink2"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x0 + 4, road); cx.lineTo(x0 + w - 4, road); cx.stroke();
+  // body, rolled outwards (to the right) about a point near the road
+  const phi = R(st.roll);
+  cx.save(); cx.translate(cxm, road - 0.32 * s); cx.rotate(phi); cx.translate(0, 0.07 * s);
+  cx.globalAlpha = hl === 2 ? 0.3 : 0.16; cx.fillStyle = col("s1"); cx.beginPath(); cx.moveTo(-0.85 * s, -0.12 * s); cx.lineTo(0.85 * s, -0.12 * s); cx.lineTo(0.78 * s, -0.75 * s); cx.lineTo(0.5 * s, -1.15 * s); cx.lineTo(-0.5 * s, -1.15 * s); cx.lineTo(-0.78 * s, -0.75 * s); cx.closePath(); cx.fill();
+  cx.globalAlpha = 1; cx.strokeStyle = col("s1"); cx.lineWidth = 1.5; cx.stroke();
+  cx.restore();
+  if (st.roll > 0) text("body rolls " + st.roll.toFixed(1) + "°", cxm, road - 1.32 * s - 0.2 * s, col(hl === 2 ? "s1" : "ink2"), "center", hl === 2);
+  // wheels: lean towards the outside of the bend = clockwise on screen
+  [[-1, st.i, st.camI], [1, st.o, st.camO]].forEach(([side, ty, cam]) => {
+    const wx = cxm + side * TR / 2 * s, a = R(ty.lean), D = 0.63 * s, Wd = 0.205 * s;
+    cx.save(); cx.translate(wx, road); cx.rotate(a);
+    cx.fillStyle = col("ink"); cx.globalAlpha = 0.6; cx.fillRect(-Wd / 2, -D, Wd, D); cx.globalAlpha = 1;
+    cx.fillStyle = col("ink2"); cx.fillRect(-Wd * 0.32, -D * 0.72, Wd * 0.64, D * 0.44);
+    cx.strokeStyle = col(hl === 0 ? "s7" : "ink2"); cx.lineWidth = hl === 0 ? 2 : 1; cx.setLineDash([4, 3]); cx.beginPath(); cx.moveTo(0, 6); cx.lineTo(0, -D - 14); cx.stroke(); cx.setLineDash([]);
+    cx.restore();
+    cx.strokeStyle = col("ink2"); cx.lineWidth = 1; cx.setLineDash([2, 3]); cx.beginPath(); cx.moveTo(wx, road + 4); cx.lineTo(wx, road - D - 14); cx.stroke(); cx.setLineDash([]);
+    // load across the tread, drawn under the road as bars (inner shoulder towards the car)
+    const q = ty.t.q, n = q.length, qmax = 2.4 * 4267 / (TW * 1000), bh = h * 0.2;
+    for (let j = 0; j < n; j++) {
+      const yy = (j / (n - 1) - 0.5) * Wd * 1.6, hh = Math.min(1, q[j] / qmax) * bh;
+      cx.fillStyle = col(hl === 1 || hl === 3 ? "s2" : "s4"); cx.fillRect(wx + yy - Wd * 0.8 / n, road + 3, Wd * 1.6 / n, hh);
+    }
+    text((side > 0 ? "outer " : "inner ") + sgn(cam) + " to the road", wx, road + bh + 16, col("ink"), "center", hl === 4);
+    // side force at the ground, towards the inside of the bend (left)
+    if (st.ay > 0 && o.forces !== false) { const f = ty.Fz * st.ay * 0.00006 * s; cx.strokeStyle = col("s8"); cx.fillStyle = col("s8"); cx.lineWidth = 3; cx.beginPath(); cx.moveTo(wx, road - 4); cx.lineTo(wx - f, road - 4); cx.stroke(); cx.beginPath(); cx.moveTo(wx - f - 8, road - 4); cx.lineTo(wx - f, road - 9); cx.lineTo(wx - f, road + 1); cx.closePath(); cx.fill(); }
+  });
+  text("rear view · left-hand bend, centre to the left ←", x0 + 6, y0 + h - 8, col("ink2"), "left", false, 11);
+  text("angles drawn ×" + EX, x0 + w - 6, y0 + h - 8, col("ink2"), "right", false, 11);
+  cx.restore();
+}
+function draw() {
+  const k = KS[ui.v.sus], st = state(ui.v.g0, ui.v.roll, ui.v.ay, k), best = bestCamber(ui.v.roll, ui.v.ay, k);
+  PS.clear(); scene(PS.ctx, L.col, 0, 0, PS.W, PS.H, st);
+  PC.clear().axes({ xlabel: "static camber (degrees)", ylabel: "per cent", grid: true });
+  const xs = L.linspace(-6, 3, 91), gs = xs.map((c) => 100 * state(c, ui.v.roll, ui.v.ay, k).grip / best.g);
+  const ws = xs.map((c) => state(c, 0, 0, k).life);
+  PC.clip(true);
+  PC.line(xs, gs, { color: L.col("s1"), width: 2.5 });
+  PC.line(xs, ws, { color: L.col("s5"), width: 2, dash: [6, 4] });
+  PC.vline(best.c, { color: L.col("s3"), dash: [3, 3] });
+  PC.dot(ui.v.g0, 100 * st.grip / best.g, { r: 6, color: L.col("s2") });
+  PC.clip(false);
+  PC.text("best for this bend " + sgn(best.c), best.c, 63, { size: 11, color: L.col("s3"), align: best.c > 0 ? "right" : "left", dx: best.c > 0 ? -4 : 4 });
+  const wr = st.wear >= 1 ? st.wear.toFixed(2) + "× (inner shoulder)" : (1 / st.wear).toFixed(2) + "× (outer shoulder)";
+  L.readout("#ro", {
+    "camber to the road, outer / inner": sgn(st.camO) + " / " + sgn(st.camI),
+    "outer tyre lean incl. roll-over": sgn(st.o.eff),
+    "outer tyre load": (st.o.Fz / 1000).toFixed(2) + " kN",
+    "front-axle cornering grip": (st.grip / 1000).toFixed(2) + " kN (" + (100 * st.grip / best.g).toFixed(1) + " % of best)",
+    "best static camber here": sgn(best.c),
+    "camber thrust (front axle)": Math.abs(Math.round(st.thrust)) + " N " + (st.thrust > 0.5 ? "into the bend" : st.thrust < -0.5 ? "outwards" : ""),
+    "front axle needs": (st.need / 1000).toFixed(2) + " kN",
+    "straight-line wear, heavier shoulder": Math.abs(st.wear - 1) < 0.005 ? "even" : wr,
+    "tyre life on the straight": st.life.toFixed(0) + " % of an upright wheel",
+  });
+}
+PS.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "load across the tread", color: L.col("s4"), kind: "box" }, { label: "side force at the road", color: L.col("s8"), kind: "line" }, { label: "wheel centre line", color: L.col("ink2"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "front grip in this bend (% of best)", color: L.col("s1"), kind: "line" }, { label: "tyre life on the straight (% of upright)", color: L.col("s5"), kind: "dash" }, { label: "best camber", color: L.col("s3"), kind: "dash" }, { label: "your setting", color: L.col("s2"), kind: "dot" }]);
+let run = null;
+const loop = L.loop((dt) => {
+  if (run === null) run = { t: 0, ay: ui.v.ay > 0 ? ui.v.ay : 0.8, roll: ui.v.roll > 0 ? ui.v.roll : 3 };
+  run.t = Math.min(1, run.t + dt / 2.5);
+  ui.set("ay", Math.round(run.ay * run.t * 20) / 20, false); ui.set("roll", Math.round(run.roll * run.t * 2) / 2, false); draw();
+  if (run.t >= 1) { run = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Drive into the bend", "⏸ Pause"]);
+function init() { run = null; }
+
+// mechanism flow: −1.5° static camber on a strut car, straight, then into a 0.8 g bend with 3° of roll
+(() => {
+  const k = KS.strut, up = state(0, 0, 0, k), stat = state(-1.5, 0, 0, k), rolled = state(-1.5, 3, 0, k), bend = state(-1.5, 3, 0.8, k), flat = state(0, 3, 0.8, k);
+  const pic = (g, st, hl, o) => scene(g.ctx, (c) => g.c(c), 4, 18, g.W - 8, g.H - 22, st, Object.assign({ hl }, o || {}));
+  const steps = [
+    { how: 0, title: "Camber is the lean of the wheel", dur: 3.5, text: "Seen from behind, each wheel is set leaning in at the top by 1.5°: negative camber. (The picture draws all angles twice as large.)",
+      draw(g, p) { pic(g, state(-1.5 * g.seg(p, 0, 0.7), 0, 0, k), 0, { forces: false }); } },
+    { how: 1, title: "On the straight: one shoulder works harder", dur: 4, text: "Driving straight, the lean presses the inner shoulder of each tyre " + stat.wear.toFixed(2) + " times as hard as the outer one, so it wears faster.",
+      draw(g, p) { pic(g, stat, 1, { forces: false }); g.chip(12, 34, "inner shoulder " + stat.wear.toFixed(2) + "× the outer", { tone: "s2", alpha: g.seg(p, 0.3, 0.6), align: "left" }); } },
+    { how: 2, title: "In the bend the body rolls", dur: 4, text: "In a left-hand bend the body rolls 3° outwards. The strut passes on 80 per cent of it: the outer wheel goes from −1.5° to " + sgn(rolled.camO) + " against the road, the inner one to " + sgn(rolled.camI) + ".",
+      draw(g, p) { const r = 3 * g.seg(p, 0, 0.7); pic(g, state(-1.5, r, 0, k), 2, { forces: false }); } },
+    { how: 2, title: "The side force rolls the tyre over", dur: 4, text: "At 0.8 g the outer tyre carries " + (bend.o.Fz / 1000).toFixed(1) + " kN and pushes the car towards the inside of the bend; that rolls it onto its outer shoulder, as if it leaned " + sgn(bend.o.eff) + ".",
+      draw(g, p) { pic(g, state(-1.5, 3, 0.8 * g.seg(p, 0, 0.7), k), 3); } },
+    { how: 3, title: "Negative camber keeps it flatter", dur: 4.5, text: "Without static camber the outer tyre would lean " + sgn(flat.o.eff) + " and the front axle grip " + (flat.grip / 1000).toFixed(2) + " kN. With −1.5° it leans only " + sgn(bend.o.eff) + ", presses its tread more evenly and the axle grips " + (bend.grip / 1000).toFixed(2) + " kN.",
+      draw(g, p) { const c = -1.5 * g.seg(p, 0.1, 0.7); pic(g, state(c, 3, 0.8, k), 4); g.chip(12, 34, "front grip " + (state(c, 3, 0.8, k).grip / 1000).toFixed(2) + " kN", { tone: "s3", align: "left" }); } },
+    { how: 4, title: "The compromise", dur: 4, text: "More negative camber would help this bend a little more, but every straight kilometre would wear the inner shoulders harder: −3° loads them " + state(-3, 0, 0, k).wear.toFixed(2) + " times the outer ones. Road cars settle at about −0.5° to −1.5°.",
+      draw(g, p) { const c = g.lerp(-1.5, -3, g.seg(p, 0, 0.6)); pic(g, state(c, 0, 0, k), 1, { forces: false }); g.chip(12, 34, "static " + sgn(c) + " · inner shoulder " + state(c, 0, 0, k).wear.toFixed(2) + "×", { tone: "s5", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch the camber work in a bend", steps, height: (w) => Math.max(300, Math.min(370, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

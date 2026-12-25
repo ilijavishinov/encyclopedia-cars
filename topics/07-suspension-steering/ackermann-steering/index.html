@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ackermann steering geometry</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="ackermann-steering">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Walk round a corner with a friend, arm in arm: the one on the inside takes a tighter curve and has to turn more sharply. The two front wheels of a car are in the same position. In a slow turn the whole car swings around one point, and the inner front wheel, being nearer that point, runs on a smaller circle and must be turned further than the outer one. If both wheels were turned by the same angle, one of them would always be dragged a little sideways, and the tyres would squeal and scrub in every car park.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A rolling wheel can only go where it points: to move sideways its tyre must slide, which is called scrub.</li>
+    <li>In a slow turn the car swings around one point, the turn centre. The rear wheels are not steered, so that point lies on the line of the rear axle.</li>
+    <li>Each front wheel rolls without scrub only if its axle line points straight at the turn centre. The inner wheel is nearer, so it must turn more: at a 20° turn about 22° inner against 18° outer.</li>
+    <li>Steering arms that are angled inwards and joined by a tie rod make the inner wheel swing further than the outer one. How much further depends on the angle of the arms: the designers choose it, and the position of the rack, to get the share of the ideal difference they want.</li>
+    <li>If the angles are wrong, the wheel axle lines miss each other, the front tyres steer against each other and scrub. At speed the tyres work at slip angles anyway, so many cars use only part of the full correction.</li>
+  </ol>
+</div>
+<h2>A carriage idea, still in every car</h2>
+<p>Horse carriages steered by turning the whole front axle on a pivot in its middle: simple, but the axle swung under the body and took up space. The English doctor and inventor Erasmus Darwin sketched a linkage with separately pivoted front wheels in the 1750s. In 1816 the Munich carriage builder Georg Lankensperger worked out the geometry that makes both wheels turn around a common centre, and his London agent, the publisher Rudolph Ackermann, patented it in Britain in 1818; it still carries his name. Later in the century the French coachbuilder Charles Jeantaud is credited with the form used ever since: short steering arms angled inwards and a rod linking them. Today the steering arms of almost every car, driven by a <a href="../../07-suspension-steering/rack-and-pinion/index.html">rack and pinion</a>, are laid out to give some of this effect.</p>
+<p>A classic rule of thumb says: aim the steering arms so that lines through them meet at the middle of the rear axle. It is only a starting point. Worked out exactly for a one-piece tie rod behind the axle (the dotted curve in the lab's lower chart), it gives a little over half of the ideal difference at moderate angles, 54 per cent at 20°, rising to about 80 per cent at full lock. Arms angled more steeply give more. On a car with a rack, the length of the tie rods and the height and position of the rack change the result again, which is why engineers check the angles with a model or on the car rather than trusting the rule.</p>
+$$ \cot\delta_o - \cot\delta_i = \frac{T}{L} $$
+<span class="fx"><b>In words:</b> this is the condition for both front wheels to aim their axle lines at the same point on the rear-axle line. The outer wheel's centre is a track width $T$ further from the turn centre than the inner one's, and the cotangent of each angle is that distance divided by the wheelbase. So the difference between the two cotangents is fixed by the car's shape: the wider the car and the shorter its wheelbase, the bigger the difference between the wheels.<span class="sym">$\delta_i$, $\delta_o$ — steering angles of the inner and outer front wheel (degrees); $T$ — distance between the two front steering pivots, close to the track width (m); $L$ — wheelbase, from front to rear axle (m)</span></span>
+<h2>How much Ackermann?</h2>
+<p>Engineers describe a real linkage by how much of the ideal difference it gives. With 100 per cent ("true Ackermann") the inner wheel turns exactly as the formula above asks. With 0 per cent ("parallel steer") both wheels turn by the same angle. Below zero ("reverse" or "anti-Ackermann") the outer wheel turns more than the inner one.</p>
+$$ A = \frac{\delta_i - \delta_o}{\delta_{i,\text{ideal}} - \delta_o} \times 100\,\% $$
+<span class="fx"><b>In words:</b> for a given outer-wheel angle, the Ackermann percentage compares the extra angle the inner wheel really gets with the extra angle true Ackermann would give it. A real linkage gives a percentage that changes over the steering range: typically close to 100 per cent for small angles and drifting away towards full lock.<span class="sym">$A$ — Ackermann percentage (%); $\delta_{i,\text{ideal}}$ — the inner angle that true Ackermann would give for this outer angle (degrees)</span></span>
+<p>When the angles are wrong, the turn centre settles where the two front tyres' sideways forces cancel, and each front tyre runs at a small <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a>: the difference between where it points and where it actually rolls. The tyre answers with a sideways force, the two forces push against each other through the steering, and the tread is dragged sideways a little all the way round the corner.</p>
+$$ F_y = C_\alpha\,\alpha, \qquad \frac{W}{s} = \sum F_y \sin\alpha $$
+<span class="fx"><b>In words:</b> for small slip angles a tyre's sideways force grows in proportion to the angle, with the cornering stiffness as the factor. The work spent dragging the tread sideways, per metre the car drives, is that force times the fraction of each metre the tyre slides sideways. It is heat and worn rubber, and it is what you hear as tyre squeal on a smooth car-park floor.<span class="sym">$F_y$ — sideways force on one tyre (N); $C_\alpha$ — cornering stiffness, about 50 kN per radian (870 N per degree) for a car tyre carrying 4 kN; $\alpha$ — slip angle (radians); $W/s$ — scrub work per metre driven (J/m, the same as N)</span></span>
+<h2>Why many cars use less than 100 per cent</h2>
+<p>True Ackermann is right only when the tyres roll without slip angles, that is, at walking pace. In a fast bend both front tyres run at slip angles of a few degrees, and the <a href="../../01-physics-for-drivers/weight-transfer/index.html">load transfer</a> puts most of the load on the outer tyre, which then needs a larger slip angle than the lightly loaded inner one to give its best. That argues for less Ackermann, or even reverse, which is why many racing cars use nearly parallel steering. Road cars are a compromise: enough Ackermann to stop scrub and squeal in tight, slow manoeuvres, but often less than 100 per cent. The rear wheels matter too: in a fast bend they run at slip angles as well, so the turn centre moves forwards from the rear-axle line (see <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeer and oversteer</a>).</p>
+<div class="callout"><b>Common misconception</b>"Both front wheels always point the same way." In a tight turn the inner wheel is turned several degrees more than the outer one: at full lock in this lab's default car, about 40° against 30°. You can see it on any parked car with its wheels turned.</div>
+<div class="callout"><b>Not a driveway job</b>Ackermann is built into the steering arms and the position of the rack and cannot be adjusted. What can go wrong is the toe setting or a bent steering arm or tie rod, for example after hitting a kerb: tyres that squeal in slow turns, a steering wheel that is off-centre, or wear on one edge of the front tyres. Steering parts and wheel alignment are a job for a workshop with an alignment rig; see <a href="../../07-suspension-steering/toe-thrust-angle/index.html">toe and thrust angle</a>.</div>
+<p><b>About the model.</b> A slow turn with no load transfer: the rear wheels are not steered and push no sideways force, so the turn centre lies on the rear-axle line, at the point where the two front tyres' slip angles cancel. The tyres are linear (50 kN/rad at 4 kN, as on the slip-angle page, so 52 kN/rad at the 4.27 kN each front wheel of a 1,500 kg car carries), with the force capped at the friction limit. "Steering angle" is the average of the two front wheels, and the Ackermann percentage is held constant over the whole range, which real linkages do not do. The comparison curve is a one-piece tie rod behind the axle with 140 mm steering arms aimed at the middle of the rear axle. The wheels are drawn twice their real width.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (a 20° turn, 100 per cent): the inner wheel is at 21.9°, the outer at 18.1°, and both axle lines meet the rear-axle line at the turn centre, 7.35 m from the middle of the rear axle. The slip angles and the scrub are zero.</li>
+  <li>Set the Ackermann percentage to 0 (parallel): both wheels are at 20° where the inner one would need 24.8°. The axle lines now miss each other by 1.55 m, exactly the track (parallel lines always do), each tyre runs 1.94° off its path, the two push against each other with 1,774 N, and the scrub work is 127.9 J per metre.</li>
+  <li>Still parallel, steer only 5°: the slip falls to 0.13° and the scrub to 0.5 J per metre, so on gentle bends the geometry hardly matters. Press ▶ Turn to full lock: at 35° each tyre is 5.4° off its path and its 4,239 N force has reached the friction limit, so the front tyres slide: 969 J per metre.</li>
+  <li>Back at 20°, try −50 per cent (reverse): the outer wheel now turns more (21.4° against 18.6°), the slip is 3.33° and the scrub 375 J per metre, three times the parallel case. The readout at the bottom shows what the classic angled-arm linkage gives: 54 per cent at 20°, 81 per cent at 35°.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapter 8 on steering systems (Ackermann geometry, steering linkages); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), chapter on steering geometry (percentage Ackermann, parallel and reverse steer); J. C. Dixon, "Tires, Suspension and Handling" (2nd ed., SAE, 1996), chapter on steering; J. Reimpell, H. Stoll and J. W. Betzler, "The Automotive Chassis: Engineering Principles" (2nd ed., Butterworth-Heinemann, 2001), chapter on steering kinematics; R. Ackermann, British patent 4212 (1818).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="top"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const DEG = Math.PI / 180, FZ = 1500 * 9.81 * 0.58 / 2, CA = 50000 * Math.pow(FZ / 4000, 0.7), MU = 1.0 * (1 - 0.1 * (FZ - 4000) / 4000), ARM = 0.14;
+const idealIn = (dO, Lb, T) => dO <= 1e-9 ? 0 : Math.atan(Lb / (Lb / Math.tan(dO) - T));   // radians in and out
+function bisect(f, a, b, n = 60) { let fa = f(a); for (let k = 0; k < n; k++) { const m = (a + b) / 2, fm = f(m); if ((fm > 0) === (fa > 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; }
+// a trapezoid linkage: one-piece tie rod behind the axle, arms aimed at the middle of the rear axle
+function linkIn(dO, Lb, T) {
+  if (dO <= 1e-9) return 0;
+  const be = Math.atan((T / 2) / Lb), l0 = T - 2 * ARM * Math.sin(be);
+  const rot = (vx, vy, a) => [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)];
+  const [ax, ay] = rot(-ARM * Math.sin(be), -ARM * Math.cos(be), dO), AR = [T / 2 + ax, ay];
+  const h = (di) => { const [bx, by] = rot(ARM * Math.sin(be), -ARM * Math.cos(be), di); return Math.hypot(-T / 2 + bx - AR[0], by - AR[1]) - l0; };
+  return bisect(h, dO * 0.9, Math.min(dO * 2 + 0.3, 1.5));
+}
+// the state of a slow left turn: avg road-wheel angle d (deg), Ackermann percentage p, wheelbase Lb, pivot track T
+function turn(d, p, Lb, T) {
+  const dav = d * DEG;
+  if (dav < 1e-6) return { dav: 0, dO: 0, dI: 0, dIdeal: 0, R: Infinity, aI: 0, aO: 0, fI: 0, fO: 0, work: 0, xI: -Infinity, xO: -Infinity, miss: 0, link: 0, p };
+  const inner = (dO) => dO + p / 100 * (idealIn(dO, Lb, T) - dO);
+  const dO = bisect((x) => (x + inner(x)) / 2 - dav, 0, Math.min(dav * 2, 1.2)), dI = inner(dO), dIdeal = idealIn(dO, Lb, T);
+  const R = bisect((r) => (dI - Math.atan(Lb / (r - T / 2))) + (dO - Math.atan(Lb / (r + T / 2))), T / 2 + 1e-3, 1e5);
+  const aI = dI - Math.atan(Lb / (R - T / 2)), aO = dO - Math.atan(Lb / (R + T / 2));
+  const force = (a) => L.clamp(CA * a, -MU * FZ, MU * FZ);
+  const fI = force(aI), fO = force(aO), rI = Math.hypot(R - T / 2, Lb), rO = Math.hypot(R + T / 2, Lb);
+  const work = Math.abs(fI * Math.sin(aI)) * rI / R + Math.abs(fO * Math.sin(aO)) * rO / R;
+  const xI = -T / 2 - Lb / Math.tan(dI), xO = T / 2 - Lb / Math.tan(dO);
+  const li = linkIn(dO, Lb, T), link = 100 * (li - dO) / (dIdeal - dO);
+  return { dav, dO, dI, dIdeal, R, aI, aO, fI, fO, work, xI, xO, miss: xI - xO, link, p };
+}
+// top view of the car turning left: x to the right, y forwards, rear axle at y = 0, front axle at y = Lb
+function scene(cx, col, X, Y, s, st, Lb, T, o = {}) {
+  const line = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const dot = (x, y, r, c) => { cx.beginPath(); cx.arc(X(x), Y(y), r, 0, 2 * Math.PI); cx.fillStyle = c; cx.fill(); };
+  const lab = (t, px, py, c, al, b) => { cx.font = (b ? "bold " : "") + "11.5px sans-serif"; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.lineWidth = 3; cx.strokeStyle = col("surface"); cx.strokeText(t, px, py); cx.fillStyle = c; cx.fillText(t, px, py); };
+  const far = o.far || 60, hl = o.hl;
+  cx.save();
+  // body
+  cx.globalAlpha = 0.12; cx.fillStyle = col("s1"); cx.fillRect(X(-0.88), Y(Lb + 0.85), 1.76 * s, (Lb + 1.65) * s); cx.globalAlpha = 1;
+  cx.strokeStyle = col("s1"); cx.lineWidth = 1.5; cx.strokeRect(X(-0.88), Y(Lb + 0.85), 1.76 * s, (Lb + 1.65) * s);
+  // rear-axle line
+  if (o.axes !== false) line([[-far, 0], [T / 2 + 0.3, 0]], col(hl === 1 ? "s8" : "ink2"), hl === 1 ? 2 : 1.2, [5, 4]);
+  // front wheel axle lines
+  if (o.axes !== false && o.front !== false && st.dav > 0) {
+    [[-T / 2, st.dI, st.xI, "s3"], [T / 2, st.dO, st.xO, "s2"]].forEach(([x, d, xh, c]) => {
+      const xe = Math.max(xh, -far), ye = (xh < -far) ? Lb - (x + far) * Math.tan(d) : 0;
+      line([[x, Lb], [xe, Math.max(ye, 0)]], col(c), hl === 2 || hl === 4 ? 2.2 : 1.5);
+      if (xh >= -far) dot(xh, 0, 4, col(c));
+    });
+  }
+  // turn centre
+  if (o.centre !== false && isFinite(st.R) && st.R < far) { dot(-st.R, 0, 5.5, col("s8")); lab("turn centre", X(-st.R), Y(0) + 15, col("s8")); }
+  // wheels (drawn twice their width)
+  const hw = o.outline ? 0.1 : 0.2, wheel = (x, y, d, alpha) => {
+    const c = Math.cos(d), sn = Math.sin(d), pts = [[-hw, 0.32], [hw, 0.32], [hw, -0.32], [-hw, -0.32]].map(([u, v]) => [x + u * c - v * sn, y + u * sn + v * c]);
+    cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(X(p), Y(q)) : cx.moveTo(X(p), Y(q))); cx.closePath(); cx.globalAlpha = o.outline ? 0.2 : alpha; cx.fillStyle = col("ink"); cx.fill(); cx.globalAlpha = 1;
+    if (o.outline) { cx.strokeStyle = col("ink"); cx.lineWidth = 2; cx.stroke(); }
+  };
+  wheel(-T / 2, 0, 0, 0.55); wheel(T / 2, 0, 0, 0.55);
+  wheel(-T / 2, Lb, st.dI, hl === 3 ? 0.8 : 0.6); wheel(T / 2, Lb, st.dO, hl === 3 ? 0.8 : 0.6);
+  // steering arms and tie rod (only when the angles come from the linkage)
+  if (o.link) {
+    const be = Math.atan((T / 2) / Lb), rot = (vx, vy, a) => [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)];
+    const [lx, ly] = rot(ARM * Math.sin(be), -ARM * Math.cos(be), st.dI), [rx, ry] = rot(-ARM * Math.sin(be), -ARM * Math.cos(be), st.dO);
+    const A1 = [-T / 2 + lx, Lb + ly], A2 = [T / 2 + rx, Lb + ry];
+    line([[-T / 2, Lb], A1], col("s7"), 4); line([[T / 2, Lb], A2], col("s7"), 4); line([A1, A2], col("s4"), 3);
+    if (o.aim) { line([[-T / 2, Lb], [0, 0]], col("s7"), 1.2, [3, 4]); line([[T / 2, Lb], [0, 0]], col("s7"), 1.2, [3, 4]); dot(0, 0, 3.5, col("s7")); }
+  }
+  // scrub forces on the front tyres
+  if (o.forces !== false) [[-T / 2, st.dI, st.fI], [T / 2, st.dO, st.fO]].forEach(([x, d, f]) => {
+    if (Math.abs(f) < 30) return;
+    const k = 0.9 / 2000 * f, ex = x - k * Math.cos(d), ey = Lb - k * Math.sin(d), px = X(ex), py = Y(ey), ang = Math.atan2(py - Y(Lb), px - X(x));
+    line([[x, Lb], [ex, ey]], col("s5"), 3);
+    cx.beginPath(); cx.moveTo(px, py); cx.lineTo(px - 9 * Math.cos(ang - 0.45), py - 9 * Math.sin(ang - 0.45)); cx.lineTo(px - 9 * Math.cos(ang + 0.45), py - 9 * Math.sin(ang + 0.45)); cx.closePath(); cx.fillStyle = col("s5"); cx.fill();
+  });
+  if (o.labels !== false) {
+    lab((st.dI / DEG).toFixed(1) + "° inner", X(-T / 2 + 0.15), Y(Lb + 0.6), col("s3"), "right", true);
+    lab((st.dO / DEG).toFixed(1) + "° outer", X(T / 2 - 0.15), Y(Lb + 0.6), col("s2"), "left", true);
+  }
+  cx.restore();
+}
+const PT = new L.Plot("#top", { height: 340, xlim: [-10, 2], ylim: [-1.5, 4.5], equal: true, pad: { l: 40, b: 30, t: 10 } });
+const PC = new L.Plot("#c", { height: 250, xlim: [0, 40], ylim: [0, 60], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  d: { label: "steering angle (average of the front wheels)", min: 0, max: 35, step: 1, value: 20, fmt: (v) => v + "°" },
+  p: { label: "Ackermann percentage", min: -60, max: 140, step: 10, value: 100, fmt: (v) => v + " %" + (v === 0 ? " (parallel)" : v === 100 ? " (true Ackermann)" : v < 0 ? " (reverse)" : "") },
+  Lb: { label: "wheelbase L", min: 2.3, max: 3.2, step: 0.05, value: 2.65, fmt: (v) => v.toFixed(2) + " m" },
+  T: { label: "track between the steering pivots T", min: 1.3, max: 1.7, step: 0.05, value: 1.55, fmt: (v) => v.toFixed(2) + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Turn to full lock", primary: true, id: "play" }] },
+}, () => draw());
+function draw() {
+  const Lb = ui.v.Lb, T = ui.v.T, st = turn(ui.v.d, ui.v.p, Lb, T);
+  const hits = [st.xI, st.xO, -st.R].filter((v) => isFinite(v)), xmin = Math.max(-40, Math.min(-5, ...hits) - 1.5);
+  PT.setLimits([xmin, T / 2 + 1.2], [-1.4, Lb + 1.3]);
+  PT.clear().axes({ xlabel: "metres", ylabel: "metres", grid: true });
+  PT.clip(true); scene(PT.ctx, L.col, (x) => PT.X(x), (y) => PT.Y(y), PT.sx(1), st, Lb, T, { far: -PT.xlim[0] + 1 }); PT.clip(false);
+  // inner angle against outer angle
+  PC.clear().axes({ xlabel: "outer wheel angle (degrees)", ylabel: "inner wheel angle (°)", grid: true });
+  const xs = L.linspace(0, 40, 81), ideal = xs.map((x) => idealIn(x * DEG, Lb, T) / DEG);
+  PC.clip(true); PC.line(xs, xs, { color: L.col("s1"), width: 1.5, dash: [5, 4] });
+  PC.line(xs, ideal, { color: L.col("s3"), width: 2 });
+  PC.line(xs, xs.map((x) => linkIn(x * DEG, Lb, T) / DEG), { color: L.col("s7"), width: 1.5, dash: [2, 3] });
+  PC.line(xs, xs.map((x, k) => x + ui.v.p / 100 * (ideal[k] - x)), { color: L.col("s2"), width: 2.5 });
+  if (st.dav > 0) PC.dot(st.dO / DEG, st.dI / DEG, { r: 6, color: L.col("s2") });
+  PC.clip(false);
+  const deg = (a) => (a >= 0 ? "+" : "−") + Math.abs(a / DEG).toFixed(2) + "°";
+  L.readout("#ro", {
+    "outer / inner wheel": (st.dO / DEG).toFixed(1) + "° / " + (st.dI / DEG).toFixed(1) + "°",
+    "true Ackermann inner": (st.dIdeal / DEG).toFixed(1) + "°",
+    "turn radius (rear-axle centre)": isFinite(st.R) ? st.R.toFixed(2) + " m" : "straight ahead",
+    "axle lines miss by": isFinite(st.miss) ? Math.abs(st.miss).toFixed(2) + " m" : "–",
+    "slip angle inner / outer": deg(st.aI) + " / " + deg(st.aO),
+    "fighting side force per front tyre": Math.round(Math.abs(st.fI)) + " N",
+    "scrub work": st.work.toFixed(1) + " J per metre",
+    "angled-arm linkage here": st.dav > 0 ? Math.round(st.link) + " % Ackermann" : "–",
+  });
+}
+PT.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "inner wheel axle line", color: L.col("s3"), kind: "line" }, { label: "outer wheel axle line", color: L.col("s2"), kind: "line" }, { label: "rear-axle line", color: L.col("ink2"), kind: "dash" }, { label: "turn centre", color: L.col("s8"), kind: "dot" }, { label: "scrub force on a tyre", color: L.col("s5"), kind: "line" }]);
+L.legend("#leg2", [{ label: "parallel (0 %)", color: L.col("s1"), kind: "dash" }, { label: "true Ackermann (100 %)", color: L.col("s3"), kind: "line" }, { label: "angled arms aimed at the rear-axle centre", color: L.col("s7"), kind: "dash" }, { label: "your setting", color: L.col("s2"), kind: "line" }]);
+let sweep = null;
+const loop = L.loop((dt) => {
+  if (sweep === null) sweep = 0;
+  sweep = Math.min(35, sweep + 10 * dt); ui.set("d", Math.round(sweep), false); draw();
+  if (sweep >= 35) { sweep = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Turn to full lock", "⏸ Pause"]);
+function init() { sweep = null; }
+
+// mechanism flow: a slow 20° left turn of the default car
+(() => {
+  const Lb = 2.65, T = 1.55, tr = turn(20, 100, Lb, T), par = turn(20, 0, Lb, T), straight = turn(0, 100, Lb, T);
+  const dO = 18 * DEG, li = linkIn(dO, Lb, T), lk = { dav: (dO + li) / 2, dO, dI: li, fI: 0, fO: 0, R: Infinity };
+  const fit = (g, x0, x1, y0, y1) => { const s = Math.min((g.W - 20) / (x1 - x0), (g.H - 20) / (y1 - y0)), ox = (g.W - (x1 - x0) * s) / 2, oy = (g.H - (y1 - y0) * s) / 2; return { s, X: (x) => ox + (x - x0) * s, Y: (y) => g.H - oy - (y - y0) * s }; };
+  const wide = (g, st, o) => { const f = fit(g, -9.2, 2.2, -1.5, 4.4); scene(g.ctx, (c) => g.c(c), f.X, f.Y, f.s, st, Lb, T, Object.assign({ far: 9.2 }, o)); return f; };
+  const steps = [
+    { how: 0, title: "A wheel rolls where it points", dur: 3.5, text: "Driving straight, each tyre rolls forwards along the way it points. To move sideways the tread would have to slide over the road: that is scrub.",
+      draw(g, p) { const f = wide(g, straight, { axes: false, forces: false, labels: false });
+        [[-T / 2, 0], [T / 2, 0], [-T / 2, Lb], [T / 2, Lb]].forEach(([x, y]) => g.arrow(f.X(x), f.Y(y + 0.4), f.X(x), f.Y(y + 0.4 + 0.9 * g.seg(p, 0, 0.6)), { color: "s3", lw: 2.5 }));
+        g.chip(f.X(-5), f.Y(3.2), "rolling: easy", { tone: "s3", alpha: g.seg(p, 0.2, 0.5) }); g.chip(f.X(-5), f.Y(2.2), "sideways: the tread must slide", { tone: "s5", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 1, title: "The car swings around one point", dur: 3.5, text: "In a slow turn to the left the whole car swings around one point. The rear wheels point straight ahead, so they roll without scrub only if that point lies on the line of the rear axle: here " + tr.R.toFixed(2) + " m to the left of its middle.",
+      draw(g, p) { const f = wide(g, tr, { hl: 1, forces: false, labels: false, front: false });
+        g.chip(f.X(-tr.R), f.Y(-0.9), "on the rear-axle line", { tone: "s8", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 2, title: "The inner wheel must turn more", dur: 4, text: "Each front wheel's axle line must point at that centre. The inner wheel is " + T + " m nearer, so it is turned " + (tr.dI / DEG).toFixed(1) + "° against the outer wheel's " + (tr.dO / DEG).toFixed(1) + "°: $\\cot\\delta_o - \\cot\\delta_i = T/L$.",
+      draw(g, p) { wide(g, tr, { hl: 2, forces: false }); } },
+    { how: 3, title: "Angled steering arms do it", dur: 4.5, text: "Arms aimed at the middle of the rear axle, joined by one tie rod: when the outer wheel turns 18.0°, the rod pulls the inner wheel round to " + (li / DEG).toFixed(1) + "°, against " + (idealIn(dO, Lb, T) / DEG).toFixed(1) + "° for true Ackermann.",
+      draw(g, p) { const f = fit(g, -1.3, 1.3, Lb - 0.75, Lb + 0.7), q = g.seg(p, 0, 0.7), d0 = dO * q, st = { dav: 1, dO: d0, dI: linkIn(d0, Lb, T), fI: 0, fO: 0, R: Infinity };
+        scene(g.ctx, (c) => g.c(c), f.X, f.Y, f.s, st, Lb, T, { axes: false, centre: false, forces: false, link: true, aim: true, outline: true, labels: false, hl: 3 });
+        g.chip(f.X(0), f.Y(Lb - 0.24), "tie rod", { tone: "s4" }); g.chip(f.X(-T / 2 + 0.05), f.Y(Lb - 0.45), "steering arm", { tone: "s7" });
+        g.chip(f.X(-T / 2), f.Y(Lb + 0.48), (st.dI / DEG).toFixed(1) + "° inner", { tone: "s3" }); g.chip(f.X(T / 2), f.Y(Lb + 0.48), (st.dO / DEG).toFixed(1) + "° outer", { tone: "s2" });
+        g.text(f.X(0), f.Y(Lb - 0.7), "front axle, close up · dotted: the arms aim at the middle of the rear axle", { size: 11, color: "ink2", align: "center" }); } },
+    { how: 4, title: "Parallel wheels scrub", dur: 4.5, text: "Turn both wheels by 20° (parallel steer) and the axle lines miss each other by " + Math.abs(par.miss).toFixed(2) + " m. Each front tyre runs " + Math.abs(par.aI / DEG).toFixed(1) + "° off its path and the two push against each other with about " + (Math.abs(par.fI) / 1000).toFixed(1) + " kN: " + Math.round(par.work) + " J of scrub per metre.",
+      draw(g, p) { const f = wide(g, par, { hl: 4, forces: g.seg(p, 0.3, 0.6) > 0.5 });
+        g.chip(f.X((par.xI + par.xO) / 2), f.Y(0.8), "lines miss by " + Math.abs(par.miss).toFixed(2) + " m", { tone: "s5", alpha: g.seg(p, 0.2, 0.5) }); } },
+  ];
+  L.flow({ title: "Watch the front wheels share a turn", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-roll bars &amp; body roll</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="anti-roll-bars">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Take a bend and the car's body leans outwards: the outer springs are squeezed, the inner ones stretched. An anti-roll bar is a steel bar across the car, bent into a U, whose ends are linked to the left and right wheels. When both wheels rise together, over a bump, it simply turns in its mounts and does nothing. When one wheel rises and the other drops, as in a bend, the bar has to twist, and like a twisted ruler it pushes back: it lifts the outer side of the body and pulls the inner side down. Less roll, without harder springs. Its second effect matters even more: the axle whose bar is stiffer takes more of the load shift in the bend, and that axle's tyres lose grip first.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>In a bend the tyres push the car inwards at road level while its mass, at the centre of gravity, wants to go straight on: together they make a rolling moment $m\,a_y\,h$ that leans the body outwards.</li>
+    <li>The body rolls on its springs until they push back as hard as the moment: outer springs compressed, inner ones extended.</li>
+    <li>The rolling body makes the left and right wheels move in opposite directions relative to it, which twists the anti-roll bar; the twisted bar pushes the outer side up and the inner side down, so the body rolls less.</li>
+    <li>Whatever holds the body up against roll at one axle also moves load from that axle's inner tyre to its outer tyre: the stiffer an axle in roll, the bigger its share of the load transfer.</li>
+    <li>Tyres grip less per newton as their load rises, so the axle with the bigger share runs out of grip first: a stiff front bar makes the car understeer at the limit, a stiff rear bar makes it oversteer.</li>
+  </ol>
+</div>
+<h2>A bent bar from 1919</h2>
+<p>Early cars rolled heavily on soft leaf springs. The Canadian inventor Stephen Leon Coleman patented a stabilizer bar for vehicle bodies in 1919, and in the 1930s anti-roll bars spread with independent front suspension, whose soft springs (see <a href="../../07-suspension-steering/quarter-car-suspension/index.html">quarter-car suspension</a>) needed help against roll. Today nearly every car has one at the front and many at the rear too; in a <a href="../../07-suspension-steering/suspension-types/index.html">MacPherson strut</a> layout the bar often doubles as a locating link. Racing teams change bars between sessions, and some luxury cars and SUVs have active bars, split in the middle with a hydraulic or electric actuator that can stiffen them in bends and free them off-road.</p>
+$$ \varphi = \frac{m\,a_y\,h}{K_f + K_r - m g h} $$
+<span class="fx"><b>In words:</b> the body rolls until the springs and bars of both axles together push back as hard as the rolling moment. The small term $m g h$ in the denominator is the weight of the leaning body, which adds to the roll a little. With this lab's car (24 mm front bar, 18 mm rear), 0.8 g of cornering rolls the body by 3.75°: a roll gradient of 4.7° per g, typical of a family car (3 to 7° per g).<span class="sym">$\varphi$ — roll angle (radians); $m$ — mass (kg); $a_y$ — sideways acceleration (m/s²); $h$ — height of the centre of gravity above the roll axis, here the road (m); $K_f$, $K_r$ — roll stiffness of the front and rear axle, springs plus bar (N·m per radian)</span></span>
+$$ K_\text{bar} = \frac{G\,\pi d^4}{32\,\ell}\left(\frac{i\,t}{a}\right)^2 $$
+<span class="fx"><b>In words:</b> a bar's stiffness against twisting grows with the fourth power of its diameter and falls with its length. Its arms turn a wheel's up-and-down movement into twist, so their length and the share of wheel travel that reaches them decide how strongly the bar resists roll. Because of the fourth power, a bar 10 per cent thicker is 46 per cent stiffer, and a 24 mm bar instead of a 22 mm one is 42 per cent stiffer: in this lab 621 instead of 439 N·m per degree of roll.<span class="sym">$K_\text{bar}$ — roll stiffness the bar gives the axle (N·m per radian); $G$ — shear modulus of spring steel, about 79 GPa; $d$ — bar diameter (m); $\ell$ — twisting length (m, here 1.0); $a$ — arm length (m, here 0.25); $t$ — track width (m); $i$ — share of the wheel's travel that reaches the bar's end (here 0.6)</span></span>
+$$ \Delta F_{z,f} = \frac{K_f\,\varphi}{t}, \qquad \Delta F_{z,r} = \frac{K_r\,\varphi}{t} $$
+<span class="fx"><b>In words:</b> each axle passes on load from its inner to its outer wheel in proportion to its share of the roll stiffness. The total is fixed by the mass, the cornering and the centre-of-gravity height (see <a href="../../01-physics-for-drivers/weight-transfer/index.html">weight transfer</a>): the bars do not change how much load moves, only where. With 65 per cent of the roll stiffness at the front, the front tyres take 65 per cent of the transfer although the front axle carries only 58 per cent of the weight.<span class="sym">$\Delta F_{z,f}$, $\Delta F_{z,r}$ — load moved from the inner to the outer wheel at the front and rear (N); $t$ — track width (m)</span></span>
+<h2>The balance knob</h2>
+<p>A tyre's grip rises with its load, but less than in proportion (load sensitivity: in this lab, 10 per cent less friction from 4 to 8 kN). So when load moves from the inner to the outer tyre of an axle, the outer one gains less grip than the inner one loses, and the axle as a whole grips less. Give the front axle the bigger share of the roll stiffness and the front tyres reach their limit first: the car runs wide, it <a href="../../07-suspension-steering/understeer-oversteer/index.html">understeers</a>, which is the safe, predictable behaviour makers want for ordinary drivers. Stiffen the rear instead and the rear tyres give up first: the car oversteers. That is why small front-wheel-drive hatchbacks with a stiff rear axle can lift an inner rear wheel in a fast bend, and why racers soften the front bar to cure understeer. <a href="../../10-safety-systems/electronic-stability-control/index.html">Electronic stability control</a> catches what is left.</p>
+<div class="callout"><b>Common misconception</b>"A stiffer anti-roll bar always means more grip." It means less roll, which keeps the tyres more upright (see <a href="../../07-suspension-steering/camber/index.html">camber</a>), but the axle with the stiffer bar takes more of the load transfer and loses grip. Stiffen both ends equally and the balance hardly changes; stiffen one end and that end grips less. Bars also cost comfort over bumps that hit one side only, since the bar then pushes the other side too.</div>
+<div class="callout"><b>Signs to watch for</b>A knock or clunk from the front over uneven roads, especially at low speed, is often a worn drop link or bar bush: cheap parts, but have them checked and replaced by a workshop, because the car must be supported on proper stands or a lift to unload the suspension. Never work under a car held only by a jack.</div>
+<p><b>About the model.</b> The 1,500 kg car of the neighbouring pages (58 per cent on the front, 1.55 m track) in a steady bend. Roll centres are taken at road level, so all the transfer goes through springs and bars; real suspensions move part of it through their links. The springs give 587 N·m per degree of roll at the front and 461 at the rear (wheel rates 28 and 22 kN/m); each bar adds the formula above (G = 79 GPa, ℓ = 1.0 m, a = 0.25 m, i = 0.6). Each tyre's grip is μ times its load, with μ = 1.0 at 4 kN falling 10 per cent by 8 kN; each axle must supply its share of the sideways force (58 and 42 per cent). When an inner wheel would carry less than nothing it lifts, and the rest of the moment goes to the other axle. Dampers, camber and tyre slip angles are left out. The roll in the picture is drawn twice as large.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (24 mm front bar, 18 mm rear, 0.8 g, centre of gravity 0.55 m): the body rolls 3.75° (4.69° per g). The front has 64.8 per cent of the roll stiffness and takes 2.93 kN of load transfer, the rear 1.59 kN; the outer front tyre carries 7.19 kN, the inner one 1.34 kN. Press ▶ Corner harder: the front axle runs out of grip at 0.926 g, while the rear would last to 0.991 g. Understeer.</li>
+  <li>Set both bars to "no bar": the roll almost doubles to 7.14° (8.92° per g), but the limit hardly moves (front 0.935 g, rear 0.969 g). The bars mostly decide how much the body leans and where the load goes, not how much load moves.</li>
+  <li>Swap the balance: 18 mm at the front, 26 mm at the rear. The front's share drops to 37.3 per cent, the inner rear tyre keeps only 0.28 kN, and now the rear gives up first, at 0.945 g, with the front good for 0.962 g: oversteer. Corner at 0.90 g and the inner rear wheel lifts off (0 kN), the way some small hatchbacks lift a rear wheel in fast bends.</li>
+  <li>Go the other way: a 30 mm front bar and no rear bar. The roll is only 2.67°, but the front carries 82 per cent of the roll stiffness and gives up at 0.897 g, less than with no bars at all. Back at the defaults, raise the centre of gravity to 0.75 m: the roll grows to 5.27°, the inner front tyre is down to 0.16 kN and the limit falls to 0.887 g.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapter 6 on roll and load transfer; W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), chapters on lateral load transfer distribution and anti-roll bars; J. C. Dixon, "Tires, Suspension and Handling" (2nd ed., SAE, 1996), chapter on roll; J. Reimpell, H. Stoll and J. W. Betzler, "The Automotive Chassis: Engineering Principles" (2nd ed., Butterworth-Heinemann, 2001), chapter on stabilizers; Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), chassis; S. L. Coleman, US patent for a stabilizer for vehicle bodies (1919).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const DEG = Math.PI / 180, M = 1500, G = 9.81, FRONT = 0.58, TRK = 1.55, GS = 79e9, BL = 1.0, ARM = 0.25, MR = 0.6, EXR = 2;
+const KSF = 28000 * TRK * TRK / 2, KSR = 22000 * TRK * TRK / 2, F0 = M * G * FRONT / 2, R0 = M * G * (1 - FRONT) / 2;
+const bar = (d) => d > 0 ? GS * Math.PI * Math.pow(d / 1000, 4) / (32 * BL) * Math.pow(MR * TRK / ARM, 2) : 0;   // N·m per rad
+const mu = (Fz) => 1.0 * (1 - 0.1 * (Fz - 4000) / 4000);
+const gripOf = (Fz) => Math.max(0, mu(Fz) * Fz);
+// steady bend to the left (outer wheels on the right): df, dr bar diameters (mm), ay (g), h (m)
+function roll(df, dr, ay, h) {
+  const Kf = KSF + bar(df), Kr = KSR + bar(dr), K = Kf + Kr, a = ay * G, phi = M * a * h / Math.max(1, K - M * G * h);
+  let tf = Kf * phi / TRK, tr = Kr * phi / TRK, liftF = false, liftR = false;
+  if (tf > F0) { tr += tf - F0; tf = F0; liftF = true; }
+  if (tr > R0) { const ex = tr - R0; tr = R0; liftR = true; if (!liftF) { tf = Math.min(F0, tf + ex); liftF = tf >= F0; } }
+  const w = { FL: F0 - tf, FR: F0 + tf, RL: R0 - tr, RR: R0 + tr };
+  const gF = gripOf(w.FL) + gripOf(w.FR), gR = gripOf(w.RL) + gripOf(w.RR), nF = M * FRONT * a, nR = M * (1 - FRONT) * a;
+  return { df, dr, ay, h, Kf, Kr, phi, tf, tr, w, gF, gR, nF, nR, uF: nF / gF, uR: nR / gR, share: Kf / K, grad: M * G * h / (K - M * G * h) / DEG, liftF, liftR,
+    twistF: MR * TRK * phi / ARM, twistR: MR * TRK * phi / ARM };
+}
+function limits(df, dr, h) {
+  const lim = (key) => { let a = 0, b = 1.6; for (let k = 0; k < 50; k++) { const m = (a + b) / 2, st = roll(df, dr, m, h); if (st[key] < 1) a = m; else b = m; } return (a + b) / 2; };
+  const f = lim("uF"), r = lim("uR"); return { f, r, car: Math.min(f, r), ends: Math.abs(f - r) < 0.005 ? "neutral: both ends together" : f < r ? "understeer: the front slides first" : "oversteer: the rear slides first" };
+}
+const PS = new L.Plot("#scene", { height: 300, xlim: [0, 1], ylim: [0, 1] });
+const PC = new L.Plot("#c", { height: 230, xlim: [0, 1.2], ylim: [0, 110], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  df: { label: "front bar diameter", min: 0, max: 30, step: 1, value: 24, fmt: (v) => v ? v + " mm" : "no bar" },
+  dr: { label: "rear bar diameter", min: 0, max: 30, step: 1, value: 18, fmt: (v) => v ? v + " mm" : "no bar" },
+  ay: { label: "cornering (sideways acceleration)", min: 0, max: 1.2, step: 0.05, value: 0.8, fmt: (v) => v.toFixed(2) + " g" },
+  h: { label: "centre-of-gravity height", min: 0.4, max: 0.8, step: 0.05, value: 0.55, fmt: (v) => v.toFixed(2) + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Corner harder", primary: true, id: "play" }] },
+}, () => draw());
+// two rear views side by side: front axle (left) and rear axle (right), body rolled EXR× for visibility
+function scene(cx, col, x0, y0, w, h, st, o = {}) {
+  const hl = o.hl, text = (t, x, y, c, al, b, sz) => { cx.font = (b ? "bold " : "") + (sz || 11.5) + "px sans-serif"; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.lineWidth = 3; cx.strokeStyle = col("surface"); cx.strokeText(t, x, y); cx.fillStyle = c; cx.fillText(t, x, y); };
+  const ln = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  cx.save();
+  const half = w / 2, s = Math.min((half - 16) / 2.05, (h * 0.46) / 1.45), road = y0 + h * 0.62, phi = st.phi * EXR;
+  [["front axle", st.df, st.w.FL, st.w.FR, F0, st.tf, st.Kf, st.uF, 0], ["rear axle", st.dr, st.w.RL, st.w.RR, R0, st.tr, st.Kr, st.uR, 1]].forEach(([name, d, Fi, Fo, F0x, tr, Kx, u, k]) => {
+    const cxm = x0 + half * k + half / 2, hot = hl === 4 || hl === 5;
+    ln([[x0 + half * k + 6, road], [x0 + half * (k + 1) - 6, road]], col("ink2"), 2);
+    // body, rolling outwards (right) about a point at road level
+    cx.save(); cx.translate(cxm, road); cx.rotate(phi);
+    cx.beginPath(); cx.moveTo(-0.85 * s, -0.42 * s); cx.lineTo(0.85 * s, -0.42 * s); cx.lineTo(0.78 * s, -0.95 * s); cx.lineTo(0.5 * s, -1.35 * s); cx.lineTo(-0.5 * s, -1.35 * s); cx.lineTo(-0.78 * s, -0.95 * s); cx.closePath();
+    cx.globalAlpha = hl === 1 ? 0.3 : 0.15; cx.fillStyle = col("s1"); cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = col("s1"); cx.lineWidth = 1.5; cx.stroke();
+    // springs (zigzags between body and wheel)
+    [-1, 1].forEach((sd) => { const x = sd * TRK / 2 * 0.8 * s, yb = -0.42 * s, yw = -0.31 * s + (sd * Math.tan(phi) * TRK / 2 * 0.8 * s) * 0; const pts = []; for (let j = 0; j <= 8; j++) pts.push([x + (j % 2 ? 5 : -5) * (j > 0 && j < 8 ? 1 : 0), yb + (yw - yb) * j / 8 - 0]); ln(pts, col(hl === 1 ? "s2" : "ink2"), 1.5); });
+    cx.restore();
+    // wheels stay upright on the road
+    [-1, 1].forEach((sd) => { const xw = cxm + sd * TRK / 2 * s; cx.fillStyle = col("ink"); cx.globalAlpha = 0.55; cx.fillRect(xw - 0.1 * s, road - 0.63 * s, 0.2 * s, 0.63 * s); cx.globalAlpha = 1; });
+    // anti-roll bar: a horizontal bar at the body, its arms reaching the wheels; drawn thicker for bigger bars, coloured by twist
+    if (d > 0) {
+      const yb = road - 0.36 * s, lift = Math.sin(phi) * TRK / 2 * s, tw = Math.min(1, Math.abs(st.twistF) / (25 * DEG));
+      const c = hl === 2 ? "s2" : "s7";
+      ln([[cxm - 0.55 * s, yb - lift * 0.71], [cxm + 0.55 * s, yb + lift * 0.71]], col(c), 2 + d / 6);
+      ln([[cxm - 0.55 * s, yb - lift * 0.71], [cxm - TRK / 2 * s + 0.12 * s, road - 0.31 * s]], col(c), 2);
+      ln([[cxm + 0.55 * s, yb + lift * 0.71], [cxm + TRK / 2 * s - 0.12 * s, road - 0.31 * s]], col(c), 2);
+      text("bar " + d + " mm · twisted " + (st.twistF / DEG).toFixed(1) + "°", cxm, yb - 0.25 * s - Math.abs(lift), col(c), "center", hl === 2, 11);
+    } else text("no bar", cxm, road - 0.55 * s, col("ink2"), "center", false, 11);
+    // wheel loads as bars under the road (static marked)
+    const sc = (h * 0.3) / 8000;
+    [[-1, Fi], [1, Fo]].forEach(([sd, F]) => { const xw = cxm + sd * TRK / 2 * s, hh = Math.max(0, F) * sc; cx.fillStyle = col(sd > 0 ? (hl === 3 ? "s8" : "s2") : (hl === 3 ? "s1" : "s3")); cx.fillRect(xw - 9, road + 4, 18, hh); ln([[xw - 13, road + 4 + F0x * sc], [xw + 13, road + 4 + F0x * sc]], col("ink"), 1.5, [3, 2]); text((F / 1000).toFixed(2) + " kN" + (F <= 1 ? " lifts!" : ""), xw, road + 4 + Math.max(hh, F0x * sc) + 11, col("ink"), "center", hl === 3, 11); });
+    text(name + ": " + Math.round(100 * Kx / (st.Kf + st.Kr)) + " % of the roll stiffness", cxm, y0 + 12, col("ink"), "center", hl === 4, 11.5);
+    if (st.ay > 0) text("grip used " + Math.round(100 * u) + " %", cxm, y0 + 28, col(u >= 0.999 ? "s8" : "ink2"), "center", hot || u >= 0.999, 11.5);
+  });
+  text("rear views, left-hand bend · roll drawn ×" + EXR, x0 + w - 6, y0 + h - 8, col("ink2"), "right", false, 10.5);
+  cx.restore();
+}
+function draw() {
+  const v = ui.v, st = roll(v.df, v.dr, v.ay, v.h), lm = limits(v.df, v.dr, v.h);
+  PS.clear(); scene(PS.ctx, L.col, 0, 0, PS.W, PS.H, st);
+  PC.clear().axes({ xlabel: "sideways acceleration (g)", ylabel: "grip used (%)", grid: true });
+  const xs = L.linspace(0.02, 1.2, 100), sts = xs.map((a) => roll(v.df, v.dr, a, v.h));
+  PC.hline(100, { color: L.col("ink2"), dash: [4, 3] });
+  PC.clip(true);
+  PC.line(xs, sts.map((s) => 100 * s.uF), { color: L.col("s2"), width: 2.5 });
+  PC.line(xs, sts.map((s) => 100 * s.uR), { color: L.col("s1"), width: 2.5, dash: [6, 4] });
+  PC.vline(v.ay, { color: L.col("ink2"), dash: [2, 3] });
+  PC.clip(false);
+  PC.dot(lm.car, 100, { r: 6, color: L.col("s8") });
+  PC.text("limit " + lm.car.toFixed(2) + " g", lm.car, 100, { dy: -12, size: 11, color: L.col("s8"), align: lm.car > 0.9 ? "right" : "center" });
+  L.readout("#ro", {
+    "body roll": (st.phi / DEG).toFixed(2) + "° (" + st.grad.toFixed(2) + "° per g)",
+    "roll stiffness front / rear": Math.round(st.Kf * DEG) + " / " + Math.round(st.Kr * DEG) + " N·m per °",
+    "front share of roll stiffness": (100 * st.share).toFixed(1) + " % (weight 58 %)",
+    "load transfer front / rear": (st.tf / 1000).toFixed(2) + " / " + (st.tr / 1000).toFixed(2) + " kN",
+    "front axle grip / needs": (st.gF / 1000).toFixed(2) + " / " + (st.nF / 1000).toFixed(2) + " kN",
+    "rear axle grip / needs": (st.gR / 1000).toFixed(2) + " / " + (st.nR / 1000).toFixed(2) + " kN",
+    "limit of front / rear axle": lm.f.toFixed(3) + " g / " + lm.r.toFixed(3) + " g",
+    "at the limit": lm.ends,
+  });
+}
+PS.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "outer wheel load", color: L.col("s2"), kind: "box" }, { label: "inner wheel load", color: L.col("s3"), kind: "box" }, { label: "load when standing", color: L.col("ink"), kind: "dash" }, { label: "anti-roll bar", color: L.col("s7"), kind: "line" }]);
+L.legend("#leg2", [{ label: "front axle", color: L.col("s2"), kind: "line" }, { label: "rear axle", color: L.col("s1"), kind: "dash" }, { label: "where the first axle runs out of grip", color: L.col("s8"), kind: "dot" }]);
+let run = null;
+const loop = L.loop((dt) => {
+  if (run === null) run = 0;
+  const lim = limits(ui.v.df, ui.v.dr, ui.v.h).car; run = Math.min(lim, run + 0.4 * dt); ui.set("ay", Math.min(1.2, Math.floor(run * 20) / 20), false); draw();
+  if (run >= lim - 1e-9) { run = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Corner harder", "⏸ Pause"]);
+function init() { run = null; }
+
+// mechanism flow: the default car (24 mm front bar, 18 mm rear) into a 0.8 g bend
+(() => {
+  const h = 0.55, st = roll(24, 18, 0.8, h), soft = roll(0, 0, 0.8, h), lm = limits(24, 18, h), swap = limits(18, 26, h);
+  const pic = (g, s, hl) => scene(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, s, { hl });
+  const steps = [
+    { how: 0, title: "A bend makes a rolling moment", dur: 3.5, text: "At 0.8 g the tyres push the 1,500 kg car inwards at road level, while its mass, 0.55 m up, pulls outwards: a rolling moment of $m a_y h$ = " + (M * 0.8 * G * h / 1000).toFixed(2) + " kN·m.",
+      draw(g, p) { pic(g, roll(24, 18, 0.8 * g.seg(p, 0, 0.3) * 0, h), 0); g.chip(g.W / 2, g.H - 24, "rolling moment " + (M * 0.8 * G * h * g.seg(p, 0.2, 0.8) / 1000).toFixed(2) + " kN·m", { tone: "s8" }); } },
+    { how: 1, title: "The body rolls on its springs", dur: 3.5, text: "With springs only, the body would lean " + (soft.phi / DEG).toFixed(1) + "°: the outer springs compressed, the inner ones extended, until they push back as hard as the moment.",
+      draw(g, p) { const s = roll(0, 0, 0.8 * g.seg(p, 0, 0.8), h); pic(g, s, 1); } },
+    { how: 2, title: "The bars twist and push back", dur: 4, text: "The wheels move opposite ways against the body and twist the bars: here " + (st.twistF / DEG).toFixed(1) + "° each. Pushing the outer side up and the inner side down, the 24 mm and 18 mm bars cut the roll to " + (st.phi / DEG).toFixed(1) + "°.",
+      draw(g, p) { const k = g.seg(p, 0, 0.8); pic(g, roll(24 * k, 18 * k, 0.8, h), 2); } },
+    { how: 3, title: "Load moves to the outer wheels", dur: 4, text: "Each axle moves load outwards in proportion to its roll stiffness: " + (st.tf / 1000).toFixed(2) + " kN at the front (" + Math.round(100 * st.share) + " % of the stiffness) and " + (st.tr / 1000).toFixed(2) + " kN at the rear.",
+      draw(g, p) { pic(g, st, 3); } },
+    { how: 4, title: "The front runs out of grip first", dur: 4.5, text: "Corner harder: the heavily loaded front pair is used up at " + lm.f.toFixed(2) + " g, the rear pair would last to " + lm.r.toFixed(2) + " g. The front slides first: understeer. With a 18 mm front and 26 mm rear bar, the rear would go first, at " + swap.car.toFixed(2) + " g: oversteer.",
+      draw(g, p) { pic(g, roll(24, 18, g.lerp(0.8, lm.car, g.seg(p, 0, 0.7)), h), 4); } },
+  ];
+  L.flow({ title: "Watch the bars share out a bend", steps, height: (w) => Math.max(300, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

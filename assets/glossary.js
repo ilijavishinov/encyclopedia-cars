@@ -154,13 +154,13 @@
   G("ride rate", "The combined stiffness of the suspension spring and the tyre acting in series; with the body's mass it sets how fast the body bounces.", "quarter-car-suspension");
   G("wheel hop", "The fast up-and-down shaking of a wheel between the stiff tyre and the suspension spring, at about 10–15 Hz; it makes the tyre's load on the road swing.", "quarter-car-suspension");
   G("damping ratio", "How strongly an oscillation is damped compared with the amount that would just stop it overshooting (a ratio of 1); car bodies use about 0.2–0.4.", "quarter-car-suspension");
-  G("anti-roll bar|sway bar|stabiliser bar|stabilizer bar", "A torsion bar linking the left and right wheels of an axle that resists body roll in bends; a stiffer bar at the front moves load transfer to the front tyres and adds understeer.", "understeer-oversteer");
+  G("anti-roll bar|sway bar|stabiliser bar|stabilizer bar", "A torsion bar linking the left and right wheels of an axle that resists body roll in bends; a stiffer bar at the front moves load transfer to the front tyres and adds understeer.", "anti-roll-bars");
   G("rack-and-pinion|rack and pinion|steering rack", "Steering gear in which a small gear (the pinion) on the steering column slides a toothed bar (the rack) sideways; tie rods at its ends swing the front wheels.", "rack-and-pinion");
   G("steering ratio", "How many degrees the steering wheel turns for each degree the front wheels turn: typically about 12 to 18 to 1.", "rack-and-pinion");
   G("tie rod|track rod", "The rod linking an end of the steering rack to the steering arm on a wheel's hub, with a ball joint at each end.", "rack-and-pinion");
   G("steering arm", "The short lever on a front wheel's hub that the tie rod pushes and pulls to swing the wheel about its pivot.", "rack-and-pinion");
-  G("kingpin axis|steering axis|kingpin", "The line about which a front wheel swings when it is steered; on modern cars it runs through the upper and lower ball joints (once it was a single pin, the kingpin).", "rack-and-pinion");
-  G("Ackermann geometry|Ackermann steering", "Steering-linkage geometry that turns the inner front wheel further than the outer one, so both roll around the same centre in a slow turn without scrubbing.", "rack-and-pinion");
+  G("kingpin axis|steering axis|kingpin", "The line about which a front wheel swings when it is steered; on modern cars it runs through the upper and lower ball joints (once it was a single pin, the kingpin).", "caster-trail");
+  G("Ackermann geometry|Ackermann steering", "Steering-linkage geometry that turns the inner front wheel further than the outer one, so both roll around the same centre in a slow turn without scrubbing.", "ackermann-steering");
   G("turning circle|turning diameter", "The diameter of the smallest circle a car can drive, measured kerb to kerb at the outer front tyre: about 10–12 m for a family car.", "rack-and-pinion");
   G("full lock|lock to lock", "Full lock is as far as the front wheels can be turned, set by end stops in the steering rack; lock to lock is the number of steering-wheel turns from full left to full right, typically 2.5 to 3.5.", "rack-and-pinion");
   G("power steering|electric power steering|hydraulic power steering", "Assistance that adds to the driver's steering force, from a hydraulic pump or, in most modern cars, an electric motor on the column or the rack.", "power-steering");
@@ -398,7 +398,7 @@
   G("centrifugal force", "The outward push you feel in a turning car; it is your body's tendency to go straight on while the car turns underneath you.", "cornering-circular-motion");
   G("banked curve|bank angle|superelevation", "A bend whose road surface tilts towards the inside, so part of the road's push helps to turn the car and the bend can be taken faster.", "cornering-circular-motion");
   G("centre of gravity|center of gravity|CG", "The point where the whole weight of the car can be thought to act; its height decides how much load moves between the wheels when the car brakes, accelerates or turns.", "weight-transfer");
-  G("body roll|roll angle|roll gradient", "The sideways lean of the car's body on its springs in a bend, typically 3 to 7 degrees per g of sideways acceleration in passenger cars.", "weight-transfer");
+  G("body roll|roll angle|roll gradient", "The sideways lean of the car's body on its springs in a bend, typically 3 to 7 degrees per g of sideways acceleration in passenger cars.", "anti-roll-bars");
   G("static stability factor|SSF", "Half the track width divided by the height of the centre of gravity: the sideways acceleration, in g, at which a rigid vehicle would start to tip; used in rollover ratings.", "weight-transfer");
 
   G("gauge pressure", "Pressure measured above the surrounding air, as a tyre or brake gauge reads it. Absolute pressure is the gauge reading plus the atmosphere's 1.013 bar.", "pressure-hydraulics");
@@ -554,7 +554,7 @@
   G("twist beam|twist-beam axle|torsion-beam axle|torsion beam", "A rear suspension of two trailing arms joined by a beam that can twist: cheap and flat, with the two wheels only partly independent.", "suspension-types");
   G("solid axle|live axle|rigid axle|beam axle", "A stiff beam joining the left and right wheels, so that they always stand at the same angle; strong, but a bump under one wheel also tilts the other.", "suspension-types");
   G("independent suspension", "A suspension in which each wheel of an axle can move up and down without moving the other one.", "suspension-types");
-  G("camber|camber angle", "The lean of a wheel seen from the front or rear: negative when its top leans towards the car, positive when it leans outwards.", "suspension-types");
+  G("camber|camber angle", "The lean of a wheel seen from the front or rear: negative when its top leans towards the car, positive when it leans outwards.", "camber");
   G("rebound damping|compression damping", "The resistance of a damper while it gets longer (rebound) or shorter (compression); most car dampers resist more in rebound.", "shock-absorbers");
   G("twin-tube damper|twin-tube shock absorber", "A damper with an inner tube in which the piston works and an outer tube that holds spare oil and some gas, joined by a foot valve at the bottom.", "shock-absorbers");
   G("monotube damper|gas-pressure damper|monotube shock absorber", "A damper with a single tube in which a floating piston separates the oil from gas under high pressure, so that the oil does not foam.", "shock-absorbers");
@@ -562,6 +562,29 @@
   G("torsion bar", "A steel bar used as a spring for twisting. A thin one in the steering column twists by a degree or two and shows the power steering how hard the driver is turning.", "power-steering");
   G("assist curve|boost curve", "The rule that says how much help the power steering gives for each torque of the driver's hands; in electric steering there is a different curve for each road speed.", "power-steering");
   G("rack force", "The sideways force needed on the steering rack to turn the front wheels, largest when the car is standing still.", "power-steering");
+
+  G("turn centre|turn center|instantaneous centre of rotation", "The point a car swings around in a slow turn; with unsteered rear wheels it lies on the line of the rear axle, and every wheel's axle line should point at it.", "ackermann-steering");
+  G("parallel steer|parallel steering", "Steering in which both front wheels turn by the same angle (0 per cent Ackermann): the tyres scrub in tight, slow turns but suit the slip angles of fast bends.", "ackermann-steering");
+  G("reverse Ackermann|anti-Ackermann", "Steering geometry in which the outer front wheel turns more than the inner one, used on some racing cars because the heavily loaded outer tyre needs the larger slip angle.", "ackermann-steering");
+  G("Ackermann percentage|percentage Ackermann", "How much of the ideal inner-wheel extra angle a steering linkage gives: 100 per cent is true Ackermann, 0 parallel steer, below 0 reverse.", "ackermann-steering");
+  G("tyre scrub|tire scrub", "Tread dragged sideways over the road because a wheel points slightly away from the way it is going: it wears the tyre and can be heard as squeal.", "ackermann-steering");
+
+  G("camber thrust", "The small sideways push a leaning tyre makes towards the side its top leans to, the force that lets a motorcycle lean into a bend; on a car about 1 per cent of the wheel load per degree.", "camber");
+  G("tyre shoulder|tire shoulder|shoulders of the tread", "The outer edges of a tyre's tread, where it curves into the sidewall; camber or wrong pressure makes one shoulder carry more load and wear faster.", "camber");
+
+  G("caster|castor|caster angle", "The backward tilt of a front wheel's steering axis seen from the side, typically 3° to 10°; it puts the contact patch behind the axis so the wheels centre themselves.", "caster-trail");
+  G("mechanical trail|caster trail", "How far behind the point where the steering axis meets the road the centre of the tyre's contact patch lies: about 25 mm on a car; the lever on which side forces centre the steering.", "caster-trail");
+  G("kingpin inclination|steering axis inclination", "The inward tilt of the steering axis seen from the front, typically 10° to 15°; steering lifts the car slightly, which centres the wheels at walking pace.", "caster-trail");
+  G("self-centring|self-centering|self-centre", "The steering's tendency to return to straight ahead by itself after a bend, caused by the side forces on the tyres acting behind the steering axes.", "caster-trail");
+
+  G("toe-in|toe-out|toe angle|total toe", "The angle, seen from above, between a wheel and the car's centreline: toe-in when the fronts of an axle's wheels point towards each other, toe-out when they point apart; set to a few tenths of a degree.", "toe-thrust-angle");
+  G("thrust angle|thrust line", "The direction the rear axle pushes the car, the average of the two rear wheels' directions, measured from the centreline; if it is not zero the car crabs and the steering wheel sits off-centre.", "toe-thrust-angle");
+  G("wheel alignment|alignment rig|four-wheel alignment", "Measuring and setting the angles of the wheels (toe, camber, caster, thrust angle) on a level rig with cameras or lasers, to fractions of a degree.", "toe-thrust-angle");
+  G("crabbing|dog tracking", "A car running slightly sideways, its rear wheels not following the front ones, usually because of a thrust angle at the rear axle.", "toe-thrust-angle");
+
+  G("roll stiffness|roll stiffness distribution", "How hard an axle's springs and anti-roll bar resist the body's roll, in N·m per degree; the front-to-rear split decides which axle takes more of the load transfer in a bend.", "anti-roll-bars");
+  G("rolling moment|roll moment", "The turning effect that leans a cornering car outwards: its mass times the sideways acceleration times the height of the centre of gravity.", "anti-roll-bars");
+  G("drop link|anti-roll bar link|stabiliser link", "The short rod with a ball joint at each end that connects an end of the anti-roll bar to the suspension; worn ones knock over uneven roads.", "anti-roll-bars");
 
   window.GLOSSARY = out;
 })();

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caster &amp; trail</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="caster-trail">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push a shopping trolley and its front wheels swing round and trail behind their pivots, all pointing the way you push. The reason is simple: each wheel touches the floor a little behind its pivot, so any sideways push on it acts on a lever and swings it back in line. A car's front wheels are given the same trick. Their steering axis is tilted back at the top (the caster angle), so it meets the road a little ahead of the tyre's contact patch. The distance between the two, the trail, makes every side force on the tyre turn the wheel back to straight ahead. You feel it as the steering wheel returning by itself after a bend.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The front wheel swings about a steering axis through its upper and lower pivots. Seen from the side, that axis is tilted back at the top by the caster angle, typically 3° to 10°.</li>
+    <li>Extended downwards, the tilted axis meets the road ahead of the centre of the contact patch. The distance between them is the mechanical trail: about 26 mm at 5° of caster.</li>
+    <li>In a bend the road pushes the tyre sideways. That force acts behind the steering axis, at the trail plus the tyre's own pneumatic trail, so it makes a torque that turns the wheel back towards straight ahead.</li>
+    <li>The torque grows with the side force, so with speed and steering, and reaches the driver through the rack as the self-centring feel; the car runs straight and the steering returns after a bend.</li>
+    <li>Caster also tilts the wheels as they are steered: the outer wheel leans in at the top, the inner one out, both into the bend, which helps the outer tyre's camber.</li>
+  </ol>
+</div>
+<h2>From furniture wheels to the front axle</h2>
+<p>The name comes from the castors under furniture and trolleys, which trail behind their pivots and line up with the direction of travel by themselves. A bicycle's front wheel works the same way: its steering head is tilted back and the wheel touches the road behind the point where the steering axis meets it, by about 6 cm, which is why you can ride with no hands. Cars have had caster from the start. On a modern car with a MacPherson strut or double wishbones there is no physical kingpin: the steering axis is the line through the upper and lower ball joints (or the strut's top mount), and its tilt in side view is the caster angle. Front-wheel-drive cars usually have 2° to 5°, rear-wheel-drive saloons often 7° to 10°, which gives them their firm, stable feel on the motorway.</p>
+$$ t_m = r \tan\tau $$
+<span class="fx"><b>In words:</b> the mechanical trail is the distance on the road between where the steering axis meets the ground and the centre of the contact patch. If the axis passes through the wheel's centre, it is the wheel's radius times the tangent of the caster angle: 5° on a wheel of 0.30 m radius gives 26 mm. Engineers can also move the axis ahead of or behind the wheel centre to change the trail without changing the angle.<span class="sym">$t_m$ — mechanical trail (m); $r$ — loaded radius of the wheel (m); $\tau$ — caster angle (degrees)</span></span>
+<h2>Where the centring torque comes from</h2>
+<p>When the car corners, each front tyre runs at a small <a href="../../06-wheels-tyres/slip-angle/index.html">slip angle</a> and the road pushes it sideways, towards the inside of the bend. That push does not act at the centre of the contact patch but a little behind it, at the tyre's pneumatic trail (about 30 mm at small slip angles), because the tread at the back of the patch is twisted further than at the front. Both trails together form the lever arm on which the side force turns the wheel about its steering axis.</p>
+$$ M = F_y\,(t_m + t_p) $$
+<span class="fx"><b>In words:</b> the centring torque on each wheel is the side force times the total trail. It grows with the cornering force, so it is small when parking and large in a fast bend, and it always turns the wheel back towards straight ahead. Through the steering rack the driver feels it divided by the steering ratio: in this lab's car at 80 km/h and 0.40 g, about 11 N·m at the rim without power assistance. Near the grip limit the pneumatic trail shrinks to zero and the steering goes light: a warning that the front tyres are about to slide.<span class="sym">$M$ — centring torque about the steering axis, per wheel (N·m); $F_y$ — side force on one front tyre (N); $t_m$ — mechanical trail (m); $t_p$ — pneumatic trail (m)</span></span>
+$$ \Delta\gamma_\text{outer} \approx -\tau \sin\delta, \qquad \Delta\gamma_\text{inner} \approx +\tau \sin\delta $$
+<span class="fx"><b>In words:</b> as the wheels turn about a tilted axis, they also lean: the outer wheel of the bend leans in at the top (negative <a href="../../07-suspension-steering/camber/index.html">camber</a>), the inner one out. Both lean towards the inside of the bend, like a cyclist, by the caster angle times the sine of the steering angle. The effect is small at motorway steering angles but useful in tight bends: at 20° of road-wheel angle and 7° of caster, 2.4°. The inclination of the steering axis seen from the front (kingpin inclination, typically 10° to 15°) adds positive camber to both wheels as they turn and lifts the car slightly, which is what centres the steering at walking pace.<span class="sym">$\Delta\gamma$ — change of camber when steering (degrees; negative = top leaning towards the car); $\delta$ — road-wheel steering angle (degrees)</span></span>
+<h2>Too little, too much</h2>
+<p>More caster means stronger centring and a car that holds a straight line, but heavier steering and more kickback from bumps: before power steering was common, caster was kept small to keep the steering light. Too little, or unequal caster left and right (after a kerb strike bends a part), makes the car wander or pull to the side with less caster. Caster is part of the wheel alignment together with <a href="../../07-suspension-steering/camber/index.html">camber</a> and <a href="../../07-suspension-steering/toe-thrust-angle/index.html">toe</a>, and it decides much of the steering feel described on the <a href="../../07-suspension-steering/power-steering/index.html">power steering</a> page.</p>
+<div class="callout"><b>Common misconception</b>"The steering wheel returns because of the springs in the steering." There are none. The return comes from the road: the side forces on the tyres acting behind the steering axes, plus the weight of the car lifted by the kingpin inclination. That is why the steering feels lighter on ice: smaller side forces, less centring.</div>
+<div class="callout pro"><b>Job for a workshop with an alignment rig</b>Caster is measured on an alignment rig by steering the wheels through a set angle each way and measuring how their camber changes; on many cars it is fixed by the design and can only change if a part is bent. This page explains what caster does, not how to adjust it. Signs worth reporting: a car that pulls to one side on a level road, a steering wheel that no longer returns after a bend, or steering that has become unusually light or heavy, especially after hitting a kerb or a pothole. Ask for an alignment check with the caster values left and right on the printout.</div>
+<p><b>About the model.</b> The 1,500 kg car of the neighbouring pages (58 per cent on the front axle, 2.65 m wheelbase, 15:1 steering, a mild understeer of 2° per g) in a steady bend. Each front tyre carries half the front axle's share of the cornering force; load transfer is left out. The steering axis passes through the wheel's centre (loaded radius 0.30 m) with no sideways offset. The pneumatic trail is 30 mm at small slip angles and shrinks to zero at the friction limit as in the brush model (see the slip-angle page). The torque at the rim is the torque about both steering axes divided by the steering ratio, with no friction and no power assistance. The camber change uses the small-angle formula above plus 12° of kingpin inclination. The top view of the contact patch is drawn 4 times larger than the side view, and its steering angle larger (three times up to 4°, then 8° more than the real angle).</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (5° of caster, 80 km/h, 30° at the steering wheel): the road wheels turn 2.0°, the car corners at 0.40 g, and each front tyre feels 1,701 N. On a lever of 26.2 mm mechanical plus 21.1 mm pneumatic trail that makes 80.6 N·m per wheel and 10.7 N·m at the steering wheel.</li>
+  <li>Set the caster to 0: only the pneumatic trail is left, and the centring torque falls to 35.9 N·m per wheel, 4.8 N·m at the rim, less than half. At 10° it rises to 16.8 N·m: firmer and more stable, but heavier.</li>
+  <li>Back at 5°, press ▶ Speed up through the bend: at 150 km/h the car corners at 0.70 g, the rim torque is 15.5 N·m, and the pneumatic trail has shrunk to 12.6 mm. In the chart the torque stops rising at about 0.85 g and then falls; with no caster (dashed) it already falls after 0.6 g. That lightening is the warning that the front tyres are near their limit.</li>
+  <li>Slow down to 5 km/h and steer 300° (20° at the wheels, a tight turn): the outer wheel gains −0.99° of camber and the inner one +2.43°; with 7° of caster, −1.67° and +3.12°.</li>
+</ul></div>
+<div class="refs">References: T. D. Gillespie, "Fundamentals of Vehicle Dynamics" (SAE International, 1992), chapter 8 on steering systems (caster, trail, kingpin inclination, aligning torque); W. F. Milliken and D. L. Milliken, "Race Car Vehicle Dynamics" (SAE International, 1995), chapter on steering geometry (caster, mechanical trail, camber change with steer); J. Reimpell, H. Stoll and J. W. Betzler, "The Automotive Chassis: Engineering Principles" (2nd ed., Butterworth-Heinemann, 2001), chapters on caster and kingpin inclination; H. B. Pacejka, "Tire and Vehicle Dynamics" (3rd ed., Butterworth-Heinemann, 2012), chapter 3 (brush model, pneumatic trail); Robert Bosch GmbH, "Bosch Automotive Handbook" (10th ed., 2018), wheel alignment.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="scene"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const DEG = Math.PI / 180, M = 1500, G = 9.81, FRONT = 0.58, LB = 2.65, N = 15, RW = 0.30, KUS = 2 * DEG / G, KPI = 12, TP0 = 0.030;
+const FZ = M * G * FRONT / 2, MU = 1.0 * (1 - 0.1 * (FZ - 4000) / 4000), HALF = 0.11 * Math.pow(FZ / 4000, 0.6) / 2;
+// steady bend: speed v (km/h), steering-wheel angle sw (deg), caster tau (deg)
+function bend(v, sw, tau) {
+  const u = v / 3.6, d = sw / N * DEG, ayRaw = u * u * d / (LB + KUS * u * u), ayMax = 0.98 * MU * G, ay = Math.min(ayRaw, ayMax);
+  const Fy = M * FRONT * ay / 2, use = Math.min(0.999, Fy / (MU * FZ)), th = 1 - Math.cbrt(1 - use);
+  const tp = TP0 * Math.pow(1 - th, 3) / (1 - th + th * th / 3), tm = RW * Math.tan(tau * DEG);
+  const Mw = Fy * (tm + tp), Msw = 2 * Mw / N, alpha = Fy / (MU * FZ) > 0 ? Math.atan(3 * MU * FZ * th / 52000) / DEG : 0;
+  const ds = Math.sin(d), dc = 1 - Math.cos(d);
+  return { v, sw, tau, d: d / DEG, ay, limit: ayRaw >= ayMax, Fy, tp, tm, Mw, Msw, alpha, gO: -tau * ds + KPI * dc, gI: tau * ds + KPI * dc };
+}
+const PS = new L.Plot("#scene", { height: 300, xlim: [0, 1], ylim: [0, 1] });
+const PC = new L.Plot("#c", { height: 230, xlim: [0, 1], ylim: [0, 30], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  tau: { label: "caster angle τ", min: 0, max: 10, step: 0.5, value: 5, fmt: (v) => v.toFixed(1) + "°" },
+  v: { label: "speed", min: 0, max: 150, step: 5, value: 80, fmt: (v) => v + " km/h (" + Math.round(v / 1.609) + " mph)" },
+  sw: { label: "steering-wheel angle (15:1)", min: 0, max: 180, step: 5, value: 30, fmt: (v) => v + "°" },
+  btns: { type: "buttons", items: [{ label: "▶ Speed up through the bend", primary: true, id: "play" }] },
+}, () => draw());
+// left: side view to scale (car drives to the right); right: top view of the contact patch, 4× larger
+function scene(cx, col, x0, y0, w, h, st, o = {}) {
+  const hl = o.hl, text = (t, x, y, c, al, b, sz) => { cx.font = (b ? "bold " : "") + (sz || 11.5) + "px sans-serif"; cx.textAlign = al || "center"; cx.textBaseline = "middle"; cx.lineWidth = 3; cx.strokeStyle = col("surface"); cx.strokeText(t, x, y); cx.fillStyle = c; cx.fillText(t, x, y); };
+  const ln = (pts, c, lw, dash) => { cx.beginPath(); pts.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.setLineDash(dash || []); cx.strokeStyle = c; cx.lineWidth = lw; cx.stroke(); cx.setLineDash([]); };
+  const arrowHead = (x, y, ang, c, sz = 8) => { cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - sz * Math.cos(ang - 0.45), y - sz * Math.sin(ang - 0.45)); cx.lineTo(x - sz * Math.cos(ang + 0.45), y - sz * Math.sin(ang + 0.45)); cx.closePath(); cx.fillStyle = c; cx.fill(); };
+  cx.save();
+  const wl = w * 0.5, s = Math.min(wl / 1.0, (h - 50) / 0.95), gx = x0 + wl * 0.5, gy = y0 + h - 34, r = RW * s;
+  // side view: ground, wheel, steering axis tilted back at the top (the rear is on the left)
+  ln([[x0 + 6, gy], [x0 + wl - 4, gy]], col("ink2"), 2);
+  cx.beginPath(); cx.arc(gx, gy - r, r, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.globalAlpha = 0.5; cx.fill(); cx.globalAlpha = 1;
+  cx.beginPath(); cx.arc(gx, gy - r, r * 0.6, 0, 2 * Math.PI); cx.fillStyle = col("surface"); cx.fill(); cx.strokeStyle = col("ink2"); cx.lineWidth = 1.5; cx.stroke();
+  const ta = st.tau * DEG, top = [gx - Math.tan(ta) * r * 2.0, gy - r * 3.0], bot = [gx + Math.tan(ta) * r, gy];
+  ln([[gx, gy + 6], [gx, gy - 2.6 * r]], col("ink2"), 1, [3, 3]);
+  ln([top, [gx + Math.tan(ta) * r * 1.12, gy + 0.12 * r]], col(hl === 0 ? "s7" : "s1"), hl === 0 ? 3.5 : 2.5);
+  cx.beginPath(); cx.arc(gx - Math.tan(ta) * r * 0.75, gy - r * 1.75, 5, 0, 2 * Math.PI); cx.fillStyle = col("s1"); cx.fill();
+  cx.beginPath(); cx.arc(gx + Math.tan(ta) * r * 0.55, gy - r * 0.45, 5, 0, 2 * Math.PI); cx.fill();
+  text("steering axis", top[0] + 8, top[1] + 4, col("s1"), "left");
+  if (st.tau > 0) { cx.beginPath(); cx.arc(gx, gy - r, r * 1.35, -Math.PI / 2 - ta, -Math.PI / 2); cx.strokeStyle = col("s7"); cx.lineWidth = 1.5; cx.stroke(); }
+  text("caster " + st.tau.toFixed(1) + "°", gx + 6, gy - r * 2.45, col("s7"), "left", hl === 0);
+  cx.fillStyle = col("s4"); cx.fillRect(gx - HALF * s, gy - 2, 2 * HALF * s, 4);
+  cx.beginPath(); cx.arc(bot[0], gy, 4, 0, 2 * Math.PI); cx.fillStyle = col("s8"); cx.fill();
+  text("trail " + (st.tm * 1000).toFixed(0) + " mm", gx, gy + 16, col(hl === 1 ? "s8" : "ink"), "center", hl === 1);
+  text("→ driving", x0 + wl - 8, y0 + 14, col("ink2"), "right");
+  text("side view, to scale", x0 + 6, y0 + 14, col("ink2"), "left", false, 11);
+  // right: top view of the contact patch, 4× larger; wheel steered left by d (drawn 3× for visibility)
+  const xr = x0 + wl + 10, wr = w - wl - 14, k = 4 * s, cxr = xr + wr * 0.6, cyr = y0 + h * 0.5, dd = Math.min(3 * st.d, st.d + 8) * DEG;
+  const P = (fx, fy) => [cxr + (fx * Math.cos(dd) - fy * Math.sin(dd)) * k, cyr - (fx * Math.sin(dd) + fy * Math.cos(dd)) * k];
+  // patch: fy along the wheel (forward = up), fx across
+  const corners = [[-0.082, HALF], [0.082, HALF], [0.082, -HALF], [-0.082, -HALF]].map(([a, b]) => P(a, b));
+  cx.beginPath(); corners.forEach(([p, q], j) => j ? cx.lineTo(p, q) : cx.moveTo(p, q)); cx.closePath(); cx.fillStyle = col("s4"); cx.globalAlpha = 0.3; cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = col("s4"); cx.lineWidth = 1.5; cx.stroke();
+  ln([P(0, HALF + 0.05), P(0, -HALF - 0.05)], col("ink2"), 1, [3, 3]);
+  const piv = P(0, st.tm), fpt = P(0, -st.tp);
+  cx.beginPath(); cx.arc(piv[0], piv[1], 5, 0, 2 * Math.PI); cx.fillStyle = col("s8"); cx.fill();
+  text("axis meets road", piv[0] + 8, piv[1] - 10, col("s8"), "left", hl === 1, 11);
+  cx.beginPath(); cx.arc(...P(0, 0), 3, 0, 2 * Math.PI); cx.fillStyle = col("ink"); cx.fill();
+  if (st.Fy > 1) {
+    const len = Math.min(wr * 0.45, 16 + st.Fy / 4000 * wr * 0.4), [fx, fy] = fpt;
+    const ex = fx - len * Math.cos(dd), ey = fy + len * Math.sin(dd);
+    ln([[fx, fy], [ex, ey]], col("s5"), 3); arrowHead(ex, ey, Math.atan2(ey - fy, ex - fx), col("s5"));
+    text(Math.round(st.Fy) + " N", ex - 4, ey - 12, col("s5"), "center", hl === 2, 11);
+    // centring torque: curved arrow about the pivot, turning the wheel back clockwise (towards straight)
+    const rr = 30; cx.beginPath(); cx.arc(piv[0], piv[1], rr, Math.PI * 0.75, Math.PI * 1.25); cx.strokeStyle = col("s3"); cx.lineWidth = 2.5; cx.stroke();
+    const ax = piv[0] + rr * Math.cos(Math.PI * 1.25), ay2 = piv[1] + rr * Math.sin(Math.PI * 1.25); arrowHead(ax, ay2, Math.PI * 1.25 + Math.PI / 2, col("s3"));
+    text("turns the wheel back: " + st.Mw.toFixed(0) + " N·m", xr + 4, y0 + h - 12, col("s3"), "left", hl === 3, 11);
+  }
+  text("force acts here", fpt[0] + 8, fpt[1] + 2, col("ink2"), "left", false, 11);
+  text("patch from above, 4× · steer drawn larger", xr + 4, y0 + 14, col("ink2"), "left", false, 11);
+  cx.restore();
+}
+function draw() {
+  const st = bend(ui.v.v, ui.v.sw, ui.v.tau);
+  PS.clear(); scene(PS.ctx, L.col, 0, 0, PS.W, PS.H, st);
+  // torque at the steering wheel against sideways acceleration
+  const ays = L.linspace(0.005, 0.96, 120), curve = (tau) => ays.map((a) => { const Fy = M * FRONT * a * G / 2, use = Math.min(0.999, Fy / (MU * FZ)), th = 1 - Math.cbrt(1 - use), tp = TP0 * Math.pow(1 - th, 3) / (1 - th + th * th / 3); return 2 * Fy * (RW * Math.tan(tau * DEG) + tp) / N; });
+  const cur = curve(ui.v.tau), zero = curve(0), top = Math.max(10, Math.ceil(Math.max(...cur) / 5) * 5 + 5);
+  PC.setLimits([0, 1], [0, top]);
+  PC.clear().axes({ xlabel: "sideways acceleration (g)", ylabel: "rim torque (N·m)", grid: true });
+  PC.line(ays.map((a) => a), zero, { color: L.col("s1"), width: 1.5, dash: [5, 4] });
+  PC.line(ays.map((a) => a), cur, { color: L.col("s2"), width: 2.5 });
+  PC.dot(st.ay / G, st.Msw, { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "road-wheel angle": st.d.toFixed(1) + "°", "sideways acceleration": (st.ay / G).toFixed(2) + " g" + (st.limit ? " (front tyres at the limit)" : ""),
+    "side force per front tyre": Math.round(st.Fy) + " N", "mechanical / pneumatic trail": (st.tm * 1000).toFixed(1) + " / " + (st.tp * 1000).toFixed(1) + " mm",
+    "centring torque per wheel": st.Mw.toFixed(1) + " N·m", "at the steering wheel (no assist)": st.Msw.toFixed(1) + " N·m",
+    "camber gained, outer / inner wheel": (st.gO >= 0 ? "+" : "−") + Math.abs(st.gO).toFixed(2) + "° / " + (st.gI >= 0 ? "+" : "−") + Math.abs(st.gI).toFixed(2) + "°",
+  });
+}
+PS.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "steering axis", color: L.col("s1"), kind: "line" }, { label: "where it meets the road", color: L.col("s8"), kind: "dot" }, { label: "contact patch", color: L.col("s4"), kind: "box" }, { label: "side force on the tyre", color: L.col("s5"), kind: "line" }, { label: "centring torque", color: L.col("s3"), kind: "line" }]);
+L.legend("#leg2", [{ label: "your caster", color: L.col("s2"), kind: "line" }, { label: "no caster (pneumatic trail only)", color: L.col("s1"), kind: "dash" }, { label: "now", color: L.col("s2"), kind: "dot" }]);
+let run = null;
+const loop = L.loop((dt) => {
+  if (run === null) run = 0;
+  run = Math.min(150, run + 40 * dt); ui.set("v", Math.round(run / 5) * 5, false); draw();
+  if (run >= 150) { run = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Speed up through the bend", "⏸ Pause"]);
+function init() { run = null; }
+
+// mechanism flow: 5° of caster, a 30° steering input at 80 km/h
+(() => {
+  const b0 = bend(0, 0, 5), b1 = bend(80, 30, 5), pk = bend(5, 300, 5);
+  const pic = (g, st, hl) => scene(g.ctx, (c) => g.c(c), 4, 4, g.W - 8, g.H - 8, st, { hl });
+  const steps = [
+    { how: 0, title: "The steering axis is tilted back", dur: 3.5, text: "The wheel swings about an axis through its upper and lower pivots. Seen from the side it leans back at the top by the caster angle, here 5°.",
+      draw(g, p) { pic(g, bend(0, 0, 5 * g.seg(p, 0, 0.7)), 0); } },
+    { how: 1, title: "The axis meets the road ahead of the tyre", dur: 3.5, text: "Extended down, the axis meets the road " + (b0.tm * 1000).toFixed(0) + " mm ahead of the centre of the contact patch: the mechanical trail, $t_m = r\\tan\\tau$ with $r$ = 0.30 m.",
+      draw(g, p) { pic(g, b0, 1); } },
+    { how: 2, title: "The side force acts behind the axis", dur: 4, text: "At 80 km/h with 30° at the steering wheel the car corners at " + (b1.ay / G).toFixed(2) + " g. The road pushes each front tyre sideways with " + Math.round(b1.Fy) + " N, acting " + (b1.tp * 1000).toFixed(0) + " mm behind the patch centre (pneumatic trail).",
+      draw(g, p) { pic(g, bend(80 * g.seg(p, 0, 0.6), 30, 5), 2); } },
+    { how: 3, title: "A torque turns the wheel back", dur: 4, text: "On a lever of " + ((b1.tm + b1.tp) * 1000).toFixed(0) + " mm the force makes " + b1.Mw.toFixed(0) + " N·m per wheel, turning it back towards straight. The driver feels the two wheels' torque through the 15:1 rack: " + b1.Msw.toFixed(1) + " N·m at the rim.",
+      draw(g, p) { pic(g, b1, 3); } },
+    { how: 4, title: "Steering also tilts the wheels", dur: 4, text: "Turned about the tilted axis, the wheels lean into the bend. At walking pace and 300° at the steering wheel (" + pk.d.toFixed(0) + "° at the wheels) the outer wheel gains " + pk.gO.toFixed(1) + "° of camber (with 12° of kingpin inclination), the inner one +" + pk.gI.toFixed(1) + "°.",
+      draw(g, p) { const st = bend(5, 300 * g.seg(p, 0, 0.7), 5); pic(g, st, 4); g.chip(g.W * 0.52, g.H - 36, "outer wheel camber " + (st.gO >= 0 ? "+" : "") + st.gO.toFixed(1) + "°", { tone: "s7", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch the trail centre the steering", steps, height: (w) => Math.max(280, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>
